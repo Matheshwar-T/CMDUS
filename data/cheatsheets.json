@@ -63,5 +63,13 @@
  {"title":"Quotes, rules, tables","blocks":[{"type":"code","code":"> Quoted text\n> > Nested quote\n\n---\n\n| Command | Meaning |\n| :------ | ------: |\n| `ls`    | list    |"},{"type":"table","head":[":---","Alignment"],"rows":[[":---","left"],[":---:","center"],["---:","right"]]}]},
  {"title":"Escaping","blocks":[{"type":"table","head":["Write","To show"],"rows":[["\\*","a literal *"],["\\#","a literal # at line start"],["\\|","a pipe inside a table cell"],["\\`","a literal backtick"]]}]},
  {"title":"Markdown tools","blocks":[{"type":"code","code":"pandoc README.md -o README.pdf\npandoc -s notes.md -o notes.html --toc\nglow README.md\nmarkdownlint '**/*.md'"},{"type":"text","text":"Browse more in the **Markdown & Docs** command category."}]}
+]},
+{"id":"go","title":"Go","category":"Programming languages","env":"bash","intro":"Everyday `go` commands: modules, building, running, testing, formatting and tooling.","sections":[
+ {"title":"Start a module","blocks":[{"type":"code","code":"go mod init github.com/user/project\ngo get github.com/google/uuid@latest\ngo mod tidy\ngo work init ./api ./web"},{"type":"tip","text":"`go mod tidy` adds missing and removes unused requirements; run it after changing imports."}]},
+ {"title":"Build and run","blocks":[{"type":"code","code":"go run .\ngo run ./cmd/server -port 8080\ngo build -o bin/app ./cmd/app\ngo build -trimpath -ldflags \"-s -w\" -o app .\nGOOS=linux GOARCH=arm64 go build -o app-linux-arm64 .\ngo install golang.org/x/tools/gopls@latest"},{"type":"table","head":["Variable","Meaning"],"rows":[["GOOS","Target OS: `linux`, `darwin`, `windows`…"],["GOARCH","Target CPU: `amd64`, `arm64`…"],["CGO_ENABLED=0","Build a pure-Go static binary"],["GOBIN","Where `go install` puts binaries"]]}]},
+ {"title":"Test","blocks":[{"type":"code","code":"go test ./...\ngo test -v -run TestLogin ./auth\ngo test -race -count=1 ./...\ngo test -bench . -benchmem\ngo test -coverprofile=cover.out ./...\ngo tool cover -html=cover.out\ngo test -fuzz FuzzParse -fuzztime 30s"},{"type":"tip","text":"`./...` means this directory and every package below it."}]},
+ {"title":"Quality","blocks":[{"type":"code","code":"go fmt ./...\ngofmt -l -w .\ngo vet ./...\ngovulncheck ./...\ngolangci-lint run"}]},
+ {"title":"Inspect","blocks":[{"type":"code","code":"go version\ngo env GOPATH GOOS GOARCH\ngo list -m all\ngo list -m -u all\ngo mod why -m golang.org/x/net\ngo doc strings.Split"}]},
+ {"title":"Clean up","blocks":[{"type":"code","code":"go clean -testcache\ngo clean -cache\ngo clean -modcache"},{"type":"warning","text":"`go clean -modcache` deletes every downloaded module; the next build downloads them again."}]}
 ]}
 ]

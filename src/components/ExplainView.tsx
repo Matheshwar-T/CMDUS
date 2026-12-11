@@ -44,7 +44,7 @@ function Children({ nodes, onPick, active }: { nodes: SyntaxNode[]; onPick: (id:
       {nodes.map(c => (
         <div key={c.id} className={`child k-${c.kind}`} onMouseEnter={() => onPick(c.id)}>
           <code>{c.raw}</code> <span className="muted" style={{ fontSize: 12 }}>{KIND_LABEL[c.kind]}{c.confidence !== 'verified' ? ` · ${CONF_TEXT[c.confidence]}` : ''}</span>
-          <span style={{ color: 'var(--text)', fontWeight: active === c.id ? 600 : 400 }}> {c.explanation}</span>
+          <span style={{ color: 'var(--text)', fontWeight: active === c.id ? 600 : 400 }}> <InlineMarkdown source={c.explanation ?? ''} /></span>
           <Children nodes={c.children} onPick={onPick} active={active} />
         </div>
       ))}
@@ -167,7 +167,7 @@ export function ExplainView({ result }: { result: Explanation }) {
                 <span className="kind">{KIND_LABEL[n.kind] ?? n.kind}{n.role && n.kind !== 'program' ? ` · ${n.role}` : ''}</span>
                 {n.confidence !== 'verified' && <span className={`chip ${n.confidence === 'unknown' ? 'warn' : ''}`}>{CONF_TEXT[n.confidence]}</span>}
               </div>
-              <div className="body">{n.explanation}</div>
+              <div className="body"><InlineMarkdown source={n.explanation ?? ''} /></div>
               <Children nodes={n.children} onPick={pick} active={active} />
             </div>
           ))}

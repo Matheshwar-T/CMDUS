@@ -4762,5 +4762,1452 @@
    "source": "pandoc user manual",
    "lastVerified": "2026-12-11"
   }
+ },
+ {
+  "name": "go",
+  "title": "Go toolchain",
+  "description": "The Go command builds, runs, tests, formats and manages Go packages and modules. Most work happens through subcommands such as `go build`, `go run`, `go test` and `go mod`.",
+  "synopsis": [
+   "go <command> [arguments]"
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "Go",
+  "category": "go",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Change to this directory before running the command (must be the first flag).",
+    "arg": "dir",
+    "argType": "directory"
+   }
+  ],
+  "subcommands": {
+   "build": {
+    "description": "Compiles packages and their dependencies. For a main package it writes an executable; otherwise it only checks that the packages compile.",
+    "options": [
+     {
+      "flags": [
+       "-o"
+      ],
+      "description": "Write the executable (or, for several packages, the output directory) to this path.",
+      "arg": "output",
+      "argType": "path",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Print the names of packages as they are compiled."
+     },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Print the commands as they are run."
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Print the commands but do not run them."
+     },
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Force rebuilding of packages that are already up to date."
+     },
+     {
+      "flags": [
+       "-race"
+      ],
+      "description": "Enable the data race detector (cgo required on most platforms)."
+     },
+     {
+      "flags": [
+       "-cover"
+      ],
+      "description": "Enable code coverage instrumentation."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Number of programs (builds or test binaries) to run in parallel.",
+      "arg": "n",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-tags"
+      ],
+      "description": "Comma-separated build tags to satisfy, e.g. `-tags integration,sqlite`.",
+      "arg": "tags",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-ldflags"
+      ],
+      "description": "Arguments passed to the linker, e.g. `-ldflags \"-s -w -X main.version=1.2\"`.",
+      "arg": "flags",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-gcflags"
+      ],
+      "description": "Arguments passed to the compiler, e.g. `-gcflags=all=-N -l` to disable optimizations for debugging.",
+      "arg": "flags",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-trimpath"
+      ],
+      "description": "Remove local file-system paths from the binary, for reproducible builds."
+     },
+     {
+      "flags": [
+       "-mod"
+      ],
+      "description": "Module download mode: `readonly`, `vendor` or `mod`.",
+      "arg": "mode",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-modfile"
+      ],
+      "description": "Use this go.mod file instead of the one in the module root.",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "-buildvcs"
+      ],
+      "description": "Whether to stamp the binary with version-control information (`true`, `false`, `auto`).",
+      "arg": "mode",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-work"
+      ],
+      "description": "Print the temporary work directory and keep it after exit."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "variadic": true,
+      "optional": true,
+      "description": "Import paths or patterns such as `.`, `./...` or `example.com/mod/pkg`. Default: the package in the current directory."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://pkg.go.dev/cmd/go#hdr-Compile_packages_and_dependencies"
+   },
+   "run": {
+    "description": "Compiles and runs a main package. Arguments after the package or .go files are passed to the program.",
+    "options": [
+     {
+      "flags": [
+       "-exec"
+      ],
+      "description": "Run the compiled binary through this program, e.g. `-exec sudo`.",
+      "arg": "program",
+      "argType": "command"
+     },
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Print the names of packages as they are compiled."
+     },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Print the commands as they are run."
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Print the commands but do not run them."
+     },
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Force rebuilding of packages that are already up to date."
+     },
+     {
+      "flags": [
+       "-race"
+      ],
+      "description": "Enable the data race detector (cgo required on most platforms)."
+     },
+     {
+      "flags": [
+       "-cover"
+      ],
+      "description": "Enable code coverage instrumentation."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Number of programs (builds or test binaries) to run in parallel.",
+      "arg": "n",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-tags"
+      ],
+      "description": "Comma-separated build tags to satisfy, e.g. `-tags integration,sqlite`.",
+      "arg": "tags",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-ldflags"
+      ],
+      "description": "Arguments passed to the linker, e.g. `-ldflags \"-s -w -X main.version=1.2\"`.",
+      "arg": "flags",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-gcflags"
+      ],
+      "description": "Arguments passed to the compiler, e.g. `-gcflags=all=-N -l` to disable optimizations for debugging.",
+      "arg": "flags",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-trimpath"
+      ],
+      "description": "Remove local file-system paths from the binary, for reproducible builds."
+     },
+     {
+      "flags": [
+       "-mod"
+      ],
+      "description": "Module download mode: `readonly`, `vendor` or `mod`.",
+      "arg": "mode",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-modfile"
+      ],
+      "description": "Use this go.mod file instead of the one in the module root.",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "-buildvcs"
+      ],
+      "description": "Whether to stamp the binary with version-control information (`true`, `false`, `auto`).",
+      "arg": "mode",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-work"
+      ],
+      "description": "Print the temporary work directory and keep it after exit."
+     }
+    ],
+    "args": [
+     {
+      "name": "package-or-files",
+      "type": "file",
+      "description": "A main package path, or one or more .go files of the same package."
+     },
+     {
+      "name": "arguments",
+      "type": "any",
+      "variadic": true,
+      "optional": true,
+      "description": "Arguments passed to the program being run."
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://pkg.go.dev/cmd/go#hdr-Compile_and_run_Go_program"
+   },
+   "test": {
+    "description": "Compiles and runs the tests, benchmarks and examples in `_test.go` files of the given packages.",
+    "options": [
+     {
+      "flags": [
+       "-run"
+      ],
+      "description": "Run only tests and examples whose names match this regular expression.",
+      "arg": "regexp",
+      "argType": "regex"
+     },
+     {
+      "flags": [
+       "-bench"
+      ],
+      "description": "Run benchmarks matching this regular expression (`.` runs all).",
+      "arg": "regexp",
+      "argType": "regex"
+     },
+     {
+      "flags": [
+       "-benchmem"
+      ],
+      "description": "Print memory allocation statistics for benchmarks."
+     },
+     {
+      "flags": [
+       "-count"
+      ],
+      "description": "Run each test and benchmark n times (`-count=1` also bypasses the test cache).",
+      "arg": "n",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-timeout"
+      ],
+      "description": "Panic if the test binary runs longer than this duration (default 10m).",
+      "arg": "d",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-short"
+      ],
+      "description": "Ask long-running tests to shorten their run time."
+     },
+     {
+      "flags": [
+       "-failfast"
+      ],
+      "description": "Stop after the first test failure."
+     },
+     {
+      "flags": [
+       "-parallel"
+      ],
+      "description": "Maximum number of tests that call t.Parallel to run at once.",
+      "arg": "n",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-coverprofile"
+      ],
+      "description": "Write a coverage profile to this file.",
+      "arg": "file",
+      "argType": "file",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-cpuprofile"
+      ],
+      "description": "Write a CPU profile to this file.",
+      "arg": "file",
+      "argType": "file",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-json"
+      ],
+      "description": "Print test output as JSON events."
+     },
+     {
+      "flags": [
+       "-shuffle"
+      ],
+      "description": "Randomize the order of tests and benchmarks (`on`, `off` or a seed).",
+      "arg": "mode",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-fuzz"
+      ],
+      "description": "Run the fuzz test matching this regular expression.",
+      "arg": "regexp",
+      "argType": "regex"
+     },
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Compile the test binary but do not run it."
+     },
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Print the names of packages as they are compiled."
+     },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Print the commands as they are run."
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Print the commands but do not run them."
+     },
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Force rebuilding of packages that are already up to date."
+     },
+     {
+      "flags": [
+       "-race"
+      ],
+      "description": "Enable the data race detector (cgo required on most platforms)."
+     },
+     {
+      "flags": [
+       "-cover"
+      ],
+      "description": "Enable code coverage instrumentation."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Number of programs (builds or test binaries) to run in parallel.",
+      "arg": "n",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-tags"
+      ],
+      "description": "Comma-separated build tags to satisfy, e.g. `-tags integration,sqlite`.",
+      "arg": "tags",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-ldflags"
+      ],
+      "description": "Arguments passed to the linker, e.g. `-ldflags \"-s -w -X main.version=1.2\"`.",
+      "arg": "flags",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-gcflags"
+      ],
+      "description": "Arguments passed to the compiler, e.g. `-gcflags=all=-N -l` to disable optimizations for debugging.",
+      "arg": "flags",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-trimpath"
+      ],
+      "description": "Remove local file-system paths from the binary, for reproducible builds."
+     },
+     {
+      "flags": [
+       "-mod"
+      ],
+      "description": "Module download mode: `readonly`, `vendor` or `mod`.",
+      "arg": "mode",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-modfile"
+      ],
+      "description": "Use this go.mod file instead of the one in the module root.",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "-buildvcs"
+      ],
+      "description": "Whether to stamp the binary with version-control information (`true`, `false`, `auto`).",
+      "arg": "mode",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-work"
+      ],
+      "description": "Print the temporary work directory and keep it after exit."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "variadic": true,
+      "optional": true,
+      "description": "Import paths or patterns such as `.`, `./...` or `example.com/mod/pkg`. Default: the package in the current directory."
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://pkg.go.dev/cmd/go#hdr-Test_packages"
+   },
+   "mod": {
+    "description": "Module maintenance. Operates on go.mod and go.sum.",
+    "subcommands": {
+     "init": {
+      "description": "Creates a new go.mod file in the current directory, starting a new module.",
+      "args": [
+       {
+        "name": "module-path",
+        "type": "name",
+        "optional": true,
+        "description": "Module path, usually the repository URL without a scheme, e.g. `github.com/user/project`."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://go.dev/ref/mod#go-mod-init"
+     },
+     "tidy": {
+      "description": "Adds missing and removes unused module requirements in go.mod and go.sum.",
+      "options": [
+       {
+        "flags": [
+         "-v"
+        ],
+        "description": "Print removed modules."
+       },
+       {
+        "flags": [
+         "-go"
+        ],
+        "description": "Set the Go version in go.mod.",
+        "arg": "version",
+        "argType": "text"
+       },
+       {
+        "flags": [
+         "-e"
+        ],
+        "description": "Continue despite errors loading packages."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "file-modification",
+       "network"
+      ],
+      "docs": "https://go.dev/ref/mod#go-mod-tidy"
+     },
+     "download": {
+      "description": "Downloads modules to the local module cache.",
+      "options": [
+       {
+        "flags": [
+         "-x"
+        ],
+        "description": "Print the commands as they run."
+       },
+       {
+        "flags": [
+         "-json"
+        ],
+        "description": "Print a JSON description of each module."
+       }
+      ],
+      "args": [
+       {
+        "name": "modules",
+        "type": "any",
+        "variadic": true,
+        "optional": true,
+        "description": "Modules to download; default all requirements."
+       }
+      ],
+      "risks": [
+       "network"
+      ],
+      "docs": "https://go.dev/ref/mod#go-mod-download"
+     },
+     "vendor": {
+      "description": "Copies all dependencies into a `vendor` directory.",
+      "options": [
+       {
+        "flags": [
+         "-v"
+        ],
+        "description": "Print the names of vendored modules."
+       },
+       {
+        "flags": [
+         "-o"
+        ],
+        "description": "Write the vendor tree to this directory.",
+        "arg": "dir",
+        "argType": "directory"
+       }
+      ],
+      "args": [],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://go.dev/ref/mod#go-mod-vendor"
+     },
+     "why": {
+      "description": "Explains why packages or modules are needed.",
+      "options": [
+       {
+        "flags": [
+         "-m"
+        ],
+        "description": "Treat arguments as modules."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "any",
+        "variadic": true,
+        "optional": true,
+        "description": "Import paths or patterns such as `.`, `./...` or `example.com/mod/pkg`. Default: the package in the current directory."
+       }
+      ],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://go.dev/ref/mod#go-mod-why"
+     },
+     "graph": {
+      "description": "Prints the module requirement graph.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://go.dev/ref/mod#go-mod-graph"
+     },
+     "verify": {
+      "description": "Checks that downloaded dependencies have not been modified.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://go.dev/ref/mod#go-mod-verify"
+     },
+     "edit": {
+      "description": "Edits go.mod from the command line.",
+      "options": [
+       {
+        "flags": [
+         "-require"
+        ],
+        "description": "Add a requirement `path@version`.",
+        "arg": "path@version",
+        "argType": "text"
+       },
+       {
+        "flags": [
+         "-droprequire"
+        ],
+        "description": "Remove a requirement.",
+        "arg": "path",
+        "argType": "text"
+       },
+       {
+        "flags": [
+         "-replace"
+        ],
+        "description": "Add a replacement `old=new`.",
+        "arg": "old=new",
+        "argType": "text"
+       },
+       {
+        "flags": [
+         "-dropreplace"
+        ],
+        "description": "Remove a replacement.",
+        "arg": "old",
+        "argType": "text"
+       },
+       {
+        "flags": [
+         "-go"
+        ],
+        "description": "Set the Go version.",
+        "arg": "version",
+        "argType": "text"
+       },
+       {
+        "flags": [
+         "-fmt"
+        ],
+        "description": "Only reformat go.mod."
+       },
+       {
+        "flags": [
+         "-json"
+        ],
+        "description": "Print go.mod as JSON instead of editing."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://go.dev/ref/mod#go-mod-edit"
+     }
+    },
+    "docs": "https://go.dev/ref/mod#mod-commands"
+   },
+   "get": {
+    "description": "Adds, upgrades, downgrades or removes dependencies in the current module (go.mod).",
+    "options": [
+     {
+      "flags": [
+       "-u"
+      ],
+      "description": "Also update the dependencies of the named packages to newer minor or patch releases."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Also consider modules needed by tests."
+     },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Print the commands as they run."
+     },
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Verbose output."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "variadic": true,
+      "description": "Modules with optional version, e.g. `example.com/pkg@v1.2.3`, `@latest` or `@none` to remove."
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://go.dev/ref/mod#go-get"
+   },
+   "install": {
+    "description": "Compiles and installs executables into `$GOBIN` (default `$GOPATH/bin`). With `@version` it installs without touching the current module.",
+    "options": [
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Print the names of packages as they are compiled."
+     },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Print the commands as they are run."
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Print the commands but do not run them."
+     },
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Force rebuilding of packages that are already up to date."
+     },
+     {
+      "flags": [
+       "-race"
+      ],
+      "description": "Enable the data race detector (cgo required on most platforms)."
+     },
+     {
+      "flags": [
+       "-cover"
+      ],
+      "description": "Enable code coverage instrumentation."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Number of programs (builds or test binaries) to run in parallel.",
+      "arg": "n",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-tags"
+      ],
+      "description": "Comma-separated build tags to satisfy, e.g. `-tags integration,sqlite`.",
+      "arg": "tags",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-ldflags"
+      ],
+      "description": "Arguments passed to the linker, e.g. `-ldflags \"-s -w -X main.version=1.2\"`.",
+      "arg": "flags",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-gcflags"
+      ],
+      "description": "Arguments passed to the compiler, e.g. `-gcflags=all=-N -l` to disable optimizations for debugging.",
+      "arg": "flags",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-trimpath"
+      ],
+      "description": "Remove local file-system paths from the binary, for reproducible builds."
+     },
+     {
+      "flags": [
+       "-mod"
+      ],
+      "description": "Module download mode: `readonly`, `vendor` or `mod`.",
+      "arg": "mode",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-modfile"
+      ],
+      "description": "Use this go.mod file instead of the one in the module root.",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "-buildvcs"
+      ],
+      "description": "Whether to stamp the binary with version-control information (`true`, `false`, `auto`).",
+      "arg": "mode",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-work"
+      ],
+      "description": "Print the temporary work directory and keep it after exit."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "variadic": true,
+      "description": "Packages, e.g. `.` or `golang.org/x/tools/gopls@latest`."
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://pkg.go.dev/cmd/go#hdr-Compile_and_install_packages_and_dependencies"
+   },
+   "fmt": {
+    "description": "Reformats Go source files in the given packages with gofmt (rewrites files in place).",
+    "options": [
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Print the commands that would run."
+     },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Print the commands as they run."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "variadic": true,
+      "optional": true,
+      "description": "Import paths or patterns such as `.`, `./...` or `example.com/mod/pkg`. Default: the package in the current directory."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://pkg.go.dev/cmd/go#hdr-Gofmt__reformat__package_sources"
+   },
+   "vet": {
+    "description": "Reports likely mistakes in packages, such as wrong Printf arguments or unreachable code.",
+    "options": [
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Print the command that would run."
+     },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Print the commands as they run."
+     },
+     {
+      "flags": [
+       "-json"
+      ],
+      "description": "Report findings as JSON."
+     },
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Print the names of packages as they are compiled."
+     },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Print the commands as they are run."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "variadic": true,
+      "optional": true,
+      "description": "Import paths or patterns such as `.`, `./...` or `example.com/mod/pkg`. Default: the package in the current directory."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://pkg.go.dev/cmd/go#hdr-Report_likely_mistakes_in_packages"
+   },
+   "clean": {
+    "description": "Removes object files and cached files.",
+    "options": [
+     {
+      "flags": [
+       "-i"
+      ],
+      "description": "Also remove installed archives or binaries."
+     },
+     {
+      "flags": [
+       "-cache"
+      ],
+      "description": "Remove the entire build cache.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "-testcache"
+      ],
+      "description": "Expire all cached test results."
+     },
+     {
+      "flags": [
+       "-modcache"
+      ],
+      "description": "Remove the entire module download cache.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "-fuzzcache"
+      ],
+      "description": "Remove files stored in the fuzz cache."
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Print the commands without running them."
+     },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Print the commands as they run."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "variadic": true,
+      "optional": true,
+      "description": "Import paths or patterns such as `.`, `./...` or `example.com/mod/pkg`. Default: the package in the current directory."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://pkg.go.dev/cmd/go#hdr-Remove_object_files_and_cached_files"
+   },
+   "env": {
+    "description": "Prints Go environment information, or changes the user's default settings.",
+    "options": [
+     {
+      "flags": [
+       "-json"
+      ],
+      "description": "Print as JSON."
+     },
+     {
+      "flags": [
+       "-w"
+      ],
+      "description": "Write `NAME=value` as the user's default (in the go env file).",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-u"
+      ],
+      "description": "Unset user defaults for the named variables.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-changed"
+      ],
+      "description": "Print only settings that differ from the defaults."
+     }
+    ],
+    "args": [
+     {
+      "name": "names",
+      "type": "any",
+      "variadic": true,
+      "optional": true,
+      "description": "Variable names such as `GOPATH`, `GOOS` or `GOPROXY` (or `NAME=value` with -w)."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://pkg.go.dev/cmd/go#hdr-Print_Go_environment_information"
+   },
+   "doc": {
+    "description": "Shows documentation for a package or symbol.",
+    "options": [
+     {
+      "flags": [
+       "-all"
+      ],
+      "description": "Show all documentation for the package."
+     },
+     {
+      "flags": [
+       "-src"
+      ],
+      "description": "Show the full source code for the symbol."
+     },
+     {
+      "flags": [
+       "-u"
+      ],
+      "description": "Also show unexported symbols."
+     },
+     {
+      "flags": [
+       "-short"
+      ],
+      "description": "One-line representation for each symbol."
+     }
+    ],
+    "args": [
+     {
+      "name": "symbol",
+      "type": "any",
+      "optional": true,
+      "description": "A package, symbol or `pkg.Symbol.Method`, e.g. `strings.Split`."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://pkg.go.dev/cmd/go#hdr-Show_documentation_for_package_or_symbol"
+   },
+   "list": {
+    "description": "Lists packages or modules.",
+    "options": [
+     {
+      "flags": [
+       "-m"
+      ],
+      "description": "List modules instead of packages."
+     },
+     {
+      "flags": [
+       "-u"
+      ],
+      "description": "With -m, show available upgrades."
+     },
+     {
+      "flags": [
+       "-json"
+      ],
+      "description": "Print as JSON."
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Format output with a Go template, e.g. `{{.ImportPath}}`.",
+      "arg": "format",
+      "argType": "text"
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "variadic": true,
+      "optional": true,
+      "description": "Import paths or patterns such as `.`, `./...` or `example.com/mod/pkg`. Default: the package in the current directory."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://pkg.go.dev/cmd/go#hdr-List_packages_or_modules"
+   },
+   "version": {
+    "description": "Prints the Go version, or the Go version used to build the given binaries.",
+    "options": [
+     {
+      "flags": [
+       "-m"
+      ],
+      "description": "Also print embedded module information."
+     },
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Report unrecognized files."
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "file",
+      "variadic": true,
+      "optional": true,
+      "description": "Executables to inspect."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://pkg.go.dev/cmd/go#hdr-Print_Go_version"
+   },
+   "generate": {
+    "description": "Runs the commands in `//go:generate` comments in source files.",
+    "options": [
+     {
+      "flags": [
+       "-run"
+      ],
+      "description": "Run only directives matching this regular expression.",
+      "arg": "regexp",
+      "argType": "regex"
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Print the commands without running them."
+     },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Print the commands as they run."
+     },
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Print the names of files as they are processed."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "variadic": true,
+      "optional": true,
+      "description": "Import paths or patterns such as `.`, `./...` or `example.com/mod/pkg`. Default: the package in the current directory."
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://pkg.go.dev/cmd/go#hdr-Generate_Go_files_by_processing_source"
+   },
+   "work": {
+    "description": "Workspace maintenance: manages go.work files that combine several modules.",
+    "subcommands": {
+     "init": {
+      "description": "Creates a go.work file with the given module directories.",
+      "args": [
+       {
+        "name": "dirs",
+        "type": "directory",
+        "variadic": true,
+        "optional": true,
+        "description": "Module directories."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://go.dev/ref/mod#go-work-init"
+     },
+     "use": {
+      "description": "Adds module directories to go.work.",
+      "options": [
+       {
+        "flags": [
+         "-r"
+        ],
+        "description": "Search the directories recursively for modules."
+       }
+      ],
+      "args": [
+       {
+        "name": "dirs",
+        "type": "directory",
+        "variadic": true,
+        "description": "Module directories."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://go.dev/ref/mod#go-work-use"
+     },
+     "sync": {
+      "description": "Syncs the workspace build list back to the modules.",
+      "args": [],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://go.dev/ref/mod#go-work-sync"
+     }
+    },
+    "docs": "https://go.dev/ref/mod#workspaces"
+   },
+   "tool": {
+    "description": "Runs a Go tool such as `pprof`, `cover`, `trace`, `objdump` or `compile`.",
+    "options": [
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Print the command that would run."
+     }
+    ],
+    "args": [
+     {
+      "name": "tool",
+      "type": "command",
+      "description": "Tool name followed by its arguments."
+     }
+    ],
+    "docs": "https://pkg.go.dev/cmd/go#hdr-Run_specified_go_tool"
+   },
+   "bug": {
+    "description": "Opens a pre-filled bug report for the Go project in the browser.",
+    "args": [],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://pkg.go.dev/cmd/go#hdr-Start_a_bug_report"
+   },
+   "fix": {
+    "description": "Updates packages to use newer APIs (runs `go tool fix`).",
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "variadic": true,
+      "optional": true,
+      "description": "Import paths or patterns such as `.`, `./...` or `example.com/mod/pkg`. Default: the package in the current directory."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://pkg.go.dev/cmd/go#hdr-Update_packages_to_use_new_APIs"
+   }
+  },
+  "examples": [
+   {
+    "command": "go build -o bin/app ./cmd/app",
+    "description": "Build the app command into bin/app."
+   },
+   {
+    "command": "go test -race -run TestLogin ./...",
+    "description": "Run matching tests in every package with the race detector."
+   }
+  ],
+  "related": [
+   "gofmt"
+  ],
+  "docs": "https://pkg.go.dev/cmd/go",
+  "verification": {
+   "status": "curated",
+   "source": "go command documentation (pkg.go.dev/cmd/go, go.dev/ref/mod)",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "gofmt",
+  "title": "Format Go source code",
+  "description": "Formats Go source files in the standard style. Without `-w` it prints the result to standard output.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "Go",
+  "category": "go",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-w"
+    ],
+    "description": "Write the result back to the source files instead of printing it.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "List files whose formatting differs from gofmt's."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Print diffs instead of rewriting files."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Also simplify code (e.g. drop redundant composite literal types)."
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "description": "Apply a rewrite rule such as `'a[b:len(a)] -> a[b:]'`.",
+    "arg": "rule",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Report all errors, not just the first 10."
+   }
+  ],
+  "args": [
+   {
+    "name": "paths",
+    "type": "path",
+    "variadic": true,
+    "optional": true,
+    "description": "Files or directories (processed recursively); none means standard input."
+   }
+  ],
+  "docs": "https://pkg.go.dev/cmd/gofmt",
+  "verification": {
+   "status": "curated",
+   "source": "gofmt documentation",
+   "lastVerified": "2026-12-11"
+  }
  }
 ]

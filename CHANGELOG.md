@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-12-11
+
+- Go everywhere: curated `go` spec (20 subcommands including `mod` and `work`, build/test flags) and `gofmt`; Go category (30 pages); Go cheat sheet; Go package-pattern tip.
+- Explanation cards render inline Markdown.
+
 ## 0.2.0 — 2026-12-11
 
 - Markdown support everywhere: a safe renderer for descriptions, tips, cheat sheets, notes and custom sheets; Copy as Markdown and .md downloads for explanations, command pages, cheat sheets and the workspace.

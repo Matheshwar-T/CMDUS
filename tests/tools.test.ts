@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { b64decode, b64encode, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../src/toolbox/tools';
+import { b64decode, b64encode, convertYaml, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../src/toolbox/tools';
 import { redact } from '../src/engine/secrets';
 import { validate } from '../src/store';
 
@@ -53,5 +53,24 @@ describe('css tools', () => {
     expect(() => minifyCss('a{content:"x}')).toThrow('Unclosed string.');
     expect(() => minifyCss('/* x')).toThrow('Unclosed comment.');
     expect(() => minifyCss('a'.repeat(200_001))).toThrow();
+  });
+});
+
+describe('yaml tool', () => {
+  it('converts YAML 1.2 to JSON', async () => {
+    const r = await convertYaml('a: 1\nb: [x, y]\nc: NO\nv: "1.10"', 'json');
+    expect(JSON.parse(r.text)).toEqual({ a: 1, b: ['x', 'y'], c: 'NO', v: '1.10' });
+  });
+  it('returns an array for several documents', async () => {
+    const r = await convertYaml('a: 1\n---\nb: 2', 'json');
+    expect(r.documents).toBe(2);
+    expect(JSON.parse(r.text)).toEqual([{ a: 1 }, { b: 2 }]);
+  });
+  it('converts JSON to YAML', async () => expect((await convertYaml('{"a":[1,2]}', 'yaml')).text).toBe('a:\n  - 1\n  - 2\n'));
+  it('rejects duplicate keys, bad syntax and alias bombs', async () => {
+    await expect(convertYaml('a: 1\na: 2', 'json')).rejects.toThrow();
+    await expect(convertYaml('a: [1, 2', 'json')).rejects.toThrow();
+    const bomb = ['a: &a [x, x, x, x, x, x, x, x, x, x]', ...'bcdefghi'.split('').map((k, i) => `${k}: &${k} [${Array(10).fill('*' + 'abcdefghi'[i]).join(', ')}]`)].join('\n');
+    await expect(convertYaml(bomb, 'json')).rejects.toThrow();
   });
 });

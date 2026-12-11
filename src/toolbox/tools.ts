@@ -224,3 +224,23 @@ export function formatCss(src: string, indent = 2): string {
   if (depth !== 0) throw new Error(depth > 0 ? 'Missing closing brace.' : 'Unexpected closing brace.');
   return lines.map(l => l.replace(/\s*:\s*(?=[^;{]*;$)/, ': ')).join('\n');
 }
+
+export const MAX_YAML = 200_000;
+
+/**
+ * Parses YAML 1.2 (all documents) and returns JSON, or turns JSON into YAML.
+ * Alias expansion is capped to stop "billion laughs" inputs; custom tags are not executed.
+ */
+export async function convertYaml(src: string, to: 'json' | 'yaml', indent = 2): Promise<{ text: string; documents: number }> {
+  if (src.length > MAX_YAML) throw new Error(`Input is longer than ${MAX_YAML.toLocaleString()} characters.`);
+  const YAML = await import('yaml');
+  if (to === 'yaml') return { text: YAML.stringify(JSON.parse(src), { indent }), documents: 1 };
+  const docs = YAML.parseAllDocuments(src, { uniqueKeys: true, prettyErrors: true });
+  if (!Array.isArray(docs)) throw new Error('Could not parse the input.');
+  for (const d of docs) {
+    const e = d.errors[0];
+    if (e) throw new Error(e.message);
+  }
+  const values = docs.map(d => d.toJS({ maxAliasCount: 100 }));
+  return { text: JSON.stringify(values.length === 1 ? values[0] : values, null, indent), documents: values.length };
+}

@@ -31,4 +31,4 @@ input ──► detect() ──► parser adapter (bash.ts | cmd.ts | powershell
 
 ## App (`src/`)
 
-React 19 and react-router 7, with lazy-loaded routes. Styling is hand-written CSS with design tokens. Tailwind and shadcn were left out to keep dependencies and bundle size down. The workspace store is `localStorage`, validated on load and import. IndexedDB was not needed at this data size. The regex tester runs in a dedicated Worker, which is terminated after 1 s.
+React 19 and react-router 7, with lazy-loaded routes. The `yaml` package parses YAML for the toolbox; it is imported on demand. Styling is hand-written CSS with design tokens. Tailwind and shadcn were left out to keep dependencies and bundle size down. The workspace store is `localStorage`, validated on load and import. IndexedDB was not needed at this data size. The regex tester runs in a dedicated Worker, which is terminated after 1 s.

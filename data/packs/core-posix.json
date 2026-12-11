@@ -14927,5 +14927,390 @@
    "lastVerified": "2026-12-11",
    "source": "Tailwind CSS CLI documentation"
   }
+ },
+ {
+  "name": "yq",
+  "title": "YAML processor (mikefarah/yq v4)",
+  "description": "Reads, queries and edits YAML (and JSON, XML, TOML, CSV) with jq-like expressions. With `-i` it rewrites files in place. Covers the Go `yq` by Mike Farah; the Python `yq` wrapper around jq takes different options.",
+  "synopsis": [
+   "yq [flags] '<expression>' [files...]",
+   "yq eval-all '<expression>' [files...]"
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "yq v4 (mikefarah)",
+  "category": "yaml",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-i",
+     "--inplace"
+    ],
+    "description": "Update the files in place instead of printing.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-p",
+     "--input-format"
+    ],
+    "description": "Input format: `yaml`, `json`, `xml`, `props`, `csv`, `tsv`, `toml` or `auto`.",
+    "arg": "format",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-o",
+     "--output-format"
+    ],
+    "description": "Output format: `yaml`, `json`, `xml`, `props`, `csv`, `tsv`, `toml` or `auto`.",
+    "arg": "format",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-P",
+     "--prettyPrint"
+    ],
+    "description": "Pretty-print as idiomatic block-style YAML."
+   },
+   {
+    "flags": [
+     "-I",
+     "--indent"
+    ],
+    "description": "Indent output by this many spaces (default 2).",
+    "arg": "n",
+    "argType": "number"
+   },
+   {
+    "flags": [
+     "-r",
+     "--unwrapScalar"
+    ],
+    "description": "Print scalar values without quotes (default on for YAML output)."
+   },
+   {
+    "flags": [
+     "-n",
+     "--null-input"
+    ],
+    "description": "Do not read input; evaluate the expression alone."
+   },
+   {
+    "flags": [
+     "-e",
+     "--exit-status"
+    ],
+    "description": "Exit with status 1 if the last result is false or null."
+   },
+   {
+    "flags": [
+     "-C",
+     "--colors"
+    ],
+    "description": "Force colored output."
+   },
+   {
+    "flags": [
+     "-M",
+     "--no-colors"
+    ],
+    "description": "Disable colored output."
+   },
+   {
+    "flags": [
+     "-N",
+     "--no-doc"
+    ],
+    "description": "Do not print `---` document separators."
+   },
+   {
+    "flags": [
+     "--front-matter"
+    ],
+    "description": "Process the YAML front matter of a file: `extract` it or `process` it in place.",
+    "arg": "mode",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--header-preprocess"
+    ],
+    "description": "Treat leading comments and `---` as part of the document (default true)."
+   },
+   {
+    "flags": [
+     "--from-file"
+    ],
+    "description": "Read the expression from this file.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "-s",
+     "--split-exp"
+    ],
+    "description": "Split results into files named by this expression.",
+    "arg": "expr",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-0",
+     "--nul-output"
+    ],
+    "description": "Separate results with NUL characters."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Verbose logging."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "subcommands": {
+   "eval": {
+    "description": "Applies the expression to each document of each file in turn (the default command).",
+    "args": [
+     {
+      "name": "expression",
+      "type": "text",
+      "description": "yq expression, e.g. `.spec.replicas = 3`."
+     },
+     {
+      "name": "files",
+      "type": "file",
+      "description": "Files (default stdin).",
+      "variadic": true,
+      "optional": true
+     }
+    ]
+   },
+   "e": {
+    "description": "Short for `eval`.",
+    "args": [
+     {
+      "name": "expression",
+      "type": "text",
+      "description": "yq expression."
+     },
+     {
+      "name": "files",
+      "type": "file",
+      "description": "Files.",
+      "variadic": true,
+      "optional": true
+     }
+    ]
+   },
+   "eval-all": {
+    "description": "Loads all documents of all files together, so the expression can merge or compare them, e.g. `'. as $item ireduce ({}; . * $item)'`.",
+    "args": [
+     {
+      "name": "expression",
+      "type": "text",
+      "description": "yq expression."
+     },
+     {
+      "name": "files",
+      "type": "file",
+      "description": "Files.",
+      "variadic": true,
+      "optional": true
+     }
+    ]
+   },
+   "ea": {
+    "description": "Short for `eval-all`.",
+    "args": [
+     {
+      "name": "expression",
+      "type": "text",
+      "description": "yq expression."
+     },
+     {
+      "name": "files",
+      "type": "file",
+      "description": "Files.",
+      "variadic": true,
+      "optional": true
+     }
+    ]
+   },
+   "shell-completion": {
+    "description": "Prints a completion script for `bash`, `zsh`, `fish` or `powershell`.",
+    "args": [
+     {
+      "name": "shell",
+      "type": "name",
+      "description": "Shell name."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   }
+  },
+  "args": [
+   {
+    "name": "expression",
+    "type": "text",
+    "description": "yq expression such as `.metadata.name` or `.image.tag = \"v2\"`. Quote it so the shell does not change it."
+   },
+   {
+    "name": "files",
+    "type": "file",
+    "description": "YAML (or other) files to read (default: stdin).",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "jq",
+   "yamllint",
+   "kubectl"
+  ],
+  "docs": "https://mikefarah.gitbook.io/yq/",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "yq v4 documentation"
+  }
+ },
+ {
+  "name": "yamllint",
+  "title": "YAML linter",
+  "description": "Checks YAML files for syntax errors and style problems such as duplicate keys, bad indentation, trailing spaces and overlong lines.",
+  "synopsis": [
+   "yamllint [options] <file-or-dir>..."
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "yamllint (Python)",
+  "category": "yaml",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-c",
+     "--config-file"
+    ],
+    "description": "Use this config file (default .yamllint, .yamllint.yaml or .yamllint.yml).",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "-d",
+     "--config-data"
+    ],
+    "description": "Inline config, e.g. `-d relaxed` or `-d \"{extends: default, rules: {line-length: disable}}\"`.",
+    "arg": "yaml",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-f",
+     "--format"
+    ],
+    "description": "Output format: `parsable`, `standard`, `colored`, `github` or `auto` (default).",
+    "arg": "format",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-s",
+     "--strict"
+    ],
+    "description": "Exit with status 2 on warnings, not only errors."
+   },
+   {
+    "flags": [
+     "--no-warnings"
+    ],
+    "description": "Report only errors."
+   },
+   {
+    "flags": [
+     "--list-files"
+    ],
+    "description": "List the files that would be linted, then exit."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "path",
+    "description": "Files or directories (searched recursively for .yaml and .yml); `-` for stdin.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "yq"
+  ],
+  "docs": "https://yamllint.readthedocs.io/en/stable/quickstart.html",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "yamllint documentation"
+  }
  }
 ]

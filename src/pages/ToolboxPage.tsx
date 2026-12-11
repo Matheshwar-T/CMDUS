@@ -3,12 +3,12 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ExplainView } from '../components/ExplainView';
 import { explain } from '../engine/explain';
 import { CORE } from '../knowledge/core';
-import { b64decode, b64encode, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../toolbox/tools';
+import { b64decode, b64encode, convertYaml, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../toolbox/tools';
 
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'Regex tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['css', 'CSS formatter'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -200,6 +200,27 @@ function Css() {
   );
 }
 
+function Yaml() {
+  const [t, setT] = useState('service: web\nreplicas: 3\nports:\n  - 80\n  - 443\nenv:\n  country: NO\n  version: 1.10');
+  const [to, setTo] = useState<'json' | 'yaml'>('json');
+  const [res, setRes] = useState<{ text: string; documents: number } | null>(null);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    let live = true;
+    convertYaml(t, to).then(r => { if (live) { setRes(r); setErr(''); } }, (e: Error) => { if (live) { setRes(null); setErr(e.message); } });
+    return () => { live = false; };
+  }, [t, to]);
+  return (
+    <div className="stack">
+      <textarea rows={8} aria-label={to === 'json' ? 'YAML input' : 'JSON input'} value={t} onChange={e => setT(e.target.value)} />
+      <div className="row"><label htmlFor="y-dir">Convert</label><select id="y-dir" value={to} onChange={e => setTo(e.target.value as 'json' | 'yaml')}><option value="json">YAML → JSON (validate)</option><option value="yaml">JSON → YAML</option></select>{res && <span className="chip ok">{to === 'json' ? `valid YAML · ${res.documents} document${res.documents === 1 ? '' : 's'}` : 'valid JSON'}</span>}{res && <button onClick={() => navigator.clipboard?.writeText(res.text)}>Copy</button>}</div>
+      <p className="muted">Parsed as YAML 1.2, so <code>NO</code> stays a string; older YAML 1.1 tools may read it as <code>false</code>. Duplicate keys are errors.</p>
+      <p className="diag error" role="alert" hidden={!err}>{err}</p>
+      {res && <pre className="code out">{res.text}</pre>}
+    </div>
+  );
+}
+
 function Time() {
   const [t, setT] = useState(String(Math.floor(Date.now() / 1000)));
   const [d, setD] = useState(new Date().toISOString().slice(0, 16));
@@ -216,7 +237,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, css: Css, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, css: Css, yaml: Yaml, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

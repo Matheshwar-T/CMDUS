@@ -10,6 +10,7 @@
 - JavaScript: package.json script names used as bare commands (`yarn dev`, `pnpm build`, `bun dev`) are shown as unknown, because scripts are project-specific. Arguments after `npm run <script> --` are passed through unexplained.
 - jq: the filter program is explained as one string; its operators and functions are not broken down.
 - CSS: the Explain page explains CSS tools, not CSS code. The toolbox formatter keeps a space before `:` (it cannot tell selectors from declarations without a full parser) and does not reorder or shorten values.
+- YAML: `yq` options follow the Go yq v4 by Mike Farah; the Python `yq` (a jq wrapper) is not described. The toolbox parses YAML 1.2, so results can differ from YAML 1.1 tools such as PyYAML.
 - Only 1,537 of the 7,729 imported pages have a category. The rest appear under their platform.
 - Environment detection is heuristic. Short, ambiguous inputs (such as `cd ..`) may need the environment picked by hand.
 - No Playwright end-to-end suite yet. The UI was checked by hand in desktop and mobile viewports.

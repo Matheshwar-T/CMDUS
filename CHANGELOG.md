@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 — 2026-12-11
+
+- YAML everywhere: curated `yq` (mikefarah v4) and `yamllint` specs; new YAML category (yq moved from JSON); YAML cheat sheet (syntax, strings, YAML 1.1 traps, anchors, yq, yamllint); "quote values that only look like text" tip.
+- Toolbox: YAML ⇄ JSON validator and converter (YAML 1.2, all documents, duplicate keys rejected, alias expansion capped against "billion laughs" input).
+- New dependency: `yaml` (ISC), loaded on demand.
+
 ## 0.7.0 — 2026-12-11
 
 - CSS everywhere: curated `sass`, `lessc`, `postcss`, `stylelint` and `tailwindcss` specs; new CSS & Styling category; CSS cheat sheet (selectors, box model, Flexbox, Grid, custom properties, responsive, nesting, tools); glob-quoting tip.

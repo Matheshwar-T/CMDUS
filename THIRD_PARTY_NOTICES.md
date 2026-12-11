@@ -8,7 +8,7 @@ Changes: pages were parsed into JSON, sharded and assigned categories. Text is o
 
 ## npm dependencies
 
-React, React DOM and react-router (MIT). Build and test tooling: Vite, Vitest, TypeScript and @vitejs/plugin-react (MIT / Apache-2.0). See `package-lock.json` for the full tree.
+React, React DOM and react-router (MIT). yaml by Eemeli Aro (ISC), used by the YAML ⇄ JSON tool and loaded only when that tool opens. Build and test tooling: Vite, Vitest, TypeScript and @vitejs/plugin-react (MIT / Apache-2.0). See `package-lock.json` for the full tree.
 
 ## Curated content
 

@@ -8,7 +8,7 @@
     "commands": 7729,
     "uniqueNames": 7553,
     "examples": 33731,
-    "categorized": 1785,
+    "categorized": 1787,
     "byPlatform": {
       "android": 23,
       "bsd": 20,
@@ -50,7 +50,7 @@
     "o": "3cc852fbf1c52ef9c10c7c3d1e5e4c27813f8dab2209078a7e5986488b605006",
     "v": "2de9b09762f2d3009c8f6c74ad44247952a30d0bb8de81ac4e8e10a561bc3e5c",
     "x": "67013ad4c9d16550531d765a0ff3072151a0371d46c5d885b0d75698d79635d1",
-    "y": "2d3ef54beb7059a28c852aad13c703f2f65bd87f8535f73a1ac2388a5ad453ef",
+    "y": "814ce6bb2781763228c3163ff16a2c6f4415a739df832ce9e5f6d2f00c82f796",
     "z": "891ca85dbaac321ec37a6f0ffd23a691764c5f736b8d577b9eb5343c0d75e211"
   }
 }

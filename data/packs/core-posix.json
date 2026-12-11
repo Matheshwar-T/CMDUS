@@ -2226,6 +2226,67 @@
     "arg": "opt",
     "argType": "text",
     "description": "Implementation-specific option."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Print usage help and exit."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Ignore all `PYTHON*` environment variables such as PYTHONPATH."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Do not add the user site-packages directory to sys.path."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "description": "Do not import the `site` module on startup."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "description": "Do not print the version banner in interactive mode."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "description": "Do not prepend the script's directory (or the current directory) to sys.path (Python 3.11+)."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Print a message each time a module is imported."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Warn about comparing bytes with str."
+   },
+   {
+    "flags": [
+     "-OO"
+    ],
+    "description": "Like -O, and also remove docstrings."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Skip the first line of the source (for non-Unix `#!` lines)."
    }
   ],
   "args": [
@@ -2242,13 +2303,18 @@
   ],
   "related": [
    "pip",
+   "pipx",
+   "poetry",
+   "py",
+   "pytest",
+   "uv",
    "venv"
   ],
   "docs": "https://docs.python.org/3/using/cmdline.html",
   "verification": {
    "status": "curated",
-   "source": "Python docs, command line",
-   "lastVerified": "2026-12-11"
+   "lastVerified": "2026-12-11",
+   "source": "Python docs: command line and library module CLIs"
   },
   "modules": {
    "venv": {
@@ -2289,20 +2355,688 @@
     ]
    },
    "pip": {
-    "description": "Runs pip, the package installer, using this interpreter.",
-    "docs": "https://pip.pypa.io/en/stable/cli/",
-    "args": [
+    "description": "Installs and manages Python packages from PyPI and other indexes. Prefer `python -m pip` so packages go to the Python you expect, and use a virtual environment for projects.",
+    "options": [
      {
-      "name": "args",
-      "type": "any",
-      "description": "pip command and arguments, e.g. install requests.",
-      "variadic": true
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "More output (repeat for more)."
+     },
+     {
+      "flags": [
+       "-q",
+       "--quiet"
+      ],
+      "description": "Less output."
+     },
+     {
+      "flags": [
+       "-V",
+       "--version"
+      ],
+      "description": "Print the pip version and the Python it belongs to."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help."
+     },
+     {
+      "flags": [
+       "--isolated"
+      ],
+      "description": "Ignore environment variables and user configuration."
+     },
+     {
+      "flags": [
+       "--python"
+      ],
+      "description": "Run pip against this Python interpreter or environment.",
+      "arg": "python",
+      "argType": "path"
+     },
+     {
+      "flags": [
+       "--proxy"
+      ],
+      "description": "Use this proxy, e.g. `http://user@proxy:port`.",
+      "arg": "proxy",
+      "argType": "url"
+     },
+     {
+      "flags": [
+       "--no-cache-dir"
+      ],
+      "description": "Do not read or write the pip cache."
+     },
+     {
+      "flags": [
+       "--disable-pip-version-check"
+      ],
+      "description": "Do not check PyPI for a newer pip."
      }
     ],
-    "risks": [
-     "network",
-     "file-modification"
-    ]
+    "subcommands": {
+     "install": {
+      "description": "Installs packages and their dependencies.",
+      "options": [
+       {
+        "flags": [
+         "-r",
+         "--requirement"
+        ],
+        "description": "Install from this requirements file (can repeat).",
+        "arg": "file",
+        "argType": "file"
+       },
+       {
+        "flags": [
+         "-e",
+         "--editable"
+        ],
+        "description": "Install a local project (or VCS URL) in editable mode, so code changes take effect without reinstalling.",
+        "arg": "path/url",
+        "argType": "path"
+       },
+       {
+        "flags": [
+         "-U",
+         "--upgrade"
+        ],
+        "description": "Upgrade the packages to the newest available version."
+       },
+       {
+        "flags": [
+         "--user"
+        ],
+        "description": "Install into the user site-packages instead of the environment."
+       },
+       {
+        "flags": [
+         "-t",
+         "--target"
+        ],
+        "description": "Install packages into this directory.",
+        "arg": "dir",
+        "argType": "directory"
+       },
+       {
+        "flags": [
+         "-c",
+         "--constraint"
+        ],
+        "description": "Constrain versions using this file.",
+        "arg": "file",
+        "argType": "file"
+       },
+       {
+        "flags": [
+         "--pre"
+        ],
+        "description": "Include pre-release and development versions."
+       },
+       {
+        "flags": [
+         "--no-deps"
+        ],
+        "description": "Do not install dependencies."
+       },
+       {
+        "flags": [
+         "--force-reinstall"
+        ],
+        "description": "Reinstall packages even if they are up to date."
+       },
+       {
+        "flags": [
+         "-i",
+         "--index-url"
+        ],
+        "description": "Use this package index instead of PyPI.",
+        "arg": "url",
+        "argType": "url"
+       },
+       {
+        "flags": [
+         "--extra-index-url"
+        ],
+        "description": "Also search this index.",
+        "arg": "url",
+        "argType": "url"
+       },
+       {
+        "flags": [
+         "--dry-run"
+        ],
+        "description": "Show what would be installed without installing."
+       },
+       {
+        "flags": [
+         "--require-hashes"
+        ],
+        "description": "Require a hash for every requirement."
+       },
+       {
+        "flags": [
+         "--only-binary"
+        ],
+        "description": "Only use wheels for these packages (`:all:` for every package).",
+        "arg": "formats",
+        "argType": "text"
+       },
+       {
+        "flags": [
+         "--no-binary"
+        ],
+        "description": "Build these packages from source (`:all:` for every package).",
+        "arg": "formats",
+        "argType": "text"
+       },
+       {
+        "flags": [
+         "--upgrade-strategy"
+        ],
+        "description": "With -U: `only-if-needed` (default) or `eager` for dependencies.",
+        "arg": "strategy",
+        "argType": "name"
+       },
+       {
+        "flags": [
+         "--no-build-isolation"
+        ],
+        "description": "Build using packages already installed instead of an isolated build environment."
+       },
+       {
+        "flags": [
+         "--break-system-packages"
+        ],
+        "description": "Allow installing into an externally managed (OS) Python. Can break system tools.",
+        "risks": [
+         "system-modification"
+        ]
+       },
+       {
+        "flags": [
+         "--no-cache-dir"
+        ],
+        "description": "Do not use the cache."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "any",
+        "description": "Requirement specifiers such as `requests`, `django>=5,<6`, `numpy==2.1.0`, a local path or a VCS URL.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_install/"
+     },
+     "uninstall": {
+      "description": "Removes installed packages.",
+      "options": [
+       {
+        "flags": [
+         "-r",
+         "--requirement"
+        ],
+        "description": "Install from this requirements file (can repeat).",
+        "arg": "file",
+        "argType": "file"
+       },
+       {
+        "flags": [
+         "-y",
+         "--yes"
+        ],
+        "description": "Do not ask for confirmation."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "any",
+        "description": "Package names.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_uninstall/"
+     },
+     "freeze": {
+      "description": "Prints installed packages in requirements format, e.g. `pip freeze > requirements.txt`.",
+      "options": [
+       {
+        "flags": [
+         "--all"
+        ],
+        "description": "Include pip, setuptools and wheel."
+       },
+       {
+        "flags": [
+         "-l",
+         "--local"
+        ],
+        "description": "Only packages from this virtual environment."
+       },
+       {
+        "flags": [
+         "--exclude-editable"
+        ],
+        "description": "Leave out editable installs."
+       },
+       {
+        "flags": [
+         "-r",
+         "--requirement"
+        ],
+        "description": "Install from this requirements file (can repeat).",
+        "arg": "file",
+        "argType": "file"
+       }
+      ],
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_freeze/"
+     },
+     "list": {
+      "description": "Lists installed packages.",
+      "options": [
+       {
+        "flags": [
+         "-o",
+         "--outdated"
+        ],
+        "description": "Only packages with newer versions available (checks the index)."
+       },
+       {
+        "flags": [
+         "-u",
+         "--uptodate"
+        ],
+        "description": "Only packages that are up to date."
+       },
+       {
+        "flags": [
+         "-e",
+         "--editable"
+        ],
+        "description": "Only editable installs."
+       },
+       {
+        "flags": [
+         "--user"
+        ],
+        "description": "Only user-site packages."
+       },
+       {
+        "flags": [
+         "--not-required"
+        ],
+        "description": "Only packages that nothing else depends on."
+       },
+       {
+        "flags": [
+         "--format"
+        ],
+        "description": "Output format: `columns`, `freeze` or `json`.",
+        "arg": "format",
+        "argType": "name"
+       }
+      ],
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_list/"
+     },
+     "show": {
+      "description": "Shows details of installed packages: version, location, requirements.",
+      "options": [
+       {
+        "flags": [
+         "-f",
+         "--files"
+        ],
+        "description": "Also list installed files."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "any",
+        "description": "Package names.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_show/"
+     },
+     "download": {
+      "description": "Downloads packages without installing them.",
+      "options": [
+       {
+        "flags": [
+         "-r",
+         "--requirement"
+        ],
+        "description": "Install from this requirements file (can repeat).",
+        "arg": "file",
+        "argType": "file"
+       },
+       {
+        "flags": [
+         "-d",
+         "--dest"
+        ],
+        "description": "Save into this directory.",
+        "arg": "dir",
+        "argType": "directory"
+       },
+       {
+        "flags": [
+         "--no-deps"
+        ],
+        "description": "Do not download dependencies."
+       },
+       {
+        "flags": [
+         "--platform"
+        ],
+        "description": "Download wheels for this platform, e.g. `manylinux2014_x86_64`.",
+        "arg": "platform",
+        "argType": "text"
+       },
+       {
+        "flags": [
+         "--python-version"
+        ],
+        "description": "Download for this Python version, e.g. `3.12`.",
+        "arg": "version",
+        "argType": "text"
+       },
+       {
+        "flags": [
+         "--only-binary"
+        ],
+        "description": "Only wheels (`:all:`).",
+        "arg": "formats",
+        "argType": "text"
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "any",
+        "description": "Requirement specifiers such as `requests`, `django>=5,<6`, `numpy==2.1.0`, a local path or a VCS URL.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_download/"
+     },
+     "wheel": {
+      "description": "Builds wheel files for packages and their dependencies.",
+      "options": [
+       {
+        "flags": [
+         "-r",
+         "--requirement"
+        ],
+        "description": "Install from this requirements file (can repeat).",
+        "arg": "file",
+        "argType": "file"
+       },
+       {
+        "flags": [
+         "-w",
+         "--wheel-dir"
+        ],
+        "description": "Write wheels to this directory.",
+        "arg": "dir",
+        "argType": "directory"
+       },
+       {
+        "flags": [
+         "--no-deps"
+        ],
+        "description": "Do not build dependencies."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "any",
+        "description": "Requirement specifiers such as `requests`, `django>=5,<6`, `numpy==2.1.0`, a local path or a VCS URL.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_wheel/"
+     },
+     "check": {
+      "description": "Verifies that installed packages have compatible dependencies.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_check/"
+     },
+     "cache": {
+      "description": "Inspects and manages pip's wheel cache.",
+      "subcommands": {
+       "dir": {
+        "description": "Prints the cache directory.",
+        "args": [],
+        "risks": [
+         "read-only"
+        ]
+       },
+       "info": {
+        "description": "Shows cache size and location.",
+        "args": [],
+        "risks": [
+         "read-only"
+        ]
+       },
+       "list": {
+        "description": "Lists cached wheels.",
+        "args": [
+         {
+          "name": "pattern",
+          "type": "pattern",
+          "description": "Filter by name pattern.",
+          "optional": true
+         }
+        ],
+        "risks": [
+         "read-only"
+        ]
+       },
+       "remove": {
+        "description": "Removes cached wheels matching a pattern.",
+        "args": [
+         {
+          "name": "pattern",
+          "type": "pattern",
+          "description": "Package name pattern."
+         }
+        ],
+        "risks": [
+         "file-modification"
+        ]
+       },
+       "purge": {
+        "description": "Removes everything in the cache.",
+        "args": [],
+        "risks": [
+         "data-loss"
+        ]
+       }
+      },
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_cache/"
+     },
+     "config": {
+      "description": "Reads and writes pip configuration files.",
+      "options": [
+       {
+        "flags": [
+         "--global"
+        ],
+        "description": "Use the system-wide configuration file."
+       },
+       {
+        "flags": [
+         "--user"
+        ],
+        "description": "Use the per-user configuration file."
+       },
+       {
+        "flags": [
+         "--site"
+        ],
+        "description": "Use the current environment's configuration file."
+       }
+      ],
+      "subcommands": {
+       "list": {
+        "description": "Lists active settings.",
+        "args": [],
+        "risks": [
+         "read-only"
+        ]
+       },
+       "get": {
+        "description": "Prints one setting.",
+        "args": [
+         {
+          "name": "name",
+          "type": "name",
+          "description": "Setting such as `global.index-url`."
+         }
+        ],
+        "risks": [
+         "read-only"
+        ]
+       },
+       "set": {
+        "description": "Sets a value.",
+        "args": [
+         {
+          "name": "name",
+          "type": "name",
+          "description": "Setting such as `global.index-url`."
+         },
+         {
+          "name": "value",
+          "type": "text",
+          "description": "New value."
+         }
+        ],
+        "risks": [
+         "system-modification"
+        ]
+       },
+       "unset": {
+        "description": "Removes a setting.",
+        "args": [
+         {
+          "name": "name",
+          "type": "name",
+          "description": "Setting name."
+         }
+        ],
+        "risks": [
+         "system-modification"
+        ]
+       },
+       "edit": {
+        "description": "Opens the config file in an editor.",
+        "options": [
+         {
+          "flags": [
+           "--editor"
+          ],
+          "description": "Editor to use.",
+          "arg": "editor",
+          "argType": "command"
+         }
+        ],
+        "args": [],
+        "risks": [
+         "system-modification"
+        ]
+       },
+       "debug": {
+        "description": "Shows every config file and its values.",
+        "args": [],
+        "risks": [
+         "read-only"
+        ]
+       }
+      },
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_config/"
+     },
+     "hash": {
+      "description": "Computes hashes of package archives (for --require-hashes).",
+      "options": [
+       {
+        "flags": [
+         "-a",
+         "--algorithm"
+        ],
+        "description": "Hash algorithm: `sha256`, `sha384` or `sha512`.",
+        "arg": "algo",
+        "argType": "name"
+       }
+      ],
+      "args": [
+       {
+        "name": "files",
+        "type": "file",
+        "description": "Archive files.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_hash/"
+     },
+     "inspect": {
+      "description": "Prints a JSON report of the environment's installed packages.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_inspect/"
+     }
+    },
+    "docs": "https://pip.pypa.io/en/stable/cli/"
    },
    "http.server": {
     "description": "Serves the current directory over HTTP.",
@@ -2354,6 +3088,623 @@
     "risks": [
      "read-only"
     ]
+   },
+   "unittest": {
+    "description": "Runs unittest tests; `python -m unittest discover` finds test*.py files.",
+    "options": [
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Verbose output."
+     },
+     {
+      "flags": [
+       "-f",
+       "--failfast"
+      ],
+      "description": "Stop on the first failure."
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Only run tests matching this pattern.",
+      "arg": "pattern",
+      "argType": "pattern"
+     },
+     {
+      "flags": [
+       "-b",
+       "--buffer"
+      ],
+      "description": "Hide output of passing tests."
+     }
+    ],
+    "args": [
+     {
+      "name": "tests",
+      "type": "any",
+      "description": "`discover`, modules, classes or methods such as `test_app.TestLogin`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.python.org/3/library/unittest.html#command-line-interface"
+   },
+   "pytest": {
+    "description": "Runs pytest with this interpreter (same as the `pytest` command, but uses this Python's environment).",
+    "options": [
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Run only tests whose names match this expression, e.g. `-k \"login and not slow\"`.",
+      "arg": "expr",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-m"
+      ],
+      "description": "Run only tests with these markers, e.g. `-m \"not slow\"`.",
+      "arg": "markexpr",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-x",
+       "--exitfirst"
+      ],
+      "description": "Stop after the first failing test."
+     },
+     {
+      "flags": [
+       "--maxfail"
+      ],
+      "description": "Stop after this many failures.",
+      "arg": "num",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Show each test name and result (repeat as -vv for more)."
+     },
+     {
+      "flags": [
+       "-q",
+       "--quiet"
+      ],
+      "description": "Less output."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Do not capture output: print() appears live (same as `--capture=no`)."
+     },
+     {
+      "flags": [
+       "--capture"
+      ],
+      "description": "Output capturing method: `fd`, `sys`, `no` or `tee-sys`.",
+      "arg": "method",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--lf",
+       "--last-failed"
+      ],
+      "description": "Rerun only the tests that failed last time."
+     },
+     {
+      "flags": [
+       "--ff",
+       "--failed-first"
+      ],
+      "description": "Run last-failed tests first, then the rest."
+     },
+     {
+      "flags": [
+       "--sw",
+       "--stepwise"
+      ],
+      "description": "Stop at the first failure and continue from it next run."
+     },
+     {
+      "flags": [
+       "--pdb"
+      ],
+      "description": "Start the Python debugger on errors or failures."
+     },
+     {
+      "flags": [
+       "--tb"
+      ],
+      "description": "Traceback style: `auto`, `long`, `short`, `line`, `native` or `no`.",
+      "arg": "style",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Show an extra summary for these outcomes, e.g. `-rA` (all) or `-rfE` (failed and errors).",
+      "arg": "chars",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-l",
+       "--showlocals"
+      ],
+      "description": "Show local variables in tracebacks."
+     },
+     {
+      "flags": [
+       "--durations"
+      ],
+      "description": "Show the N slowest tests (0 for all).",
+      "arg": "N",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "--co",
+       "--collect-only"
+      ],
+      "description": "Only collect and list tests; do not run them."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Load (or with `no:name`, disable) a plugin.",
+      "arg": "name",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Load configuration from this file.",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "--rootdir"
+      ],
+      "description": "Set the root directory for tests and configuration.",
+      "arg": "dir",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "-W"
+      ],
+      "description": "Set a warnings filter, e.g. `-W error::DeprecationWarning`.",
+      "arg": "filter",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--disable-warnings"
+      ],
+      "description": "Hide the warnings summary."
+     },
+     {
+      "flags": [
+       "--junitxml"
+      ],
+      "description": "Write a JUnit XML report to this path.",
+      "arg": "path",
+      "argType": "file",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Number of worker processes, e.g. `-n auto` (needs the pytest-xdist plugin).",
+      "arg": "num",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--cov"
+      ],
+      "description": "Measure coverage for this package (needs the pytest-cov plugin).",
+      "arg": "path",
+      "argType": "path"
+     },
+     {
+      "flags": [
+       "--cov-report"
+      ],
+      "description": "Coverage report type: `term`, `term-missing`, `html`, `xml` (pytest-cov).",
+      "arg": "type",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--version"
+      ],
+      "description": "Print the pytest version."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help, including options added by plugins."
+     }
+    ],
+    "args": [
+     {
+      "name": "paths",
+      "type": "path",
+      "description": "Test files, directories or node IDs such as `tests/test_api.py::test_login`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.pytest.org/en/stable/reference/reference.html#command-line-flags"
+   },
+   "pdb": {
+    "description": "Runs a script under the Python debugger.",
+    "options": [
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Run this debugger command at start, e.g. `-c continue`.",
+      "arg": "command",
+      "argType": "text"
+     }
+    ],
+    "args": [
+     {
+      "name": "script",
+      "type": "file",
+      "description": "Script to debug, followed by its arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.python.org/3/library/pdb.html"
+   },
+   "timeit": {
+    "description": "Times small code snippets.",
+    "options": [
+     {
+      "flags": [
+       "-n",
+       "--number"
+      ],
+      "description": "How many times to run the statement.",
+      "arg": "N",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-r",
+       "--repeat"
+      ],
+      "description": "How many times to repeat the timer.",
+      "arg": "N",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-s",
+       "--setup"
+      ],
+      "description": "Setup statement run once before timing.",
+      "arg": "S",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-u",
+       "--unit"
+      ],
+      "description": "Time unit: `nsec`, `usec`, `msec` or `sec`.",
+      "arg": "unit",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "statement",
+      "type": "text",
+      "description": "Python statement to time.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.python.org/3/library/timeit.html#command-line-interface"
+   },
+   "cProfile": {
+    "description": "Runs a script under the deterministic profiler and prints where time was spent.",
+    "options": [
+     {
+      "flags": [
+       "-o"
+      ],
+      "description": "Write profile data to this file instead of printing.",
+      "arg": "file",
+      "argType": "file",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Sort printed output by this key, e.g. `cumtime` or `tottime`.",
+      "arg": "key",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "script",
+      "type": "file",
+      "description": "Script to profile, followed by its arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.python.org/3/library/profile.html"
+   },
+   "ensurepip": {
+    "description": "Installs pip into the current environment from the copy bundled with Python.",
+    "options": [
+     {
+      "flags": [
+       "--upgrade"
+      ],
+      "description": "Upgrade an existing pip."
+     },
+     {
+      "flags": [
+       "--user"
+      ],
+      "description": "Install into the user site-packages."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.python.org/3/library/ensurepip.html"
+   },
+   "compileall": {
+    "description": "Byte-compiles .py files in directories into .pyc files.",
+    "options": [
+     {
+      "flags": [
+       "-q"
+      ],
+      "description": "Quiet output."
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Force rebuild even if timestamps are up to date."
+     },
+     {
+      "flags": [
+       "-j"
+      ],
+      "description": "Number of worker processes (0 = CPU count).",
+      "arg": "N",
+      "argType": "number"
+     }
+    ],
+    "args": [
+     {
+      "name": "dirs",
+      "type": "path",
+      "description": "Directories or files to compile.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.python.org/3/library/compileall.html"
+   },
+   "py_compile": {
+    "description": "Byte-compiles the given source files.",
+    "args": [
+     {
+      "name": "files",
+      "type": "file",
+      "description": "Python source files.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.python.org/3/library/py_compile.html"
+   },
+   "doctest": {
+    "description": "Runs the examples in docstrings or text files as tests.",
+    "options": [
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Verbose output."
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "file",
+      "description": "Modules or text files containing doctests.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.python.org/3/library/doctest.html"
+   },
+   "site": {
+    "description": "Prints sys.path and site-packages information.",
+    "options": [
+     {
+      "flags": [
+       "--user-base"
+      ],
+      "description": "Print the user base directory."
+     },
+     {
+      "flags": [
+       "--user-site"
+      ],
+      "description": "Print the user site-packages directory."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.python.org/3/library/site.html#command-line-interface"
+   },
+   "zipfile": {
+    "description": "Creates, lists, tests or extracts zip archives.",
+    "options": [
+     {
+      "flags": [
+       "-l",
+       "--list"
+      ],
+      "description": "List the archive's contents.",
+      "arg": "zipfile",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "-e",
+       "--extract"
+      ],
+      "description": "Extract an archive into a directory.",
+      "arg": "zipfile",
+      "argType": "file",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-c",
+       "--create"
+      ],
+      "description": "Create an archive from files.",
+      "arg": "zipfile",
+      "argType": "file",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-t",
+       "--test"
+      ],
+      "description": "Test that the archive is valid.",
+      "arg": "zipfile",
+      "argType": "file"
+     }
+    ],
+    "args": [
+     {
+      "name": "paths",
+      "type": "path",
+      "description": "Source files, or the target directory for -e.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "docs": "https://docs.python.org/3/library/zipfile.html#command-line-interface"
+   },
+   "sqlite3": {
+    "description": "Opens a SQLite shell (Python 3.12+).",
+    "args": [
+     {
+      "name": "database",
+      "type": "file",
+      "description": "Database file (default: in-memory).",
+      "optional": true
+     },
+     {
+      "name": "sql",
+      "type": "text",
+      "description": "SQL to run instead of starting the shell.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.python.org/3/library/sqlite3.html#command-line-interface"
+   },
+   "webbrowser": {
+    "description": "Opens a URL in the system web browser.",
+    "options": [
+     {
+      "flags": [
+       "-n",
+       "--new-window"
+      ],
+      "description": "Open in a new window."
+     },
+     {
+      "flags": [
+       "-t",
+       "--new-tab"
+      ],
+      "description": "Open in a new tab."
+     }
+    ],
+    "args": [
+     {
+      "name": "url",
+      "type": "url",
+      "description": "URL to open."
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://docs.python.org/3/library/webbrowser.html"
    }
   }
  },
@@ -6208,6 +7559,2737 @@
    "status": "curated",
    "source": "gofmt documentation",
    "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "pip",
+  "aliases": [
+   "pip3"
+  ],
+  "title": "Python package installer",
+  "description": "Installs and manages Python packages from PyPI and other indexes. Prefer `python -m pip` so packages go to the Python you expect, and use a virtual environment for projects.",
+  "synopsis": [
+   "pip <command> [options]"
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "pip",
+  "category": "python",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "More output (repeat for more)."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Less output."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the pip version and the Python it belongs to."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "--isolated"
+    ],
+    "description": "Ignore environment variables and user configuration."
+   },
+   {
+    "flags": [
+     "--python"
+    ],
+    "description": "Run pip against this Python interpreter or environment.",
+    "arg": "python",
+    "argType": "path"
+   },
+   {
+    "flags": [
+     "--proxy"
+    ],
+    "description": "Use this proxy, e.g. `http://user@proxy:port`.",
+    "arg": "proxy",
+    "argType": "url"
+   },
+   {
+    "flags": [
+     "--no-cache-dir"
+    ],
+    "description": "Do not read or write the pip cache."
+   },
+   {
+    "flags": [
+     "--disable-pip-version-check"
+    ],
+    "description": "Do not check PyPI for a newer pip."
+   }
+  ],
+  "subcommands": {
+   "install": {
+    "description": "Installs packages and their dependencies.",
+    "options": [
+     {
+      "flags": [
+       "-r",
+       "--requirement"
+      ],
+      "description": "Install from this requirements file (can repeat).",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "-e",
+       "--editable"
+      ],
+      "description": "Install a local project (or VCS URL) in editable mode, so code changes take effect without reinstalling.",
+      "arg": "path/url",
+      "argType": "path"
+     },
+     {
+      "flags": [
+       "-U",
+       "--upgrade"
+      ],
+      "description": "Upgrade the packages to the newest available version."
+     },
+     {
+      "flags": [
+       "--user"
+      ],
+      "description": "Install into the user site-packages instead of the environment."
+     },
+     {
+      "flags": [
+       "-t",
+       "--target"
+      ],
+      "description": "Install packages into this directory.",
+      "arg": "dir",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "-c",
+       "--constraint"
+      ],
+      "description": "Constrain versions using this file.",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "--pre"
+      ],
+      "description": "Include pre-release and development versions."
+     },
+     {
+      "flags": [
+       "--no-deps"
+      ],
+      "description": "Do not install dependencies."
+     },
+     {
+      "flags": [
+       "--force-reinstall"
+      ],
+      "description": "Reinstall packages even if they are up to date."
+     },
+     {
+      "flags": [
+       "-i",
+       "--index-url"
+      ],
+      "description": "Use this package index instead of PyPI.",
+      "arg": "url",
+      "argType": "url"
+     },
+     {
+      "flags": [
+       "--extra-index-url"
+      ],
+      "description": "Also search this index.",
+      "arg": "url",
+      "argType": "url"
+     },
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Show what would be installed without installing."
+     },
+     {
+      "flags": [
+       "--require-hashes"
+      ],
+      "description": "Require a hash for every requirement."
+     },
+     {
+      "flags": [
+       "--only-binary"
+      ],
+      "description": "Only use wheels for these packages (`:all:` for every package).",
+      "arg": "formats",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--no-binary"
+      ],
+      "description": "Build these packages from source (`:all:` for every package).",
+      "arg": "formats",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--upgrade-strategy"
+      ],
+      "description": "With -U: `only-if-needed` (default) or `eager` for dependencies.",
+      "arg": "strategy",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--no-build-isolation"
+      ],
+      "description": "Build using packages already installed instead of an isolated build environment."
+     },
+     {
+      "flags": [
+       "--break-system-packages"
+      ],
+      "description": "Allow installing into an externally managed (OS) Python. Can break system tools.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--no-cache-dir"
+      ],
+      "description": "Do not use the cache."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "description": "Requirement specifiers such as `requests`, `django>=5,<6`, `numpy==2.1.0`, a local path or a VCS URL.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://pip.pypa.io/en/stable/cli/pip_install/"
+   },
+   "uninstall": {
+    "description": "Removes installed packages.",
+    "options": [
+     {
+      "flags": [
+       "-r",
+       "--requirement"
+      ],
+      "description": "Install from this requirements file (can repeat).",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "-y",
+       "--yes"
+      ],
+      "description": "Do not ask for confirmation."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "description": "Package names.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://pip.pypa.io/en/stable/cli/pip_uninstall/"
+   },
+   "freeze": {
+    "description": "Prints installed packages in requirements format, e.g. `pip freeze > requirements.txt`.",
+    "options": [
+     {
+      "flags": [
+       "--all"
+      ],
+      "description": "Include pip, setuptools and wheel."
+     },
+     {
+      "flags": [
+       "-l",
+       "--local"
+      ],
+      "description": "Only packages from this virtual environment."
+     },
+     {
+      "flags": [
+       "--exclude-editable"
+      ],
+      "description": "Leave out editable installs."
+     },
+     {
+      "flags": [
+       "-r",
+       "--requirement"
+      ],
+      "description": "Install from this requirements file (can repeat).",
+      "arg": "file",
+      "argType": "file"
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://pip.pypa.io/en/stable/cli/pip_freeze/"
+   },
+   "list": {
+    "description": "Lists installed packages.",
+    "options": [
+     {
+      "flags": [
+       "-o",
+       "--outdated"
+      ],
+      "description": "Only packages with newer versions available (checks the index)."
+     },
+     {
+      "flags": [
+       "-u",
+       "--uptodate"
+      ],
+      "description": "Only packages that are up to date."
+     },
+     {
+      "flags": [
+       "-e",
+       "--editable"
+      ],
+      "description": "Only editable installs."
+     },
+     {
+      "flags": [
+       "--user"
+      ],
+      "description": "Only user-site packages."
+     },
+     {
+      "flags": [
+       "--not-required"
+      ],
+      "description": "Only packages that nothing else depends on."
+     },
+     {
+      "flags": [
+       "--format"
+      ],
+      "description": "Output format: `columns`, `freeze` or `json`.",
+      "arg": "format",
+      "argType": "name"
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://pip.pypa.io/en/stable/cli/pip_list/"
+   },
+   "show": {
+    "description": "Shows details of installed packages: version, location, requirements.",
+    "options": [
+     {
+      "flags": [
+       "-f",
+       "--files"
+      ],
+      "description": "Also list installed files."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "description": "Package names.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://pip.pypa.io/en/stable/cli/pip_show/"
+   },
+   "download": {
+    "description": "Downloads packages without installing them.",
+    "options": [
+     {
+      "flags": [
+       "-r",
+       "--requirement"
+      ],
+      "description": "Install from this requirements file (can repeat).",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "-d",
+       "--dest"
+      ],
+      "description": "Save into this directory.",
+      "arg": "dir",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "--no-deps"
+      ],
+      "description": "Do not download dependencies."
+     },
+     {
+      "flags": [
+       "--platform"
+      ],
+      "description": "Download wheels for this platform, e.g. `manylinux2014_x86_64`.",
+      "arg": "platform",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--python-version"
+      ],
+      "description": "Download for this Python version, e.g. `3.12`.",
+      "arg": "version",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--only-binary"
+      ],
+      "description": "Only wheels (`:all:`).",
+      "arg": "formats",
+      "argType": "text"
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "description": "Requirement specifiers such as `requests`, `django>=5,<6`, `numpy==2.1.0`, a local path or a VCS URL.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://pip.pypa.io/en/stable/cli/pip_download/"
+   },
+   "wheel": {
+    "description": "Builds wheel files for packages and their dependencies.",
+    "options": [
+     {
+      "flags": [
+       "-r",
+       "--requirement"
+      ],
+      "description": "Install from this requirements file (can repeat).",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "-w",
+       "--wheel-dir"
+      ],
+      "description": "Write wheels to this directory.",
+      "arg": "dir",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "--no-deps"
+      ],
+      "description": "Do not build dependencies."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "description": "Requirement specifiers such as `requests`, `django>=5,<6`, `numpy==2.1.0`, a local path or a VCS URL.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://pip.pypa.io/en/stable/cli/pip_wheel/"
+   },
+   "check": {
+    "description": "Verifies that installed packages have compatible dependencies.",
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://pip.pypa.io/en/stable/cli/pip_check/"
+   },
+   "cache": {
+    "description": "Inspects and manages pip's wheel cache.",
+    "subcommands": {
+     "dir": {
+      "description": "Prints the cache directory.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "info": {
+      "description": "Shows cache size and location.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "list": {
+      "description": "Lists cached wheels.",
+      "args": [
+       {
+        "name": "pattern",
+        "type": "pattern",
+        "description": "Filter by name pattern.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "remove": {
+      "description": "Removes cached wheels matching a pattern.",
+      "args": [
+       {
+        "name": "pattern",
+        "type": "pattern",
+        "description": "Package name pattern."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "purge": {
+      "description": "Removes everything in the cache.",
+      "args": [],
+      "risks": [
+       "data-loss"
+      ]
+     }
+    },
+    "docs": "https://pip.pypa.io/en/stable/cli/pip_cache/"
+   },
+   "config": {
+    "description": "Reads and writes pip configuration files.",
+    "options": [
+     {
+      "flags": [
+       "--global"
+      ],
+      "description": "Use the system-wide configuration file."
+     },
+     {
+      "flags": [
+       "--user"
+      ],
+      "description": "Use the per-user configuration file."
+     },
+     {
+      "flags": [
+       "--site"
+      ],
+      "description": "Use the current environment's configuration file."
+     }
+    ],
+    "subcommands": {
+     "list": {
+      "description": "Lists active settings.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "get": {
+      "description": "Prints one setting.",
+      "args": [
+       {
+        "name": "name",
+        "type": "name",
+        "description": "Setting such as `global.index-url`."
+       }
+      ],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "set": {
+      "description": "Sets a value.",
+      "args": [
+       {
+        "name": "name",
+        "type": "name",
+        "description": "Setting such as `global.index-url`."
+       },
+       {
+        "name": "value",
+        "type": "text",
+        "description": "New value."
+       }
+      ],
+      "risks": [
+       "system-modification"
+      ]
+     },
+     "unset": {
+      "description": "Removes a setting.",
+      "args": [
+       {
+        "name": "name",
+        "type": "name",
+        "description": "Setting name."
+       }
+      ],
+      "risks": [
+       "system-modification"
+      ]
+     },
+     "edit": {
+      "description": "Opens the config file in an editor.",
+      "options": [
+       {
+        "flags": [
+         "--editor"
+        ],
+        "description": "Editor to use.",
+        "arg": "editor",
+        "argType": "command"
+       }
+      ],
+      "args": [],
+      "risks": [
+       "system-modification"
+      ]
+     },
+     "debug": {
+      "description": "Shows every config file and its values.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     }
+    },
+    "docs": "https://pip.pypa.io/en/stable/cli/pip_config/"
+   },
+   "hash": {
+    "description": "Computes hashes of package archives (for --require-hashes).",
+    "options": [
+     {
+      "flags": [
+       "-a",
+       "--algorithm"
+      ],
+      "description": "Hash algorithm: `sha256`, `sha384` or `sha512`.",
+      "arg": "algo",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "file",
+      "description": "Archive files.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://pip.pypa.io/en/stable/cli/pip_hash/"
+   },
+   "inspect": {
+    "description": "Prints a JSON report of the environment's installed packages.",
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://pip.pypa.io/en/stable/cli/pip_inspect/"
+   }
+  },
+  "related": [
+   "python",
+   "pipx",
+   "uv"
+  ],
+  "docs": "https://pip.pypa.io/en/stable/cli/",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "pip documentation"
+  }
+ },
+ {
+  "name": "pytest",
+  "aliases": [
+   "py.test"
+  ],
+  "title": "Python test runner",
+  "description": "Finds and runs tests in files named `test_*.py` or `*_test.py`, with readable assertion failures and fixtures.",
+  "synopsis": [
+   "pytest [options] [file_or_dir] [file_or_dir] [...]"
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "pytest",
+  "category": "python",
+  "options": [
+   {
+    "flags": [
+     "-k"
+    ],
+    "description": "Run only tests whose names match this expression, e.g. `-k \"login and not slow\"`.",
+    "arg": "expr",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Run only tests with these markers, e.g. `-m \"not slow\"`.",
+    "arg": "markexpr",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-x",
+     "--exitfirst"
+    ],
+    "description": "Stop after the first failing test."
+   },
+   {
+    "flags": [
+     "--maxfail"
+    ],
+    "description": "Stop after this many failures.",
+    "arg": "num",
+    "argType": "number"
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Show each test name and result (repeat as -vv for more)."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Less output."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Do not capture output: print() appears live (same as `--capture=no`)."
+   },
+   {
+    "flags": [
+     "--capture"
+    ],
+    "description": "Output capturing method: `fd`, `sys`, `no` or `tee-sys`.",
+    "arg": "method",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--lf",
+     "--last-failed"
+    ],
+    "description": "Rerun only the tests that failed last time."
+   },
+   {
+    "flags": [
+     "--ff",
+     "--failed-first"
+    ],
+    "description": "Run last-failed tests first, then the rest."
+   },
+   {
+    "flags": [
+     "--sw",
+     "--stepwise"
+    ],
+    "description": "Stop at the first failure and continue from it next run."
+   },
+   {
+    "flags": [
+     "--pdb"
+    ],
+    "description": "Start the Python debugger on errors or failures."
+   },
+   {
+    "flags": [
+     "--tb"
+    ],
+    "description": "Traceback style: `auto`, `long`, `short`, `line`, `native` or `no`.",
+    "arg": "style",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "description": "Show an extra summary for these outcomes, e.g. `-rA` (all) or `-rfE` (failed and errors).",
+    "arg": "chars",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-l",
+     "--showlocals"
+    ],
+    "description": "Show local variables in tracebacks."
+   },
+   {
+    "flags": [
+     "--durations"
+    ],
+    "description": "Show the N slowest tests (0 for all).",
+    "arg": "N",
+    "argType": "number"
+   },
+   {
+    "flags": [
+     "--co",
+     "--collect-only"
+    ],
+    "description": "Only collect and list tests; do not run them."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "Load (or with `no:name`, disable) a plugin.",
+    "arg": "name",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "description": "Load configuration from this file.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "--rootdir"
+    ],
+    "description": "Set the root directory for tests and configuration.",
+    "arg": "dir",
+    "argType": "directory"
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "description": "Set a warnings filter, e.g. `-W error::DeprecationWarning`.",
+    "arg": "filter",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "--disable-warnings"
+    ],
+    "description": "Hide the warnings summary."
+   },
+   {
+    "flags": [
+     "--junitxml"
+    ],
+    "description": "Write a JUnit XML report to this path.",
+    "arg": "path",
+    "argType": "file",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Number of worker processes, e.g. `-n auto` (needs the pytest-xdist plugin).",
+    "arg": "num",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "--cov"
+    ],
+    "description": "Measure coverage for this package (needs the pytest-cov plugin).",
+    "arg": "path",
+    "argType": "path"
+   },
+   {
+    "flags": [
+     "--cov-report"
+    ],
+    "description": "Coverage report type: `term`, `term-missing`, `html`, `xml` (pytest-cov).",
+    "arg": "type",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the pytest version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help, including options added by plugins."
+   }
+  ],
+  "args": [
+   {
+    "name": "paths",
+    "type": "path",
+    "description": "Test files, directories or node IDs such as `tests/test_api.py::test_login`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "python"
+  ],
+  "docs": "https://docs.pytest.org/en/stable/reference/reference.html#command-line-flags",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "pytest command-line reference"
+  }
+ },
+ {
+  "name": "pipx",
+  "title": "Install Python applications in isolated environments",
+  "description": "Installs command-line tools written in Python, each in its own virtual environment, and puts their commands on PATH.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "pipx",
+  "category": "python",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "subcommands": {
+   "install": {
+    "description": "Installs a package's apps into a new isolated environment.",
+    "options": [
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Reinstall even if already installed."
+     },
+     {
+      "flags": [
+       "--python"
+      ],
+      "description": "Python to use for the environment.",
+      "arg": "python",
+      "argType": "path"
+     },
+     {
+      "flags": [
+       "--include-deps"
+      ],
+      "description": "Also expose apps from dependencies."
+     },
+     {
+      "flags": [
+       "--suffix"
+      ],
+      "description": "Suffix added to the environment and app names, to install several versions.",
+      "arg": "suffix",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--pip-args"
+      ],
+      "description": "Extra arguments passed to pip.",
+      "arg": "args",
+      "argType": "text"
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "description": "Package specs such as `black` or `ruff==0.6.0`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "uninstall": {
+    "description": "Removes a package's environment and apps.",
+    "args": [
+     {
+      "name": "package",
+      "type": "name",
+      "description": "Package name."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "upgrade": {
+    "description": "Upgrades a package in its environment.",
+    "args": [
+     {
+      "name": "package",
+      "type": "name",
+      "description": "Package name."
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "upgrade-all": {
+    "description": "Upgrades every installed package.",
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "reinstall-all": {
+    "description": "Reinstalls every package (e.g. after upgrading Python).",
+    "options": [
+     {
+      "flags": [
+       "--python"
+      ],
+      "description": "Python to use.",
+      "arg": "python",
+      "argType": "path"
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "uninstall-all": {
+    "description": "Removes every package installed with pipx.",
+    "args": [],
+    "risks": [
+     "data-loss"
+    ]
+   },
+   "list": {
+    "description": "Lists installed packages and their apps.",
+    "options": [
+     {
+      "flags": [
+       "--short"
+      ],
+      "description": "One line per package."
+     },
+     {
+      "flags": [
+       "--json"
+      ],
+      "description": "Print as JSON."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "run": {
+    "description": "Runs an app in a temporary environment without installing it.",
+    "options": [
+     {
+      "flags": [
+       "--spec"
+      ],
+      "description": "Package spec to install, when the app name differs.",
+      "arg": "spec",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--python"
+      ],
+      "description": "Python to use.",
+      "arg": "python",
+      "argType": "path"
+     }
+    ],
+    "args": [
+     {
+      "name": "app",
+      "type": "command",
+      "description": "App followed by its arguments."
+     }
+    ],
+    "risks": [
+     "network",
+     "unknown"
+    ]
+   },
+   "inject": {
+    "description": "Installs extra packages into an existing app's environment.",
+    "args": [
+     {
+      "name": "package",
+      "type": "name",
+      "description": "Installed app's package."
+     },
+     {
+      "name": "dependencies",
+      "type": "any",
+      "description": "Packages to add.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "ensurepath": {
+    "description": "Adds pipx's bin directory to PATH in your shell configuration.",
+    "args": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "environment": {
+    "description": "Prints pipx's directories and settings.",
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   }
+  },
+  "related": [
+   "pip",
+   "uv"
+  ],
+  "docs": "https://pipx.pypa.io/stable/docs/",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "pipx documentation"
+  }
+ },
+ {
+  "name": "uv",
+  "title": "Fast Python package and project manager",
+  "description": "Manages Python projects, dependencies, virtual environments, Python versions and tools. Written in Rust by Astral.",
+  "synopsis": [
+   "uv [options] <command>"
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "uv",
+  "category": "python",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Less output."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "--offline"
+    ],
+    "description": "Do not access the network."
+   },
+   {
+    "flags": [
+     "-n",
+     "--no-cache"
+    ],
+    "description": "Do not read or write the cache."
+   },
+   {
+    "flags": [
+     "--directory"
+    ],
+    "description": "Change to this directory first.",
+    "arg": "dir",
+    "argType": "directory"
+   },
+   {
+    "flags": [
+     "--project"
+    ],
+    "description": "Use the project in this directory.",
+    "arg": "dir",
+    "argType": "directory"
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the uv version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "subcommands": {
+   "init": {
+    "description": "Creates a new project with pyproject.toml.",
+    "options": [
+     {
+      "flags": [
+       "--app"
+      ],
+      "description": "Create an application project (default)."
+     },
+     {
+      "flags": [
+       "--lib"
+      ],
+      "description": "Create a library project with a src layout."
+     },
+     {
+      "flags": [
+       "--package"
+      ],
+      "description": "Make the project installable."
+     },
+     {
+      "flags": [
+       "-p",
+       "--python"
+      ],
+      "description": "Python version or interpreter to use, e.g. `3.12` or `pypy`.",
+      "arg": "python",
+      "argType": "text"
+     }
+    ],
+    "args": [
+     {
+      "name": "path",
+      "type": "directory",
+      "description": "Project directory (default: current).",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.astral.sh/uv/reference/cli/#uv-init"
+   },
+   "add": {
+    "description": "Adds dependencies to pyproject.toml and installs them.",
+    "options": [
+     {
+      "flags": [
+       "--dev"
+      ],
+      "description": "Add to the development dependency group."
+     },
+     {
+      "flags": [
+       "--group"
+      ],
+      "description": "Add to this dependency group.",
+      "arg": "group",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--optional"
+      ],
+      "description": "Add to this optional extra.",
+      "arg": "extra",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-r",
+       "--requirement"
+      ],
+      "description": "Install from this requirements file (can repeat).",
+      "arg": "file",
+      "argType": "file"
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "description": "Requirements such as `httpx` or `ruff>=0.6`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://docs.astral.sh/uv/reference/cli/#uv-add"
+   },
+   "remove": {
+    "description": "Removes dependencies from the project.",
+    "options": [
+     {
+      "flags": [
+       "--dev"
+      ],
+      "description": "Remove from the development group."
+     },
+     {
+      "flags": [
+       "--group"
+      ],
+      "description": "Remove from this group.",
+      "arg": "group",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "description": "Package names.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.astral.sh/uv/reference/cli/#uv-remove"
+   },
+   "sync": {
+    "description": "Makes the project's environment match the lockfile, installing and removing packages.",
+    "options": [
+     {
+      "flags": [
+       "--frozen"
+      ],
+      "description": "Use uv.lock as-is without checking it is up to date."
+     },
+     {
+      "flags": [
+       "--locked"
+      ],
+      "description": "Fail if uv.lock is out of date."
+     },
+     {
+      "flags": [
+       "--all-extras"
+      ],
+      "description": "Include all optional extras."
+     },
+     {
+      "flags": [
+       "--no-dev"
+      ],
+      "description": "Skip development dependencies."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://docs.astral.sh/uv/reference/cli/#uv-sync"
+   },
+   "lock": {
+    "description": "Creates or updates uv.lock.",
+    "options": [
+     {
+      "flags": [
+       "-U",
+       "--upgrade"
+      ],
+      "description": "Allow upgrading locked versions."
+     },
+     {
+      "flags": [
+       "--upgrade-package"
+      ],
+      "description": "Upgrade only this package.",
+      "arg": "package",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--check"
+      ],
+      "description": "Fail if the lockfile is out of date."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://docs.astral.sh/uv/reference/cli/#uv-lock"
+   },
+   "run": {
+    "description": "Runs a command or script in the project environment, syncing it first.",
+    "options": [
+     {
+      "flags": [
+       "--with"
+      ],
+      "description": "Add this package for this run only.",
+      "arg": "package",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-p",
+       "--python"
+      ],
+      "description": "Python version or interpreter to use, e.g. `3.12` or `pypy`.",
+      "arg": "python",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--no-project"
+      ],
+      "description": "Do not use the project environment."
+     },
+     {
+      "flags": [
+       "--script"
+      ],
+      "description": "Treat the file as a script with inline metadata."
+     }
+    ],
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Command or .py script followed by its arguments."
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.astral.sh/uv/reference/cli/#uv-run"
+   },
+   "venv": {
+    "description": "Creates a virtual environment (default `.venv`).",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--python"
+      ],
+      "description": "Python version or interpreter to use, e.g. `3.12` or `pypy`.",
+      "arg": "python",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--seed"
+      ],
+      "description": "Install pip, setuptools and wheel into it."
+     },
+     {
+      "flags": [
+       "--prompt"
+      ],
+      "description": "Prompt prefix shown when activated.",
+      "arg": "prompt",
+      "argType": "text"
+     }
+    ],
+    "args": [
+     {
+      "name": "path",
+      "type": "directory",
+      "description": "Environment directory.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.astral.sh/uv/reference/cli/#uv-venv"
+   },
+   "python": {
+    "description": "Installs and manages Python versions.",
+    "subcommands": {
+     "install": {
+      "description": "Downloads and installs Python versions.",
+      "args": [
+       {
+        "name": "versions",
+        "type": "any",
+        "description": "Versions such as `3.12` or `pypy@3.10`.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ]
+     },
+     "list": {
+      "description": "Lists installed and available Python versions.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "pin": {
+      "description": "Writes a .python-version file for the project.",
+      "args": [
+       {
+        "name": "version",
+        "type": "text",
+        "description": "Version to pin."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "find": {
+      "description": "Prints the path of a matching interpreter.",
+      "args": [
+       {
+        "name": "version",
+        "type": "text",
+        "description": "Version request.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "uninstall": {
+      "description": "Removes installed Python versions.",
+      "args": [
+       {
+        "name": "versions",
+        "type": "any",
+        "description": "Versions.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     }
+    },
+    "docs": "https://docs.astral.sh/uv/reference/cli/#uv-python"
+   },
+   "pip": {
+    "description": "pip-compatible interface that works on the current virtual environment.",
+    "subcommands": {
+     "install": {
+      "description": "Installs packages into the environment.",
+      "options": [
+       {
+        "flags": [
+         "-r",
+         "--requirement"
+        ],
+        "description": "Install from this requirements file (can repeat).",
+        "arg": "file",
+        "argType": "file"
+       },
+       {
+        "flags": [
+         "-e",
+         "--editable"
+        ],
+        "description": "Editable install of a local project.",
+        "arg": "path",
+        "argType": "path"
+       },
+       {
+        "flags": [
+         "-U",
+         "--upgrade"
+        ],
+        "description": "Allow upgrades."
+       },
+       {
+        "flags": [
+         "--system"
+        ],
+        "description": "Install into the system Python instead of a virtual environment.",
+        "risks": [
+         "system-modification"
+        ]
+       },
+       {
+        "flags": [
+         "-p",
+         "--python"
+        ],
+        "description": "Python version or interpreter to use, e.g. `3.12` or `pypy`.",
+        "arg": "python",
+        "argType": "text"
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "any",
+        "description": "Requirement specifiers such as `requests`, `django>=5,<6`, `numpy==2.1.0`, a local path or a VCS URL.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ]
+     },
+     "uninstall": {
+      "description": "Removes packages.",
+      "options": [
+       {
+        "flags": [
+         "-r",
+         "--requirement"
+        ],
+        "description": "Install from this requirements file (can repeat).",
+        "arg": "file",
+        "argType": "file"
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "any",
+        "description": "Package names.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "compile": {
+      "description": "Resolves requirements (e.g. requirements.in or pyproject.toml) into a pinned requirements file.",
+      "options": [
+       {
+        "flags": [
+         "-o",
+         "--output-file"
+        ],
+        "description": "Write the result to this file.",
+        "arg": "file",
+        "argType": "file",
+        "risks": [
+         "file-modification"
+        ]
+       },
+       {
+        "flags": [
+         "-U",
+         "--upgrade"
+        ],
+        "description": "Allow upgrades of pinned versions."
+       },
+       {
+        "flags": [
+         "--universal"
+        ],
+        "description": "Resolve for all platforms and Python versions."
+       }
+      ],
+      "args": [
+       {
+        "name": "src",
+        "type": "file",
+        "description": "Input files.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "sync": {
+      "description": "Makes the environment exactly match a requirements file, removing anything else.",
+      "args": [
+       {
+        "name": "src",
+        "type": "file",
+        "description": "Pinned requirements files.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ]
+     },
+     "list": {
+      "description": "Lists installed packages.",
+      "options": [
+       {
+        "flags": [
+         "--outdated"
+        ],
+        "description": "Only packages with newer versions."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "freeze": {
+      "description": "Prints installed packages in requirements format.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "show": {
+      "description": "Shows package details.",
+      "args": [
+       {
+        "name": "packages",
+        "type": "any",
+        "description": "Package names.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "tree": {
+      "description": "Shows the dependency tree.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     }
+    },
+    "docs": "https://docs.astral.sh/uv/pip/"
+   },
+   "tool": {
+    "description": "Installs and runs command-line tools from Python packages.",
+    "subcommands": {
+     "install": {
+      "description": "Installs a tool into its own environment.",
+      "options": [
+       {
+        "flags": [
+         "--with"
+        ],
+        "description": "Extra package to include.",
+        "arg": "package",
+        "argType": "text"
+       },
+       {
+        "flags": [
+         "-p",
+         "--python"
+        ],
+        "description": "Python version or interpreter to use, e.g. `3.12` or `pypy`.",
+        "arg": "python",
+        "argType": "text"
+       }
+      ],
+      "args": [
+       {
+        "name": "package",
+        "type": "any",
+        "description": "Package spec."
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ]
+     },
+     "run": {
+      "description": "Runs a tool in a temporary environment (same as `uvx`).",
+      "options": [
+       {
+        "flags": [
+         "--from"
+        ],
+        "description": "Package that provides the command.",
+        "arg": "package",
+        "argType": "text"
+       },
+       {
+        "flags": [
+         "--with"
+        ],
+        "description": "Extra package to include.",
+        "arg": "package",
+        "argType": "text"
+       },
+       {
+        "flags": [
+         "-p",
+         "--python"
+        ],
+        "description": "Python version or interpreter to use, e.g. `3.12` or `pypy`.",
+        "arg": "python",
+        "argType": "text"
+       }
+      ],
+      "args": [
+       {
+        "name": "command",
+        "type": "command",
+        "description": "Tool command followed by its arguments."
+       }
+      ],
+      "risks": [
+       "network",
+       "unknown"
+      ]
+     },
+     "list": {
+      "description": "Lists installed tools.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "upgrade": {
+      "description": "Upgrades tools.",
+      "options": [
+       {
+        "flags": [
+         "--all"
+        ],
+        "description": "Upgrade every tool."
+       }
+      ],
+      "args": [
+       {
+        "name": "names",
+        "type": "name",
+        "description": "Tool names.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ]
+     },
+     "uninstall": {
+      "description": "Removes tools.",
+      "args": [
+       {
+        "name": "names",
+        "type": "name",
+        "description": "Tool names.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     }
+    },
+    "docs": "https://docs.astral.sh/uv/reference/cli/#uv-tool"
+   },
+   "tree": {
+    "description": "Shows the project's dependency tree.",
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.astral.sh/uv/reference/cli/#uv-tree"
+   },
+   "build": {
+    "description": "Builds source and wheel distributions into dist/.",
+    "options": [
+     {
+      "flags": [
+       "-o",
+       "--out-dir"
+      ],
+      "description": "Output directory.",
+      "arg": "dir",
+      "argType": "directory"
+     }
+    ],
+    "args": [
+     {
+      "name": "src",
+      "type": "directory",
+      "description": "Project directory.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.astral.sh/uv/reference/cli/#uv-build"
+   },
+   "publish": {
+    "description": "Uploads distributions to PyPI or another index.",
+    "options": [
+     {
+      "flags": [
+       "--token"
+      ],
+      "description": "Token for the index. Prefer an environment variable over typing it.",
+      "arg": "token",
+      "argType": "text",
+      "risks": [
+       "privacy"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "file",
+      "description": "Distribution files (default dist/*).",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://docs.astral.sh/uv/reference/cli/#uv-publish"
+   },
+   "export": {
+    "description": "Exports the lockfile to another format, such as requirements.txt.",
+    "options": [
+     {
+      "flags": [
+       "--format"
+      ],
+      "description": "Output format, e.g. `requirements-txt`.",
+      "arg": "format",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-o",
+       "--output-file"
+      ],
+      "description": "Write to this file.",
+      "arg": "file",
+      "argType": "file",
+      "risks": [
+       "file-modification"
+      ]
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.astral.sh/uv/reference/cli/#uv-export"
+   },
+   "cache": {
+    "description": "Manages uv's cache.",
+    "subcommands": {
+     "clean": {
+      "description": "Removes all cache entries (or those of named packages).",
+      "args": [
+       {
+        "name": "packages",
+        "type": "name",
+        "description": "Packages.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "data-loss"
+      ]
+     },
+     "prune": {
+      "description": "Removes unused cache entries.",
+      "args": [],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "dir": {
+      "description": "Prints the cache directory.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     }
+    },
+    "docs": "https://docs.astral.sh/uv/reference/cli/#uv-cache"
+   },
+   "self": {
+    "description": "Manages the uv executable.",
+    "subcommands": {
+     "update": {
+      "description": "Updates uv to the latest version (standalone installs).",
+      "args": [],
+      "risks": [
+       "network",
+       "file-modification"
+      ]
+     }
+    }
+   }
+  },
+  "related": [
+   "uvx",
+   "pip",
+   "python"
+  ],
+  "docs": "https://docs.astral.sh/uv/reference/cli/",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "uv CLI reference"
+  }
+ },
+ {
+  "name": "uvx",
+  "title": "Run a Python tool without installing it",
+  "description": "Shorthand for `uv tool run`: runs a command from a Python package in a temporary, cached environment.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "uv",
+  "category": "python",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "--from"
+    ],
+    "description": "Package that provides the command, e.g. `--from httpie http`.",
+    "arg": "package",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "--with"
+    ],
+    "description": "Extra package to include.",
+    "arg": "package",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-p",
+     "--python"
+    ],
+    "description": "Python version or interpreter to use, e.g. `3.12` or `pypy`.",
+    "arg": "python",
+    "argType": "text"
+   }
+  ],
+  "args": [
+   {
+    "name": "command",
+    "type": "command",
+    "description": "Tool command (optionally `name@version`) followed by its arguments."
+   }
+  ],
+  "risks": [
+   "network",
+   "unknown"
+  ],
+  "related": [
+   "uv",
+   "pipx"
+  ],
+  "docs": "https://docs.astral.sh/uv/guides/tools/",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "uv documentation"
+  }
+ },
+ {
+  "name": "poetry",
+  "title": "Python dependency and packaging manager",
+  "description": "Manages a project's dependencies in pyproject.toml with a poetry.lock lockfile, its virtual environment, and building and publishing packages.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "Poetry",
+  "category": "python",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "More output (-vv, -vvv for more)."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "No output."
+   },
+   {
+    "flags": [
+     "-n",
+     "--no-interaction"
+    ],
+    "description": "Do not ask questions."
+   },
+   {
+    "flags": [
+     "-C",
+     "--directory"
+    ],
+    "description": "Run as if started in this directory.",
+    "arg": "dir",
+    "argType": "directory"
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "subcommands": {
+   "new": {
+    "description": "Creates a new project directory with a standard layout.",
+    "options": [
+     {
+      "flags": [
+       "--src"
+      ],
+      "description": "Use a src/ layout."
+     },
+     {
+      "flags": [
+       "--name"
+      ],
+      "description": "Package name.",
+      "arg": "name",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "path",
+      "type": "directory",
+      "description": "Directory to create."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "init": {
+    "description": "Creates a pyproject.toml in the current directory, asking questions interactively.",
+    "options": [
+     {
+      "flags": [
+       "--name"
+      ],
+      "description": "Package name.",
+      "arg": "name",
+      "argType": "name"
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "add": {
+    "description": "Adds dependencies to pyproject.toml and installs them.",
+    "options": [
+     {
+      "flags": [
+       "-G",
+       "--group"
+      ],
+      "description": "Dependency group to use, e.g. `dev`.",
+      "arg": "group",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-D",
+       "--dev"
+      ],
+      "description": "Add to the dev group (same as `--group dev`)."
+     },
+     {
+      "flags": [
+       "-E",
+       "--extras"
+      ],
+      "description": "Extras to activate for the dependency.",
+      "arg": "extras",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Show what would change without changing anything."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "description": "Packages such as `requests` or `django@^5.0`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "remove": {
+    "description": "Removes dependencies.",
+    "options": [
+     {
+      "flags": [
+       "-G",
+       "--group"
+      ],
+      "description": "Dependency group to use, e.g. `dev`.",
+      "arg": "group",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "name",
+      "description": "Package names.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "install": {
+    "description": "Installs the project's dependencies from poetry.lock (creating it if missing).",
+    "options": [
+     {
+      "flags": [
+       "--no-root"
+      ],
+      "description": "Do not install the project itself."
+     },
+     {
+      "flags": [
+       "--only"
+      ],
+      "description": "Install only these groups.",
+      "arg": "groups",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--with"
+      ],
+      "description": "Also install these optional groups.",
+      "arg": "groups",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--without"
+      ],
+      "description": "Skip these groups.",
+      "arg": "groups",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--sync"
+      ],
+      "description": "Remove packages not in the lockfile (Poetry 1.x; use `poetry sync` in 2.x)."
+     },
+     {
+      "flags": [
+       "-E",
+       "--extras"
+      ],
+      "description": "Extras to install.",
+      "arg": "extras",
+      "argType": "text"
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "sync": {
+    "description": "Makes the environment exactly match the lockfile (Poetry 2.0+).",
+    "options": [
+     {
+      "flags": [
+       "--only"
+      ],
+      "description": "Only these groups.",
+      "arg": "groups",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--with"
+      ],
+      "description": "Also these groups.",
+      "arg": "groups",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--without"
+      ],
+      "description": "Skip these groups.",
+      "arg": "groups",
+      "argType": "text"
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "update": {
+    "description": "Updates dependencies to the newest versions allowed by pyproject.toml and rewrites poetry.lock.",
+    "options": [
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Show what would change."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "name",
+      "description": "Only these packages.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "lock": {
+    "description": "Resolves dependencies and writes poetry.lock without installing.",
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "run": {
+    "description": "Runs a command inside the project's virtual environment.",
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Command followed by its arguments."
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "show": {
+    "description": "Lists installed packages.",
+    "options": [
+     {
+      "flags": [
+       "-t",
+       "--tree"
+      ],
+      "description": "Show the dependency tree."
+     },
+     {
+      "flags": [
+       "-o",
+       "--outdated"
+      ],
+      "description": "Only outdated packages."
+     },
+     {
+      "flags": [
+       "--top-level"
+      ],
+      "description": "Only direct dependencies."
+     }
+    ],
+    "args": [
+     {
+      "name": "package",
+      "type": "name",
+      "description": "Show only this package.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "build": {
+    "description": "Builds the source and wheel archives into dist/.",
+    "options": [
+     {
+      "flags": [
+       "-f",
+       "--format"
+      ],
+      "description": "Only `sdist` or `wheel`.",
+      "arg": "format",
+      "argType": "name"
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "publish": {
+    "description": "Uploads the built package to PyPI or another repository.",
+    "options": [
+     {
+      "flags": [
+       "--build"
+      ],
+      "description": "Build before publishing."
+     },
+     {
+      "flags": [
+       "-r",
+       "--repository"
+      ],
+      "description": "Repository name from config.",
+      "arg": "repo",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Do everything except upload."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network"
+    ]
+   },
+   "check": {
+    "description": "Validates pyproject.toml (and that poetry.lock matches it).",
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "version": {
+    "description": "Shows the project version, or bumps it with a rule such as `patch`, `minor` or `major`.",
+    "args": [
+     {
+      "name": "rule",
+      "type": "text",
+      "description": "Bump rule or explicit version.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "config": {
+    "description": "Reads or changes Poetry settings.",
+    "options": [
+     {
+      "flags": [
+       "--list"
+      ],
+      "description": "Show all settings."
+     },
+     {
+      "flags": [
+       "--local"
+      ],
+      "description": "Use the project's poetry.toml."
+     },
+     {
+      "flags": [
+       "--unset"
+      ],
+      "description": "Remove the setting."
+     }
+    ],
+    "args": [
+     {
+      "name": "key",
+      "type": "name",
+      "description": "Setting such as `virtualenvs.in-project`.",
+      "optional": true
+     },
+     {
+      "name": "value",
+      "type": "text",
+      "description": "New value.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "env": {
+    "description": "Manages the project's virtual environments.",
+    "subcommands": {
+     "info": {
+      "description": "Shows information about the current environment.",
+      "options": [
+       {
+        "flags": [
+         "-p",
+         "--path"
+        ],
+        "description": "Only print the environment path."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "list": {
+      "description": "Lists the project's environments.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "use": {
+      "description": "Switches to (or creates) an environment for this Python.",
+      "args": [
+       {
+        "name": "python",
+        "type": "text",
+        "description": "Version or interpreter path."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "remove": {
+      "description": "Deletes environments.",
+      "options": [
+       {
+        "flags": [
+         "--all"
+        ],
+        "description": "Remove all of the project's environments."
+       }
+      ],
+      "args": [
+       {
+        "name": "python",
+        "type": "text",
+        "description": "Environment to remove.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "data-loss"
+      ]
+     },
+     "activate": {
+      "description": "Prints the command that activates the environment (Poetry 2.0+).",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     }
+    }
+   }
+  },
+  "related": [
+   "pip",
+   "uv"
+  ],
+  "docs": "https://python-poetry.org/docs/cli/",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "Poetry CLI documentation"
   }
  }
 ]

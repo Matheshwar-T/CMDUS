@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-12-11
+
+- Python everywhere: curated `pip` (alias `pip3`, 14 subcommands), `pytest`, `pipx`, `uv` (with `pip`, `python` and `tool` groups), `uvx`, `poetry` and the Windows `py` launcher; `python` gains more interpreter flags and 20 `-m` modules (`pip`, `pytest`, `unittest`, `pdb`, `timeit`, `cProfile` and more).
+- The Python category now owns pip, pipx, poetry, uv and conda, which were filed under package managers.
+- Python cheat sheet (run, venv, pip, test, tools, uv, Poetry) and a "Which Python, which pip?" tip.
+
 ## 0.3.0 — 2026-12-11
 
 - Go everywhere: curated `go` spec (20 subcommands including `mod` and `work`, build/test flags) and `gofmt`; Go category (30 pages); Go cheat sheet; Go package-pattern tip.

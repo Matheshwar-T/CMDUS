@@ -6,6 +6,7 @@
 - SQL analysis is clause-level only, with no dialect-specific grammar.
 - The Markdown renderer covers a CommonMark/GFM subset: no reference-style links, footnotes, images or raw HTML (HTML is shown as text on purpose).
 - Go flags placed after `go run` files are passed to the program and shown as program arguments, not explained.
+- Python: arguments after a script name, `-c` code or `uv run`/`poetry run` commands are passed through and not explained. Third-party `-m` modules other than `pip`, `pytest` and `uv` are unknown.
 - Only 1,537 of the 7,729 imported pages have a category. The rest appear under their platform.
 - Environment detection is heuristic. Short, ambiguous inputs (such as `cd ..`) may need the environment picked by hand.
 - No Playwright end-to-end suite yet. The UI was checked by hand in desktop and mobile viewports.

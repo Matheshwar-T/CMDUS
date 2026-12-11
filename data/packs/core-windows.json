@@ -1,38 +1,2487 @@
 [
-{"name":"cd","aliases":["chdir"],"title":"Change directory (CMD)","description":"Displays or changes the current directory in Command Prompt.","synopsis":["cd [/d] [drive:][path]","cd .."],"envs":["cmd"],"platforms":["windows"],"implementation":"cmd.exe built-in","category":"windows-cmd","caseInsensitive":true,"combinable":false,
- "options":[{"flags":["/d"],"description":"Also change the current drive, not only the directory on that drive."}],
- "args":[{"name":"path","type":"directory","description":"Directory to change to. With no argument, prints the current directory."}],
- "risks":["read-only"],"related":["dir","pushd","popd"],"docs":"https://learn.microsoft.com/windows-server/administration/windows-commands/cd","verification":{"status":"curated","source":"Microsoft Learn: cd","lastVerified":"2026-12-11"}},
-{"name":"dir","title":"List directory (CMD)","description":"Lists files and subdirectories of a directory.","envs":["cmd"],"platforms":["windows"],"implementation":"cmd.exe built-in","category":"windows-cmd","caseInsensitive":true,"combinable":false,
- "options":[{"flags":["/a"],"description":"Show files with all attributes, including hidden and system files. /a:<attrs> filters by attribute."},{"flags":["/b"],"description":"Bare format: names only, no heading or summary."},{"flags":["/s"],"description":"Include all subdirectories."},{"flags":["/o"],"description":"Sort order, e.g. /o:n by name, /o:-d newest first."},{"flags":["/q"],"description":"Show file owner."},{"flags":["/w"],"description":"Wide list format."},{"flags":["/p"],"description":"Pause after each screen."}],
- "args":[{"name":"path","type":"path","description":"Drive, directory or file pattern.","optional":true,"variadic":true}],"risks":["read-only"],"related":["cd","tree"],"docs":"https://learn.microsoft.com/windows-server/administration/windows-commands/dir","verification":{"status":"curated","source":"Microsoft Learn: dir","lastVerified":"2026-12-11"}},
-{"name":"ipconfig","title":"IP configuration (Windows)","description":"Displays TCP/IP network configuration and manages DHCP and DNS caches.","envs":["cmd","powershell"],"platforms":["windows"],"implementation":"Windows","category":"network","caseInsensitive":true,"combinable":false,
- "options":[{"flags":["/all"],"description":"Show full configuration for every adapter: MAC address, DHCP, DNS servers and lease times."},{"flags":["/release"],"description":"Release the DHCP IPv4 address.","risks":["network","system-modification"]},{"flags":["/renew"],"description":"Renew the DHCP IPv4 address.","risks":["network"]},{"flags":["/flushdns"],"description":"Clear the DNS resolver cache.","risks":["system-modification"]},{"flags":["/displaydns"],"description":"Show the DNS resolver cache."},{"flags":["/registerdns"],"description":"Renew DHCP leases and re-register DNS names."}],
- "risks":["read-only"],"related":["ping","tracert","netsh"],"docs":"https://learn.microsoft.com/windows-server/administration/windows-commands/ipconfig","verification":{"status":"curated","source":"Microsoft Learn: ipconfig","lastVerified":"2026-12-11"}},
-{"name":"del","aliases":["erase"],"title":"Delete files (CMD)","description":"Deletes one or more files.","envs":["cmd"],"platforms":["windows"],"implementation":"cmd.exe built-in","category":"windows-cmd","caseInsensitive":true,"combinable":false,
- "options":[{"flags":["/p"],"description":"Prompt before deleting each file."},{"flags":["/f"],"description":"Force deletion of read-only files.","risks":["data-loss"]},{"flags":["/s"],"description":"Delete matching files in all subdirectories.","risks":["data-loss"]},{"flags":["/q"],"description":"Quiet: no confirmation for wildcards.","risks":["data-loss"]}],
- "args":[{"name":"names","type":"path","description":"Files or patterns to delete.","variadic":true}],"risks":["file-modification","data-loss"],"related":["rd","dir"],"docs":"https://learn.microsoft.com/windows-server/administration/windows-commands/del","verification":{"status":"curated","source":"Microsoft Learn: del","lastVerified":"2026-12-11"}},
-{"name":"ping","title":"Test reachability","description":"Sends ICMP echo requests to a host and reports replies and round-trip times.","envs":["cmd","bash","powershell"],"platforms":["windows","linux","macos"],"implementation":"Windows ping / iputils ping","category":"network","combinable":false,
- "options":[{"flags":["-c"],"arg":"count","argType":"number","description":"(Linux/macOS) Stop after this many packets."},{"flags":["-n"],"arg":"count","argType":"number","description":"(Windows) Number of echo requests to send."},{"flags":["-t"],"description":"(Windows) Ping until stopped."},{"flags":["-4"],"description":"Force IPv4."},{"flags":["-6"],"description":"Force IPv6."}],
- "args":[{"name":"host","type":"host","description":"Host name or IP address."}],"risks":["network"],"related":["traceroute","tracert"],"docs":"https://learn.microsoft.com/windows-server/administration/windows-commands/ping","verification":{"status":"curated","source":"Microsoft Learn ping; iputils ping(8)","lastVerified":"2026-12-11"}},
-{"name":"Get-ChildItem","aliases":["gci","ls","dir"],"title":"Get child items","description":"Gets the items and child items in one or more locations, such as files and folders in a directory.","envs":["powershell"],"platforms":["windows","linux","macos"],"implementation":"PowerShell 7 (Microsoft.PowerShell.Management)","category":"powershell","caseInsensitive":true,"combinable":false,
- "options":[{"flags":["-Path"],"arg":"path","argType":"path","description":"Location(s) to list. Wildcards are allowed."},{"flags":["-LiteralPath"],"arg":"path","argType":"path","description":"Location(s), with no wildcard interpretation."},{"flags":["-Recurse"],"description":"Include items in all child folders."},{"flags":["-Depth"],"arg":"n","argType":"number","description":"Limit recursion depth."},{"flags":["-File"],"description":"Return files only."},{"flags":["-Directory"],"description":"Return directories only."},{"flags":["-Filter"],"arg":"filter","argType":"pattern","description":"Provider-level filter such as *.txt (faster than -Include)."},{"flags":["-Include"],"arg":"patterns","argType":"pattern","description":"Only items matching these patterns."},{"flags":["-Exclude"],"arg":"patterns","argType":"pattern","description":"Omit items matching these patterns."},{"flags":["-Force"],"description":"Include hidden and system items."},{"flags":["-Name"],"description":"Return only names."}],
- "args":[{"name":"Path","type":"path","description":"Positional value for -Path.","optional":true}],"risks":["read-only"],"related":["Get-Item","Set-Location"],"docs":"https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-childitem","verification":{"status":"curated","source":"Microsoft Learn: Get-ChildItem","lastVerified":"2026-12-11"}},
-{"name":"Get-Process","aliases":["gps","ps"],"title":"Get processes","description":"Gets the processes running on the local computer.","envs":["powershell"],"platforms":["windows","linux","macos"],"implementation":"PowerShell 7","category":"powershell","caseInsensitive":true,"combinable":false,
- "options":[{"flags":["-Name"],"arg":"name","argType":"name","description":"Process name(s) to get, without the .exe extension. Wildcards allowed."},{"flags":["-Id"],"arg":"id","argType":"number","description":"Process ID(s)."},{"flags":["-IncludeUserName"],"description":"Add the owning user name (requires elevation)."},{"flags":["-Module"],"description":"Get modules loaded by the processes."}],
- "args":[{"name":"Name","type":"name","description":"Positional value for -Name.","optional":true}],"risks":["read-only"],"related":["Stop-Process","Start-Process"],"docs":"https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-process","verification":{"status":"curated","source":"Microsoft Learn: Get-Process","lastVerified":"2026-12-11"}},
-{"name":"Get-Service","aliases":["gsv"],"title":"Get services","description":"Gets the services on the computer (Windows only).","envs":["powershell"],"platforms":["windows"],"implementation":"PowerShell","category":"powershell","caseInsensitive":true,"combinable":false,
- "options":[{"flags":["-Name"],"arg":"name","argType":"name","description":"Service name(s). Wildcards allowed."},{"flags":["-DisplayName"],"arg":"name","argType":"text","description":"Service display name(s)."},{"flags":["-DependentServices"],"description":"Get services that depend on the given service."}],
- "args":[{"name":"Name","type":"name","description":"Positional value for -Name.","optional":true}],"risks":["read-only"],"related":["Start-Service","Stop-Service"],"docs":"https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-service","verification":{"status":"curated","source":"Microsoft Learn: Get-Service","lastVerified":"2026-12-11"}},
-{"name":"Where-Object","aliases":["where","?"],"title":"Filter objects","description":"Selects objects from the pipeline whose properties satisfy a condition.","envs":["powershell"],"platforms":["windows","linux","macos"],"implementation":"PowerShell","category":"powershell","caseInsensitive":true,"combinable":false,
- "options":[{"flags":["-FilterScript"],"arg":"scriptblock","argType":"text","description":"Script block evaluated for each object; $_ is the current object."},{"flags":["-Property"],"arg":"name","argType":"name","description":"Property to compare (simplified syntax)."},{"flags":["-EQ"],"description":"Equal comparison (simplified syntax)."}],
- "args":[{"name":"FilterScript","type":"text","description":"Positional script block, e.g. {$_.Status -eq 'Running'}.","optional":true}],"risks":["read-only"],"related":["Select-Object","ForEach-Object"],"docs":"https://learn.microsoft.com/powershell/module/microsoft.powershell.core/where-object","verification":{"status":"curated","source":"Microsoft Learn: Where-Object","lastVerified":"2026-12-11"}},
-{"name":"Remove-Item","aliases":["rm","del","ri"],"title":"Remove items","description":"Deletes files, folders, registry keys and other items.","envs":["powershell"],"platforms":["windows","linux","macos"],"implementation":"PowerShell","category":"powershell","caseInsensitive":true,"combinable":false,
- "options":[{"flags":["-Path"],"arg":"path","argType":"path","description":"Item(s) to delete."},{"flags":["-Recurse"],"description":"Delete child items too.","risks":["data-loss"]},{"flags":["-Force"],"description":"Delete hidden and read-only items.","risks":["data-loss"]},{"flags":["-WhatIf"],"description":"Show what would happen without deleting."}],
- "args":[{"name":"Path","type":"path","description":"Positional value for -Path."}],"risks":["file-modification","data-loss"],"related":["Get-ChildItem"],"docs":"https://learn.microsoft.com/powershell/module/microsoft.powershell.management/remove-item","verification":{"status":"curated","source":"Microsoft Learn: Remove-Item","lastVerified":"2026-12-11"}},
-{"name":"Select-Object","aliases":["select"],"title":"Select properties","description":"Selects objects or object properties from the pipeline.","envs":["powershell"],"platforms":["windows","linux","macos"],"implementation":"PowerShell","category":"powershell","caseInsensitive":true,"combinable":false,
- "options":[{"flags":["-Property"],"arg":"names","argType":"name","description":"Properties to keep."},{"flags":["-First"],"arg":"n","argType":"number","description":"Keep the first n objects."},{"flags":["-Last"],"arg":"n","argType":"number","description":"Keep the last n objects."},{"flags":["-Unique"],"description":"Drop duplicates."},{"flags":["-ExpandProperty"],"arg":"name","argType":"name","description":"Output the values of one property."}],
- "args":[{"name":"Property","type":"name","description":"Positional value for -Property.","optional":true}],"risks":["read-only"],"related":["Where-Object","Sort-Object"],"docs":"https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/select-object","verification":{"status":"curated","source":"Microsoft Learn: Select-Object","lastVerified":"2026-12-11"}},
-{"name":"Set-Location","aliases":["cd","sl","chdir"],"title":"Set location","description":"Sets the current working location.","envs":["powershell"],"platforms":["windows","linux","macos"],"implementation":"PowerShell","category":"powershell","caseInsensitive":true,"combinable":false,
- "options":[{"flags":["-Path"],"arg":"path","argType":"directory","description":"New location."}],"args":[{"name":"Path","type":"directory","description":"Positional value for -Path.","optional":true}],"risks":["read-only"],"related":["Get-Location","Push-Location"],"docs":"https://learn.microsoft.com/powershell/module/microsoft.powershell.management/set-location","verification":{"status":"curated","source":"Microsoft Learn: Set-Location","lastVerified":"2026-12-11"}}
+ {
+  "name": "cd",
+  "aliases": [
+   "chdir"
+  ],
+  "title": "Change directory (CMD)",
+  "description": "Displays or changes the current directory in Command Prompt.",
+  "synopsis": [
+   "cd [/d] [drive:][path]",
+   "cd .."
+  ],
+  "envs": [
+   "cmd"
+  ],
+  "platforms": [
+   "windows"
+  ],
+  "implementation": "cmd.exe built-in",
+  "category": "windows-cmd",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "/d"
+    ],
+    "description": "Also change the current drive, not only the directory on that drive."
+   }
+  ],
+  "args": [
+   {
+    "name": "path",
+    "type": "directory",
+    "description": "Directory to change to. With no argument, prints the current directory."
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "dir",
+   "pushd",
+   "popd"
+  ],
+  "docs": "https://learn.microsoft.com/windows-server/administration/windows-commands/cd",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: cd",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "dir",
+  "title": "List directory (CMD)",
+  "description": "Lists files and subdirectories of a directory.",
+  "envs": [
+   "cmd"
+  ],
+  "platforms": [
+   "windows"
+  ],
+  "implementation": "cmd.exe built-in",
+  "category": "windows-cmd",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "/a"
+    ],
+    "description": "Show files with all attributes, including hidden and system files. /a:<attrs> filters by attribute."
+   },
+   {
+    "flags": [
+     "/b"
+    ],
+    "description": "Bare format: names only, no heading or summary."
+   },
+   {
+    "flags": [
+     "/s"
+    ],
+    "description": "Include all subdirectories."
+   },
+   {
+    "flags": [
+     "/o"
+    ],
+    "description": "Sort order, e.g. /o:n by name, /o:-d newest first."
+   },
+   {
+    "flags": [
+     "/q"
+    ],
+    "description": "Show file owner."
+   },
+   {
+    "flags": [
+     "/w"
+    ],
+    "description": "Wide list format."
+   },
+   {
+    "flags": [
+     "/p"
+    ],
+    "description": "Pause after each screen."
+   }
+  ],
+  "args": [
+   {
+    "name": "path",
+    "type": "path",
+    "description": "Drive, directory or file pattern.",
+    "optional": true,
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "cd",
+   "tree"
+  ],
+  "docs": "https://learn.microsoft.com/windows-server/administration/windows-commands/dir",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: dir",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "ipconfig",
+  "title": "IP configuration (Windows)",
+  "description": "Displays TCP/IP network configuration and manages DHCP and DNS caches.",
+  "envs": [
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "windows"
+  ],
+  "implementation": "Windows",
+  "category": "network",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "/all"
+    ],
+    "description": "Show full configuration for every adapter: MAC address, DHCP, DNS servers and lease times."
+   },
+   {
+    "flags": [
+     "/release"
+    ],
+    "description": "Release the DHCP IPv4 address.",
+    "risks": [
+     "network",
+     "system-modification"
+    ]
+   },
+   {
+    "flags": [
+     "/renew"
+    ],
+    "description": "Renew the DHCP IPv4 address.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "/flushdns"
+    ],
+    "description": "Clear the DNS resolver cache.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   {
+    "flags": [
+     "/displaydns"
+    ],
+    "description": "Show the DNS resolver cache."
+   },
+   {
+    "flags": [
+     "/registerdns"
+    ],
+    "description": "Renew DHCP leases and re-register DNS names."
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "ping",
+   "tracert",
+   "netsh"
+  ],
+  "docs": "https://learn.microsoft.com/windows-server/administration/windows-commands/ipconfig",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: ipconfig",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "del",
+  "aliases": [
+   "erase"
+  ],
+  "title": "Delete files (CMD)",
+  "description": "Deletes one or more files.",
+  "envs": [
+   "cmd"
+  ],
+  "platforms": [
+   "windows"
+  ],
+  "implementation": "cmd.exe built-in",
+  "category": "windows-cmd",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "/p"
+    ],
+    "description": "Prompt before deleting each file."
+   },
+   {
+    "flags": [
+     "/f"
+    ],
+    "description": "Force deletion of read-only files.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "/s"
+    ],
+    "description": "Delete matching files in all subdirectories.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "/q"
+    ],
+    "description": "Quiet: no confirmation for wildcards.",
+    "risks": [
+     "data-loss"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "names",
+    "type": "path",
+    "description": "Files or patterns to delete.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "file-modification",
+   "data-loss"
+  ],
+  "related": [
+   "rd",
+   "dir"
+  ],
+  "docs": "https://learn.microsoft.com/windows-server/administration/windows-commands/del",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: del",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "ping",
+  "title": "Test reachability",
+  "description": "Sends ICMP echo requests to a host and reports replies and round-trip times.",
+  "envs": [
+   "cmd",
+   "bash",
+   "powershell"
+  ],
+  "platforms": [
+   "windows",
+   "linux",
+   "macos"
+  ],
+  "implementation": "Windows ping / iputils ping",
+  "category": "network",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "count",
+    "argType": "number",
+    "description": "(Linux/macOS) Stop after this many packets."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "arg": "count",
+    "argType": "number",
+    "description": "(Windows) Number of echo requests to send."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "(Windows) Ping until stopped."
+   },
+   {
+    "flags": [
+     "-4"
+    ],
+    "description": "Force IPv4."
+   },
+   {
+    "flags": [
+     "-6"
+    ],
+    "description": "Force IPv6."
+   }
+  ],
+  "args": [
+   {
+    "name": "host",
+    "type": "host",
+    "description": "Host name or IP address."
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "traceroute",
+   "tracert"
+  ],
+  "docs": "https://learn.microsoft.com/windows-server/administration/windows-commands/ping",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn ping; iputils ping(8)",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "Get-ChildItem",
+  "aliases": [
+   "gci",
+   "ls",
+   "dir"
+  ],
+  "title": "Get child items",
+  "description": "Gets the items and child items in one or more locations, such as files and folders in a directory.",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows",
+   "linux",
+   "macos"
+  ],
+  "implementation": "PowerShell 7 (Microsoft.PowerShell.Management)",
+  "category": "powershell",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-Path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Location(s) to list. Wildcards are allowed."
+   },
+   {
+    "flags": [
+     "-LiteralPath"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Location(s), with no wildcard interpretation."
+   },
+   {
+    "flags": [
+     "-Recurse"
+    ],
+    "description": "Include items in all child folders."
+   },
+   {
+    "flags": [
+     "-Depth"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Limit recursion depth."
+   },
+   {
+    "flags": [
+     "-File"
+    ],
+    "description": "Return files only."
+   },
+   {
+    "flags": [
+     "-Directory"
+    ],
+    "description": "Return directories only."
+   },
+   {
+    "flags": [
+     "-Filter"
+    ],
+    "arg": "filter",
+    "argType": "pattern",
+    "description": "Provider-level filter such as *.txt (faster than -Include)."
+   },
+   {
+    "flags": [
+     "-Include"
+    ],
+    "arg": "patterns",
+    "argType": "pattern",
+    "description": "Only items matching these patterns."
+   },
+   {
+    "flags": [
+     "-Exclude"
+    ],
+    "arg": "patterns",
+    "argType": "pattern",
+    "description": "Omit items matching these patterns."
+   },
+   {
+    "flags": [
+     "-Force"
+    ],
+    "description": "Include hidden and system items."
+   },
+   {
+    "flags": [
+     "-Name"
+    ],
+    "description": "Return only names."
+   }
+  ],
+  "args": [
+   {
+    "name": "Path",
+    "type": "path",
+    "description": "Positional value for -Path.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "Get-Item",
+   "Set-Location"
+  ],
+  "docs": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-childitem",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: Get-ChildItem",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "Get-Process",
+  "aliases": [
+   "gps",
+   "ps"
+  ],
+  "title": "Get processes",
+  "description": "Gets the processes running on the local computer.",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows",
+   "linux",
+   "macos"
+  ],
+  "implementation": "PowerShell 7",
+  "category": "powershell",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-Name"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Process name(s) to get, without the .exe extension. Wildcards allowed."
+   },
+   {
+    "flags": [
+     "-Id"
+    ],
+    "arg": "id",
+    "argType": "number",
+    "description": "Process ID(s)."
+   },
+   {
+    "flags": [
+     "-IncludeUserName"
+    ],
+    "description": "Add the owning user name (requires elevation)."
+   },
+   {
+    "flags": [
+     "-Module"
+    ],
+    "description": "Get modules loaded by the processes."
+   }
+  ],
+  "args": [
+   {
+    "name": "Name",
+    "type": "name",
+    "description": "Positional value for -Name.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "Stop-Process",
+   "Start-Process"
+  ],
+  "docs": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-process",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: Get-Process",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "Get-Service",
+  "aliases": [
+   "gsv"
+  ],
+  "title": "Get services",
+  "description": "Gets the services on the computer (Windows only).",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows"
+  ],
+  "implementation": "PowerShell",
+  "category": "powershell",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-Name"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Service name(s). Wildcards allowed."
+   },
+   {
+    "flags": [
+     "-DisplayName"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Service display name(s)."
+   },
+   {
+    "flags": [
+     "-DependentServices"
+    ],
+    "description": "Get services that depend on the given service."
+   }
+  ],
+  "args": [
+   {
+    "name": "Name",
+    "type": "name",
+    "description": "Positional value for -Name.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "Start-Service",
+   "Stop-Service"
+  ],
+  "docs": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-service",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: Get-Service",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "Where-Object",
+  "aliases": [
+   "where",
+   "?"
+  ],
+  "title": "Filter objects",
+  "description": "Selects objects from the pipeline whose properties satisfy a condition.",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows",
+   "linux",
+   "macos"
+  ],
+  "implementation": "PowerShell",
+  "category": "powershell",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-FilterScript"
+    ],
+    "arg": "scriptblock",
+    "argType": "text",
+    "description": "Script block evaluated for each object; $_ is the current object."
+   },
+   {
+    "flags": [
+     "-Property"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Property to compare (simplified syntax)."
+   },
+   {
+    "flags": [
+     "-EQ"
+    ],
+    "description": "Equal comparison (simplified syntax)."
+   }
+  ],
+  "args": [
+   {
+    "name": "FilterScript",
+    "type": "text",
+    "description": "Positional script block, e.g. {$_.Status -eq 'Running'}.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "Select-Object",
+   "ForEach-Object"
+  ],
+  "docs": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/where-object",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: Where-Object",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "Remove-Item",
+  "aliases": [
+   "rm",
+   "del",
+   "ri"
+  ],
+  "title": "Remove items",
+  "description": "Deletes files, folders, registry keys and other items.",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows",
+   "linux",
+   "macos"
+  ],
+  "implementation": "PowerShell",
+  "category": "powershell",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-Path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Item(s) to delete."
+   },
+   {
+    "flags": [
+     "-Recurse"
+    ],
+    "description": "Delete child items too.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "-Force"
+    ],
+    "description": "Delete hidden and read-only items.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "-WhatIf"
+    ],
+    "description": "Show what would happen without deleting."
+   }
+  ],
+  "args": [
+   {
+    "name": "Path",
+    "type": "path",
+    "description": "Positional value for -Path."
+   }
+  ],
+  "risks": [
+   "file-modification",
+   "data-loss"
+  ],
+  "related": [
+   "Get-ChildItem"
+  ],
+  "docs": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/remove-item",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: Remove-Item",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "Select-Object",
+  "aliases": [
+   "select"
+  ],
+  "title": "Select properties",
+  "description": "Selects objects or object properties from the pipeline.",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows",
+   "linux",
+   "macos"
+  ],
+  "implementation": "PowerShell",
+  "category": "powershell",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-Property"
+    ],
+    "arg": "names",
+    "argType": "name",
+    "description": "Properties to keep."
+   },
+   {
+    "flags": [
+     "-First"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Keep the first n objects."
+   },
+   {
+    "flags": [
+     "-Last"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Keep the last n objects."
+   },
+   {
+    "flags": [
+     "-Unique"
+    ],
+    "description": "Drop duplicates."
+   },
+   {
+    "flags": [
+     "-ExpandProperty"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Output the values of one property."
+   }
+  ],
+  "args": [
+   {
+    "name": "Property",
+    "type": "name",
+    "description": "Positional value for -Property.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "Where-Object",
+   "Sort-Object"
+  ],
+  "docs": "https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/select-object",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: Select-Object",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "Set-Location",
+  "aliases": [
+   "cd",
+   "sl",
+   "chdir"
+  ],
+  "title": "Set location",
+  "description": "Sets the current working location.",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows",
+   "linux",
+   "macos"
+  ],
+  "implementation": "PowerShell",
+  "category": "powershell",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-Path"
+    ],
+    "arg": "path",
+    "argType": "directory",
+    "description": "New location."
+   }
+  ],
+  "args": [
+   {
+    "name": "Path",
+    "type": "directory",
+    "description": "Positional value for -Path.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "Get-Location",
+   "Push-Location"
+  ],
+  "docs": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/set-location",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: Set-Location",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "py",
+  "title": "Python launcher for Windows",
+  "description": "Starts an installed Python. With no version flag it picks the newest (or the one in a script's `#!` line or `py.ini`); everything else is passed to Python.",
+  "synopsis": [
+   "py [-V:tag | -3.x] [python options] [script | -m module | -c cmd] [args]"
+  ],
+  "envs": [
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "windows"
+  ],
+  "implementation": "py.exe",
+  "category": "python",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-3",
+     "-3.8",
+     "-3.9",
+     "-3.10",
+     "-3.11",
+     "-3.12",
+     "-3.13",
+     "-3.14",
+     "-2",
+     "-2.7"
+    ],
+    "description": "Run a specific installed Python version (major or major.minor)."
+   },
+   {
+    "flags": [
+     "-0",
+     "--list"
+    ],
+    "description": "List installed Python versions."
+   },
+   {
+    "flags": [
+     "-0p",
+     "--list-paths"
+    ],
+    "description": "List installed Python versions with their paths."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "arg": "module",
+    "argType": "name",
+    "description": "Run a library module as a script."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Run the given Python statements."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the Python version."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "description": "Unbuffered standard output and error."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Enter interactive mode after running the script."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Isolated mode: ignore environment variables and user site-packages."
+   },
+   {
+    "flags": [
+     "-B"
+    ],
+    "description": "Do not write .pyc files."
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "description": "Remove assert statements."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "arg",
+    "argType": "text",
+    "description": "Warning control."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "arg": "opt",
+    "argType": "text",
+    "description": "Implementation-specific option."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Print usage help and exit."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Ignore all `PYTHON*` environment variables such as PYTHONPATH."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Do not add the user site-packages directory to sys.path."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "description": "Do not import the `site` module on startup."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "description": "Do not print the version banner in interactive mode."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "description": "Do not prepend the script's directory (or the current directory) to sys.path (Python 3.11+)."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Print a message each time a module is imported."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Warn about comparing bytes with str."
+   },
+   {
+    "flags": [
+     "-OO"
+    ],
+    "description": "Like -O, and also remove docstrings."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Skip the first line of the source (for non-Unix `#!` lines)."
+   }
+  ],
+  "args": [
+   {
+    "name": "args",
+    "type": "any",
+    "description": "Script path or arguments passed to the module or script.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "python",
+   "pip"
+  ],
+  "docs": "https://docs.python.org/3/using/windows.html#python-launcher-for-windows",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "Python docs: Python launcher for Windows"
+  },
+  "modules": {
+   "venv": {
+    "description": "Creates a virtual environment: an isolated directory with its own Python executable and site-packages.",
+    "docs": "https://docs.python.org/3/library/venv.html",
+    "args": [
+     {
+      "name": "env_dir",
+      "type": "directory",
+      "description": "Directory in which to create the virtual environment."
+     }
+    ],
+    "options": [
+     {
+      "flags": [
+       "--clear"
+      ],
+      "description": "Delete the contents of the directory first.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--upgrade-deps"
+      ],
+      "description": "Upgrade pip in the new environment."
+     },
+     {
+      "flags": [
+       "--system-site-packages"
+      ],
+      "description": "Give access to the system site-packages."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "pip": {
+    "description": "Installs and manages Python packages from PyPI and other indexes. Prefer `python -m pip` so packages go to the Python you expect, and use a virtual environment for projects.",
+    "options": [
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "More output (repeat for more)."
+     },
+     {
+      "flags": [
+       "-q",
+       "--quiet"
+      ],
+      "description": "Less output."
+     },
+     {
+      "flags": [
+       "-V",
+       "--version"
+      ],
+      "description": "Print the pip version and the Python it belongs to."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help."
+     },
+     {
+      "flags": [
+       "--isolated"
+      ],
+      "description": "Ignore environment variables and user configuration."
+     },
+     {
+      "flags": [
+       "--python"
+      ],
+      "description": "Run pip against this Python interpreter or environment.",
+      "arg": "python",
+      "argType": "path"
+     },
+     {
+      "flags": [
+       "--proxy"
+      ],
+      "description": "Use this proxy, e.g. `http://user@proxy:port`.",
+      "arg": "proxy",
+      "argType": "url"
+     },
+     {
+      "flags": [
+       "--no-cache-dir"
+      ],
+      "description": "Do not read or write the pip cache."
+     },
+     {
+      "flags": [
+       "--disable-pip-version-check"
+      ],
+      "description": "Do not check PyPI for a newer pip."
+     }
+    ],
+    "subcommands": {
+     "install": {
+      "description": "Installs packages and their dependencies.",
+      "options": [
+       {
+        "flags": [
+         "-r",
+         "--requirement"
+        ],
+        "description": "Install from this requirements file (can repeat).",
+        "arg": "file",
+        "argType": "file"
+       },
+       {
+        "flags": [
+         "-e",
+         "--editable"
+        ],
+        "description": "Install a local project (or VCS URL) in editable mode, so code changes take effect without reinstalling.",
+        "arg": "path/url",
+        "argType": "path"
+       },
+       {
+        "flags": [
+         "-U",
+         "--upgrade"
+        ],
+        "description": "Upgrade the packages to the newest available version."
+       },
+       {
+        "flags": [
+         "--user"
+        ],
+        "description": "Install into the user site-packages instead of the environment."
+       },
+       {
+        "flags": [
+         "-t",
+         "--target"
+        ],
+        "description": "Install packages into this directory.",
+        "arg": "dir",
+        "argType": "directory"
+       },
+       {
+        "flags": [
+         "-c",
+         "--constraint"
+        ],
+        "description": "Constrain versions using this file.",
+        "arg": "file",
+        "argType": "file"
+       },
+       {
+        "flags": [
+         "--pre"
+        ],
+        "description": "Include pre-release and development versions."
+       },
+       {
+        "flags": [
+         "--no-deps"
+        ],
+        "description": "Do not install dependencies."
+       },
+       {
+        "flags": [
+         "--force-reinstall"
+        ],
+        "description": "Reinstall packages even if they are up to date."
+       },
+       {
+        "flags": [
+         "-i",
+         "--index-url"
+        ],
+        "description": "Use this package index instead of PyPI.",
+        "arg": "url",
+        "argType": "url"
+       },
+       {
+        "flags": [
+         "--extra-index-url"
+        ],
+        "description": "Also search this index.",
+        "arg": "url",
+        "argType": "url"
+       },
+       {
+        "flags": [
+         "--dry-run"
+        ],
+        "description": "Show what would be installed without installing."
+       },
+       {
+        "flags": [
+         "--require-hashes"
+        ],
+        "description": "Require a hash for every requirement."
+       },
+       {
+        "flags": [
+         "--only-binary"
+        ],
+        "description": "Only use wheels for these packages (`:all:` for every package).",
+        "arg": "formats",
+        "argType": "text"
+       },
+       {
+        "flags": [
+         "--no-binary"
+        ],
+        "description": "Build these packages from source (`:all:` for every package).",
+        "arg": "formats",
+        "argType": "text"
+       },
+       {
+        "flags": [
+         "--upgrade-strategy"
+        ],
+        "description": "With -U: `only-if-needed` (default) or `eager` for dependencies.",
+        "arg": "strategy",
+        "argType": "name"
+       },
+       {
+        "flags": [
+         "--no-build-isolation"
+        ],
+        "description": "Build using packages already installed instead of an isolated build environment."
+       },
+       {
+        "flags": [
+         "--break-system-packages"
+        ],
+        "description": "Allow installing into an externally managed (OS) Python. Can break system tools.",
+        "risks": [
+         "system-modification"
+        ]
+       },
+       {
+        "flags": [
+         "--no-cache-dir"
+        ],
+        "description": "Do not use the cache."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "any",
+        "description": "Requirement specifiers such as `requests`, `django>=5,<6`, `numpy==2.1.0`, a local path or a VCS URL.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_install/"
+     },
+     "uninstall": {
+      "description": "Removes installed packages.",
+      "options": [
+       {
+        "flags": [
+         "-r",
+         "--requirement"
+        ],
+        "description": "Install from this requirements file (can repeat).",
+        "arg": "file",
+        "argType": "file"
+       },
+       {
+        "flags": [
+         "-y",
+         "--yes"
+        ],
+        "description": "Do not ask for confirmation."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "any",
+        "description": "Package names.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_uninstall/"
+     },
+     "freeze": {
+      "description": "Prints installed packages in requirements format, e.g. `pip freeze > requirements.txt`.",
+      "options": [
+       {
+        "flags": [
+         "--all"
+        ],
+        "description": "Include pip, setuptools and wheel."
+       },
+       {
+        "flags": [
+         "-l",
+         "--local"
+        ],
+        "description": "Only packages from this virtual environment."
+       },
+       {
+        "flags": [
+         "--exclude-editable"
+        ],
+        "description": "Leave out editable installs."
+       },
+       {
+        "flags": [
+         "-r",
+         "--requirement"
+        ],
+        "description": "Install from this requirements file (can repeat).",
+        "arg": "file",
+        "argType": "file"
+       }
+      ],
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_freeze/"
+     },
+     "list": {
+      "description": "Lists installed packages.",
+      "options": [
+       {
+        "flags": [
+         "-o",
+         "--outdated"
+        ],
+        "description": "Only packages with newer versions available (checks the index)."
+       },
+       {
+        "flags": [
+         "-u",
+         "--uptodate"
+        ],
+        "description": "Only packages that are up to date."
+       },
+       {
+        "flags": [
+         "-e",
+         "--editable"
+        ],
+        "description": "Only editable installs."
+       },
+       {
+        "flags": [
+         "--user"
+        ],
+        "description": "Only user-site packages."
+       },
+       {
+        "flags": [
+         "--not-required"
+        ],
+        "description": "Only packages that nothing else depends on."
+       },
+       {
+        "flags": [
+         "--format"
+        ],
+        "description": "Output format: `columns`, `freeze` or `json`.",
+        "arg": "format",
+        "argType": "name"
+       }
+      ],
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_list/"
+     },
+     "show": {
+      "description": "Shows details of installed packages: version, location, requirements.",
+      "options": [
+       {
+        "flags": [
+         "-f",
+         "--files"
+        ],
+        "description": "Also list installed files."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "any",
+        "description": "Package names.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_show/"
+     },
+     "download": {
+      "description": "Downloads packages without installing them.",
+      "options": [
+       {
+        "flags": [
+         "-r",
+         "--requirement"
+        ],
+        "description": "Install from this requirements file (can repeat).",
+        "arg": "file",
+        "argType": "file"
+       },
+       {
+        "flags": [
+         "-d",
+         "--dest"
+        ],
+        "description": "Save into this directory.",
+        "arg": "dir",
+        "argType": "directory"
+       },
+       {
+        "flags": [
+         "--no-deps"
+        ],
+        "description": "Do not download dependencies."
+       },
+       {
+        "flags": [
+         "--platform"
+        ],
+        "description": "Download wheels for this platform, e.g. `manylinux2014_x86_64`.",
+        "arg": "platform",
+        "argType": "text"
+       },
+       {
+        "flags": [
+         "--python-version"
+        ],
+        "description": "Download for this Python version, e.g. `3.12`.",
+        "arg": "version",
+        "argType": "text"
+       },
+       {
+        "flags": [
+         "--only-binary"
+        ],
+        "description": "Only wheels (`:all:`).",
+        "arg": "formats",
+        "argType": "text"
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "any",
+        "description": "Requirement specifiers such as `requests`, `django>=5,<6`, `numpy==2.1.0`, a local path or a VCS URL.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_download/"
+     },
+     "wheel": {
+      "description": "Builds wheel files for packages and their dependencies.",
+      "options": [
+       {
+        "flags": [
+         "-r",
+         "--requirement"
+        ],
+        "description": "Install from this requirements file (can repeat).",
+        "arg": "file",
+        "argType": "file"
+       },
+       {
+        "flags": [
+         "-w",
+         "--wheel-dir"
+        ],
+        "description": "Write wheels to this directory.",
+        "arg": "dir",
+        "argType": "directory"
+       },
+       {
+        "flags": [
+         "--no-deps"
+        ],
+        "description": "Do not build dependencies."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "any",
+        "description": "Requirement specifiers such as `requests`, `django>=5,<6`, `numpy==2.1.0`, a local path or a VCS URL.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_wheel/"
+     },
+     "check": {
+      "description": "Verifies that installed packages have compatible dependencies.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_check/"
+     },
+     "cache": {
+      "description": "Inspects and manages pip's wheel cache.",
+      "subcommands": {
+       "dir": {
+        "description": "Prints the cache directory.",
+        "args": [],
+        "risks": [
+         "read-only"
+        ]
+       },
+       "info": {
+        "description": "Shows cache size and location.",
+        "args": [],
+        "risks": [
+         "read-only"
+        ]
+       },
+       "list": {
+        "description": "Lists cached wheels.",
+        "args": [
+         {
+          "name": "pattern",
+          "type": "pattern",
+          "description": "Filter by name pattern.",
+          "optional": true
+         }
+        ],
+        "risks": [
+         "read-only"
+        ]
+       },
+       "remove": {
+        "description": "Removes cached wheels matching a pattern.",
+        "args": [
+         {
+          "name": "pattern",
+          "type": "pattern",
+          "description": "Package name pattern."
+         }
+        ],
+        "risks": [
+         "file-modification"
+        ]
+       },
+       "purge": {
+        "description": "Removes everything in the cache.",
+        "args": [],
+        "risks": [
+         "data-loss"
+        ]
+       }
+      },
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_cache/"
+     },
+     "config": {
+      "description": "Reads and writes pip configuration files.",
+      "options": [
+       {
+        "flags": [
+         "--global"
+        ],
+        "description": "Use the system-wide configuration file."
+       },
+       {
+        "flags": [
+         "--user"
+        ],
+        "description": "Use the per-user configuration file."
+       },
+       {
+        "flags": [
+         "--site"
+        ],
+        "description": "Use the current environment's configuration file."
+       }
+      ],
+      "subcommands": {
+       "list": {
+        "description": "Lists active settings.",
+        "args": [],
+        "risks": [
+         "read-only"
+        ]
+       },
+       "get": {
+        "description": "Prints one setting.",
+        "args": [
+         {
+          "name": "name",
+          "type": "name",
+          "description": "Setting such as `global.index-url`."
+         }
+        ],
+        "risks": [
+         "read-only"
+        ]
+       },
+       "set": {
+        "description": "Sets a value.",
+        "args": [
+         {
+          "name": "name",
+          "type": "name",
+          "description": "Setting such as `global.index-url`."
+         },
+         {
+          "name": "value",
+          "type": "text",
+          "description": "New value."
+         }
+        ],
+        "risks": [
+         "system-modification"
+        ]
+       },
+       "unset": {
+        "description": "Removes a setting.",
+        "args": [
+         {
+          "name": "name",
+          "type": "name",
+          "description": "Setting name."
+         }
+        ],
+        "risks": [
+         "system-modification"
+        ]
+       },
+       "edit": {
+        "description": "Opens the config file in an editor.",
+        "options": [
+         {
+          "flags": [
+           "--editor"
+          ],
+          "description": "Editor to use.",
+          "arg": "editor",
+          "argType": "command"
+         }
+        ],
+        "args": [],
+        "risks": [
+         "system-modification"
+        ]
+       },
+       "debug": {
+        "description": "Shows every config file and its values.",
+        "args": [],
+        "risks": [
+         "read-only"
+        ]
+       }
+      },
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_config/"
+     },
+     "hash": {
+      "description": "Computes hashes of package archives (for --require-hashes).",
+      "options": [
+       {
+        "flags": [
+         "-a",
+         "--algorithm"
+        ],
+        "description": "Hash algorithm: `sha256`, `sha384` or `sha512`.",
+        "arg": "algo",
+        "argType": "name"
+       }
+      ],
+      "args": [
+       {
+        "name": "files",
+        "type": "file",
+        "description": "Archive files.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_hash/"
+     },
+     "inspect": {
+      "description": "Prints a JSON report of the environment's installed packages.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_inspect/"
+     }
+    },
+    "docs": "https://pip.pypa.io/en/stable/cli/"
+   },
+   "http.server": {
+    "description": "Serves the current directory over HTTP.",
+    "docs": "https://docs.python.org/3/library/http.server.html",
+    "args": [
+     {
+      "name": "port",
+      "type": "port",
+      "description": "Port to listen on (default 8000).",
+      "optional": true
+     }
+    ],
+    "options": [
+     {
+      "flags": [
+       "-b",
+       "--bind"
+      ],
+      "arg": "address",
+      "argType": "host",
+      "description": "Address to bind to."
+     },
+     {
+      "flags": [
+       "-d",
+       "--directory"
+      ],
+      "arg": "dir",
+      "argType": "directory",
+      "description": "Directory to serve."
+     }
+    ],
+    "risks": [
+     "network",
+     "privacy"
+    ]
+   },
+   "json.tool": {
+    "description": "Validates and pretty-prints JSON.",
+    "docs": "https://docs.python.org/3/library/json.html#module-json.tool",
+    "args": [
+     {
+      "name": "infile",
+      "type": "file",
+      "description": "Input JSON file.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "unittest": {
+    "description": "Runs unittest tests; `python -m unittest discover` finds test*.py files.",
+    "options": [
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Verbose output."
+     },
+     {
+      "flags": [
+       "-f",
+       "--failfast"
+      ],
+      "description": "Stop on the first failure."
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Only run tests matching this pattern.",
+      "arg": "pattern",
+      "argType": "pattern"
+     },
+     {
+      "flags": [
+       "-b",
+       "--buffer"
+      ],
+      "description": "Hide output of passing tests."
+     }
+    ],
+    "args": [
+     {
+      "name": "tests",
+      "type": "any",
+      "description": "`discover`, modules, classes or methods such as `test_app.TestLogin`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.python.org/3/library/unittest.html#command-line-interface"
+   },
+   "pytest": {
+    "description": "Runs pytest with this interpreter (same as the `pytest` command, but uses this Python's environment).",
+    "options": [
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Run only tests whose names match this expression, e.g. `-k \"login and not slow\"`.",
+      "arg": "expr",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-m"
+      ],
+      "description": "Run only tests with these markers, e.g. `-m \"not slow\"`.",
+      "arg": "markexpr",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-x",
+       "--exitfirst"
+      ],
+      "description": "Stop after the first failing test."
+     },
+     {
+      "flags": [
+       "--maxfail"
+      ],
+      "description": "Stop after this many failures.",
+      "arg": "num",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Show each test name and result (repeat as -vv for more)."
+     },
+     {
+      "flags": [
+       "-q",
+       "--quiet"
+      ],
+      "description": "Less output."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Do not capture output: print() appears live (same as `--capture=no`)."
+     },
+     {
+      "flags": [
+       "--capture"
+      ],
+      "description": "Output capturing method: `fd`, `sys`, `no` or `tee-sys`.",
+      "arg": "method",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--lf",
+       "--last-failed"
+      ],
+      "description": "Rerun only the tests that failed last time."
+     },
+     {
+      "flags": [
+       "--ff",
+       "--failed-first"
+      ],
+      "description": "Run last-failed tests first, then the rest."
+     },
+     {
+      "flags": [
+       "--sw",
+       "--stepwise"
+      ],
+      "description": "Stop at the first failure and continue from it next run."
+     },
+     {
+      "flags": [
+       "--pdb"
+      ],
+      "description": "Start the Python debugger on errors or failures."
+     },
+     {
+      "flags": [
+       "--tb"
+      ],
+      "description": "Traceback style: `auto`, `long`, `short`, `line`, `native` or `no`.",
+      "arg": "style",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Show an extra summary for these outcomes, e.g. `-rA` (all) or `-rfE` (failed and errors).",
+      "arg": "chars",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-l",
+       "--showlocals"
+      ],
+      "description": "Show local variables in tracebacks."
+     },
+     {
+      "flags": [
+       "--durations"
+      ],
+      "description": "Show the N slowest tests (0 for all).",
+      "arg": "N",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "--co",
+       "--collect-only"
+      ],
+      "description": "Only collect and list tests; do not run them."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Load (or with `no:name`, disable) a plugin.",
+      "arg": "name",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Load configuration from this file.",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "--rootdir"
+      ],
+      "description": "Set the root directory for tests and configuration.",
+      "arg": "dir",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "-W"
+      ],
+      "description": "Set a warnings filter, e.g. `-W error::DeprecationWarning`.",
+      "arg": "filter",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--disable-warnings"
+      ],
+      "description": "Hide the warnings summary."
+     },
+     {
+      "flags": [
+       "--junitxml"
+      ],
+      "description": "Write a JUnit XML report to this path.",
+      "arg": "path",
+      "argType": "file",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Number of worker processes, e.g. `-n auto` (needs the pytest-xdist plugin).",
+      "arg": "num",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--cov"
+      ],
+      "description": "Measure coverage for this package (needs the pytest-cov plugin).",
+      "arg": "path",
+      "argType": "path"
+     },
+     {
+      "flags": [
+       "--cov-report"
+      ],
+      "description": "Coverage report type: `term`, `term-missing`, `html`, `xml` (pytest-cov).",
+      "arg": "type",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--version"
+      ],
+      "description": "Print the pytest version."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help, including options added by plugins."
+     }
+    ],
+    "args": [
+     {
+      "name": "paths",
+      "type": "path",
+      "description": "Test files, directories or node IDs such as `tests/test_api.py::test_login`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.pytest.org/en/stable/reference/reference.html#command-line-flags"
+   },
+   "pdb": {
+    "description": "Runs a script under the Python debugger.",
+    "options": [
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Run this debugger command at start, e.g. `-c continue`.",
+      "arg": "command",
+      "argType": "text"
+     }
+    ],
+    "args": [
+     {
+      "name": "script",
+      "type": "file",
+      "description": "Script to debug, followed by its arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.python.org/3/library/pdb.html"
+   },
+   "timeit": {
+    "description": "Times small code snippets.",
+    "options": [
+     {
+      "flags": [
+       "-n",
+       "--number"
+      ],
+      "description": "How many times to run the statement.",
+      "arg": "N",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-r",
+       "--repeat"
+      ],
+      "description": "How many times to repeat the timer.",
+      "arg": "N",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-s",
+       "--setup"
+      ],
+      "description": "Setup statement run once before timing.",
+      "arg": "S",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-u",
+       "--unit"
+      ],
+      "description": "Time unit: `nsec`, `usec`, `msec` or `sec`.",
+      "arg": "unit",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "statement",
+      "type": "text",
+      "description": "Python statement to time.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.python.org/3/library/timeit.html#command-line-interface"
+   },
+   "cProfile": {
+    "description": "Runs a script under the deterministic profiler and prints where time was spent.",
+    "options": [
+     {
+      "flags": [
+       "-o"
+      ],
+      "description": "Write profile data to this file instead of printing.",
+      "arg": "file",
+      "argType": "file",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Sort printed output by this key, e.g. `cumtime` or `tottime`.",
+      "arg": "key",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "script",
+      "type": "file",
+      "description": "Script to profile, followed by its arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.python.org/3/library/profile.html"
+   },
+   "ensurepip": {
+    "description": "Installs pip into the current environment from the copy bundled with Python.",
+    "options": [
+     {
+      "flags": [
+       "--upgrade"
+      ],
+      "description": "Upgrade an existing pip."
+     },
+     {
+      "flags": [
+       "--user"
+      ],
+      "description": "Install into the user site-packages."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.python.org/3/library/ensurepip.html"
+   },
+   "compileall": {
+    "description": "Byte-compiles .py files in directories into .pyc files.",
+    "options": [
+     {
+      "flags": [
+       "-q"
+      ],
+      "description": "Quiet output."
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Force rebuild even if timestamps are up to date."
+     },
+     {
+      "flags": [
+       "-j"
+      ],
+      "description": "Number of worker processes (0 = CPU count).",
+      "arg": "N",
+      "argType": "number"
+     }
+    ],
+    "args": [
+     {
+      "name": "dirs",
+      "type": "path",
+      "description": "Directories or files to compile.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.python.org/3/library/compileall.html"
+   },
+   "py_compile": {
+    "description": "Byte-compiles the given source files.",
+    "args": [
+     {
+      "name": "files",
+      "type": "file",
+      "description": "Python source files.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.python.org/3/library/py_compile.html"
+   },
+   "doctest": {
+    "description": "Runs the examples in docstrings or text files as tests.",
+    "options": [
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Verbose output."
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "file",
+      "description": "Modules or text files containing doctests.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.python.org/3/library/doctest.html"
+   },
+   "site": {
+    "description": "Prints sys.path and site-packages information.",
+    "options": [
+     {
+      "flags": [
+       "--user-base"
+      ],
+      "description": "Print the user base directory."
+     },
+     {
+      "flags": [
+       "--user-site"
+      ],
+      "description": "Print the user site-packages directory."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.python.org/3/library/site.html#command-line-interface"
+   },
+   "zipfile": {
+    "description": "Creates, lists, tests or extracts zip archives.",
+    "options": [
+     {
+      "flags": [
+       "-l",
+       "--list"
+      ],
+      "description": "List the archive's contents.",
+      "arg": "zipfile",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "-e",
+       "--extract"
+      ],
+      "description": "Extract an archive into a directory.",
+      "arg": "zipfile",
+      "argType": "file",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-c",
+       "--create"
+      ],
+      "description": "Create an archive from files.",
+      "arg": "zipfile",
+      "argType": "file",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-t",
+       "--test"
+      ],
+      "description": "Test that the archive is valid.",
+      "arg": "zipfile",
+      "argType": "file"
+     }
+    ],
+    "args": [
+     {
+      "name": "paths",
+      "type": "path",
+      "description": "Source files, or the target directory for -e.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "docs": "https://docs.python.org/3/library/zipfile.html#command-line-interface"
+   },
+   "sqlite3": {
+    "description": "Opens a SQLite shell (Python 3.12+).",
+    "args": [
+     {
+      "name": "database",
+      "type": "file",
+      "description": "Database file (default: in-memory).",
+      "optional": true
+     },
+     {
+      "name": "sql",
+      "type": "text",
+      "description": "SQL to run instead of starting the shell.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.python.org/3/library/sqlite3.html#command-line-interface"
+   },
+   "webbrowser": {
+    "description": "Opens a URL in the system web browser.",
+    "options": [
+     {
+      "flags": [
+       "-n",
+       "--new-window"
+      ],
+      "description": "Open in a new window."
+     },
+     {
+      "flags": [
+       "-t",
+       "--new-tab"
+      ],
+      "description": "Open in a new tab."
+     }
+    ],
+    "args": [
+     {
+      "name": "url",
+      "type": "url",
+      "description": "URL to open."
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://docs.python.org/3/library/webbrowser.html"
+   }
+  }
+ }
 ]

@@ -3,12 +3,12 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ExplainView } from '../components/ExplainView';
 import { explain } from '../engine/explain';
 import { CORE } from '../knowledge/core';
-import { b64decode, b64encode, explainCron, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../toolbox/tools';
+import { b64decode, b64encode, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../toolbox/tools';
 
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'Regex tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['css', 'CSS formatter'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -185,6 +185,21 @@ function Json() {
   );
 }
 
+function Css() {
+  const [t, setT] = useState('.card{padding:1rem;color:#333}\n.card:hover{outline:2px solid var(--accent)}\n@media (width >= 48rem){.grid{display:grid;gap:1rem}}');
+  const [mode, setMode] = useState<'format' | 'minify'>('format');
+  const [r, err] = attempt(() => (mode === 'format' ? formatCss(t) : minifyCss(t)));
+  return (
+    <div className="stack">
+      <textarea rows={6} aria-label="CSS input" value={t} onChange={e => setT(e.target.value)} />
+      <div className="row"><label htmlFor="css-mode">Mode</label><select id="css-mode" value={mode} onChange={e => setMode(e.target.value as 'format' | 'minify')}><option value="format">Format</option><option value="minify">Minify</option></select>{r !== null && <span className="muted">{t.length.toLocaleString()} → {r.length.toLocaleString()} characters</span>}{r !== null && <button onClick={() => navigator.clipboard?.writeText(r)}>Copy</button>}</div>
+      <p className="muted">Whitespace and comments only: values, selectors and strings are kept as written. License comments (<code>/*! … */</code>) survive minifying.</p>
+      <Err msg={err} />
+      {r !== null && <pre className="code out">{r}</pre>}
+    </div>
+  );
+}
+
 function Time() {
   const [t, setT] = useState(String(Math.floor(Date.now() / 1000)));
   const [d, setD] = useState(new Date().toISOString().slice(0, 16));
@@ -201,7 +216,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, css: Css, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

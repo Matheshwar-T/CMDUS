@@ -14082,5 +14082,850 @@
    "source": "jq 1.7 manual",
    "lastVerified": "2026-12-11"
   }
+ },
+ {
+  "name": "sass",
+  "title": "Sass compiler (Dart Sass)",
+  "description": "Compiles Sass (.scss and .sass) into CSS. `sass in.scss out.css` compiles one file; `sass src:dist` compiles a directory.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "Dart Sass",
+  "category": "css",
+  "combinable": false,
+  "synopsis": [
+   "sass [options] <input.scss> [output.css]",
+   "sass [options] <input-dir>:<output-dir>"
+  ],
+  "options": [
+   {
+    "flags": [
+     "-w",
+     "--watch"
+    ],
+    "description": "Recompile when source files change."
+   },
+   {
+    "flags": [
+     "--poll"
+    ],
+    "description": "With --watch, poll for changes instead of using file system events."
+   },
+   {
+    "flags": [
+     "-s",
+     "--style"
+    ],
+    "description": "Output style: `expanded` (default) or `compressed`.",
+    "arg": "style",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--no-source-map"
+    ],
+    "description": "Do not write a .map file."
+   },
+   {
+    "flags": [
+     "--source-map"
+    ],
+    "description": "Write a source map (default for file output)."
+   },
+   {
+    "flags": [
+     "--embed-source-map"
+    ],
+    "description": "Put the source map inside the CSS file."
+   },
+   {
+    "flags": [
+     "--embed-sources"
+    ],
+    "description": "Include the Sass sources in the source map."
+   },
+   {
+    "flags": [
+     "-I",
+     "--load-path"
+    ],
+    "description": "Add a directory to search for `@use` and `@import` (can repeat).",
+    "arg": "path",
+    "argType": "directory"
+   },
+   {
+    "flags": [
+     "--pkg-importer"
+    ],
+    "description": "Resolve `pkg:` URLs, e.g. `--pkg-importer=node` for node_modules."
+   },
+   {
+    "flags": [
+     "--stdin"
+    ],
+    "description": "Read the input from stdin."
+   },
+   {
+    "flags": [
+     "--indented"
+    ],
+    "description": "Parse stdin as the indented .sass syntax."
+   },
+   {
+    "flags": [
+     "--update"
+    ],
+    "description": "Only compile files whose sources changed."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Do not print warnings."
+   },
+   {
+    "flags": [
+     "--quiet-deps"
+    ],
+    "description": "Hide warnings from dependencies."
+   },
+   {
+    "flags": [
+     "--no-charset"
+    ],
+    "description": "Do not emit `@charset` or a byte-order mark."
+   },
+   {
+    "flags": [
+     "--error-css"
+    ],
+    "description": "On error, write CSS that shows the error in the page (default for file output)."
+   },
+   {
+    "flags": [
+     "--stop-on-error"
+    ],
+    "description": "Stop at the first error instead of compiling the remaining files."
+   },
+   {
+    "flags": [
+     "--silence-deprecation"
+    ],
+    "description": "Silence this deprecation warning.",
+    "arg": "id",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-c",
+     "--color"
+    ],
+    "description": "Use colored output."
+   },
+   {
+    "flags": [
+     "--trace"
+    ],
+    "description": "Print full stack traces on errors."
+   },
+   {
+    "flags": [
+     "-i",
+     "--interactive"
+    ],
+    "description": "Start an interactive SassScript shell."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "input",
+    "type": "path",
+    "description": "Input file, or `input:output` directory or file pair.",
+    "variadic": true,
+    "optional": true
+   },
+   {
+    "name": "output",
+    "type": "file",
+    "description": "Output CSS file (default: stdout).",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "postcss",
+   "lessc",
+   "stylelint"
+  ],
+  "docs": "https://sass-lang.com/documentation/cli/dart-sass/",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "Dart Sass command-line documentation"
+  }
+ },
+ {
+  "name": "lessc",
+  "title": "Less compiler",
+  "description": "Compiles Less stylesheets into CSS; prints to stdout when no output file is given.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "Less",
+  "category": "css",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-x",
+     "--compress"
+    ],
+    "description": "Minify the output (deprecated; prefer a CSS minifier)."
+   },
+   {
+    "flags": [
+     "--source-map"
+    ],
+    "description": "Write a source map (optionally to a given file, `--source-map=file.map`)."
+   },
+   {
+    "flags": [
+     "--source-map-inline"
+    ],
+    "description": "Put the source map inside the CSS."
+   },
+   {
+    "flags": [
+     "--include-path"
+    ],
+    "description": "Search paths for `@import`, separated by `:` (`;` on Windows).",
+    "arg": "paths",
+    "argType": "path"
+   },
+   {
+    "flags": [
+     "--lint"
+    ],
+    "description": "Check syntax only; write no output."
+   },
+   {
+    "flags": [
+     "-s",
+     "--silent"
+    ],
+    "description": "Suppress warnings."
+   },
+   {
+    "flags": [
+     "--strict-units"
+    ],
+    "description": "Error on invalid unit math such as `2px * 3em`."
+   },
+   {
+    "flags": [
+     "--math"
+    ],
+    "description": "Math mode: `always`, `parens-division` (default) or `parens`.",
+    "arg": "mode",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--global-var"
+    ],
+    "description": "Define a variable usable in the file, `--global-var=\"color=red\"`."
+   },
+   {
+    "flags": [
+     "--modify-var"
+    ],
+    "description": "Override a variable at the end of the file, `--modify-var=\"color=red\"`."
+   },
+   {
+    "flags": [
+     "--url-args"
+    ],
+    "description": "Append a query string to every url(), e.g. for cache busting."
+   },
+   {
+    "flags": [
+     "--rewrite-urls"
+    ],
+    "description": "Rewrite relative URLs: `all`, `local` or `off`.",
+    "arg": "mode",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "input",
+    "type": "file",
+    "description": "Less source file (`-` for stdin)."
+   },
+   {
+    "name": "output",
+    "type": "file",
+    "description": "Output CSS file (default: stdout).",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "sass",
+   "postcss"
+  ],
+  "docs": "https://lesscss.org/usage/#command-line-usage",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "Less command-line usage"
+  }
+ },
+ {
+  "name": "stylelint",
+  "title": "CSS linter",
+  "description": "Checks CSS, SCSS and other style files against configured rules and reports problems; `--fix` rewrites files to fix them.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "Stylelint",
+  "category": "css",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "--fix"
+    ],
+    "description": "Fix problems in place where rules support it.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-c",
+     "--config"
+    ],
+    "description": "Use this config file.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "--config-basedir"
+    ],
+    "description": "Directory that relative paths in the config resolve from.",
+    "arg": "dir",
+    "argType": "directory"
+   },
+   {
+    "flags": [
+     "-f",
+     "--formatter"
+    ],
+    "description": "Output format: `string` (default), `compact`, `json`, `tap`, `unix`, `github` or `verbose`.",
+    "arg": "name",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-o",
+     "--output-file"
+    ],
+    "description": "Write the report to this file.",
+    "arg": "file",
+    "argType": "file",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Only report errors, not warnings."
+   },
+   {
+    "flags": [
+     "--max-warnings"
+    ],
+    "description": "Exit with an error when there are more warnings than this.",
+    "arg": "n",
+    "argType": "number"
+   },
+   {
+    "flags": [
+     "--cache"
+    ],
+    "description": "Only check changed files."
+   },
+   {
+    "flags": [
+     "--cache-location"
+    ],
+    "description": "Cache file or directory.",
+    "arg": "path",
+    "argType": "path"
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-path"
+    ],
+    "description": "File of patterns to ignore (default .stylelintignore).",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "--ignore-pattern"
+    ],
+    "description": "Ignore files matching this pattern.",
+    "arg": "pattern",
+    "argType": "pattern"
+   },
+   {
+    "flags": [
+     "--allow-empty-input"
+    ],
+    "description": "Do not fail when the patterns match no files."
+   },
+   {
+    "flags": [
+     "--custom-syntax"
+    ],
+    "description": "Parser for non-CSS files, e.g. `postcss-scss`.",
+    "arg": "module",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--stdin-filename"
+    ],
+    "description": "Filename to use for code read from stdin.",
+    "arg": "name",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "--print-config"
+    ],
+    "description": "Print the config used for a file.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "pattern",
+    "description": "Files or quoted globs, e.g. `\"src/**/*.css\"`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "prettier",
+   "sass"
+  ],
+  "docs": "https://stylelint.io/user-guide/cli/",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "Stylelint CLI documentation"
+  }
+ },
+ {
+  "name": "postcss",
+  "title": "PostCSS command-line runner",
+  "description": "Runs CSS through the PostCSS plugins listed in postcss.config.js or given with --use (for example autoprefixer, cssnano).",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "postcss-cli",
+  "category": "css",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "description": "Output file.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "-d",
+     "--dir"
+    ],
+    "description": "Output directory (for several inputs).",
+    "arg": "dir",
+    "argType": "directory"
+   },
+   {
+    "flags": [
+     "-r",
+     "--replace"
+    ],
+    "description": "Overwrite the input files with the output.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-u",
+     "--use"
+    ],
+    "description": "Plugins to use, e.g. `-u autoprefixer cssnano`.",
+    "arg": "plugins",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-w",
+     "--watch"
+    ],
+    "description": "Rebuild when files change."
+   },
+   {
+    "flags": [
+     "--map"
+    ],
+    "description": "Write an external source map."
+   },
+   {
+    "flags": [
+     "--no-map"
+    ],
+    "description": "Disable source maps."
+   },
+   {
+    "flags": [
+     "--config"
+    ],
+    "description": "Directory or file of the PostCSS config.",
+    "arg": "path",
+    "argType": "path"
+   },
+   {
+    "flags": [
+     "--env"
+    ],
+    "description": "Value for NODE_ENV (e.g. `production`).",
+    "arg": "env",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--ext"
+    ],
+    "description": "Extension of output files with --dir.",
+    "arg": "ext",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--base"
+    ],
+    "description": "Keep the directory structure relative to this base with --dir.",
+    "arg": "dir",
+    "argType": "directory"
+   },
+   {
+    "flags": [
+     "-p",
+     "--parser"
+    ],
+    "description": "Custom parser module.",
+    "arg": "module",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-s",
+     "--syntax"
+    ],
+    "description": "Custom syntax module.",
+    "arg": "module",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-t",
+     "--stringifier"
+    ],
+    "description": "Custom stringifier module.",
+    "arg": "module",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--verbose"
+    ],
+    "description": "Print more output."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "path",
+    "description": "Input files or globs (default: stdin).",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "sass",
+   "tailwindcss"
+  ],
+  "docs": "https://github.com/postcss/postcss-cli#usage",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "postcss-cli README"
+  }
+ },
+ {
+  "name": "tailwindcss",
+  "title": "Tailwind CSS CLI",
+  "description": "Scans your files for class names and builds the matching CSS. Covers the v4 CLI (`@tailwindcss/cli`); `init` and `-c` are v3 only.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "Tailwind CSS",
+  "category": "css",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-i",
+     "--input"
+    ],
+    "description": "Input CSS file (with `@import \"tailwindcss\";`).",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "description": "Output CSS file (default: stdout).",
+    "arg": "file",
+    "argType": "file",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-w",
+     "--watch"
+    ],
+    "description": "Rebuild when files change."
+   },
+   {
+    "flags": [
+     "-m",
+     "--minify"
+    ],
+    "description": "Minify the output."
+   },
+   {
+    "flags": [
+     "--optimize"
+    ],
+    "description": "Optimize output without minifying (v4)."
+   },
+   {
+    "flags": [
+     "--cwd"
+    ],
+    "description": "Working directory (v4).",
+    "arg": "dir",
+    "argType": "directory"
+   },
+   {
+    "flags": [
+     "--map"
+    ],
+    "description": "Write a source map (v4.1+)."
+   },
+   {
+    "flags": [
+     "-c",
+     "--config"
+    ],
+    "description": "Path to tailwind.config.js (v3 only).",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "-p",
+     "--postcss"
+    ],
+    "description": "Use a PostCSS config (v3 only)."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "subcommands": {
+   "init": {
+    "description": "Creates tailwind.config.js (v3 only; v4 configures in CSS).",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--postcss"
+      ],
+      "description": "Also create postcss.config.js."
+     },
+     {
+      "flags": [
+       "--ts"
+      ],
+      "description": "Create a TypeScript config."
+     },
+     {
+      "flags": [
+       "--esm"
+      ],
+      "description": "Create an ES module config."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   }
+  },
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "postcss",
+   "npx"
+  ],
+  "docs": "https://tailwindcss.com/docs/installation/tailwind-cli",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "Tailwind CSS CLI documentation"
+  }
  }
 ]

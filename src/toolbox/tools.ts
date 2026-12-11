@@ -164,3 +164,63 @@ export function explainRegex(p: string): { token: string; text: string }[] {
   }
   return out;
 }
+
+export const MAX_CSS = 200_000;
+
+/** Splits CSS into strings, comments and plain text in one linear pass (no regex backtracking). */
+function cssTokens(src: string): { kind: 'str' | 'comment' | 'text'; v: string }[] {
+  if (src.length > MAX_CSS) throw new Error(`Input is longer than ${MAX_CSS.toLocaleString()} characters.`);
+  const out: { kind: 'str' | 'comment' | 'text'; v: string }[] = [];
+  let i = 0, text = '';
+  const flush = () => { if (text) { out.push({ kind: 'text', v: text }); text = ''; } };
+  while (i < src.length) {
+    const c = src[i];
+    if (c === '/' && src[i + 1] === '*') {
+      const end = src.indexOf('*/', i + 2);
+      if (end < 0) throw new Error('Unclosed comment.');
+      flush(); out.push({ kind: 'comment', v: src.slice(i, end + 2) }); i = end + 2;
+    } else if (c === '"' || c === "'") {
+      let j = i + 1;
+      while (j < src.length && src[j] !== c) { if (src[j] === '\\') j++; if (src[j] === '\n') throw new Error('Unclosed string.'); j++; }
+      if (j >= src.length) throw new Error('Unclosed string.');
+      flush(); out.push({ kind: 'str', v: src.slice(i, j + 1) }); i = j + 1;
+    } else { text += c; i++; }
+  }
+  flush();
+  return out;
+}
+
+/** Removes comments (except `/*! ... *\/` license comments) and unneeded whitespace. Content of strings is never changed. */
+export function minifyCss(src: string): string {
+  let out = '';
+  for (const t of cssTokens(src)) {
+    if (t.kind === 'comment') { if (t.v.startsWith('/*!')) out += t.v; continue; }
+    if (t.kind === 'str') { out += t.v; continue; }
+    let s = t.v.replace(/\s+/g, ' ');
+    s = s.replace(/ ?([{};,>]) ?/g, '$1').replace(/: /g, ':');
+    out += s;
+  }
+  // The space before `:` is kept: in a selector, `a :hover` differs from `a:hover`.
+  return out.replace(/;}/g, '}').trim();
+}
+
+/** Puts each rule and declaration on its own line, indented. */
+export function formatCss(src: string, indent = 2): string {
+  const pad = (n: number) => ' '.repeat(indent * Math.max(n, 0));
+  let depth = 0, line = '';
+  const lines: string[] = [];
+  const push = () => { const t = line.trim(); if (t) lines.push(pad(depth) + t); line = ''; };
+  for (const t of cssTokens(src)) {
+    if (t.kind === 'str') { line += t.v; continue; }
+    if (t.kind === 'comment') { push(); line = t.v; push(); continue; }
+    for (const ch of t.v.replace(/\s+/g, ' ')) {
+      if (ch === '{') { line = line.trim() + ' {'; push(); depth++; }
+      else if (ch === '}') { if (line.trim() && !line.trim().endsWith(';')) line = line.trim() + ';'; push(); depth--; line = '}'; push(); }
+      else if (ch === ';') { line = line.trim() + ';'; push(); }
+      else line += ch;
+    }
+  }
+  push();
+  if (depth !== 0) throw new Error(depth > 0 ? 'Missing closing brace.' : 'Unexpected closing brace.');
+  return lines.map(l => l.replace(/\s*:\s*(?=[^;{]*;$)/, ': ')).join('\n');
+}

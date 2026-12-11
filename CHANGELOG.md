@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 — 2026-12-11
+
+- CSS everywhere: curated `sass`, `lessc`, `postcss`, `stylelint` and `tailwindcss` specs; new CSS & Styling category; CSS cheat sheet (selectors, box model, Flexbox, Grid, custom properties, responsive, nesting, tools); glob-quoting tip.
+- Toolbox: CSS formatter and minifier. It changes only whitespace and comments, keeps strings and `/*! */` license comments, and rejects unclosed strings, comments or braces.
+
 ## 0.6.0 — 2026-12-11
 
 - jq everywhere: curated `jq` spec (all jq 1.7 options), jq cheat sheet and a "plain text out of JSON" tip.

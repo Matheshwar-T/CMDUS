@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { b64decode, b64encode, explainCron, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../src/toolbox/tools';
+import { b64decode, b64encode, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../src/toolbox/tools';
 import { redact } from '../src/engine/secrets';
 import { validate } from '../src/store';
 
@@ -37,5 +37,21 @@ describe('privacy & import safety', () => {
     expect(() => validate('x')).toThrow();
     const v = validate({ theme: 'dark', evil: '<img onerror=x>', bookmarks: [{ id: '1', command: 'ls' }, { bad: 1 }] });
     expect(v).toEqual({ theme: 'dark', bookmarks: [{ id: '1', command: 'ls' }] });
+  });
+});
+
+describe('css tools', () => {
+  it('minifies without touching strings or selector spaces', () => {
+    expect(minifyCss('/* x */ a :hover , b > c { content: "a ; b" ; color: red ; }')).toBe('a :hover,b>c{content:"a ; b";color:red}');
+    expect(minifyCss('/*! keep */a{b:c}')).toBe('/*! keep */a{b:c}');
+  });
+  it('formats nested rules', () => {
+    expect(formatCss('@media (x){a{color:red;margin:0}}')).toBe('@media (x) {\n  a {\n    color: red;\n    margin: 0;\n  }\n}');
+  });
+  it('reports broken input', () => {
+    expect(() => formatCss('a{')).toThrow('Missing closing brace.');
+    expect(() => minifyCss('a{content:"x}')).toThrow('Unclosed string.');
+    expect(() => minifyCss('/* x')).toThrow('Unclosed comment.');
+    expect(() => minifyCss('a'.repeat(200_001))).toThrow();
   });
 });

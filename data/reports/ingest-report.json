@@ -1,0 +1,60 @@
+{
+  "failures": [],
+  "duplicates": {
+    "bsd/cal": [
+      "pages/freebsd/cal.md",
+      "pages/netbsd/cal.md",
+      "pages/openbsd/cal.md"
+    ],
+    "bsd/chfn": [
+      "pages/freebsd/chfn.md",
+      "pages/netbsd/chfn.md",
+      "pages/openbsd/chfn.md"
+    ],
+    "bsd/chpass": [
+      "pages/freebsd/chpass.md",
+      "pages/netbsd/chpass.md",
+      "pages/openbsd/chpass.md"
+    ],
+    "bsd/chsh": [
+      "pages/freebsd/chsh.md",
+      "pages/netbsd/chsh.md",
+      "pages/openbsd/chsh.md"
+    ],
+    "bsd/df": [
+      "pages/freebsd/df.md",
+      "pages/netbsd/df.md",
+      "pages/openbsd/df.md"
+    ],
+    "bsd/pkg": [
+      "pages/freebsd/pkg.md",
+      "pages/openbsd/pkg.md"
+    ],
+    "bsd/sed": [
+      "pages/freebsd/sed.md",
+      "pages/netbsd/sed.md",
+      "pages/openbsd/sed.md"
+    ],
+    "bsd/sockstat": [
+      "pages/freebsd/sockstat.md",
+      "pages/netbsd/sockstat.md"
+    ]
+  },
+  "counts": {
+    "commands": 7729,
+    "uniqueNames": 7553,
+    "examples": 33731,
+    "categorized": 1483,
+    "byPlatform": {
+      "android": 23,
+      "bsd": 20,
+      "cisco-ios": 17,
+      "common": 4809,
+      "dos": 26,
+      "linux": 2141,
+      "macos": 376,
+      "sunos": 11,
+      "windows": 306
+    }
+  }
+}

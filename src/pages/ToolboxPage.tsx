@@ -1,0 +1,223 @@
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ExplainView } from '../components/ExplainView';
+import { explain } from '../engine/explain';
+import { CORE } from '../knowledge/core';
+import { b64decode, b64encode, explainCron, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../toolbox/tools';
+
+const TOOLS = [
+  ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'Regex tester & explainer'],
+  ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['time', 'Unix timestamp'],
+] as const;
+
+function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
+const Err = ({ msg }: { msg: string }) => (msg ? <p className="diag error" role="alert">{msg}</p> : null);
+
+function Builder() {
+  const [name, setName] = useState('tar');
+  const spec = CORE.find(c => c.name === name)!;
+  const [sub, setSub] = useState('');
+  const [on, setOn] = useState<Record<string, string | boolean>>({});
+  const [args, setArgs] = useState('');
+  useEffect(() => { setSub(''); setOn({}); setArgs(''); }, [name]);
+  const level = sub && spec.subcommands ? spec.subcommands[sub] : spec;
+  const quote = (v: string) => (/[\s"'$`\\|&;<>()]/.test(v) ? `'${v.replace(/'/g, `'\\''`)}'` : v);
+  const cmd = [spec.name, sub, ...Object.entries(on).filter(([, v]) => v !== false && v !== '').map(([f, v]) => (v === true ? f : `${f} ${quote(String(v))}`)), args].filter(Boolean).join(' ');
+  return (
+    <div className="stack">
+      <div className="row">
+        <label htmlFor="b-cmd">Command</label>
+        <select id="b-cmd" value={name} onChange={e => setName(e.target.value)}>{[...new Set(CORE.filter(c => c.envs.includes('bash')).map(c => c.name))].sort().map(n => <option key={n}>{n}</option>)}</select>
+        {spec.subcommands && <><label htmlFor="b-sub">Subcommand</label><select id="b-sub" value={sub} onChange={e => { setSub(e.target.value); setOn({}); }}><option value="">(none)</option>{Object.keys(spec.subcommands).map(s => <option key={s}>{s}</option>)}</select></>}
+      </div>
+      <fieldset className="card"><legend>Options</legend>
+        {(level.options ?? []).map(o => {
+          const f = o.flags[0];
+          return (
+            <div key={f} className="row" style={{ marginBottom: 4 }}>
+              <label style={{ color: 'var(--text)' }}><input type="checkbox" checked={on[f] !== undefined && on[f] !== false} onChange={e => setOn(s => ({ ...s, [f]: e.target.checked ? (o.arg ? '' : true) : false }))} /> <code>{o.flags.join(', ')}</code> <span className="muted">{o.description}</span></label>
+              {o.arg && typeof on[f] === 'string' && <input aria-label={`Value for ${f}`} placeholder={o.arg} value={on[f] as string} onChange={e => setOn(s => ({ ...s, [f]: e.target.value }))} />}
+            </div>
+          );
+        })}
+        {!(level.options ?? []).length && <p className="muted">No documented options at this level.</p>}
+      </fieldset>
+      <div className="field"><label htmlFor="b-args">Arguments ({(level.args ?? []).map(a => a.name).join(', ') || 'none documented'})</label><input id="b-args" value={args} onChange={e => setArgs(e.target.value)} /></div>
+      <div className="ex-line"><pre className="code">{cmd}</pre><Link className="btn primary" to={`/explain?c=${encodeURIComponent(cmd)}&env=bash`}>Explain</Link><button onClick={() => navigator.clipboard?.writeText(cmd)}>Copy</button></div>
+    </div>
+  );
+}
+
+function Compare() {
+  const [a, setA] = useState('grep -rn "TODO" src');
+  const [b, setB] = useState('rg -n "TODO" src');
+  return (
+    <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', alignItems: 'start' }}>
+      {[[a, setA], [b, setB]].map(([v, set], k) => (
+        <div key={k} className="stack"><label htmlFor={`cmp${k}`}>Command {k + 1}</label><textarea id={`cmp${k}`} rows={2} value={v as string} onChange={e => (set as (s: string) => void)(e.target.value)} /><ExplainView result={explain(v as string)} /></div>
+      ))}
+    </div>
+  );
+}
+
+function Validate() {
+  const [t, setT] = useState('for f in *.txt; do\n  echo "$f\ndone');
+  const r = explain(t);
+  const errors = r.diagnostics.filter(d => d.severity !== 'info');
+  return (
+    <div className="stack">
+      <textarea rows={6} value={t} onChange={e => setT(e.target.value)} aria-label="Script to validate" />
+      <p>Parsed as <b>{r.env}</b>. {errors.length ? `${errors.length} problem(s):` : 'No structural problems found by the parser.'}</p>
+      {errors.map((d, k) => <div key={k} className={`diag ${d.severity}`}>{d.message} <span className="muted">(characters {d.start}–{d.end})</span></div>)}
+      <p className="muted" style={{ fontSize: 13 }}>Checks quoting, substitutions, operators, redirections and block keywords. It does not run the script or check that programs exist.</p>
+    </div>
+  );
+}
+
+function Regex() {
+  const [pattern, setPattern] = useState('(\\d{3})-(\\d{4})');
+  const [flags, setFlags] = useState('g');
+  const [text, setText] = useState('Call 555-1234 or 555-9876.');
+  const [res, setRes] = useState<{ ok: boolean; error?: string; matches?: { index: number; text: string; groups: (string | undefined)[] }[] } | null>(null);
+  const worker = useRef<Worker | null>(null);
+  useEffect(() => {
+    if (pattern.length > 2000 || text.length > 200000) { setRes({ ok: false, error: 'Input too large for the tester.' }); return; }
+    worker.current?.terminate();
+    const w = new Worker(new URL('../toolbox/regex.worker.ts', import.meta.url), { type: 'module' });
+    worker.current = w;
+    const timer = setTimeout(() => { w.terminate(); setRes({ ok: false, error: 'Stopped after 1 second: the pattern is too slow on this text (possible catastrophic backtracking).' }); }, 1000);
+    w.onmessage = e => { clearTimeout(timer); setRes(e.data); w.terminate(); };
+    w.postMessage({ pattern, flags: flags.replace(/[^gimsuy]/g, ''), text });
+    return () => { clearTimeout(timer); w.terminate(); };
+  }, [pattern, flags, text]);
+  const highlighted = useMemo(() => {
+    if (!res?.ok || !res.matches) return text;
+    const parts: (string | ReactNode)[] = [];
+    let pos = 0;
+    res.matches.forEach((m, k) => { if (m.index < pos) return; parts.push(text.slice(pos, m.index)); parts.push(<mark key={k}>{m.text}</mark>); pos = m.index + m.text.length; });
+    parts.push(text.slice(pos));
+    return parts;
+  }, [res, text]);
+  return (
+    <div className="stack">
+      <div className="row"><label htmlFor="re-p">Pattern</label><input id="re-p" className="mono" style={{ flex: 1 }} value={pattern} onChange={e => setPattern(e.target.value)} /><label htmlFor="re-f">Flags</label><input id="re-f" className="mono" style={{ width: 70 }} value={flags} onChange={e => setFlags(e.target.value)} /></div>
+      <textarea rows={4} aria-label="Test text" value={text} onChange={e => setText(e.target.value)} />
+      {res && !res.ok && <Err msg={res.error ?? ''} />}
+      {res?.ok && <><p>{res.matches!.length} match(es) (JavaScript regex engine):</p><pre className="code out">{highlighted}</pre>
+        {res.matches!.some(m => m.groups.length) && <table><thead><tr><th>Match</th>{res.matches![0].groups.map((_, k) => <th key={k}>Group {k + 1}</th>)}</tr></thead><tbody>{res.matches!.slice(0, 50).map((m, k) => <tr key={k}><td><code>{m.text}</code></td>{m.groups.map((g, j) => <td key={j}><code>{g ?? '—'}</code></td>)}</tr>)}</tbody></table>}</>}
+      <h3>Pattern breakdown</h3>
+      <table><tbody>{explainRegex(pattern).map((t, k) => <tr key={k}><td><code>{t.token}</code></td><td>{t.text}</td></tr>)}</tbody></table>
+    </div>
+  );
+}
+
+function Cron() {
+  const [e, setE] = useState('*/15 9-17 * * mon-fri');
+  const [r, err] = attempt(() => explainCron(e));
+  return (
+    <div className="stack">
+      <input className="mono" aria-label="Cron expression" value={e} onChange={x => setE(x.target.value)} style={{ width: '100%' }} />
+      <Err msg={err} />
+      {r && <><p className="summary">{r.summary}</p><table><tbody>{r.fields.map(f => <tr key={f.name}><td><code>{f.raw}</code></td><td>{f.name}</td><td>{f.text}</td></tr>)}</tbody></table><h3>Next runs (local time)</h3><ul>{r.next.map(d => <li key={d.getTime()}>{d.toLocaleString()}</li>)}</ul></>}
+    </div>
+  );
+}
+
+function Chmod() {
+  const [bits, setBits] = useState([[true, true, false], [true, false, false], [true, false, false]]);
+  const [txt, setTxt] = useState('');
+  const oct = bits.map(b => (b[0] ? 4 : 0) + (b[1] ? 2 : 0) + (b[2] ? 1 : 0)).join('');
+  const sym = octalToSymbolic(oct);
+  const apply = (v: string) => {
+    setTxt(v);
+    const [o] = attempt(() => (/^[0-7]{3}$/.test(v) ? v : symbolicToOctal(v)));
+    if (o && o.length === 3) setBits(o.split('').map(d => [!!(+d & 4), !!(+d & 2), !!(+d & 1)]));
+  };
+  return (
+    <div className="stack">
+      <table><thead><tr><th></th><th>Read</th><th>Write</th><th>Execute</th></tr></thead>
+        <tbody>{['Owner', 'Group', 'Others'].map((w, i) => <tr key={w}><th scope="row">{w}</th>{[0, 1, 2].map(j => <td key={j}><input type="checkbox" aria-label={`${w} ${['read', 'write', 'execute'][j]}`} checked={bits[i][j]} onChange={e => setBits(b => b.map((r, ri) => r.map((c, ci) => (ri === i && ci === j ? e.target.checked : c))))} /></td>)}</tr>)}</tbody></table>
+      <p className="summary">Octal <code>{oct}</code> · Symbolic <code>{sym}</code> · <Link to={`/explain?c=${encodeURIComponent(`chmod ${oct} file`)}&env=bash`}>chmod {oct} file</Link></p>
+      <div className="row"><label htmlFor="ch-in">Convert</label><input id="ch-in" className="mono" placeholder="755 or rwxr-xr-x" value={txt} onChange={e => apply(e.target.value)} /></div>
+    </div>
+  );
+}
+
+function Subnet() {
+  const [c, setC] = useState('192.168.1.10/24');
+  const [r, err] = attempt(() => subnet(c));
+  return (
+    <div className="stack">
+      <input className="mono" aria-label="IPv4 address with CIDR prefix" value={c} onChange={e => setC(e.target.value)} />
+      <Err msg={err} />
+      {r && <table><tbody>{([['Network', r.network], ['Broadcast', r.broadcast], ['Netmask', r.mask], ['Wildcard', r.wildcard], ['First host', r.first], ['Last host', r.last], ['Usable hosts', r.hosts.toLocaleString()], ['Total addresses', r.total.toLocaleString()]] as const).map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td><code>{v}</code></td></tr>)}</tbody></table>}
+    </div>
+  );
+}
+
+function TwoWay({ label, enc, dec }: { label: string; enc: (s: string) => string; dec: (s: string) => string }) {
+  const [t, setT] = useState('');
+  const [out, setOut] = useState('');
+  const [err, setErr] = useState('');
+  const run = (f: (s: string) => string) => { const [r, e] = attempt(() => f(t)); setOut(r ?? ''); setErr(e); };
+  return (
+    <div className="stack">
+      <textarea rows={4} aria-label={`${label} input`} value={t} onChange={e => setT(e.target.value)} />
+      <div className="row"><button onClick={() => run(enc)}>Encode</button><button onClick={() => run(dec)}>Decode</button><button onClick={() => navigator.clipboard?.writeText(out)} disabled={!out}>Copy result</button></div>
+      <Err msg={err} />
+      <pre className="code out" aria-live="polite">{out}</pre>
+    </div>
+  );
+}
+
+function Json() {
+  const [t, setT] = useState('{"name":"cmdus","tags":["cli","docs"]}');
+  const [indent, setIndent] = useState(2);
+  const [r, err] = attempt(() => JSON.stringify(JSON.parse(t), null, indent));
+  return (
+    <div className="stack">
+      <textarea rows={6} aria-label="JSON input" value={t} onChange={e => setT(e.target.value)} />
+      <div className="row"><label htmlFor="ind">Indent</label><select id="ind" value={indent} onChange={e => setIndent(+e.target.value)}><option value={0}>minify</option><option value={2}>2 spaces</option><option value={4}>4 spaces</option></select>{r && <span className="chip ok">valid JSON</span>}</div>
+      <Err msg={err} />
+      {r && <pre className="code out">{r}</pre>}
+    </div>
+  );
+}
+
+function Time() {
+  const [t, setT] = useState(String(Math.floor(Date.now() / 1000)));
+  const [d, setD] = useState(new Date().toISOString().slice(0, 16));
+  const [r, err] = attempt(() => fromTimestamp(t));
+  const back = new Date(d);
+  return (
+    <div className="stack">
+      <div className="row"><label htmlFor="ts">Timestamp</label><input id="ts" className="mono" value={t} onChange={e => setT(e.target.value)} /><button onClick={() => setT(String(Math.floor(Date.now() / 1000)))}>Now</button></div>
+      <Err msg={err} />
+      {r && <table><tbody><tr><th>UTC</th><td><code>{r.toISOString()}</code></td></tr><tr><th>Local</th><td><code>{r.toString()}</code></td></tr></tbody></table>}
+      <div className="row"><label htmlFor="dt">Date (local)</label><input id="dt" type="datetime-local" value={d} onChange={e => setD(e.target.value)} />{!isNaN(back.getTime()) && <code>{Math.floor(back.getTime() / 1000)} s · {back.getTime()} ms</code>}</div>
+    </div>
+  );
+}
+
+const VIEWS: Record<string, () => ReactNode> = {
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, time: Time,
+  url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
+  base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
+};
+
+export default function ToolboxPage() {
+  const { tool = 'builder' } = useParams();
+  const nav = useNavigate();
+  const View = VIEWS[tool] ?? Builder;
+  return (
+    <>
+      <h1>Developer Toolbox</h1>
+      <p className="lede">Calculators and converters that run entirely in your browser.</p>
+      <div className="tabs" role="tablist" aria-label="Tools">
+        {TOOLS.map(([id, label]) => <button key={id} role="tab" aria-selected={tool === id} onClick={() => nav(`/toolbox/${id}`)}>{label}</button>)}
+      </div>
+      <section role="tabpanel" aria-label={TOOLS.find(t => t[0] === tool)?.[1]}><View /></section>
+    </>
+  );
+}

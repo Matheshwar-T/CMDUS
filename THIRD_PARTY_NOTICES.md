@@ -1,0 +1,15 @@
+# Third-party notices
+
+## tldr-pages
+
+Command pages in `public/packs/tldr/` are derived from [tldr-pages](https://github.com/tldr-pages/tldr), commit `7e296730aa64`.
+© tldr-pages team and contributors. Licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/).
+Changes: pages were parsed into JSON, sharded and assigned categories. Text is otherwise unchanged.
+
+## npm dependencies
+
+React, React DOM and react-router (MIT). Build and test tooling: Vite, Vitest, TypeScript and @vitejs/plugin-react (MIT / Apache-2.0). See `package-lock.json` for the full tree.
+
+## Curated content
+
+The curated packs, cheat sheets and tips in `data/` are original text written for CMDUS (MIT). They summarize facts from each tool's official documentation, which is linked from every spec.

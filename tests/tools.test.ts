@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'vitest';
+import { b64decode, b64encode, explainCron, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../src/toolbox/tools';
+import { redact } from '../src/engine/secrets';
+import { validate } from '../src/store';
+
+describe('toolbox', () => {
+  it('cron', () => {
+    const r = explainCron('*/15 9-17 * * 1-5', new Date(2026, 0, 5, 8, 0));
+    expect(r.next[0].getHours()).toBe(9);
+    expect(r.next[0].getMinutes()).toBe(0);
+    expect(() => explainCron('61 * * * *')).toThrow();
+  });
+  it('chmod', () => {
+    expect(octalToSymbolic('755')).toBe('rwxr-xr-x');
+    expect(symbolicToOctal('rw-r--r--')).toBe('644');
+  });
+  it('subnet', () => {
+    const s = subnet('192.168.1.10/24');
+    expect([s.network, s.broadcast, s.hosts]).toEqual(['192.168.1.0', '192.168.1.255', 254]);
+    expect(() => subnet('300.1.1.1/24')).toThrow();
+  });
+  it('base64 round-trips unicode', () => expect(b64decode(b64encode('héllo ✓'))).toBe('héllo ✓'));
+  it('timestamps accept seconds and ms', () => {
+    expect(fromTimestamp('0').toISOString()).toBe('1970-01-01T00:00:00.000Z');
+    expect(fromTimestamp('1700000000000').getUTCFullYear()).toBe(2023);
+  });
+  it('regex explainer tokenizes', () => {
+    const t = explainRegex('^a+\\d{2}$').map(x => x.token);
+    expect(t[0]).toBe('^');
+    expect(t).toContain('\\d{2}');
+  });
+});
+
+describe('privacy & import safety', () => {
+  it('redacts secrets', () => expect(redact('curl -H "Authorization: Bearer abcdefghijklmnop1234"')).not.toContain('abcdefghijklmnop1234'));
+  it('rejects non-objects and drops unknown keys', () => {
+    expect(() => validate('x')).toThrow();
+    const v = validate({ theme: 'dark', evil: '<img onerror=x>', bookmarks: [{ id: '1', command: 'ls' }, { bad: 1 }] });
+    expect(v).toEqual({ theme: 'dark', bookmarks: [{ id: '1', command: 'ls' }] });
+  });
+});

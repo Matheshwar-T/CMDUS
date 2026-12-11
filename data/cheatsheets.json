@@ -1,0 +1,58 @@
+[
+{"id":"bash","title":"Bash","category":"Shell scripting","env":"bash","intro":"Everyday Bash syntax: variables, quoting, conditions, loops and redirection.","sections":[
+ {"title":"Variables","blocks":[{"type":"code","code":"name=\"world\"\necho \"Hello, $name\"\necho \"${name:-default}\"\nreadonly PI=3.14"},{"type":"tip","text":"No spaces around = in assignments: name = x runs a command called name."}]},
+ {"title":"Quoting","blocks":[{"type":"table","head":["Form","Meaning"],"rows":[["'text'","Literal, nothing expands"],["\"text\"","Expands $vars and $(cmd), keeps spaces"],["\\x","Escapes one character"],["$'\\n'","ANSI-C escapes"]]}]},
+ {"title":"Conditions","blocks":[{"type":"code","code":"if [[ -f file.txt && $n -gt 3 ]]; then\n  echo yes\nelif [[ -z $var ]]; then\n  echo empty\nelse\n  echo no\nfi"},{"type":"table","head":["Test","True when"],"rows":[["-f path","regular file exists"],["-d path","directory exists"],["-z str","string is empty"],["-n str","string is not empty"],["a -eq b","integers equal"],["a == b","strings equal ([[ ]])"]]}]},
+ {"title":"Loops","blocks":[{"type":"code","code":"for f in *.log; do gzip \"$f\"; done\nwhile read -r line; do echo \"$line\"; done < input.txt\nfor ((i=0; i<3; i++)); do echo $i; done"}]},
+ {"title":"Redirection","blocks":[{"type":"table","head":["Syntax","Effect"],"rows":[["cmd > f","stdout to file (overwrite)"],["cmd >> f","stdout to file (append)"],["cmd 2> f","stderr to file"],["cmd > f 2>&1","both to file"],["cmd < f","stdin from file"],["a | b","stdout of a into stdin of b"]]}]},
+ {"title":"Special variables","blocks":[{"type":"table","head":["Var","Value"],"rows":[["$?","exit status of last command"],["$$","PID of the shell"],["$!","PID of last background job"],["$@","all arguments, separately quoted"],["$#","number of arguments"],["$0","script name"]]}]},
+ {"title":"Safety","blocks":[{"type":"warning","text":"Start scripts with set -euo pipefail so failures stop the script instead of continuing silently."},{"type":"code","code":"#!/usr/bin/env bash\nset -euo pipefail"}]}]},
+{"id":"git","title":"Git","category":"Development tools","env":"bash","intro":"Common Git workflows.","sections":[
+ {"title":"Start","blocks":[{"type":"code","code":"git init\ngit clone https://github.com/user/repo.git\ngit status"}]},
+ {"title":"Stage and commit","blocks":[{"type":"code","code":"git add file.txt\ngit add -A\ngit commit -m \"Message\"\ngit commit --amend"}]},
+ {"title":"Branches","blocks":[{"type":"code","code":"git branch\ngit switch -c feature\ngit switch main\ngit merge feature\ngit branch -d feature"}]},
+ {"title":"History","blocks":[{"type":"code","code":"git log --oneline --graph --all\ngit diff\ngit diff --staged\ngit log -p -n 3"}]},
+ {"title":"Remotes","blocks":[{"type":"code","code":"git remote -v\ngit fetch --prune\ngit pull --rebase\ngit push -u origin feature"}]},
+ {"title":"Undo","blocks":[{"type":"table","head":["Goal","Command"],"rows":[["Unstage a file","git restore --staged file"],["Discard local edits","git restore file"],["Move branch back, keep changes","git reset --soft HEAD~1"],["Throw away commits and changes","git reset --hard HEAD~1"]]},{"type":"warning","text":"reset --hard and push --force can destroy work. Prefer --force-with-lease."}]}]},
+{"id":"docker","title":"Docker","category":"DevOps","env":"bash","intro":"Images, containers and Compose.","sections":[
+ {"title":"Run","blocks":[{"type":"code","code":"docker run -it --rm ubuntu:24.04 bash\ndocker run -d --name web -p 8080:80 nginx\ndocker exec -it web sh"}]},
+ {"title":"Inspect","blocks":[{"type":"code","code":"docker ps -a\ndocker images\ndocker logs -f web"}]},
+ {"title":"Build","blocks":[{"type":"code","code":"docker build -t myapp:1.0 .\ndocker pull alpine"}]},
+ {"title":"Clean up","blocks":[{"type":"code","code":"docker stop web\ndocker rm web"},{"type":"warning","text":"docker rm -v and docker compose down -v also delete volumes and their data."}]},
+ {"title":"Compose","blocks":[{"type":"code","code":"docker compose up -d --build\ndocker compose logs -f\ndocker compose down"}]}]},
+{"id":"tmux","title":"Tmux","category":"Terminal","env":"bash","intro":"Default prefix is Ctrl+b.","sections":[
+ {"title":"Sessions","blocks":[{"type":"code","code":"tmux new -s work\ntmux ls\ntmux attach -t work\ntmux kill-session -t work"}]},
+ {"title":"Keys","blocks":[{"type":"table","head":["Keys","Action"],"rows":[["prefix d","detach"],["prefix c","new window"],["prefix n / p","next / previous window"],["prefix %","split left/right"],["prefix \"","split top/bottom"],["prefix arrow","move between panes"],["prefix z","zoom pane"],["prefix [","copy mode"]]}]}]},
+{"id":"vim","title":"Vim","category":"Editors","intro":"Modal editing essentials.","sections":[
+ {"title":"Modes","blocks":[{"type":"table","head":["Key","Mode"],"rows":[["i / a","insert before / after cursor"],["Esc","back to normal mode"],["v / V","visual / visual line"],[":","command-line"]]}]},
+ {"title":"Save and quit","blocks":[{"type":"table","head":["Command","Effect"],"rows":[[":w","write"],[":q","quit"],[":wq or ZZ","write and quit"],[":q!","quit without saving"]]}]},
+ {"title":"Move","blocks":[{"type":"table","head":["Key","Moves"],"rows":[["h j k l","left down up right"],["w / b","next / previous word"],["0 / $","line start / end"],["gg / G","file start / end"],["/text","search forward"]]}]},
+ {"title":"Edit","blocks":[{"type":"table","head":["Key","Effect"],"rows":[["dd","delete line"],["yy","copy line"],["p","paste"],["u / Ctrl+r","undo / redo"],[":%s/old/new/g","replace in file"]]}]}]},
+{"id":"nano","title":"Nano","category":"Editors","intro":"^ means Ctrl, M- means Alt.","sections":[{"title":"Keys","blocks":[{"type":"table","head":["Keys","Action"],"rows":[["^O","save"],["^X","exit"],["^W","search"],["^\\","replace"],["^K / ^U","cut / paste line"],["M-U","undo"],["^_","go to line"]]}]}]},
+{"id":"regex","title":"Regular expressions","category":"Text","intro":"Common syntax shared by most engines (PCRE, JavaScript, Python). Try patterns in the Toolbox regex tester.","sections":[
+ {"title":"Characters","blocks":[{"type":"table","head":["Token","Matches"],"rows":[[".","any character except newline"],["\\d \\w \\s","digit, word char, whitespace"],["\\D \\W \\S","negations"],["[abc]","one of a, b, c"],["[^abc]","none of them"],["[a-z]","range"]]}]},
+ {"title":"Quantifiers","blocks":[{"type":"table","head":["Token","Repeats"],"rows":[["*","0 or more"],["+","1 or more"],["?","0 or 1"],["{n,m}","n to m"],["*? +?","lazy versions"]]}]},
+ {"title":"Anchors and groups","blocks":[{"type":"table","head":["Token","Meaning"],"rows":[["^ $","start / end of line"],["\\b","word boundary"],["(abc)","capture group"],["(?:abc)","non-capturing group"],["a|b","alternation"],["(?=x)","lookahead"]]}]},
+ {"title":"In tools","blocks":[{"type":"code","code":"grep -E '^[0-9]{3}-[0-9]{4}$' phones.txt\nsed -E 's/([a-z]+)@/\\1 at /' emails.txt"},{"type":"tip","text":"grep uses basic regex by default; add -E for +, ?, | and {} without backslashes."}]}]},
+{"id":"powershell","title":"PowerShell","category":"Shell scripting","env":"powershell","intro":"Objects flow through the pipeline, not text.","sections":[
+ {"title":"Discover","blocks":[{"type":"code","code":"Get-Command *service*\nGet-Help Get-Process -Examples\nGet-Process | Get-Member"}]},
+ {"title":"Files","blocks":[{"type":"code","code":"Get-ChildItem -Path C:\\Users -Recurse -File\nSet-Location C:\\Temp\nRemove-Item .\\old -Recurse -WhatIf"}]},
+ {"title":"Filter and shape","blocks":[{"type":"code","code":"Get-Service | Where-Object {$_.Status -eq \"Running\"}\nGet-Process | Sort-Object CPU -Descending | Select-Object -First 5"}]},
+ {"title":"Operators","blocks":[{"type":"table","head":["Operator","Meaning"],"rows":[["-eq -ne","equal / not equal"],["-gt -lt -ge -le","comparisons"],["-like","wildcard match"],["-match","regex match"],["-and -or -not","logic"]]},{"type":"tip","text":"Comparison operators are case-insensitive; use -ceq, -clike for case-sensitive versions."}]}]},
+{"id":"cmd","title":"Windows CMD","category":"Shell scripting","env":"cmd","intro":"Command Prompt basics.","sections":[
+ {"title":"Navigate","blocks":[{"type":"code","code":"cd /d \"D:\\Projects\\My App\"\ndir /a /b\ncd .."}]},
+ {"title":"Network","blocks":[{"type":"code","code":"ipconfig /all\nipconfig /flushdns\nping -n 4 example.com"}]},
+ {"title":"Variables","blocks":[{"type":"code","code":"set NAME=value\necho %NAME%\nsetx PATH \"%PATH%;C:\\Tools\""},{"type":"warning","text":"setx truncates values longer than 1024 characters, which can damage PATH."}]}]},
+{"id":"sql","title":"SQL","category":"Databases","env":"sql","intro":"Core statements common to SQLite, PostgreSQL and MySQL.","sections":[
+ {"title":"Query","blocks":[{"type":"code","code":"SELECT name FROM users WHERE active = 1;\nSELECT city, COUNT(*) FROM users GROUP BY city ORDER BY city;"}]},
+ {"title":"Change data","blocks":[{"type":"code","code":"INSERT INTO users (name) VALUES ('Ada');\nUPDATE users SET active = 0 WHERE id = 7;\nDELETE FROM users WHERE id = 7;"},{"type":"warning","text":"UPDATE or DELETE without WHERE changes every row."}]},
+ {"title":"Order of evaluation","blocks":[{"type":"text","text":"FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT."}]}]},
+{"id":"ssh","title":"SSH","category":"Networking","env":"bash","intro":"Remote login, keys and tunnels.","sections":[
+ {"title":"Connect","blocks":[{"type":"code","code":"ssh user@example.com\nssh -p 2222 user@example.com\nssh -i ~/.ssh/id_ed25519 user@host"}]},
+ {"title":"Keys","blocks":[{"type":"code","code":"ssh-keygen -t ed25519 -C \"laptop\"\nssh-copy-id user@host"}]},
+ {"title":"Tunnels","blocks":[{"type":"code","code":"ssh -L 8080:localhost:80 user@host\nssh -D 1080 -N user@host"}]}]},
+{"id":"kubectl","title":"kubectl","category":"DevOps","env":"bash","intro":"Kubernetes day-to-day.","sections":[
+ {"title":"Inspect","blocks":[{"type":"code","code":"kubectl get pods -n default\nkubectl get pods -A -o wide\nkubectl describe pod web-1\nkubectl logs -f web-1"}]},
+ {"title":"Change","blocks":[{"type":"code","code":"kubectl apply -f deploy.yaml\nkubectl delete pod web-1"}]}]},
+{"id":"terminal-keys","title":"Terminal shortcuts","category":"Shortcuts","intro":"Readline keys used by Bash and many other prompts.","sections":[{"title":"Editing","blocks":[{"type":"table","head":["Keys","Action"],"rows":[["Ctrl+A / Ctrl+E","line start / end"],["Ctrl+W","delete previous word"],["Ctrl+U / Ctrl+K","delete to start / end"],["Ctrl+R","search history"],["Ctrl+L","clear screen"],["Ctrl+C","interrupt running command"],["Ctrl+D","end of input / exit shell"],["Ctrl+Z","suspend (resume with fg)"],["Tab","complete"]]}]}]}
+]

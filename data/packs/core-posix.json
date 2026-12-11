@@ -1,0 +1,4595 @@
+[
+ {
+  "name": "cd",
+  "title": "Change directory",
+  "description": "Changes the shell's current working directory. It is a shell built-in, so it affects the running shell itself.",
+  "synopsis": [
+   "cd [-L|-P] [directory]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows-wsl"
+  ],
+  "implementation": "Shell built-in (POSIX)",
+  "category": "files-folders",
+  "options": [
+   {
+    "flags": [
+     "-L"
+    ],
+    "description": "Follow symbolic links logically (default)."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "description": "Resolve symbolic links to the physical directory."
+   }
+  ],
+  "args": [
+   {
+    "name": "directory",
+    "type": "directory",
+    "description": "Directory to switch to. With no argument, cd goes to $HOME. '-' returns to the previous directory ($OLDPWD).",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "pwd",
+   "ls",
+   "pushd",
+   "popd"
+  ],
+  "docs": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cd.html",
+  "examples": [
+   {
+    "command": "cd /home/user/Documents",
+    "description": "Go to an absolute path"
+   },
+   {
+    "command": "cd ..",
+    "description": "Go up one level"
+   },
+   {
+    "command": "cd -",
+    "description": "Return to the previous directory"
+   }
+  ],
+  "mistakes": [
+   "Paths containing spaces must be quoted or escaped: cd \"My Folder\"."
+  ],
+  "verification": {
+   "status": "curated",
+   "source": "POSIX.1-2024 cd",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "pwd",
+  "title": "Print working directory",
+  "description": "Prints the absolute path of the current working directory.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "Shell built-in (POSIX)",
+  "category": "files-folders",
+  "options": [
+   {
+    "flags": [
+     "-L"
+    ],
+    "description": "Print the logical path, keeping symbolic links."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "description": "Print the physical path with symbolic links resolved."
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "cd",
+   "ls"
+  ],
+  "docs": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pwd.html",
+  "verification": {
+   "status": "curated",
+   "source": "POSIX.1-2024 pwd",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "ls",
+  "title": "List directory contents",
+  "description": "Lists files and directories. With no path it lists the current directory.",
+  "synopsis": [
+   "ls [options] [path...]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU coreutils (most flags shared with BSD)",
+  "category": "files-folders",
+  "options": [
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Long format: permissions, link count, owner, group, size, modification time and name."
+   },
+   {
+    "flags": [
+     "-a",
+     "--all"
+    ],
+    "description": "Include entries whose names start with '.', including . and .."
+   },
+   {
+    "flags": [
+     "-A",
+     "--almost-all"
+    ],
+    "description": "Include hidden entries but not . and .."
+   },
+   {
+    "flags": [
+     "-h",
+     "--human-readable"
+    ],
+    "description": "With -l, show sizes with units such as K, M and G."
+   },
+   {
+    "flags": [
+     "-R",
+     "--recursive"
+    ],
+    "description": "List subdirectories recursively."
+   },
+   {
+    "flags": [
+     "-r",
+     "--reverse"
+    ],
+    "description": "Reverse the sort order."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "Sort by modification time, newest first."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "description": "Sort by file size, largest first."
+   },
+   {
+    "flags": [
+     "-d",
+     "--directory"
+    ],
+    "description": "List directories themselves, not their contents."
+   },
+   {
+    "flags": [
+     "-1"
+    ],
+    "description": "One entry per line."
+   },
+   {
+    "flags": [
+     "-i",
+     "--inode"
+    ],
+    "description": "Print each file's inode number."
+   },
+   {
+    "flags": [
+     "-F",
+     "--classify"
+    ],
+    "description": "Append a type indicator (/ for directories, * for executables, ...)."
+   },
+   {
+    "flags": [
+     "--color"
+    ],
+    "arg": "when",
+    "description": "Colorize output: always, auto or never."
+   }
+  ],
+  "args": [
+   {
+    "name": "path",
+    "type": "path",
+    "description": "File or directory to list.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "cd",
+   "tree",
+   "stat",
+   "find"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/manual/html_node/ls-invocation.html",
+  "examples": [
+   {
+    "command": "ls -lah /home/user",
+    "description": "Long listing with hidden files and readable sizes",
+    "output": "drwxr-xr-x 12 user user 4.0K Dec 11 09:12 .\n-rw-r--r--  1 user user 3.7K Dec  1 10:03 .bashrc"
+   }
+  ],
+  "verification": {
+   "status": "curated",
+   "source": "GNU coreutils manual, ls invocation",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "cp",
+  "title": "Copy files",
+  "description": "Copies files and directories.",
+  "synopsis": [
+   "cp [options] source... destination"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU coreutils",
+  "category": "files-folders",
+  "options": [
+   {
+    "flags": [
+     "-r",
+     "-R",
+     "--recursive"
+    ],
+    "description": "Copy directories recursively."
+   },
+   {
+    "flags": [
+     "-i",
+     "--interactive"
+    ],
+    "description": "Ask before overwriting."
+   },
+   {
+    "flags": [
+     "-f",
+     "--force"
+    ],
+    "description": "Remove and retry destination files that cannot be opened.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "-n",
+     "--no-clobber"
+    ],
+    "description": "Never overwrite existing files."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Print each file as it is copied."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "Preserve mode, ownership and timestamps."
+   },
+   {
+    "flags": [
+     "-a",
+     "--archive"
+    ],
+    "description": "Archive mode: recursive and preserve all attributes."
+   },
+   {
+    "flags": [
+     "-u",
+     "--update"
+    ],
+    "description": "Copy only when the source is newer than the destination."
+   }
+  ],
+  "args": [
+   {
+    "name": "source",
+    "type": "path",
+    "description": "File or directory to copy.",
+    "variadic": true
+   },
+   {
+    "name": "destination",
+    "type": "path",
+    "description": "Target file or directory."
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "mv",
+   "rsync",
+   "install"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/manual/html_node/cp-invocation.html",
+  "mistakes": [
+   "Without -i or -n, cp silently overwrites existing destination files."
+  ],
+  "verification": {
+   "status": "curated",
+   "source": "GNU coreutils manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "mv",
+  "title": "Move or rename",
+  "description": "Moves or renames files and directories.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU coreutils",
+  "category": "files-folders",
+  "options": [
+   {
+    "flags": [
+     "-i",
+     "--interactive"
+    ],
+    "description": "Ask before overwriting."
+   },
+   {
+    "flags": [
+     "-f",
+     "--force"
+    ],
+    "description": "Do not ask before overwriting.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "-n",
+     "--no-clobber"
+    ],
+    "description": "Never overwrite existing files."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Print each move."
+   }
+  ],
+  "args": [
+   {
+    "name": "source",
+    "type": "path",
+    "description": "File or directory to move.",
+    "variadic": true
+   },
+   {
+    "name": "destination",
+    "type": "path",
+    "description": "New name or target directory."
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "cp",
+   "rename"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/manual/html_node/mv-invocation.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU coreutils manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "rm",
+  "title": "Remove files",
+  "description": "Deletes files, and directories with -r. Removed files do not go to a trash folder.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU coreutils",
+  "category": "files-folders",
+  "options": [
+   {
+    "flags": [
+     "-r",
+     "-R",
+     "--recursive"
+    ],
+    "description": "Remove directories and everything inside them.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "-f",
+     "--force"
+    ],
+    "description": "Ignore missing files and never prompt.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Prompt before every removal."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Prompt once before removing more than three files or recursing."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Print each removed file."
+   },
+   {
+    "flags": [
+     "-d",
+     "--dir"
+    ],
+    "description": "Remove empty directories."
+   },
+   {
+    "flags": [
+     "--no-preserve-root"
+    ],
+    "description": "Do not treat '/' specially. Extremely dangerous.",
+    "risks": [
+     "data-loss",
+     "system-modification"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File or directory to remove.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "file-modification",
+   "data-loss"
+  ],
+  "related": [
+   "rmdir",
+   "shred",
+   "trash"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/manual/html_node/rm-invocation.html",
+  "mistakes": [
+   "A stray space in rm -rf / tmp removes '/' and 'tmp' separately."
+  ],
+  "verification": {
+   "status": "curated",
+   "source": "GNU coreutils manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "mkdir",
+  "title": "Make directories",
+  "description": "Creates directories.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU coreutils",
+  "category": "files-folders",
+  "options": [
+   {
+    "flags": [
+     "-p",
+     "--parents"
+    ],
+    "description": "Create missing parent directories; no error if the directory exists."
+   },
+   {
+    "flags": [
+     "-m",
+     "--mode"
+    ],
+    "arg": "mode",
+    "argType": "mode",
+    "description": "Set the permission mode of the new directory."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Print each created directory."
+   }
+  ],
+  "args": [
+   {
+    "name": "directory",
+    "type": "directory",
+    "description": "Directory to create.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "rmdir",
+   "cd"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/manual/html_node/mkdir-invocation.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU coreutils manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "touch",
+  "title": "Create file or update timestamps",
+  "description": "Updates a file's access and modification times, creating an empty file if it does not exist.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU coreutils",
+  "category": "files-folders",
+  "options": [
+   {
+    "flags": [
+     "-c",
+     "--no-create"
+    ],
+    "description": "Do not create missing files."
+   },
+   {
+    "flags": [
+     "-a"
+    ],
+    "description": "Change only the access time."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Change only the modification time."
+   },
+   {
+    "flags": [
+     "-d",
+     "--date"
+    ],
+    "arg": "date",
+    "argType": "text",
+    "description": "Use the given date instead of now."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to touch.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "stat",
+   "ls"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/manual/html_node/touch-invocation.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU coreutils manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "cat",
+  "title": "Concatenate files",
+  "description": "Reads files in order and writes their contents to standard output.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU coreutils",
+  "category": "files-folders",
+  "options": [
+   {
+    "flags": [
+     "-n",
+     "--number"
+    ],
+    "description": "Number all output lines."
+   },
+   {
+    "flags": [
+     "-b",
+     "--number-nonblank"
+    ],
+    "description": "Number non-empty lines."
+   },
+   {
+    "flags": [
+     "-A",
+     "--show-all"
+    ],
+    "description": "Show non-printing characters, tabs and line ends."
+   },
+   {
+    "flags": [
+     "-s",
+     "--squeeze-blank"
+    ],
+    "description": "Collapse repeated empty lines."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to read. '-' or no file reads standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "less",
+   "head",
+   "tail",
+   "tac"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/manual/html_node/cat-invocation.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU coreutils manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "head",
+  "title": "Output the first lines",
+  "description": "Prints the first part of files (10 lines by default).",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU coreutils",
+  "category": "text-processing",
+  "options": [
+   {
+    "flags": [
+     "-n",
+     "--lines"
+    ],
+    "arg": "count",
+    "argType": "number",
+    "description": "Print this many lines."
+   },
+   {
+    "flags": [
+     "-c",
+     "--bytes"
+    ],
+    "arg": "count",
+    "argType": "number",
+    "description": "Print this many bytes."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to read.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "tail",
+   "cat"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/manual/html_node/head-invocation.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU coreutils manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "tail",
+  "title": "Output the last lines",
+  "description": "Prints the last part of files (10 lines by default), optionally following new output.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU coreutils",
+  "category": "text-processing",
+  "options": [
+   {
+    "flags": [
+     "-n",
+     "--lines"
+    ],
+    "arg": "count",
+    "argType": "number",
+    "description": "Print this many lines."
+   },
+   {
+    "flags": [
+     "-f",
+     "--follow"
+    ],
+    "description": "Keep the file open and print new lines as they are appended."
+   },
+   {
+    "flags": [
+     "-F"
+    ],
+    "description": "Follow by name and retry if the file is rotated."
+   },
+   {
+    "flags": [
+     "-c",
+     "--bytes"
+    ],
+    "arg": "count",
+    "argType": "number",
+    "description": "Print this many bytes."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to read.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "head",
+   "less",
+   "journalctl"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/manual/html_node/tail-invocation.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU coreutils manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "grep",
+  "title": "Search text with patterns",
+  "description": "Prints lines that match a pattern.",
+  "synopsis": [
+   "grep [options] pattern [file...]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU grep",
+  "category": "search-find",
+  "options": [
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Match without regard to letter case."
+   },
+   {
+    "flags": [
+     "-n",
+     "--line-number"
+    ],
+    "description": "Prefix each matching line with its line number."
+   },
+   {
+    "flags": [
+     "-v",
+     "--invert-match"
+    ],
+    "description": "Select lines that do not match."
+   },
+   {
+    "flags": [
+     "-r",
+     "--recursive"
+    ],
+    "description": "Search directories recursively."
+   },
+   {
+    "flags": [
+     "-R",
+     "--dereference-recursive"
+    ],
+    "description": "Search recursively, following symbolic links."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Print only a count of matching lines per file."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-matches"
+    ],
+    "description": "Print only names of files that contain a match."
+   },
+   {
+    "flags": [
+     "-w",
+     "--word-regexp"
+    ],
+    "description": "Match whole words only."
+   },
+   {
+    "flags": [
+     "-x",
+     "--line-regexp"
+    ],
+    "description": "Match whole lines only."
+   },
+   {
+    "flags": [
+     "-E",
+     "--extended-regexp"
+    ],
+    "description": "Interpret the pattern as an extended regular expression."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fixed-strings"
+    ],
+    "description": "Interpret the pattern as a literal string."
+   },
+   {
+    "flags": [
+     "-P",
+     "--perl-regexp"
+    ],
+    "description": "Interpret the pattern as a Perl-compatible regular expression."
+   },
+   {
+    "flags": [
+     "-o",
+     "--only-matching"
+    ],
+    "description": "Print only the matched parts of lines."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Print nothing; exit status tells whether a match exists."
+   },
+   {
+    "flags": [
+     "-e",
+     "--regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Use this pattern (can be repeated)."
+   },
+   {
+    "flags": [
+     "-A",
+     "--after-context"
+    ],
+    "arg": "num",
+    "argType": "number",
+    "description": "Print this many lines after each match."
+   },
+   {
+    "flags": [
+     "-B",
+     "--before-context"
+    ],
+    "arg": "num",
+    "argType": "number",
+    "description": "Print this many lines before each match."
+   },
+   {
+    "flags": [
+     "-C",
+     "--context"
+    ],
+    "arg": "num",
+    "argType": "number",
+    "description": "Print this many lines around each match."
+   },
+   {
+    "flags": [
+     "--color"
+    ],
+    "arg": "when",
+    "description": "Highlight matches: always, auto or never."
+   },
+   {
+    "flags": [
+     "--include"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Search only files whose names match the glob."
+   },
+   {
+    "flags": [
+     "--exclude"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Skip files whose names match the glob."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "regex",
+    "description": "Regular expression (basic syntax by default) to search for."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to search. With no file, grep reads standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "rg",
+   "sed",
+   "awk",
+   "find"
+  ],
+  "docs": "https://www.gnu.org/software/grep/manual/grep.html",
+  "examples": [
+   {
+    "command": "grep -in \"failed\" auth.log",
+    "description": "Case-insensitive search with line numbers",
+    "output": "42:Dec 11 08:01:12 host sshd[912]: Failed password for root"
+   }
+  ],
+  "verification": {
+   "status": "curated",
+   "source": "GNU grep manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "wc",
+  "title": "Count lines, words and bytes",
+  "description": "Counts newlines, words and bytes in files or standard input.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU coreutils",
+  "category": "text-processing",
+  "options": [
+   {
+    "flags": [
+     "-l",
+     "--lines"
+    ],
+    "description": "Print the newline count."
+   },
+   {
+    "flags": [
+     "-w",
+     "--words"
+    ],
+    "description": "Print the word count."
+   },
+   {
+    "flags": [
+     "-c",
+     "--bytes"
+    ],
+    "description": "Print the byte count."
+   },
+   {
+    "flags": [
+     "-m",
+     "--chars"
+    ],
+    "description": "Print the character count."
+   },
+   {
+    "flags": [
+     "-L",
+     "--max-line-length"
+    ],
+    "description": "Print the length of the longest line."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to count. With none, reads standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "grep",
+   "sort",
+   "uniq"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU coreutils manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "sort",
+  "title": "Sort lines",
+  "description": "Sorts lines of text.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU coreutils",
+  "category": "text-processing",
+  "options": [
+   {
+    "flags": [
+     "-n",
+     "--numeric-sort"
+    ],
+    "description": "Compare by numeric value."
+   },
+   {
+    "flags": [
+     "-r",
+     "--reverse"
+    ],
+    "description": "Reverse the result."
+   },
+   {
+    "flags": [
+     "-u",
+     "--unique"
+    ],
+    "description": "Output only the first of equal lines."
+   },
+   {
+    "flags": [
+     "-k",
+     "--key"
+    ],
+    "arg": "keydef",
+    "argType": "text",
+    "description": "Sort by the given field(s)."
+   },
+   {
+    "flags": [
+     "-t",
+     "--field-separator"
+    ],
+    "arg": "sep",
+    "argType": "text",
+    "description": "Use this field separator."
+   },
+   {
+    "flags": [
+     "-h",
+     "--human-numeric-sort"
+    ],
+    "description": "Compare human-readable sizes like 2K and 1G."
+   },
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the result to this file."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to sort.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "uniq",
+   "wc"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU coreutils manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "uniq",
+  "title": "Filter repeated lines",
+  "description": "Reports or removes adjacent repeated lines. Input is usually sorted first.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU coreutils",
+  "category": "text-processing",
+  "options": [
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Prefix lines with the number of occurrences."
+   },
+   {
+    "flags": [
+     "-d",
+     "--repeated"
+    ],
+    "description": "Print only repeated lines."
+   },
+   {
+    "flags": [
+     "-u",
+     "--unique"
+    ],
+    "description": "Print only lines that are not repeated."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore case when comparing."
+   }
+  ],
+  "args": [
+   {
+    "name": "input",
+    "type": "file",
+    "description": "Input file.",
+    "optional": true
+   },
+   {
+    "name": "output",
+    "type": "file",
+    "description": "Output file.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "sort",
+   "wc"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/manual/html_node/uniq-invocation.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU coreutils manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "echo",
+  "title": "Print text",
+  "description": "Writes its arguments, separated by spaces, to standard output.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "Bash built-in",
+  "category": "text-processing",
+  "options": [
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Do not print the trailing newline."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Interpret backslash escapes such as \\n."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Do not interpret backslash escapes (default)."
+   }
+  ],
+  "args": [
+   {
+    "name": "text",
+    "type": "text",
+    "description": "Text to print.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "printf",
+   "cat"
+  ],
+  "docs": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU Bash manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "find",
+  "title": "Search for files",
+  "description": "Walks directory trees and evaluates an expression of tests and actions for each file.",
+  "synopsis": [
+   "find [path...] [expression]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU findutils",
+  "category": "search-find",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-name"
+    ],
+    "arg": "pattern",
+    "argType": "pattern",
+    "description": "Match the file name (not the path) against a shell glob. Quote the glob so the shell does not expand it first."
+   },
+   {
+    "flags": [
+     "-iname"
+    ],
+    "arg": "pattern",
+    "argType": "pattern",
+    "description": "Like -name, case-insensitive."
+   },
+   {
+    "flags": [
+     "-path"
+    ],
+    "arg": "pattern",
+    "argType": "pattern",
+    "description": "Match the whole path against a glob."
+   },
+   {
+    "flags": [
+     "-type"
+    ],
+    "arg": "c",
+    "argType": "text",
+    "description": "File type: f regular file, d directory, l symbolic link."
+   },
+   {
+    "flags": [
+     "-size"
+    ],
+    "arg": "n",
+    "argType": "text",
+    "description": "File size, e.g. +10M for larger than 10 MiB."
+   },
+   {
+    "flags": [
+     "-mtime"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Modified n*24 hours ago (+n older, -n newer)."
+   },
+   {
+    "flags": [
+     "-mmin"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Modified n minutes ago."
+   },
+   {
+    "flags": [
+     "-user"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Owned by this user."
+   },
+   {
+    "flags": [
+     "-perm"
+    ],
+    "arg": "mode",
+    "argType": "mode",
+    "description": "Permission bits match the mode."
+   },
+   {
+    "flags": [
+     "-maxdepth"
+    ],
+    "arg": "levels",
+    "argType": "number",
+    "description": "Descend at most this many levels."
+   },
+   {
+    "flags": [
+     "-mindepth"
+    ],
+    "arg": "levels",
+    "argType": "number",
+    "description": "Ignore files above this depth."
+   },
+   {
+    "flags": [
+     "-empty"
+    ],
+    "description": "Empty file or directory."
+   },
+   {
+    "flags": [
+     "-print"
+    ],
+    "description": "Print the path (default action)."
+   },
+   {
+    "flags": [
+     "-print0"
+    ],
+    "description": "Print the path followed by a NUL byte, for xargs -0."
+   },
+   {
+    "flags": [
+     "-delete"
+    ],
+    "description": "Delete matching files.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "-exec"
+    ],
+    "arg": "command ;",
+    "argType": "command",
+    "description": "Run a command for each match; {} is replaced by the path.",
+    "risks": [
+     "unknown"
+    ]
+   },
+   {
+    "flags": [
+     "-not",
+     "!"
+    ],
+    "description": "Negate the following test."
+   },
+   {
+    "flags": [
+     "-o",
+     "-or"
+    ],
+    "description": "Logical OR between tests."
+   }
+  ],
+  "args": [
+   {
+    "name": "path",
+    "type": "directory",
+    "description": "Starting directory. Defaults to '.'.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "locate",
+   "fd",
+   "xargs",
+   "grep"
+  ],
+  "docs": "https://www.gnu.org/software/findutils/manual/html_mono/find.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU findutils manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "chmod",
+  "title": "Change file mode",
+  "description": "Changes file permission bits.",
+  "synopsis": [
+   "chmod [options] mode file..."
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU coreutils",
+  "category": "files-folders",
+  "options": [
+   {
+    "flags": [
+     "-R",
+     "--recursive"
+    ],
+    "description": "Change files and directories recursively."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Report every file processed."
+   },
+   {
+    "flags": [
+     "-c",
+     "--changes"
+    ],
+    "description": "Report only when a change is made."
+   }
+  ],
+  "args": [
+   {
+    "name": "mode",
+    "type": "mode",
+    "description": "Octal mode (e.g. 644) or symbolic mode (e.g. u+x)."
+   },
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File whose mode changes.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "chown",
+   "umask",
+   "ls"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU coreutils manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "chown",
+  "title": "Change file owner",
+  "description": "Changes the user and/or group that owns files.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU coreutils",
+  "category": "files-folders",
+  "options": [
+   {
+    "flags": [
+     "-R",
+     "--recursive"
+    ],
+    "description": "Operate recursively."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Report every file processed."
+   }
+  ],
+  "args": [
+   {
+    "name": "owner[:group]",
+    "type": "name",
+    "description": "New owner, optionally followed by :group."
+   },
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File to change.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "file-modification",
+   "elevated"
+  ],
+  "privileges": "Changing the owner normally requires root.",
+  "related": [
+   "chmod",
+   "chgrp"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/manual/html_node/chown-invocation.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU coreutils manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "tar",
+  "title": "Archive files",
+  "description": "Creates, lists and extracts tar archives, optionally compressed.",
+  "synopsis": [
+   "tar [mode] [options] [file...]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU tar (bsdtar is mostly compatible)",
+  "category": "compression",
+  "options": [
+   {
+    "flags": [
+     "-c",
+     "--create"
+    ],
+    "description": "Create a new archive."
+   },
+   {
+    "flags": [
+     "-x",
+     "--extract"
+    ],
+    "description": "Extract files from an archive.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-t",
+     "--list"
+    ],
+    "description": "List the archive's contents."
+   },
+   {
+    "flags": [
+     "-z",
+     "--gzip"
+    ],
+    "description": "Filter the archive through gzip."
+   },
+   {
+    "flags": [
+     "-j",
+     "--bzip2"
+    ],
+    "description": "Filter the archive through bzip2."
+   },
+   {
+    "flags": [
+     "-J",
+     "--xz"
+    ],
+    "description": "Filter the archive through xz."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "List files as they are processed."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "archive",
+    "argType": "file",
+    "description": "Archive file to read or write. Must be followed by the archive name."
+   },
+   {
+    "flags": [
+     "-C",
+     "--directory"
+    ],
+    "arg": "dir",
+    "argType": "directory",
+    "description": "Change to this directory before acting."
+   },
+   {
+    "flags": [
+     "-p",
+     "--preserve-permissions"
+    ],
+    "description": "Keep file permissions when extracting."
+   },
+   {
+    "flags": [
+     "--exclude"
+    ],
+    "arg": "pattern",
+    "argType": "pattern",
+    "description": "Skip files matching the pattern."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "Files or directories to add (create) or extract (extract).",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "gzip",
+   "zip",
+   "zstd"
+  ],
+  "docs": "https://www.gnu.org/software/tar/manual/tar.html",
+  "mistakes": [
+   "The archive name must come right after -f: tar -czf out.tar.gz dir, not tar -fcz."
+  ],
+  "verification": {
+   "status": "curated",
+   "source": "GNU tar manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "ssh",
+  "title": "OpenSSH client",
+  "description": "Opens an encrypted remote login session or runs a command on a remote host.",
+  "synopsis": [
+   "ssh [options] [user@]host [command]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "OpenSSH",
+  "category": "ssh",
+  "options": [
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Connect to this port on the remote host (default 22)."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "identity_file",
+    "argType": "file",
+    "description": "Private key file to authenticate with."
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "arg": "spec",
+    "argType": "text",
+    "description": "Forward a local port to a remote address."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "arg": "spec",
+    "argType": "text",
+    "description": "Forward a remote port to a local address."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Open a local SOCKS proxy on this port."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Do not run a remote command (port forwarding only)."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Verbose debugging output."
+   },
+   {
+    "flags": [
+     "-J"
+    ],
+    "arg": "jump",
+    "argType": "host",
+    "description": "Connect through this jump host."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "option",
+    "argType": "text",
+    "description": "Set a configuration option, e.g. -o StrictHostKeyChecking=no."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "Force a pseudo-terminal."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "description": "Enable X11 forwarding."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "description": "Forward the authentication agent.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Compress traffic."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "description": "Quiet mode."
+   }
+  ],
+  "args": [
+   {
+    "name": "destination",
+    "type": "user-host",
+    "description": "Remote host, optionally as user@host."
+   },
+   {
+    "name": "command",
+    "type": "command",
+    "description": "Command to run remotely instead of an interactive shell.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "scp",
+   "sftp",
+   "ssh-keygen",
+   "ssh-copy-id"
+  ],
+  "docs": "https://man.openbsd.org/ssh",
+  "verification": {
+   "status": "curated",
+   "source": "OpenBSD ssh(1)",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "curl",
+  "title": "Transfer data with URLs",
+  "description": "Transfers data to or from a server using HTTP, HTTPS, FTP and many other protocols.",
+  "envs": [
+   "bash",
+   "cmd"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "curl",
+  "category": "http-apis",
+  "options": [
+   {
+    "flags": [
+     "-I",
+     "--head"
+    ],
+    "description": "Fetch response headers only (HTTP HEAD request)."
+   },
+   {
+    "flags": [
+     "-i",
+     "--include"
+    ],
+    "description": "Include response headers in the output."
+   },
+   {
+    "flags": [
+     "-L",
+     "--location"
+    ],
+    "description": "Follow redirects."
+   },
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the body to this file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-O",
+     "--remote-name"
+    ],
+    "description": "Save using the remote file name.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-X",
+     "--request"
+    ],
+    "arg": "method",
+    "argType": "text",
+    "description": "HTTP method to use, e.g. POST."
+   },
+   {
+    "flags": [
+     "-H",
+     "--header"
+    ],
+    "arg": "header",
+    "argType": "text",
+    "description": "Add a request header."
+   },
+   {
+    "flags": [
+     "-d",
+     "--data"
+    ],
+    "arg": "data",
+    "argType": "text",
+    "description": "Send data in a POST body."
+   },
+   {
+    "flags": [
+     "-s",
+     "--silent"
+    ],
+    "description": "Hide progress and errors."
+   },
+   {
+    "flags": [
+     "-S",
+     "--show-error"
+    ],
+    "description": "Show errors even when silent."
+   },
+   {
+    "flags": [
+     "-f",
+     "--fail"
+    ],
+    "description": "Fail with an error on HTTP 4xx/5xx."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Show request and response details."
+   },
+   {
+    "flags": [
+     "-k",
+     "--insecure"
+    ],
+    "description": "Skip TLS certificate verification.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-u",
+     "--user"
+    ],
+    "arg": "user:password",
+    "argType": "text",
+    "description": "Server credentials.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-A",
+     "--user-agent"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Set the User-Agent header."
+   }
+  ],
+  "args": [
+   {
+    "name": "url",
+    "type": "url",
+    "description": "URL to request.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "wget",
+   "http"
+  ],
+  "docs": "https://curl.se/docs/manpage.html",
+  "verification": {
+   "status": "curated",
+   "source": "curl man page",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "python",
+  "aliases": [
+   "python3"
+  ],
+  "title": "Python interpreter",
+  "description": "Runs Python code, scripts and modules.",
+  "synopsis": [
+   "python [options] [-c cmd | -m module | script] [args]"
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "CPython",
+  "category": "python",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-m"
+    ],
+    "arg": "module",
+    "argType": "name",
+    "description": "Run a library module as a script."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Run the given Python statements."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the Python version."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "description": "Unbuffered standard output and error."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Enter interactive mode after running the script."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Isolated mode: ignore environment variables and user site-packages."
+   },
+   {
+    "flags": [
+     "-B"
+    ],
+    "description": "Do not write .pyc files."
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "description": "Remove assert statements."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "arg",
+    "argType": "text",
+    "description": "Warning control."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "arg": "opt",
+    "argType": "text",
+    "description": "Implementation-specific option."
+   }
+  ],
+  "args": [
+   {
+    "name": "args",
+    "type": "any",
+    "description": "Script path or arguments passed to the module or script.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "pip",
+   "venv"
+  ],
+  "docs": "https://docs.python.org/3/using/cmdline.html",
+  "verification": {
+   "status": "curated",
+   "source": "Python docs, command line",
+   "lastVerified": "2026-12-11"
+  },
+  "modules": {
+   "venv": {
+    "description": "Creates a virtual environment: an isolated directory with its own Python executable and site-packages.",
+    "docs": "https://docs.python.org/3/library/venv.html",
+    "args": [
+     {
+      "name": "env_dir",
+      "type": "directory",
+      "description": "Directory in which to create the virtual environment."
+     }
+    ],
+    "options": [
+     {
+      "flags": [
+       "--clear"
+      ],
+      "description": "Delete the contents of the directory first.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--upgrade-deps"
+      ],
+      "description": "Upgrade pip in the new environment."
+     },
+     {
+      "flags": [
+       "--system-site-packages"
+      ],
+      "description": "Give access to the system site-packages."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "pip": {
+    "description": "Runs pip, the package installer, using this interpreter.",
+    "docs": "https://pip.pypa.io/en/stable/cli/",
+    "args": [
+     {
+      "name": "args",
+      "type": "any",
+      "description": "pip command and arguments, e.g. install requests.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "http.server": {
+    "description": "Serves the current directory over HTTP.",
+    "docs": "https://docs.python.org/3/library/http.server.html",
+    "args": [
+     {
+      "name": "port",
+      "type": "port",
+      "description": "Port to listen on (default 8000).",
+      "optional": true
+     }
+    ],
+    "options": [
+     {
+      "flags": [
+       "-b",
+       "--bind"
+      ],
+      "arg": "address",
+      "argType": "host",
+      "description": "Address to bind to."
+     },
+     {
+      "flags": [
+       "-d",
+       "--directory"
+      ],
+      "arg": "dir",
+      "argType": "directory",
+      "description": "Directory to serve."
+     }
+    ],
+    "risks": [
+     "network",
+     "privacy"
+    ]
+   },
+   "json.tool": {
+    "description": "Validates and pretty-prints JSON.",
+    "docs": "https://docs.python.org/3/library/json.html#module-json.tool",
+    "args": [
+     {
+      "name": "infile",
+      "type": "file",
+      "description": "Input JSON file.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   }
+  }
+ },
+ {
+  "name": "sudo",
+  "title": "Run as another user",
+  "description": "Runs a command as another user, root by default, after checking the sudoers policy.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "sudo",
+  "category": "users-groups",
+  "options": [
+   {
+    "flags": [
+     "-u",
+     "--user"
+    ],
+    "arg": "user",
+    "argType": "name",
+    "description": "Run as this user instead of root."
+   },
+   {
+    "flags": [
+     "-i",
+     "--login"
+    ],
+    "description": "Run the target user's login shell."
+   },
+   {
+    "flags": [
+     "-s",
+     "--shell"
+    ],
+    "description": "Run a shell."
+   },
+   {
+    "flags": [
+     "-E",
+     "--preserve-env"
+    ],
+    "description": "Keep the current environment."
+   },
+   {
+    "flags": [
+     "-k",
+     "--reset-timestamp"
+    ],
+    "description": "Forget cached credentials."
+   },
+   {
+    "flags": [
+     "-l",
+     "--list"
+    ],
+    "description": "List allowed commands."
+   }
+  ],
+  "args": [
+   {
+    "name": "command",
+    "type": "command",
+    "description": "Command to run with elevated privileges.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "elevated"
+  ],
+  "related": [
+   "su",
+   "visudo"
+  ],
+  "docs": "https://www.sudo.ws/docs/man/sudo.man/",
+  "verification": {
+   "status": "curated",
+   "source": "sudo manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "ps",
+  "title": "Report processes",
+  "description": "Shows a snapshot of running processes.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "procps-ng",
+  "category": "system-control",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "aux"
+    ],
+    "description": "BSD-style: all processes of all users, with user-oriented columns."
+   },
+   {
+    "flags": [
+     "-e",
+     "-A"
+    ],
+    "description": "Select all processes."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Full-format listing."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "arg": "user",
+    "argType": "name",
+    "description": "Processes of this user."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "pid",
+    "argType": "number",
+    "description": "Process with this ID."
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "top",
+   "kill",
+   "pgrep"
+  ],
+  "docs": "https://man7.org/linux/man-pages/man1/ps.1.html",
+  "verification": {
+   "status": "curated",
+   "source": "procps ps(1)",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "kill",
+  "title": "Send a signal to a process",
+  "description": "Sends a signal (TERM by default) to processes by ID.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "Shell built-in",
+  "category": "system-control",
+  "options": [
+   {
+    "flags": [
+     "-9",
+     "-KILL"
+    ],
+    "description": "Send SIGKILL: the process cannot catch or ignore it.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "-15",
+     "-TERM"
+    ],
+    "description": "Send SIGTERM (default): ask the process to exit."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "List signal names."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "signal",
+    "argType": "text",
+    "description": "Send this signal."
+   }
+  ],
+  "args": [
+   {
+    "name": "pid",
+    "type": "number",
+    "description": "Process ID or job spec (%1).",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "system-modification"
+  ],
+  "related": [
+   "killall",
+   "pkill",
+   "ps"
+  ],
+  "docs": "https://man7.org/linux/man-pages/man1/kill.1.html",
+  "verification": {
+   "status": "curated",
+   "source": "kill(1)",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "export",
+  "title": "Export environment variables",
+  "description": "Marks shell variables so they are passed to child processes.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "Shell built-in",
+  "category": "shell-scripting",
+  "options": [
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Remove the export property."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "List exported variables."
+   }
+  ],
+  "args": [
+   {
+    "name": "name[=value]",
+    "type": "text",
+    "description": "Variable to export, optionally assigning a value.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "env",
+   "set",
+   "unset"
+  ],
+  "docs": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU Bash manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "xargs",
+  "title": "Build commands from input",
+  "description": "Reads items from standard input and runs a command with them as arguments.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU findutils",
+  "category": "one-liners",
+  "options": [
+   {
+    "flags": [
+     "-0",
+     "--null"
+    ],
+    "description": "Items are separated by NUL bytes (pairs with find -print0)."
+   },
+   {
+    "flags": [
+     "-n",
+     "--max-args"
+    ],
+    "arg": "num",
+    "argType": "number",
+    "description": "Use at most this many arguments per command."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "replace",
+    "argType": "text",
+    "description": "Replace this string in the command with each input item."
+   },
+   {
+    "flags": [
+     "-P",
+     "--max-procs"
+    ],
+    "arg": "num",
+    "argType": "number",
+    "description": "Run up to this many processes in parallel."
+   },
+   {
+    "flags": [
+     "-r",
+     "--no-run-if-empty"
+    ],
+    "description": "Do not run the command if input is empty."
+   }
+  ],
+  "args": [
+   {
+    "name": "command",
+    "type": "command",
+    "description": "Command to run.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "find",
+   "parallel"
+  ],
+  "docs": "https://www.gnu.org/software/findutils/manual/html_node/find_html/Invoking-xargs.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU findutils manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "sed",
+  "title": "Stream editor",
+  "description": "Applies editing commands (substitute, delete, print, ...) to a stream of text.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU sed",
+  "category": "text-processing",
+  "options": [
+   {
+    "flags": [
+     "-i",
+     "--in-place"
+    ],
+    "description": "Edit files in place.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-n",
+     "--quiet"
+    ],
+    "description": "Print only lines explicitly printed with p."
+   },
+   {
+    "flags": [
+     "-e",
+     "--expression"
+    ],
+    "arg": "script",
+    "argType": "text",
+    "description": "Add this editing script."
+   },
+   {
+    "flags": [
+     "-E",
+     "-r",
+     "--regexp-extended"
+    ],
+    "description": "Use extended regular expressions."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the script from a file."
+   }
+  ],
+  "args": [
+   {
+    "name": "script",
+    "type": "text",
+    "description": "sed program, e.g. s/old/new/g."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "Input file.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "awk",
+   "grep",
+   "tr"
+  ],
+  "docs": "https://www.gnu.org/software/sed/manual/sed.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU sed manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "awk",
+  "title": "Pattern scanning language",
+  "description": "Runs an awk program over input records (lines) and fields.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "POSIX awk / GNU awk",
+  "category": "text-processing",
+  "options": [
+   {
+    "flags": [
+     "-F"
+    ],
+    "arg": "fs",
+    "argType": "text",
+    "description": "Field separator."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "arg": "var=value",
+    "argType": "text",
+    "description": "Assign a variable before the program runs."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "arg": "progfile",
+    "argType": "file",
+    "description": "Read the program from a file."
+   }
+  ],
+  "args": [
+   {
+    "name": "program",
+    "type": "text",
+    "description": "awk program text, e.g. '{print $1}'."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "Input file.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "sed",
+   "cut",
+   "grep"
+  ],
+  "docs": "https://www.gnu.org/software/gawk/manual/gawk.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU awk manual",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "git",
+  "title": "Git version control",
+  "description": "Distributed version control system. Most work happens through subcommands.",
+  "synopsis": [
+   "git [global options] <command> [args]"
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "Git",
+  "category": "git",
+  "options": [
+   {
+    "flags": [
+     "-C"
+    ],
+    "arg": "path",
+    "argType": "directory",
+    "description": "Run as if git was started in this directory."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the git version."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "name=value",
+    "argType": "text",
+    "description": "Set a configuration value for this run only."
+   },
+   {
+    "flags": [
+     "--no-pager"
+    ],
+    "description": "Do not pipe output into a pager."
+   }
+  ],
+  "subcommands": {
+   "commit": {
+    "description": "Records staged changes as a new commit in the repository history.",
+    "options": [
+     {
+      "flags": [
+       "-m",
+       "--message"
+      ],
+      "arg": "msg",
+      "argType": "text",
+      "description": "Use this text as the commit message."
+     },
+     {
+      "flags": [
+       "-a",
+       "--all"
+      ],
+      "description": "Stage modified and deleted tracked files before committing."
+     },
+     {
+      "flags": [
+       "--amend"
+      ],
+      "description": "Replace the tip of the current branch with a new commit.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-s",
+       "--signoff"
+      ],
+      "description": "Add a Signed-off-by trailer."
+     },
+     {
+      "flags": [
+       "-S",
+       "--gpg-sign"
+      ],
+      "description": "GPG-sign the commit."
+     },
+     {
+      "flags": [
+       "--no-verify",
+       "-n"
+      ],
+      "description": "Skip pre-commit and commit-msg hooks."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Show the diff in the message editor."
+     },
+     {
+      "flags": [
+       "--allow-empty"
+      ],
+      "description": "Allow a commit with no changes."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://git-scm.com/docs/git-commit"
+   },
+   "log": {
+    "description": "Shows the commit history.",
+    "options": [
+     {
+      "flags": [
+       "--oneline"
+      ],
+      "description": "One line per commit: abbreviated hash and subject."
+     },
+     {
+      "flags": [
+       "--graph"
+      ],
+      "description": "Draw a text graph of branch and merge history."
+     },
+     {
+      "flags": [
+       "--all"
+      ],
+      "description": "Include all refs, not just the current branch."
+     },
+     {
+      "flags": [
+       "-p",
+       "--patch"
+      ],
+      "description": "Show the diff of each commit."
+     },
+     {
+      "flags": [
+       "--stat"
+      ],
+      "description": "Show changed-file statistics."
+     },
+     {
+      "flags": [
+       "-n",
+       "--max-count"
+      ],
+      "arg": "number",
+      "argType": "number",
+      "description": "Limit the number of commits."
+     },
+     {
+      "flags": [
+       "--author"
+      ],
+      "arg": "pattern",
+      "argType": "pattern",
+      "description": "Only commits by matching authors."
+     },
+     {
+      "flags": [
+       "--since",
+       "--after"
+      ],
+      "arg": "date",
+      "argType": "text",
+      "description": "Only commits after this date."
+     },
+     {
+      "flags": [
+       "--decorate"
+      ],
+      "description": "Show branch and tag names."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://git-scm.com/docs/git-log"
+   },
+   "status": {
+    "description": "Shows the working tree status: staged, unstaged and untracked files.",
+    "options": [
+     {
+      "flags": [
+       "-s",
+       "--short"
+      ],
+      "description": "Short output format."
+     },
+     {
+      "flags": [
+       "-b",
+       "--branch"
+      ],
+      "description": "Show branch information."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://git-scm.com/docs/git-status"
+   },
+   "add": {
+    "description": "Adds file contents to the staging area (index).",
+    "options": [
+     {
+      "flags": [
+       "-A",
+       "--all"
+      ],
+      "description": "Stage all changes, including deletions."
+     },
+     {
+      "flags": [
+       "-p",
+       "--patch"
+      ],
+      "description": "Interactively choose hunks to stage."
+     },
+     {
+      "flags": [
+       "-u",
+       "--update"
+      ],
+      "description": "Stage modified and deleted tracked files only."
+     }
+    ],
+    "args": [
+     {
+      "name": "pathspec",
+      "type": "path",
+      "description": "Files to stage.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://git-scm.com/docs/git-add"
+   },
+   "push": {
+    "description": "Uploads local commits to a remote repository.",
+    "options": [
+     {
+      "flags": [
+       "-u",
+       "--set-upstream"
+      ],
+      "description": "Set the remote branch as upstream."
+     },
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Overwrite the remote branch even if it is not an ancestor.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--force-with-lease"
+      ],
+      "description": "Force-push only if the remote is where you expect."
+     },
+     {
+      "flags": [
+       "--tags"
+      ],
+      "description": "Push all tags."
+     }
+    ],
+    "args": [
+     {
+      "name": "remote",
+      "type": "name",
+      "description": "Remote name, e.g. origin.",
+      "optional": true
+     },
+     {
+      "name": "refspec",
+      "type": "name",
+      "description": "Branch or refspec.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://git-scm.com/docs/git-push"
+   },
+   "pull": {
+    "description": "Fetches from a remote and integrates the changes into the current branch.",
+    "options": [
+     {
+      "flags": [
+       "--rebase",
+       "-r"
+      ],
+      "description": "Rebase instead of merging."
+     },
+     {
+      "flags": [
+       "--ff-only"
+      ],
+      "description": "Only fast-forward."
+     }
+    ],
+    "args": [
+     {
+      "name": "remote",
+      "type": "name",
+      "description": "Remote name.",
+      "optional": true
+     },
+     {
+      "name": "branch",
+      "type": "name",
+      "description": "Branch to pull.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://git-scm.com/docs/git-pull"
+   },
+   "clone": {
+    "description": "Copies a repository into a new directory.",
+    "options": [
+     {
+      "flags": [
+       "--depth"
+      ],
+      "arg": "depth",
+      "argType": "number",
+      "description": "Shallow clone with this many commits."
+     },
+     {
+      "flags": [
+       "-b",
+       "--branch"
+      ],
+      "arg": "name",
+      "argType": "name",
+      "description": "Check out this branch."
+     },
+     {
+      "flags": [
+       "--recurse-submodules"
+      ],
+      "description": "Also clone submodules."
+     }
+    ],
+    "args": [
+     {
+      "name": "repository",
+      "type": "url",
+      "description": "Repository URL or path."
+     },
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Target directory.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://git-scm.com/docs/git-clone"
+   },
+   "checkout": {
+    "description": "Switches branches or restores working tree files.",
+    "options": [
+     {
+      "flags": [
+       "-b"
+      ],
+      "arg": "new_branch",
+      "argType": "name",
+      "description": "Create a new branch and switch to it."
+     },
+     {
+      "flags": [
+       "--"
+      ],
+      "description": "Separates branch names from file paths."
+     }
+    ],
+    "args": [
+     {
+      "name": "target",
+      "type": "name",
+      "description": "Branch, commit or path.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://git-scm.com/docs/git-checkout"
+   },
+   "switch": {
+    "description": "Switches branches.",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--create"
+      ],
+      "arg": "new_branch",
+      "argType": "name",
+      "description": "Create a new branch and switch to it."
+     }
+    ],
+    "args": [
+     {
+      "name": "branch",
+      "type": "name",
+      "description": "Branch to switch to.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://git-scm.com/docs/git-switch"
+   },
+   "branch": {
+    "description": "Lists, creates or deletes branches.",
+    "options": [
+     {
+      "flags": [
+       "-a",
+       "--all"
+      ],
+      "description": "List local and remote-tracking branches."
+     },
+     {
+      "flags": [
+       "-d",
+       "--delete"
+      ],
+      "description": "Delete a merged branch."
+     },
+     {
+      "flags": [
+       "-D"
+      ],
+      "description": "Force-delete a branch.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "-m",
+       "--move"
+      ],
+      "description": "Rename a branch."
+     }
+    ],
+    "args": [
+     {
+      "name": "name",
+      "type": "name",
+      "description": "Branch name.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://git-scm.com/docs/git-branch"
+   },
+   "diff": {
+    "description": "Shows changes between commits, the index and the working tree.",
+    "options": [
+     {
+      "flags": [
+       "--staged",
+       "--cached"
+      ],
+      "description": "Compare the index with the last commit."
+     },
+     {
+      "flags": [
+       "--stat"
+      ],
+      "description": "Show a diffstat."
+     },
+     {
+      "flags": [
+       "--name-only"
+      ],
+      "description": "Show only names of changed files."
+     }
+    ],
+    "args": [
+     {
+      "name": "target",
+      "type": "any",
+      "description": "Commits or paths.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://git-scm.com/docs/git-diff"
+   },
+   "reset": {
+    "description": "Moves the current branch and optionally resets the index and working tree.",
+    "options": [
+     {
+      "flags": [
+       "--hard"
+      ],
+      "description": "Discard all working-tree and index changes.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--soft"
+      ],
+      "description": "Keep index and working tree."
+     },
+     {
+      "flags": [
+       "--mixed"
+      ],
+      "description": "Reset the index but not the working tree (default)."
+     }
+    ],
+    "args": [
+     {
+      "name": "commit",
+      "type": "name",
+      "description": "Target commit.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://git-scm.com/docs/git-reset"
+   },
+   "init": {
+    "description": "Creates an empty Git repository.",
+    "options": [
+     {
+      "flags": [
+       "-b",
+       "--initial-branch"
+      ],
+      "arg": "name",
+      "argType": "name",
+      "description": "Name of the first branch."
+     },
+     {
+      "flags": [
+       "--bare"
+      ],
+      "description": "Create a bare repository."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Where to create it.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://git-scm.com/docs/git-init"
+   },
+   "remote": {
+    "description": "Manages the set of tracked remote repositories.",
+    "options": [
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Show remote URLs."
+     }
+    ],
+    "subcommands": {
+     "add": {
+      "description": "Adds a remote.",
+      "args": [
+       {
+        "name": "name",
+        "type": "name",
+        "description": "Remote name."
+       },
+       {
+        "name": "url",
+        "type": "url",
+        "description": "Remote URL."
+       }
+      ]
+     },
+     "remove": {
+      "description": "Removes a remote.",
+      "args": [
+       {
+        "name": "name",
+        "type": "name",
+        "description": "Remote name."
+       }
+      ]
+     }
+    },
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://git-scm.com/docs/git-remote"
+   },
+   "stash": {
+    "description": "Saves uncommitted changes away and cleans the working tree.",
+    "subcommands": {
+     "pop": {
+      "description": "Re-applies the latest stash and removes it."
+     },
+     "list": {
+      "description": "Lists stashes."
+     },
+     "push": {
+      "description": "Saves changes to a new stash."
+     }
+    },
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://git-scm.com/docs/git-stash"
+   },
+   "fetch": {
+    "description": "Downloads objects and refs from a remote without merging.",
+    "options": [
+     {
+      "flags": [
+       "--all"
+      ],
+      "description": "Fetch all remotes."
+     },
+     {
+      "flags": [
+       "-p",
+       "--prune"
+      ],
+      "description": "Remove deleted remote-tracking branches."
+     }
+    ],
+    "args": [
+     {
+      "name": "remote",
+      "type": "name",
+      "description": "Remote name.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://git-scm.com/docs/git-fetch"
+   },
+   "merge": {
+    "description": "Joins another branch's history into the current branch.",
+    "options": [
+     {
+      "flags": [
+       "--no-ff"
+      ],
+      "description": "Always create a merge commit."
+     },
+     {
+      "flags": [
+       "--squash"
+      ],
+      "description": "Squash changes without committing."
+     },
+     {
+      "flags": [
+       "--abort"
+      ],
+      "description": "Abort an in-progress merge."
+     }
+    ],
+    "args": [
+     {
+      "name": "branch",
+      "type": "name",
+      "description": "Branch to merge.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://git-scm.com/docs/git-merge"
+   },
+   "rebase": {
+    "description": "Re-applies commits on top of another base.",
+    "options": [
+     {
+      "flags": [
+       "-i",
+       "--interactive"
+      ],
+      "description": "Edit the list of commits before rebasing."
+     },
+     {
+      "flags": [
+       "--continue"
+      ],
+      "description": "Continue after resolving conflicts."
+     },
+     {
+      "flags": [
+       "--abort"
+      ],
+      "description": "Abort and restore the original branch."
+     }
+    ],
+    "args": [
+     {
+      "name": "upstream",
+      "type": "name",
+      "description": "New base.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://git-scm.com/docs/git-rebase"
+   }
+  },
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "gh",
+   "tig"
+  ],
+  "docs": "https://git-scm.com/docs",
+  "verification": {
+   "status": "curated",
+   "source": "git-scm.com reference",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "docker",
+  "title": "Docker CLI",
+  "description": "Builds, runs and manages containers and images.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows"
+  ],
+  "implementation": "Docker Engine CLI",
+  "category": "containers",
+  "subcommands": {
+   "run": {
+    "description": "Creates and starts a new container from an image, then runs a command in it.",
+    "synopsis": [
+     "docker run [options] image [command] [arg...]"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-i",
+       "--interactive"
+      ],
+      "description": "Keep standard input open."
+     },
+     {
+      "flags": [
+       "-t",
+       "--tty"
+      ],
+      "description": "Allocate a pseudo-terminal."
+     },
+     {
+      "flags": [
+       "--rm"
+      ],
+      "description": "Remove the container automatically when it exits."
+     },
+     {
+      "flags": [
+       "-d",
+       "--detach"
+      ],
+      "description": "Run in the background and print the container ID."
+     },
+     {
+      "flags": [
+       "--name"
+      ],
+      "arg": "name",
+      "argType": "name",
+      "description": "Name the container."
+     },
+     {
+      "flags": [
+       "-p",
+       "--publish"
+      ],
+      "arg": "host:container",
+      "argType": "text",
+      "description": "Publish a container port on the host.",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "-v",
+       "--volume"
+      ],
+      "arg": "src:dst",
+      "argType": "text",
+      "description": "Bind-mount a host path or named volume.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-e",
+       "--env"
+      ],
+      "arg": "KEY=value",
+      "argType": "text",
+      "description": "Set an environment variable."
+     },
+     {
+      "flags": [
+       "-w",
+       "--workdir"
+      ],
+      "arg": "dir",
+      "argType": "directory",
+      "description": "Working directory inside the container."
+     },
+     {
+      "flags": [
+       "--network"
+      ],
+      "arg": "network",
+      "argType": "name",
+      "description": "Connect to this network."
+     },
+     {
+      "flags": [
+       "--privileged"
+      ],
+      "description": "Give the container extended host privileges.",
+      "risks": [
+       "elevated",
+       "system-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-u",
+       "--user"
+      ],
+      "arg": "user",
+      "argType": "name",
+      "description": "User to run as inside the container."
+     },
+     {
+      "flags": [
+       "--entrypoint"
+      ],
+      "arg": "cmd",
+      "argType": "command",
+      "description": "Override the image entrypoint."
+     }
+    ],
+    "args": [
+     {
+      "name": "image",
+      "type": "image",
+      "description": "Image to run, as name[:tag]."
+     },
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Command to run inside the container, overriding the image default.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://docs.docker.com/reference/cli/docker/container/run/"
+   },
+   "ps": {
+    "description": "Lists containers.",
+    "options": [
+     {
+      "flags": [
+       "-a",
+       "--all"
+      ],
+      "description": "Show all containers, not only running ones."
+     },
+     {
+      "flags": [
+       "-q",
+       "--quiet"
+      ],
+      "description": "Only display container IDs."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.docker.com/reference/cli/docker/container/ls/"
+   },
+   "images": {
+    "description": "Lists images.",
+    "options": [
+     {
+      "flags": [
+       "-a",
+       "--all"
+      ],
+      "description": "Show intermediate images."
+     },
+     {
+      "flags": [
+       "-q",
+       "--quiet"
+      ],
+      "description": "Only show image IDs."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.docker.com/reference/cli/docker/image/ls/"
+   },
+   "build": {
+    "description": "Builds an image from a Dockerfile.",
+    "options": [
+     {
+      "flags": [
+       "-t",
+       "--tag"
+      ],
+      "arg": "name:tag",
+      "argType": "image",
+      "description": "Name and tag for the image."
+     },
+     {
+      "flags": [
+       "-f",
+       "--file"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Path to the Dockerfile."
+     },
+     {
+      "flags": [
+       "--no-cache"
+      ],
+      "description": "Do not use the build cache."
+     }
+    ],
+    "args": [
+     {
+      "name": "context",
+      "type": "directory",
+      "description": "Build context directory."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://docs.docker.com/reference/cli/docker/buildx/build/"
+   },
+   "exec": {
+    "description": "Runs a command in a running container.",
+    "options": [
+     {
+      "flags": [
+       "-i",
+       "--interactive"
+      ],
+      "description": "Keep standard input open."
+     },
+     {
+      "flags": [
+       "-t",
+       "--tty"
+      ],
+      "description": "Allocate a pseudo-terminal."
+     }
+    ],
+    "args": [
+     {
+      "name": "container",
+      "type": "name",
+      "description": "Container name or ID."
+     },
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Command to run.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.docker.com/reference/cli/docker/container/exec/"
+   },
+   "pull": {
+    "description": "Downloads an image from a registry.",
+    "args": [
+     {
+      "name": "image",
+      "type": "image",
+      "description": "Image name[:tag]."
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://docs.docker.com/reference/cli/docker/image/pull/"
+   },
+   "stop": {
+    "description": "Stops running containers.",
+    "args": [
+     {
+      "name": "container",
+      "type": "name",
+      "description": "Container name or ID.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://docs.docker.com/reference/cli/docker/container/stop/"
+   },
+   "rm": {
+    "description": "Removes containers.",
+    "options": [
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Force-remove running containers."
+     },
+     {
+      "flags": [
+       "-v",
+       "--volumes"
+      ],
+      "description": "Remove anonymous volumes too.",
+      "risks": [
+       "data-loss"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "container",
+      "type": "name",
+      "description": "Container name or ID.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "data-loss"
+    ],
+    "docs": "https://docs.docker.com/reference/cli/docker/container/rm/"
+   },
+   "logs": {
+    "description": "Shows a container's logs.",
+    "options": [
+     {
+      "flags": [
+       "-f",
+       "--follow"
+      ],
+      "description": "Follow log output."
+     },
+     {
+      "flags": [
+       "--tail"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Show the last n lines."
+     }
+    ],
+    "args": [
+     {
+      "name": "container",
+      "type": "name",
+      "description": "Container name or ID."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.docker.com/reference/cli/docker/container/logs/"
+   },
+   "compose": {
+    "description": "Manages multi-container applications defined in compose files.",
+    "subcommands": {
+     "up": {
+      "description": "Creates and starts services.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--detach"
+        ],
+        "description": "Run in the background."
+       },
+       {
+        "flags": [
+         "--build"
+        ],
+        "description": "Build images before starting."
+       }
+      ]
+     },
+     "down": {
+      "description": "Stops and removes services and networks.",
+      "options": [
+       {
+        "flags": [
+         "-v",
+         "--volumes"
+        ],
+        "description": "Also remove volumes.",
+        "risks": [
+         "data-loss"
+        ]
+       }
+      ]
+     },
+     "ps": {
+      "description": "Lists services."
+     },
+     "logs": {
+      "description": "Shows service logs.",
+      "options": [
+       {
+        "flags": [
+         "-f",
+         "--follow"
+        ],
+        "description": "Follow log output."
+       }
+      ]
+     }
+    },
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://docs.docker.com/reference/cli/docker/compose/"
+   }
+  },
+  "risks": [
+   "system-modification"
+  ],
+  "privileges": "Usually requires membership in the docker group or root.",
+  "related": [
+   "podman",
+   "kubectl"
+  ],
+  "docs": "https://docs.docker.com/reference/cli/docker/",
+  "verification": {
+   "status": "curated",
+   "source": "Docker CLI reference",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "kubectl",
+  "title": "Kubernetes CLI",
+  "description": "Runs commands against Kubernetes clusters.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows"
+  ],
+  "implementation": "kubectl",
+  "category": "kubernetes",
+  "options": [
+   {
+    "flags": [
+     "-n",
+     "--namespace"
+    ],
+    "arg": "namespace",
+    "argType": "name",
+    "description": "Namespace to operate in."
+   },
+   {
+    "flags": [
+     "-A",
+     "--all-namespaces"
+    ],
+    "description": "Operate across all namespaces."
+   },
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "Output format: json, yaml, wide, name, ..."
+   },
+   {
+    "flags": [
+     "--context"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Kubeconfig context to use."
+   },
+   {
+    "flags": [
+     "-l",
+     "--selector"
+    ],
+    "arg": "selector",
+    "argType": "text",
+    "description": "Filter by label selector."
+   },
+   {
+    "flags": [
+     "-f",
+     "--filename"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File or URL with resource definitions."
+   },
+   {
+    "flags": [
+     "-w",
+     "--watch"
+    ],
+    "description": "Watch for changes."
+   }
+  ],
+  "subcommands": {
+   "get": {
+    "description": "Displays one or many resources.",
+    "args": [
+     {
+      "name": "resource",
+      "type": "name",
+      "description": "Resource type, e.g. pods, services, deployments."
+     },
+     {
+      "name": "name",
+      "type": "name",
+      "description": "Resource name.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_get/"
+   },
+   "describe": {
+    "description": "Shows detailed information about resources.",
+    "args": [
+     {
+      "name": "resource",
+      "type": "name",
+      "description": "Resource type."
+     },
+     {
+      "name": "name",
+      "type": "name",
+      "description": "Resource name.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_describe/"
+   },
+   "apply": {
+    "description": "Applies a configuration to resources from a file or stdin.",
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/"
+   },
+   "delete": {
+    "description": "Deletes resources.",
+    "args": [
+     {
+      "name": "resource",
+      "type": "name",
+      "description": "Resource type.",
+      "optional": true
+     },
+     {
+      "name": "name",
+      "type": "name",
+      "description": "Resource name.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "data-loss",
+     "system-modification"
+    ],
+    "docs": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_delete/"
+   },
+   "logs": {
+    "description": "Prints the logs of a container in a pod.",
+    "options": [
+     {
+      "flags": [
+       "-f",
+       "--follow"
+      ],
+      "description": "Stream logs."
+     },
+     {
+      "flags": [
+       "-c",
+       "--container"
+      ],
+      "arg": "name",
+      "argType": "name",
+      "description": "Container name."
+     }
+    ],
+    "args": [
+     {
+      "name": "pod",
+      "type": "name",
+      "description": "Pod name."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/"
+   },
+   "exec": {
+    "description": "Executes a command in a container.",
+    "options": [
+     {
+      "flags": [
+       "-i",
+       "--stdin"
+      ],
+      "description": "Pass stdin."
+     },
+     {
+      "flags": [
+       "-t",
+       "--tty"
+      ],
+      "description": "Allocate a TTY."
+     }
+    ],
+    "args": [
+     {
+      "name": "pod",
+      "type": "name",
+      "description": "Pod name."
+     },
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Command after --.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_exec/"
+   }
+  },
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "helm",
+   "k9s"
+  ],
+  "docs": "https://kubernetes.io/docs/reference/kubectl/",
+  "verification": {
+   "status": "curated",
+   "source": "Kubernetes kubectl reference",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "adb",
+  "title": "Android Debug Bridge",
+  "description": "Communicates with Android devices and emulators over USB or TCP/IP.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows"
+  ],
+  "implementation": "Android SDK platform-tools",
+  "category": "android",
+  "options": [
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "serial",
+    "argType": "name",
+    "description": "Target the device with this serial number."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Target the only USB device."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Target the only emulator."
+   }
+  ],
+  "subcommands": {
+   "devices": {
+    "description": "Lists connected devices and their state.",
+    "options": [
+     {
+      "flags": [
+       "-l"
+      ],
+      "description": "Long output: include device qualifiers such as product, model and transport ID."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://developer.android.com/tools/adb"
+   },
+   "shell": {
+    "description": "Runs a remote shell or a single command on the device.",
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Command to run on the device.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://developer.android.com/tools/adb"
+   },
+   "install": {
+    "description": "Installs an APK on the device.",
+    "options": [
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Replace the existing app, keeping data."
+     }
+    ],
+    "args": [
+     {
+      "name": "apk",
+      "type": "file",
+      "description": "APK file."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://developer.android.com/tools/adb"
+   },
+   "push": {
+    "description": "Copies files to the device.",
+    "args": [
+     {
+      "name": "local",
+      "type": "path",
+      "description": "Local path."
+     },
+     {
+      "name": "remote",
+      "type": "path",
+      "description": "Device path."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://developer.android.com/tools/adb"
+   },
+   "pull": {
+    "description": "Copies files from the device.",
+    "args": [
+     {
+      "name": "remote",
+      "type": "path",
+      "description": "Device path."
+     },
+     {
+      "name": "local",
+      "type": "path",
+      "description": "Local path.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://developer.android.com/tools/adb"
+   },
+   "logcat": {
+    "description": "Prints the device log.",
+    "risks": [
+     "read-only",
+     "privacy"
+    ],
+    "docs": "https://developer.android.com/tools/logcat"
+   },
+   "reboot": {
+    "description": "Reboots the device.",
+    "args": [
+     {
+      "name": "mode",
+      "type": "name",
+      "description": "bootloader, recovery or sideload.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://developer.android.com/tools/adb"
+   }
+  },
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "fastboot",
+   "scrcpy"
+  ],
+  "docs": "https://developer.android.com/tools/adb",
+  "verification": {
+   "status": "curated",
+   "source": "Android developers adb guide",
+   "lastVerified": "2026-12-11"
+  }
+ },
+ {
+  "name": "bash",
+  "title": "GNU Bourne-Again Shell",
+  "description": "Starts the Bash shell: interactively, to run a script file, or to run a command string with -c.",
+  "synopsis": [
+   "bash [options] [script [args]]",
+   "bash -c 'command'"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU Bash",
+  "category": "shell-scripting",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "command_string",
+    "argType": "text",
+    "description": "Read and run commands from this string."
+   },
+   {
+    "flags": [
+     "-l",
+     "--login"
+    ],
+    "description": "Act as a login shell."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Interactive shell."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Print each command before running it (trace)."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Exit immediately when a command fails."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Read commands but do not run them (syntax check)."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Read commands from standard input."
+   },
+   {
+    "flags": [
+     "--norc"
+    ],
+    "description": "Do not read ~/.bashrc."
+   }
+  ],
+  "args": [
+   {
+    "name": "script",
+    "type": "file",
+    "description": "Script file to run.",
+    "optional": true
+   },
+   {
+    "name": "args",
+    "type": "any",
+    "description": "Arguments passed to the script as $1, $2, ...",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "sh",
+   "zsh",
+   "source"
+  ],
+  "docs": "https://www.gnu.org/software/bash/manual/bash.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU Bash manual",
+   "lastVerified": "2026-12-11"
+  }
+ }
+]

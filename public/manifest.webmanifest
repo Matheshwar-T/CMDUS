@@ -1,0 +1,10 @@
+{
+  "name": "CMDUS — Command Understanding System",
+  "short_name": "CMDUS",
+  "description": "Every Command. Every Argument. Explained.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

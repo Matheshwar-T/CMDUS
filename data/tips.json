@@ -1,0 +1,17 @@
+[
+{"id":"anatomy","title":"Anatomy of a command","body":"A command line is a program name followed by words. Words starting with - or -- are usually options; the rest are arguments. The shell splits the line on spaces before the program sees it.","example":"grep -i \"error\" app.log"},
+{"id":"navigation","title":"Navigation","body":"pwd prints where you are. cd changes directory. .. is the parent, . the current directory, ~ your home and - the previous directory.","example":"cd ~/Downloads"},
+{"id":"paths","title":"Absolute and relative paths","body":"Absolute paths start at the root (/ on Unix, a drive like C:\\ on Windows). Relative paths start from the current directory.","example":"ls -l /etc/hosts"},
+{"id":"pipes","title":"Pipes","body":"| connects the output of one command to the input of the next. Each command does one job; pipes combine them.","example":"ps aux | grep python | wc -l"},
+{"id":"redirection","title":"Redirection","body":"> writes output to a file (overwriting), >> appends, < reads input from a file, 2> captures errors, 2>&1 merges errors into output.","example":"make > build.log 2>&1"},
+{"id":"variables","title":"Variables","body":"NAME=value sets a shell variable (no spaces around =). $NAME reads it. export makes it visible to programs you start.","example":"export EDITOR=nano"},
+{"id":"quoting","title":"Quoting","body":"Single quotes keep text exactly. Double quotes keep spaces together but still expand $variables. A backslash escapes one character.","example":"echo \"Home is $HOME\" 'not $HOME'"},
+{"id":"escaping","title":"Escaping spaces","body":"A name with spaces must be quoted or each space escaped, otherwise it becomes several arguments.","example":"cd My\\ Folder"},
+{"id":"permissions","title":"Permissions","body":"Unix files have read, write and execute bits for owner, group and others. 644 is rw-r--r--; 755 is rwxr-xr-x. Use the Toolbox permission calculator to convert.","example":"chmod 644 notes.txt"},
+{"id":"exit-status","title":"Exit status and && / ||","body":"Every command returns a status: 0 means success. && runs the next command only on success, || only on failure.","example":"mkdir build && cd build"},
+{"id":"globs","title":"Wildcards","body":"* matches any characters, ? one character, [abc] one of a set. The shell expands them before the command runs; quote them to pass them through literally, as find -name needs.","example":"find . -name \"*.txt\""},
+{"id":"sudo","title":"Running as administrator","body":"sudo runs one command as root on Unix. On Windows, open an elevated terminal. Read a command fully before running it with elevated rights.","example":"sudo apt update"},
+{"id":"mistakes","title":"Common mistakes","body":"Spaces around = in assignments; unquoted variables containing spaces; rm -rf with a stray space; using > when you meant >>; piping curl into sh without reading the script first.","example":"rm -rf ./build"},
+{"id":"platforms","title":"Platform differences","body":"Linux usually ships GNU tools, macOS ships BSD variants with different flags (sed -i needs an argument on macOS). Windows CMD uses /switches; PowerShell uses -Parameters and passes objects, not text.","example":"Get-ChildItem -Path C:\\Users -Recurse -File"},
+{"id":"help","title":"Getting help offline","body":"Most tools accept --help. man <command> opens the manual on Unix; Get-Help <cmdlet> in PowerShell; <command> /? in CMD.","example":"man tar"}
+]

@@ -1,0 +1,32 @@
+/** Curated knowledge packs bundled with the app (small, needed offline by the explainer). */
+import posix from '../../data/packs/core-posix.json';
+import windows from '../../data/packs/core-windows.json';
+import type { Environment } from '../engine/types';
+import type { CommandSpec } from './schema';
+
+export const CORE: CommandSpec[] = [...(posix as CommandSpec[]), ...(windows as CommandSpec[])];
+
+const byEnv = new Map<Environment, Map<string, CommandSpec>>();
+for (const spec of CORE) {
+  for (const env of spec.envs) {
+    if (!byEnv.has(env)) byEnv.set(env, new Map());
+    const m = byEnv.get(env)!;
+    const ci = env !== 'bash';
+    for (const n of [spec.name, ...(spec.aliases ?? [])]) {
+      const key = ci ? n.toLowerCase() : n;
+      // Keep the first spec registered for a name: a cmdlet's own name beats another cmdlet's alias.
+      if (!m.has(key) || n === spec.name) m.set(key, spec);
+    }
+  }
+}
+
+export function lookup(name: string, env: Environment): CommandSpec | undefined {
+  const m = byEnv.get(env);
+  if (!m) return undefined;
+  const base = name.replace(/\.exe$/i, '');
+  return env === 'bash' ? m.get(base) : m.get(base.toLowerCase());
+}
+
+export function coreNames(): string[] {
+  return [...new Set(CORE.map(c => c.name))].sort();
+}

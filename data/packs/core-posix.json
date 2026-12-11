@@ -4591,5 +4591,176 @@
    "source": "GNU Bash manual",
    "lastVerified": "2026-12-11"
   }
+ },
+ {
+  "name": "pandoc",
+  "title": "Universal document converter",
+  "description": "Converts documents between markup formats such as Markdown, HTML, LaTeX, DOCX, EPUB and PDF (PDF output needs a PDF engine such as LaTeX).",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows"
+  ],
+  "implementation": "pandoc",
+  "category": "markdown",
+  "docs": "https://pandoc.org/MANUAL.html",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write output to this file. The output format is guessed from its extension unless `-t` is given.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-f",
+     "-r",
+     "--from",
+     "--read"
+    ],
+    "arg": "format",
+    "argType": "name",
+    "description": "Input format, e.g. `markdown`, `gfm`, `commonmark`, `html`, `docx`."
+   },
+   {
+    "flags": [
+     "-t",
+     "-w",
+     "--to",
+     "--write"
+    ],
+    "arg": "format",
+    "argType": "name",
+    "description": "Output format, e.g. `html`, `docx`, `latex`, `pdf`, `epub`, `gfm`."
+   },
+   {
+    "flags": [
+     "-s",
+     "--standalone"
+    ],
+    "description": "Produce a complete document (with header and footer) instead of a fragment."
+   },
+   {
+    "flags": [
+     "--toc",
+     "--table-of-contents"
+    ],
+    "description": "Include an automatically generated table of contents."
+   },
+   {
+    "flags": [
+     "-N",
+     "--number-sections"
+    ],
+    "description": "Number section headings."
+   },
+   {
+    "flags": [
+     "--template"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this template for standalone output."
+   },
+   {
+    "flags": [
+     "-V",
+     "--variable"
+    ],
+    "arg": "key=value",
+    "argType": "text",
+    "description": "Set a template variable."
+   },
+   {
+    "flags": [
+     "-M",
+     "--metadata"
+    ],
+    "arg": "key=value",
+    "argType": "text",
+    "description": "Set a metadata field (such as `title`)."
+   },
+   {
+    "flags": [
+     "--pdf-engine"
+    ],
+    "arg": "program",
+    "argType": "name",
+    "description": "Program used to make PDF output, e.g. `pdflatex`, `xelatex`, `wkhtmltopdf`."
+   },
+   {
+    "flags": [
+     "--citeproc",
+     "-C"
+    ],
+    "description": "Process citations and build a bibliography."
+   },
+   {
+    "flags": [
+     "--embed-resources"
+    ],
+    "description": "Embed images, CSS and scripts into the HTML output file."
+   },
+   {
+    "flags": [
+     "--wrap"
+    ],
+    "arg": "auto|none|preserve",
+    "argType": "name",
+    "description": "How to wrap text in the output."
+   },
+   {
+    "flags": [
+     "--list-input-formats"
+    ],
+    "description": "Print the supported input formats."
+   },
+   {
+    "flags": [
+     "--list-output-formats"
+    ],
+    "description": "Print the supported output formats."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show usage help."
+   }
+  ],
+  "args": [
+   {
+    "name": "input",
+    "type": "file",
+    "variadic": true,
+    "optional": true,
+    "description": "Input files. Several files are joined in order; none means read standard input."
+   }
+  ],
+  "verification": {
+   "status": "curated",
+   "source": "pandoc user manual",
+   "lastVerified": "2026-12-11"
+  }
  }
 ]

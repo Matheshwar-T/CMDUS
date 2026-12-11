@@ -4,6 +4,8 @@ import { CORE } from '../knowledge/core';
 import { CATEGORIES, displayExample, explainableExample, getRecord, type LibraryRecord } from '../knowledge/library';
 import { update, useWorkspace } from '../store';
 import { SpecReference } from '../components/SpecReference';
+import { InlineMarkdown, Markdown } from '../components/Markdown';
+import { downloadText, recordToMarkdown } from '../markdown/export';
 
 export default function CommandDetail() {
   const { platform = '', name = '' } = useParams();
@@ -25,10 +27,12 @@ export default function CommandDetail() {
         <h1 className="mono">{rec?.name ?? name}</h1>
         <div className="row">
           <button aria-pressed={fav} onClick={() => update(w => ({ ...w, favorites: fav ? w.favorites.filter(f => f !== id) : [id, ...w.favorites] }))}>{fav ? '★ Favorite' : '☆ Favorite'}</button>
+          <button onClick={() => navigator.clipboard?.writeText(recordToMarkdown(rec ?? null, specs, displayExample, ws.notes[id]))}>Copy as Markdown</button>
+          <button onClick={() => downloadText(`${name}.md`, recordToMarkdown(rec ?? null, specs, displayExample, ws.notes[id]))}>Download .md</button>
           <Link className="btn primary" to={`/explain?c=${encodeURIComponent(name)}&env=${env}`}>Explain</Link>
         </div>
       </div>
-      {rec && <p className="summary">{rec.description}</p>}
+      {rec && <p className="summary"><InlineMarkdown source={rec.description} /></p>}
       <div className="row">
         {rec && <span className="chip">platform: {rec.platform}</span>}
         {rec?.category && <Link className="chip" to={`/commands?cat=${rec.category}`}>{CATEGORIES.find(c => c.id === rec.category)?.title}</Link>}
@@ -41,7 +45,7 @@ export default function CommandDetail() {
           <div className="stack">
             {rec.examples.map((e, k) => (
               <div key={k}>
-                <div className="muted" style={{ fontSize: 14 }}>{e.description}</div>
+                <div className="muted" style={{ fontSize: 14 }}><InlineMarkdown source={e.description} /></div>
                 <div className="ex-line">
                   <pre className="code">{displayExample(e.command)}</pre>
                   <Link className="btn" to={`/explain?c=${encodeURIComponent(explainableExample(e.command))}&env=${env}`} aria-label={`Explain: ${displayExample(e.command)}`}>Explain</Link>
@@ -58,7 +62,8 @@ export default function CommandDetail() {
 
       <h2>Notes</h2>
       <label htmlFor="note" className="sr-only">Personal note</label>
-      <textarea id="note" rows={3} placeholder="Private note, stored in this browser only" value={ws.notes[id] ?? ''} onChange={e => update(w => ({ ...w, notes: { ...w.notes, [id]: e.target.value } }))} />
+      <textarea id="note" rows={3} placeholder="Private note in Markdown, stored in this browser only" value={ws.notes[id] ?? ''} onChange={e => update(w => ({ ...w, notes: { ...w.notes, [id]: e.target.value } }))} />
+      {ws.notes[id]?.trim() && <div className="card" aria-label="Note preview"><Markdown source={ws.notes[id]} /></div>}
 
       {rec && (
         <p className="muted" style={{ fontSize: 13, marginTop: 24 }}>

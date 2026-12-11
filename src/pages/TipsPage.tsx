@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import tips from '../../data/tips.json';
+import { InlineMarkdown } from '../components/Markdown';
 
 export default function TipsPage() {
   return (
@@ -11,7 +12,7 @@ export default function TipsPage() {
         {tips.map(t => (
           <section key={t.id} id={t.id} className="card">
             <h2 style={{ marginTop: 0 }}>{t.title}</h2>
-            <p>{t.body}</p>
+            <p><InlineMarkdown source={t.body} /></p>
             <div className="ex-line"><pre className="code">{t.example}</pre><Link className="btn" to={`/explain?c=${encodeURIComponent(t.example)}`}>Explain</Link></div>
           </section>
         ))}

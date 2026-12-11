@@ -140,3 +140,16 @@ mark { background: color-mix(in srgb, var(--accent) 35%, transparent); color: in
 main, .card, .stack, .grid > * { min-width: 0; }
 pre, .code { max-width: 100%; overflow-x: auto; }
 h1.mono { font-size: 1.9rem; }
+
+/* Markdown content */
+.md > :first-child { margin-top: 0; }
+.md > :last-child { margin-bottom: 0; }
+.md h2, .md h3, .md h4 { margin: 1.1em 0 .4em; }
+.md p, .md ul, .md ol, .md blockquote, .md .md-code, .md .md-table { margin: 0 0 .8em; }
+.md ul, .md ol { padding-left: 1.4em; }
+.md li.task { list-style: none; margin-left: -1.2em; }
+.md li.task input { margin-right: 6px; }
+.md blockquote { border-left: 3px solid var(--border); padding: 2px 12px; color: var(--muted); }
+.md hr { border: 0; border-top: 1px solid var(--border); margin: 1em 0; }
+.md .md-table { overflow-x: auto; }
+.md del { opacity: .7; }

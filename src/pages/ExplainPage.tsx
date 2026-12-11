@@ -7,6 +7,7 @@ import { coreNames } from '../knowledge/core';
 import { CATEGORIES, loadManifest, type Manifest } from '../knowledge/library';
 import { addHistory, uid, update, useWorkspace } from '../store';
 import { CORE } from '../knowledge/core';
+import { explanationToMarkdown } from '../markdown/export';
 
 const EXAMPLES: [string, Environment | undefined][] = [
   ['ls -lah /home/user', undefined], ['grep -i "failed" auth.log | wc -l', undefined], ['tar -czf backup.tar.gz Documents/', undefined],
@@ -59,6 +60,7 @@ export default function ExplainPage() {
             <button type="submit" className="primary">Explain</button>
             {text.trim() && <button type="button" aria-pressed={bookmarked} onClick={() => update(w => ({ ...w, bookmarks: bookmarked ? w.bookmarks.filter(b => b.command !== text) : [{ id: uid(), command: text, env: result.env, created: Date.now() }, ...w.bookmarks] }))}>{bookmarked ? '★ Saved' : '☆ Save'}</button>}
             {text && <button type="button" onClick={() => navigator.clipboard?.writeText(text)}>Copy</button>}
+            {text.trim() && <button type="button" onClick={() => navigator.clipboard?.writeText(explanationToMarkdown(result))}>Copy as Markdown</button>}
           </div>
         </div>
         <p id="cmd-help" className="muted" style={{ fontSize: 13, margin: 0 }}>Enter explains · Shift+Enter adds a line · Tab moves through components</p>

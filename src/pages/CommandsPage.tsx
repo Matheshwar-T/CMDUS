@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CATEGORIES, loadIndex, type IndexEntry } from '../knowledge/library';
 import { useWorkspace } from '../store';
+import { InlineMarkdown } from '../components/Markdown';
 
 const ROW = 40;
 const PLATFORMS = ['all', 'common', 'linux', 'macos', 'windows', 'android', 'bsd', 'cisco-ios', 'dos', 'sunos'];
@@ -22,7 +23,7 @@ function VirtualList({ items }: { items: IndexEntry[] }) {
             <Link role="listitem" key={e[0]} to={`/commands/${e[0]}`} className="list-row" style={{ top: (first + k) * ROW, height: ROW, color: 'inherit' }}>
               <span className="mono" style={{ color: 'var(--accent)' }}>{name}</span>
               <span className="chip">{platform}</span>
-              <span className="desc">{e[1]}</span>
+              <span className="desc"><InlineMarkdown source={e[1]} /></span>
             </Link>
           );
         })}

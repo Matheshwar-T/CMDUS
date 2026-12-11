@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Explanation, RiskTag, SyntaxNode } from '../engine/types';
 import { findByName, displayExample, explainableExample, type LibraryRecord } from '../knowledge/library';
+import { InlineMarkdown } from './Markdown';
 
 const KIND_LABEL: Partial<Record<SyntaxNode['kind'], string>> = {
   program: 'program', subcommand: 'subcommand', option: 'option', 'option-value': 'value', argument: 'argument', path: 'path', url: 'URL',
@@ -127,8 +128,8 @@ export function ExplainView({ result }: { result: Explanation }) {
           {result.commands.map((c, k) => (
             <p key={k} className="summary" style={{ margin: 0 }}>
               <strong className="mono k-program">{c.program}</strong>{' '}
-              {c.known ? <>— {c.title}. <span className="muted">{c.description}</span></> :
-                lookups[c.program] ? <>— <span className="chip">imported: tldr-pages</span> {lookups[c.program]!.description} <Link to={`/commands/${lookups[c.program]!.id}`}>Examples</Link></> :
+              {c.known ? <>— {c.title}. <span className="muted"><InlineMarkdown source={c.description ?? ''} /></span></> :
+                lookups[c.program] ? <>— <span className="chip">imported: tldr-pages</span> <InlineMarkdown source={lookups[c.program]!.description} /> <Link to={`/commands/${lookups[c.program]!.id}`}>Examples</Link></> :
                 <span className="muted">— not in the installed knowledge packs. Structure is shown; meanings of its options are not guessed.</span>}
             </p>
           ))}
@@ -198,7 +199,7 @@ export function ExplainView({ result }: { result: Explanation }) {
             <div key={r!.id}>
               <h3>{r!.name} <span className="muted">({r!.platform})</span></h3>
               {r!.examples.slice(0, 5).map((e, k) => (
-                <p key={k}>{e.description}<br /><Link className="mono" to={`/explain?c=${encodeURIComponent(explainableExample(e.command))}`}>{displayExample(e.command)}</Link></p>
+                <p key={k}><InlineMarkdown source={e.description} /><br /><Link className="mono" to={`/explain?c=${encodeURIComponent(explainableExample(e.command))}`}>{displayExample(e.command)}</Link></p>
               ))}
             </div>
           ))}

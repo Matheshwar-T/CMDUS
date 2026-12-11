@@ -80,5 +80,13 @@
  {"title":"Tools","blocks":[{"type":"code","code":"pipx install ruff\nruff check .\nruff format .\nmypy src\npython3 -m pdb script.py\npython3 -m cProfile -s cumtime script.py\npython3 -m timeit -n 1000 \"sum(range(100))\""}]},
  {"title":"uv","blocks":[{"type":"code","code":"uv init myproject\nuv add httpx\nuv add --dev pytest\nuv sync\nuv run pytest\nuv run script.py\nuv venv --python 3.12\nuv python install 3.13\nuv pip install -r requirements.txt\nuvx ruff check ."}]},
  {"title":"Poetry","blocks":[{"type":"code","code":"poetry new myproject\npoetry add requests\npoetry add -G dev pytest\npoetry install --no-root\npoetry run pytest\npoetry show --tree\npoetry build\npoetry version minor"}]}
+]},
+{"id":"javascript","title":"JavaScript & Node.js","category":"Programming languages","env":"bash","intro":"Running JavaScript with Node.js, managing packages with npm, Yarn and pnpm, the Bun and Deno runtimes, and the TypeScript compiler.","sections":[
+ {"title":"Node.js","blocks":[{"type":"code","code":"node app.js\nnode -e \"console.log(process.version)\"\nnode -p \"1 + 2\"\nnode --watch server.js\nnode --test\nnode --env-file=.env app.js\nnode --inspect-brk app.js"},{"type":"tip","text":"Use a version manager (`nvm`, `fnm` or `volta`) so each project can pick its Node version."}]},
+ {"title":"npm","blocks":[{"type":"code","code":"npm init -y\nnpm install\nnpm ci\nnpm install react\nnpm install -D vite typescript\nnpm uninstall lodash\nnpm run build\nnpm test\nnpm outdated\nnpm audit\nnpm ls --depth 0\nnpm version patch"},{"type":"table","head":["Command","Use when"],"rows":[["npm install","Developing: may update package-lock.json"],["npm ci","CI and deploys: exact lockfile, fresh node_modules"]]},{"type":"warning","text":"Install scripts (`postinstall`) run code from every dependency. Use `--ignore-scripts` for packages you do not trust."}]},
+ {"title":"npx","blocks":[{"type":"code","code":"npx tsc --noEmit\nnpx create-vite@latest my-app\nnpx --yes serve dist\nnpm exec -- eslint ."}]},
+ {"title":"Yarn and pnpm","blocks":[{"type":"code","code":"yarn\nyarn add react\nyarn add -D vitest\nyarn remove react\nyarn dev\npnpm install\npnpm add -D typescript\npnpm --filter web build\npnpm -r test\npnpm dlx create-vite"},{"type":"tip","text":"`corepack enable` lets each project pin its package manager in package.json `packageManager`."}]},
+ {"title":"Bun and Deno","blocks":[{"type":"code","code":"bun install\nbun add zod\nbun run dev\nbun test\nbun build ./src/index.ts --outdir dist\nbunx cowsay hi\ndeno run --allow-net server.ts\ndeno task dev\ndeno fmt\ndeno test"}]},
+ {"title":"TypeScript","blocks":[{"type":"code","code":"npx tsc --init\nnpx tsc --noEmit\nnpx tsc -p tsconfig.build.json\nnpx tsc -b --watch"}]}
 ]}
 ]

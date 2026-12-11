@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 — 2026-12-11
+
+- JavaScript everywhere: curated `node`, `npm` (30 subcommands), `npx`, `yarn`, `pnpm`, `bun`, `deno` (with `--allow-*` permission flags) and `tsc`.
+- The JavaScript & Node.js category now owns npm, yarn, pnpm and bun, which were filed under package managers, plus more tools (tsx, biome, nodemon, pm2 and others).
+- JavaScript & Node.js cheat sheet and an "npm install or npm ci?" tip.
+
 ## 0.4.0 — 2026-12-11
 
 - Python everywhere: curated `pip` (alias `pip3`, 14 subcommands), `pytest`, `pipx`, `uv` (with `pip`, `python` and `tool` groups), `uvx`, `poetry` and the Windows `py` launcher; `python` gains more interpreter flags and 20 `-m` modules (`pip`, `pytest`, `unittest`, `pdb`, `timeit`, `cProfile` and more).

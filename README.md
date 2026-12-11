@@ -13,9 +13,9 @@ CMDUS is an open-source, privacy-first, offline-capable web app. Paste a shell c
 | Area | What it does |
 | --- | --- |
 | Explainer | Bash/POSIX/Zsh, PowerShell, Windows CMD and SQL parsers. Every node maps to its exact source range, with highlighting both ways (token to card, card to token) and SVG connectors. It detects the environment, flags risks (file modification, data loss, network, elevated, privacy), reports syntax diagnostics, detects secrets and narrates pipes and `&&`/`\|\|`. |
-| Library | 7,729 command pages (7,553 unique names) and 33,731 examples imported from tldr-pages, across 9 platforms. 53 categories: the 30 Linux Command Library categories plus 23 more, including Markdown & Docs, Go and Python. |
-| Curated knowledge | 57 commands with option-level specs: 735 options and 172 subcommands (including the full `go` toolchain, `gofmt`, `python` with 20 `-m` modules, the Windows `py` launcher, `pip`, `pytest`, `pipx`, `uv`, `uvx` and `poetry`), written for CMDUS. |
-| Cheat sheets / Tips | 16 cheat sheets (including Markdown, Go and Python) and 18 fundamentals lessons. |
+| Library | 7,729 command pages (7,553 unique names) and 33,731 examples imported from tldr-pages, across 9 platforms. 53 categories: the 30 Linux Command Library categories plus 23 more, including Markdown & Docs, Go, Python and JavaScript & Node.js. |
+| Curated knowledge | 65 commands with option-level specs: 975 options and 280 subcommands (including the full `go` toolchain, `gofmt`, `python` with 20 `-m` modules, the Windows `py` launcher, `pip`, `pytest`, `pipx`, `uv`, `uvx`, `poetry`, and for JavaScript `node`, `npm`, `npx`, `yarn`, `pnpm`, `bun`, `deno` and `tsc`), written for CMDUS. |
+| Cheat sheets / Tips | 17 cheat sheets (including Markdown, Go, Python and JavaScript) and 19 fundamentals lessons. |
 | Markdown | Descriptions, tips, cheat sheets, notes and custom sheets render safe Markdown (no raw HTML, http/https/mailto/in-app links only). Shell code fences get Explain buttons. Explanations, command pages, cheat sheets and the workspace can be copied or downloaded as Markdown. |
 | Toolbox | Command builder, side-by-side comparison, syntax validator, regex tester (sandboxed worker with a 1 s timeout) and explainer, cron, chmod, subnet, URL, Base64, JSON and timestamp tools. |
 | Workspace | Bookmarks, favorites, collections, Markdown notes, custom commands and Markdown sheets, optional history, JSON import/export and Markdown export. |

@@ -10291,5 +10291,3527 @@
    "lastVerified": "2026-12-11",
    "source": "Poetry CLI documentation"
   }
+ },
+ {
+  "name": "node",
+  "title": "Node.js JavaScript runtime",
+  "description": "Runs JavaScript files, evaluates code, or starts an interactive REPL when given nothing.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "Node.js",
+  "category": "javascript",
+  "aliases": [
+   "nodejs"
+  ],
+  "combinable": false,
+  "synopsis": [
+   "node [options] [script.js | -e \"code\" | -] [arguments]"
+  ],
+  "options": [
+   {
+    "flags": [
+     "-e",
+     "--eval"
+    ],
+    "description": "Evaluate this JavaScript code.",
+    "arg": "code",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-p",
+     "--print"
+    ],
+    "description": "Evaluate this code and print the result.",
+    "arg": "code",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-i",
+     "--interactive"
+    ],
+    "description": "Open the REPL even if stdin is not a terminal."
+   },
+   {
+    "flags": [
+     "-r",
+     "--require"
+    ],
+    "description": "Preload this CommonJS module before running.",
+    "arg": "module",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--import"
+    ],
+    "description": "Preload this ES module before running.",
+    "arg": "module",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-c",
+     "--check"
+    ],
+    "description": "Check the script's syntax without running it."
+   },
+   {
+    "flags": [
+     "--watch"
+    ],
+    "description": "Restart the script when it or its imports change."
+   },
+   {
+    "flags": [
+     "--watch-path"
+    ],
+    "description": "Watch this path (with --watch).",
+    "arg": "path",
+    "argType": "path"
+   },
+   {
+    "flags": [
+     "--test"
+    ],
+    "description": "Run tests with the built-in test runner (files like `*.test.js`)."
+   },
+   {
+    "flags": [
+     "--test-only"
+    ],
+    "description": "Run only tests marked `only`."
+   },
+   {
+    "flags": [
+     "--env-file"
+    ],
+    "description": "Load environment variables from this .env file.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "--inspect"
+    ],
+    "description": "Enable the inspector (debugger) on 127.0.0.1:9229, or on the given host:port when written `--inspect=host:port`."
+   },
+   {
+    "flags": [
+     "--inspect-brk"
+    ],
+    "description": "Like --inspect, and pause on the first line."
+   },
+   {
+    "flags": [
+     "--max-old-space-size"
+    ],
+    "description": "Set the old-generation heap limit in MB (written `--max-old-space-size=4096`)."
+   },
+   {
+    "flags": [
+     "--enable-source-maps"
+    ],
+    "description": "Use source maps in stack traces."
+   },
+   {
+    "flags": [
+     "--trace-warnings"
+    ],
+    "description": "Print stack traces for process warnings."
+   },
+   {
+    "flags": [
+     "--no-warnings"
+    ],
+    "description": "Silence process warnings."
+   },
+   {
+    "flags": [
+     "--experimental-strip-types"
+    ],
+    "description": "Run TypeScript files by stripping type annotations (Node 22.6+; on by default from 23.6)."
+   },
+   {
+    "flags": [
+     "--input-type"
+    ],
+    "description": "Treat `-e` or stdin input as `module` or `commonjs`.",
+    "arg": "type",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--run"
+    ],
+    "description": "Run a package.json script (Node 22+).",
+    "arg": "script",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--permission"
+    ],
+    "description": "Enable the permission model, restricting file system, child process and worker access."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the Node.js version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Print command-line options."
+   }
+  ],
+  "args": [
+   {
+    "name": "script",
+    "type": "file",
+    "description": "JavaScript file to run, followed by arguments passed to it.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "npm",
+   "npx",
+   "deno",
+   "bun"
+  ],
+  "docs": "https://nodejs.org/api/cli.html",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "Node.js CLI documentation"
+  }
+ },
+ {
+  "name": "npm",
+  "title": "Node.js package manager",
+  "description": "Installs packages into node_modules, manages package.json and package-lock.json, runs project scripts and publishes packages.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "npm",
+  "category": "javascript",
+  "combinable": false,
+  "synopsis": [
+   "npm <command> [args]"
+  ],
+  "options": [
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the npm version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-y",
+     "--yes"
+    ],
+    "description": "Answer yes to prompts."
+   },
+   {
+    "flags": [
+     "-w",
+     "--workspace"
+    ],
+    "description": "Run in this workspace.",
+    "arg": "name",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-ws",
+     "--workspaces"
+    ],
+    "description": "Run in all workspaces."
+   },
+   {
+    "flags": [
+     "-g",
+     "--global"
+    ],
+    "description": "Operate on global packages instead of the current project."
+   },
+   {
+    "flags": [
+     "--prefix"
+    ],
+    "description": "Run as if in this directory.",
+    "arg": "dir",
+    "argType": "directory"
+   },
+   {
+    "flags": [
+     "-s",
+     "--silent"
+    ],
+    "description": "No output except errors."
+   },
+   {
+    "flags": [
+     "--registry"
+    ],
+    "description": "Use this registry URL.",
+    "arg": "url",
+    "argType": "url"
+   }
+  ],
+  "subcommands": {
+   "init": {
+    "description": "Creates package.json, asking questions; `npm init <initializer>` runs `create-<initializer>` (e.g. `npm init vite`).",
+    "options": [
+     {
+      "flags": [
+       "-y",
+       "--yes"
+      ],
+      "description": "Accept all defaults."
+     }
+    ],
+    "args": [
+     {
+      "name": "initializer",
+      "type": "name",
+      "description": "Starter package, e.g. `vite@latest` runs create-vite.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-init"
+   },
+   "install": {
+    "description": "Installs packages. With no arguments, installs everything in package.json.",
+    "options": [
+     {
+      "flags": [
+       "-D",
+       "--save-dev"
+      ],
+      "description": "Add to devDependencies."
+     },
+     {
+      "flags": [
+       "-O",
+       "--save-optional"
+      ],
+      "description": "Add to optionalDependencies."
+     },
+     {
+      "flags": [
+       "-E",
+       "--save-exact"
+      ],
+      "description": "Save an exact version instead of a `^` range."
+     },
+     {
+      "flags": [
+       "--no-save"
+      ],
+      "description": "Do not change package.json or the lockfile."
+     },
+     {
+      "flags": [
+       "-g",
+       "--global"
+      ],
+      "description": "Install globally.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--legacy-peer-deps"
+      ],
+      "description": "Ignore peer dependency conflicts (npm 6 behaviour)."
+     },
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Force fetches and overwrite conflicts."
+     },
+     {
+      "flags": [
+       "--ignore-scripts"
+      ],
+      "description": "Do not run lifecycle scripts such as postinstall."
+     },
+     {
+      "flags": [
+       "--omit"
+      ],
+      "description": "Leave out a dependency type: `dev`, `optional` or `peer`.",
+      "arg": "type",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Show what would happen without changing anything."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "description": "Package specs such as `react`, `vite@latest`, `@types/node@^22` or a local path.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-install"
+   },
+   "i": {
+    "description": "Alias of `npm install`.",
+    "options": [
+     {
+      "flags": [
+       "-D",
+       "--save-dev"
+      ],
+      "description": "Add to devDependencies."
+     },
+     {
+      "flags": [
+       "-O",
+       "--save-optional"
+      ],
+      "description": "Add to optionalDependencies."
+     },
+     {
+      "flags": [
+       "-E",
+       "--save-exact"
+      ],
+      "description": "Save an exact version instead of a `^` range."
+     },
+     {
+      "flags": [
+       "--no-save"
+      ],
+      "description": "Do not change package.json or the lockfile."
+     },
+     {
+      "flags": [
+       "-g",
+       "--global"
+      ],
+      "description": "Install globally.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--legacy-peer-deps"
+      ],
+      "description": "Ignore peer dependency conflicts (npm 6 behaviour)."
+     },
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Force fetches and overwrite conflicts."
+     },
+     {
+      "flags": [
+       "--ignore-scripts"
+      ],
+      "description": "Do not run lifecycle scripts such as postinstall."
+     },
+     {
+      "flags": [
+       "--omit"
+      ],
+      "description": "Leave out a dependency type: `dev`, `optional` or `peer`.",
+      "arg": "type",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Show what would happen without changing anything."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "description": "Package specs such as `react`, `vite@latest`, `@types/node@^22` or a local path.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-install"
+   },
+   "add": {
+    "description": "Alias of `npm install`.",
+    "options": [
+     {
+      "flags": [
+       "-D",
+       "--save-dev"
+      ],
+      "description": "Add to devDependencies."
+     },
+     {
+      "flags": [
+       "-O",
+       "--save-optional"
+      ],
+      "description": "Add to optionalDependencies."
+     },
+     {
+      "flags": [
+       "-E",
+       "--save-exact"
+      ],
+      "description": "Save an exact version instead of a `^` range."
+     },
+     {
+      "flags": [
+       "--no-save"
+      ],
+      "description": "Do not change package.json or the lockfile."
+     },
+     {
+      "flags": [
+       "-g",
+       "--global"
+      ],
+      "description": "Install globally.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--legacy-peer-deps"
+      ],
+      "description": "Ignore peer dependency conflicts (npm 6 behaviour)."
+     },
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Force fetches and overwrite conflicts."
+     },
+     {
+      "flags": [
+       "--ignore-scripts"
+      ],
+      "description": "Do not run lifecycle scripts such as postinstall."
+     },
+     {
+      "flags": [
+       "--omit"
+      ],
+      "description": "Leave out a dependency type: `dev`, `optional` or `peer`.",
+      "arg": "type",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Show what would happen without changing anything."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "description": "Package specs such as `react`, `vite@latest`, `@types/node@^22` or a local path.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-install"
+   },
+   "ci": {
+    "description": "Clean install from package-lock.json: deletes node_modules and installs exact locked versions. Fails if the lockfile and package.json disagree.",
+    "options": [
+     {
+      "flags": [
+       "--omit"
+      ],
+      "description": "Leave out `dev`, `optional` or `peer` dependencies.",
+      "arg": "type",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--ignore-scripts"
+      ],
+      "description": "Do not run lifecycle scripts."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-ci"
+   },
+   "uninstall": {
+    "description": "Removes packages from node_modules and package.json.",
+    "options": [
+     {
+      "flags": [
+       "-g",
+       "--global"
+      ],
+      "description": "Remove a global package."
+     },
+     {
+      "flags": [
+       "--no-save"
+      ],
+      "description": "Do not change package.json."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "name",
+      "description": "Package names.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-uninstall"
+   },
+   "update": {
+    "description": "Updates packages to the newest versions their ranges allow.",
+    "options": [
+     {
+      "flags": [
+       "-g",
+       "--global"
+      ],
+      "description": "Update global packages."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "name",
+      "description": "Only these packages.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-update"
+   },
+   "run": {
+    "description": "Runs a script from package.json. Arguments after `--` go to the script.",
+    "options": [
+     {
+      "flags": [
+       "--if-present"
+      ],
+      "description": "Do not fail if the script is missing."
+     }
+    ],
+    "args": [
+     {
+      "name": "script",
+      "type": "name",
+      "description": "Script name from package.json `scripts`, followed by its arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-run-script"
+   },
+   "run-script": {
+    "description": "Same as `npm run`.",
+    "args": [
+     {
+      "name": "script",
+      "type": "name",
+      "description": "Script name from package.json `scripts`, followed by its arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-run-script"
+   },
+   "start": {
+    "description": "Runs the `start` script (default `node server.js`).",
+    "args": [
+     {
+      "name": "args",
+      "type": "any",
+      "description": "Arguments after `--`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-start"
+   },
+   "test": {
+    "description": "Runs the `test` script.",
+    "args": [
+     {
+      "name": "args",
+      "type": "any",
+      "description": "Arguments after `--`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-test"
+   },
+   "t": {
+    "description": "Alias of `npm test`.",
+    "args": [
+     {
+      "name": "args",
+      "type": "any",
+      "description": "Arguments after `--`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "exec": {
+    "description": "Runs a command from a local or remote package (like npx).",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "description": "Package to install for the command.",
+      "arg": "pkg",
+      "argType": "text"
+     }
+    ],
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Command followed by its arguments."
+     }
+    ],
+    "risks": [
+     "network",
+     "unknown"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-exec"
+   },
+   "ls": {
+    "description": "Lists installed packages as a tree.",
+    "options": [
+     {
+      "flags": [
+       "--all"
+      ],
+      "description": "Show all dependencies, not only top-level."
+     },
+     {
+      "flags": [
+       "--depth"
+      ],
+      "description": "Tree depth.",
+      "arg": "N",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "--json"
+      ],
+      "description": "Output JSON."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "name",
+      "description": "Only show these packages.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-ls"
+   },
+   "outdated": {
+    "description": "Lists packages with newer versions available.",
+    "options": [
+     {
+      "flags": [
+       "--long"
+      ],
+      "description": "Show more columns."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-outdated"
+   },
+   "audit": {
+    "description": "Checks dependencies for known vulnerabilities; `npm audit fix` upgrades them.",
+    "options": [
+     {
+      "flags": [
+       "--omit"
+      ],
+      "description": "Leave out `dev` dependencies.",
+      "arg": "type",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--audit-level"
+      ],
+      "description": "Minimum severity that fails: `low`, `moderate`, `high` or `critical`.",
+      "arg": "level",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--json"
+      ],
+      "description": "Output JSON."
+     }
+    ],
+    "args": [
+     {
+      "name": "fix",
+      "type": "text",
+      "description": "`fix` to apply compatible upgrades (`--force` allows breaking ones).",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-audit"
+   },
+   "view": {
+    "description": "Shows registry information about a package.",
+    "options": [
+     {
+      "flags": [
+       "--json"
+      ],
+      "description": "Output JSON."
+     }
+    ],
+    "args": [
+     {
+      "name": "package",
+      "type": "any",
+      "description": "Package spec, then optional fields such as `versions`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-view"
+   },
+   "publish": {
+    "description": "Publishes the package to the registry.",
+    "options": [
+     {
+      "flags": [
+       "--access"
+      ],
+      "description": "`public` or `restricted` (for scoped packages).",
+      "arg": "access",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--tag"
+      ],
+      "description": "Dist-tag to publish under (default `latest`).",
+      "arg": "tag",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Report what would be published."
+     }
+    ],
+    "args": [
+     {
+      "name": "folder",
+      "type": "path",
+      "description": "Package folder or tarball.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-publish"
+   },
+   "pack": {
+    "description": "Creates a .tgz tarball of the package.",
+    "options": [
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "List files without writing."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-pack"
+   },
+   "link": {
+    "description": "Symlinks a local package for development.",
+    "args": [
+     {
+      "name": "package",
+      "type": "path",
+      "description": "Package name or folder.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-link"
+   },
+   "version": {
+    "description": "Bumps the version in package.json (and creates a git commit and tag).",
+    "options": [
+     {
+      "flags": [
+       "--no-git-tag-version"
+      ],
+      "description": "Do not commit or tag."
+     }
+    ],
+    "args": [
+     {
+      "name": "newversion",
+      "type": "text",
+      "description": "`patch`, `minor`, `major`, a `pre*` keyword, or an explicit version."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-version"
+   },
+   "config": {
+    "description": "Manages npm configuration (.npmrc).",
+    "subcommands": {
+     "get": {
+      "description": "Prints a value.",
+      "args": [
+       {
+        "name": "key",
+        "type": "name",
+        "description": "Config key."
+       }
+      ],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "set": {
+      "description": "Sets a value.",
+      "args": [
+       {
+        "name": "pair",
+        "type": "text",
+        "description": "`key=value` or key and value.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "system-modification"
+      ]
+     },
+     "delete": {
+      "description": "Removes a key.",
+      "args": [
+       {
+        "name": "key",
+        "type": "name",
+        "description": "Config key."
+       }
+      ],
+      "risks": [
+       "system-modification"
+      ]
+     },
+     "list": {
+      "description": "Lists settings.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "edit": {
+      "description": "Opens .npmrc in an editor.",
+      "args": [],
+      "risks": [
+       "system-modification"
+      ]
+     }
+    },
+    "docs": "https://docs.npmjs.com/cli/commands/npm-config"
+   },
+   "cache": {
+    "description": "Manages the npm cache.",
+    "subcommands": {
+     "clean": {
+      "description": "Deletes the cache (needs --force).",
+      "options": [
+       {
+        "flags": [
+         "--force"
+        ],
+        "description": "Required to clean."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "data-loss"
+      ]
+     },
+     "verify": {
+      "description": "Verifies cache contents and removes garbage.",
+      "args": [],
+      "risks": [
+       "file-modification"
+      ]
+     }
+    },
+    "docs": "https://docs.npmjs.com/cli/commands/npm-cache"
+   },
+   "login": {
+    "description": "Logs in to the registry.",
+    "options": [
+     {
+      "flags": [
+       "--registry"
+      ],
+      "description": "Registry URL.",
+      "arg": "url",
+      "argType": "url"
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network",
+     "privacy"
+    ],
+    "docs": "https://docs.npmjs.com/cli/commands/npm-login"
+   },
+   "whoami": {
+    "description": "Prints your registry username.",
+    "args": [],
+    "risks": [
+     "network"
+    ]
+   },
+   "prune": {
+    "description": "Removes packages not listed in package.json.",
+    "options": [
+     {
+      "flags": [
+       "--omit"
+      ],
+      "description": "Also remove `dev` dependencies.",
+      "arg": "type",
+      "argType": "name"
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "dedupe": {
+    "description": "Simplifies the dependency tree by moving shared packages up.",
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "doctor": {
+    "description": "Checks the npm environment.",
+    "args": [],
+    "risks": [
+     "network"
+    ]
+   },
+   "explain": {
+    "description": "Explains why a package is installed.",
+    "args": [
+     {
+      "name": "package",
+      "type": "name",
+      "description": "Package name."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "pkg": {
+    "description": "Reads and edits package.json fields.",
+    "args": [
+     {
+      "name": "action",
+      "type": "any",
+      "description": "`get`, `set` or `delete`, then fields such as `scripts.build`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   }
+  },
+  "related": [
+   "npx",
+   "node",
+   "yarn",
+   "pnpm"
+  ],
+  "docs": "https://docs.npmjs.com/cli/",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "npm CLI documentation"
+  }
+ },
+ {
+  "name": "npx",
+  "title": "Run a package binary",
+  "description": "Runs a command from a local node_modules/.bin or, if missing, downloads the package temporarily and runs it.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "npm",
+  "category": "javascript",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-p",
+     "--package"
+    ],
+    "description": "Package to install for the command (can repeat).",
+    "arg": "pkg",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-y",
+     "--yes"
+    ],
+    "description": "Install without asking."
+   },
+   {
+    "flags": [
+     "--no"
+    ],
+    "description": "Refuse to install missing packages."
+   },
+   {
+    "flags": [
+     "-c",
+     "--call"
+    ],
+    "description": "Run this shell string with the packages available.",
+    "arg": "cmd",
+    "argType": "text"
+   }
+  ],
+  "args": [
+   {
+    "name": "command",
+    "type": "command",
+    "description": "Command (optionally `package@version`) followed by its arguments."
+   }
+  ],
+  "risks": [
+   "network",
+   "unknown"
+  ],
+  "related": [
+   "npm",
+   "pnpm",
+   "bun"
+  ],
+  "docs": "https://docs.npmjs.com/cli/commands/npx",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "npm CLI documentation"
+  }
+ },
+ {
+  "name": "yarn",
+  "title": "Yarn package manager",
+  "description": "Package manager for Node.js projects. Bare `yarn` installs dependencies; unknown commands run package.json scripts. Covers Yarn 1 (Classic) and Berry (2+) where they share commands.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "Yarn",
+  "category": "javascript",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the Yarn version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "subcommands": {
+   "install": {
+    "description": "Installs all dependencies from package.json and yarn.lock.",
+    "options": [
+     {
+      "flags": [
+       "--frozen-lockfile"
+      ],
+      "description": "Fail if yarn.lock needs changes (Yarn 1)."
+     },
+     {
+      "flags": [
+       "--immutable"
+      ],
+      "description": "Fail if yarn.lock needs changes (Yarn 2+)."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "add": {
+    "description": "Adds dependencies.",
+    "options": [
+     {
+      "flags": [
+       "-D",
+       "--dev"
+      ],
+      "description": "Add to devDependencies."
+     },
+     {
+      "flags": [
+       "-E",
+       "--exact"
+      ],
+      "description": "Save an exact version."
+     },
+     {
+      "flags": [
+       "-P",
+       "--peer"
+      ],
+      "description": "Add to peerDependencies."
+     },
+     {
+      "flags": [
+       "-O",
+       "--optional"
+      ],
+      "description": "Add to optionalDependencies."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "description": "Package specs such as `react` or `vite@latest`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "remove": {
+    "description": "Removes dependencies.",
+    "args": [
+     {
+      "name": "packages",
+      "type": "name",
+      "description": "Package names.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "up": {
+    "description": "Upgrades packages (Yarn 2+).",
+    "args": [
+     {
+      "name": "packages",
+      "type": "name",
+      "description": "Package names.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "upgrade": {
+    "description": "Upgrades packages within their ranges (Yarn 1).",
+    "options": [
+     {
+      "flags": [
+       "-L",
+       "--latest"
+      ],
+      "description": "Ignore ranges; use the latest version."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "name",
+      "description": "Packages.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "run": {
+    "description": "Runs a package.json script or package binary.",
+    "args": [
+     {
+      "name": "script",
+      "type": "name",
+      "description": "Script name from package.json `scripts`, followed by its arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "dlx": {
+    "description": "Runs a package in a temporary environment (Yarn 2+, like npx).",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "description": "Extra package to install.",
+      "arg": "pkg",
+      "argType": "text"
+     }
+    ],
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Command followed by its arguments."
+     }
+    ],
+    "risks": [
+     "network",
+     "unknown"
+    ]
+   },
+   "exec": {
+    "description": "Runs a shell command in the project context.",
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Command followed by its arguments."
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "init": {
+    "description": "Creates package.json.",
+    "options": [
+     {
+      "flags": [
+       "-y",
+       "--yes"
+      ],
+      "description": "Accept defaults (Yarn 1)."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "create": {
+    "description": "Runs a `create-*` starter, e.g. `yarn create vite`.",
+    "args": [
+     {
+      "name": "starter",
+      "type": "any",
+      "description": "Starter name and arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "why": {
+    "description": "Explains why a package is installed.",
+    "args": [
+     {
+      "name": "package",
+      "type": "name",
+      "description": "Package name."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "info": {
+    "description": "Shows package information.",
+    "args": [
+     {
+      "name": "package",
+      "type": "any",
+      "description": "Package and optional field.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "workspace": {
+    "description": "Runs a command in one workspace.",
+    "args": [
+     {
+      "name": "name",
+      "type": "name",
+      "description": "Workspace name, then the command.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "workspaces": {
+    "description": "Workspace commands, such as `yarn workspaces foreach` (Yarn 2+).",
+    "args": [
+     {
+      "name": "args",
+      "type": "any",
+      "description": "Subcommand and arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "set": {
+    "description": "Sets project settings such as `yarn set version stable` (Yarn 2+).",
+    "args": [
+     {
+      "name": "args",
+      "type": "any",
+      "description": "`version` and the version.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "config": {
+    "description": "Reads or changes Yarn settings.",
+    "args": [
+     {
+      "name": "args",
+      "type": "any",
+      "description": "`get`, `set`, `list` and keys.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "cache": {
+    "description": "Manages the cache; `yarn cache clean` empties it.",
+    "args": [
+     {
+      "name": "action",
+      "type": "name",
+      "description": "`clean`, `dir` or `list`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "global": {
+    "description": "Installs or removes global packages (Yarn 1).",
+    "args": [
+     {
+      "name": "args",
+      "type": "any",
+      "description": "`add`, `remove` or `list` and packages.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "system-modification"
+    ]
+   },
+   "dedupe": {
+    "description": "Deduplicates dependencies in the lockfile (Yarn 2+).",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--check"
+      ],
+      "description": "Only report."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "npm": {
+    "description": "Registry commands such as `yarn npm publish` and `yarn npm audit` (Yarn 2+).",
+    "args": [
+     {
+      "name": "args",
+      "type": "any",
+      "description": "Subcommand and arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   }
+  },
+  "related": [
+   "npm",
+   "pnpm"
+  ],
+  "docs": "https://yarnpkg.com/cli",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "Yarn CLI documentation"
+  }
+ },
+ {
+  "name": "pnpm",
+  "title": "Fast, disk-efficient package manager",
+  "description": "Node.js package manager that stores each package version once in a content-addressed store and links it into node_modules. Unknown commands run package.json scripts.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "pnpm",
+  "category": "javascript",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the pnpm version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-C",
+     "--dir"
+    ],
+    "description": "Run as if in this directory.",
+    "arg": "dir",
+    "argType": "directory"
+   },
+   {
+    "flags": [
+     "-F",
+     "--filter"
+    ],
+    "description": "Limit the command to matching workspace packages, e.g. `--filter web...`.",
+    "arg": "selector",
+    "argType": "pattern"
+   },
+   {
+    "flags": [
+     "-r",
+     "--recursive"
+    ],
+    "description": "Run in every workspace package."
+   }
+  ],
+  "subcommands": {
+   "install": {
+    "description": "Installs all dependencies.",
+    "options": [
+     {
+      "flags": [
+       "--frozen-lockfile"
+      ],
+      "description": "Fail if pnpm-lock.yaml needs changes (default in CI)."
+     },
+     {
+      "flags": [
+       "-P",
+       "--prod"
+      ],
+      "description": "Skip devDependencies."
+     },
+     {
+      "flags": [
+       "--ignore-scripts"
+      ],
+      "description": "Do not run lifecycle scripts."
+     },
+     {
+      "flags": [
+       "-F",
+       "--filter"
+      ],
+      "description": "Limit the command to matching workspace packages, e.g. `--filter web...`.",
+      "arg": "selector",
+      "argType": "pattern"
+     },
+     {
+      "flags": [
+       "-r",
+       "--recursive"
+      ],
+      "description": "Run in every workspace package."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "i": {
+    "description": "Alias of `pnpm install`.",
+    "options": [
+     {
+      "flags": [
+       "--frozen-lockfile"
+      ],
+      "description": "Fail if the lockfile needs changes."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "add": {
+    "description": "Adds dependencies.",
+    "options": [
+     {
+      "flags": [
+       "-D",
+       "--save-dev"
+      ],
+      "description": "Add to devDependencies."
+     },
+     {
+      "flags": [
+       "-E",
+       "--save-exact"
+      ],
+      "description": "Save an exact version."
+     },
+     {
+      "flags": [
+       "-O",
+       "--save-optional"
+      ],
+      "description": "Add to optionalDependencies."
+     },
+     {
+      "flags": [
+       "-g",
+       "--global"
+      ],
+      "description": "Install globally.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-w",
+       "--workspace-root"
+      ],
+      "description": "Add to the workspace root package."
+     },
+     {
+      "flags": [
+       "-F",
+       "--filter"
+      ],
+      "description": "Limit the command to matching workspace packages, e.g. `--filter web...`.",
+      "arg": "selector",
+      "argType": "pattern"
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "description": "Package specs such as `react` or `vite@latest`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "remove": {
+    "description": "Removes dependencies.",
+    "options": [
+     {
+      "flags": [
+       "-g",
+       "--global"
+      ],
+      "description": "Remove a global package."
+     },
+     {
+      "flags": [
+       "-F",
+       "--filter"
+      ],
+      "description": "Limit the command to matching workspace packages, e.g. `--filter web...`.",
+      "arg": "selector",
+      "argType": "pattern"
+     },
+     {
+      "flags": [
+       "-r",
+       "--recursive"
+      ],
+      "description": "Run in every workspace package."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "name",
+      "description": "Package names.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "rm": {
+    "description": "Alias of `pnpm remove`.",
+    "args": [
+     {
+      "name": "packages",
+      "type": "name",
+      "description": "Package names.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "update": {
+    "description": "Updates dependencies.",
+    "options": [
+     {
+      "flags": [
+       "-L",
+       "--latest"
+      ],
+      "description": "Ignore ranges; use the latest versions."
+     },
+     {
+      "flags": [
+       "-i",
+       "--interactive"
+      ],
+      "description": "Pick packages interactively."
+     },
+     {
+      "flags": [
+       "-r",
+       "--recursive"
+      ],
+      "description": "Run in every workspace package."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "name",
+      "description": "Packages.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "up": {
+    "description": "Alias of `pnpm update`.",
+    "options": [
+     {
+      "flags": [
+       "-L",
+       "--latest"
+      ],
+      "description": "Use the latest versions."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "name",
+      "description": "Packages.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "run": {
+    "description": "Runs a package.json script.",
+    "options": [
+     {
+      "flags": [
+       "-F",
+       "--filter"
+      ],
+      "description": "Limit the command to matching workspace packages, e.g. `--filter web...`.",
+      "arg": "selector",
+      "argType": "pattern"
+     },
+     {
+      "flags": [
+       "-r",
+       "--recursive"
+      ],
+      "description": "Run in every workspace package."
+     },
+     {
+      "flags": [
+       "--parallel"
+      ],
+      "description": "Run in all packages at once, ignoring order."
+     }
+    ],
+    "args": [
+     {
+      "name": "script",
+      "type": "name",
+      "description": "Script name from package.json `scripts`, followed by its arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "exec": {
+    "description": "Runs a shell command in the project context.",
+    "options": [
+     {
+      "flags": [
+       "-F",
+       "--filter"
+      ],
+      "description": "Limit the command to matching workspace packages, e.g. `--filter web...`.",
+      "arg": "selector",
+      "argType": "pattern"
+     },
+     {
+      "flags": [
+       "-r",
+       "--recursive"
+      ],
+      "description": "Run in every workspace package."
+     }
+    ],
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Command followed by its arguments."
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "dlx": {
+    "description": "Downloads a package temporarily and runs it (like npx).",
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Command followed by its arguments."
+     }
+    ],
+    "risks": [
+     "network",
+     "unknown"
+    ]
+   },
+   "create": {
+    "description": "Runs a `create-*` starter.",
+    "args": [
+     {
+      "name": "starter",
+      "type": "any",
+      "description": "Starter and arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "init": {
+    "description": "Creates package.json.",
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "list": {
+    "description": "Lists installed packages.",
+    "options": [
+     {
+      "flags": [
+       "--depth"
+      ],
+      "description": "Tree depth.",
+      "arg": "N",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-g",
+       "--global"
+      ],
+      "description": "Global packages."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "ls": {
+    "description": "Alias of `pnpm list`.",
+    "options": [
+     {
+      "flags": [
+       "--depth"
+      ],
+      "description": "Tree depth.",
+      "arg": "N",
+      "argType": "number"
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "outdated": {
+    "description": "Lists outdated packages.",
+    "args": [],
+    "risks": [
+     "network"
+    ]
+   },
+   "why": {
+    "description": "Shows why a package is installed.",
+    "args": [
+     {
+      "name": "package",
+      "type": "name",
+      "description": "Package name."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "audit": {
+    "description": "Checks for known vulnerabilities.",
+    "options": [
+     {
+      "flags": [
+       "--fix"
+      ],
+      "description": "Add overrides that force patched versions."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network"
+    ]
+   },
+   "store": {
+    "description": "Manages the package store; `pnpm store prune` removes unused packages.",
+    "args": [
+     {
+      "name": "action",
+      "type": "name",
+      "description": "`prune`, `path` or `status`."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "publish": {
+    "description": "Publishes the package.",
+    "options": [
+     {
+      "flags": [
+       "--access"
+      ],
+      "description": "`public` or `restricted`.",
+      "arg": "access",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--no-git-checks"
+      ],
+      "description": "Skip branch and clean-tree checks."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network"
+    ]
+   },
+   "test": {
+    "description": "Runs the `test` script.",
+    "args": [],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "start": {
+    "description": "Runs the `start` script.",
+    "args": [],
+    "risks": [
+     "unknown"
+    ]
+   }
+  },
+  "related": [
+   "npm",
+   "yarn"
+  ],
+  "docs": "https://pnpm.io/pnpm-cli",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "pnpm CLI documentation"
+  }
+ },
+ {
+  "name": "bun",
+  "title": "Bun JavaScript runtime and toolkit",
+  "description": "Runs JavaScript and TypeScript, and works as package manager, bundler and test runner. Bare `bun <file>` runs a file; `bun <script>` runs a package.json script.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "Bun",
+  "category": "javascript",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the Bun version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "--watch"
+    ],
+    "description": "Restart on file changes."
+   },
+   {
+    "flags": [
+     "--hot"
+    ],
+    "description": "Reload code in place on changes."
+   }
+  ],
+  "subcommands": {
+   "run": {
+    "description": "Runs a file or package.json script.",
+    "options": [
+     {
+      "flags": [
+       "--watch"
+      ],
+      "description": "Restart on file changes."
+     },
+     {
+      "flags": [
+       "--hot"
+      ],
+      "description": "Hot-reload."
+     },
+     {
+      "flags": [
+       "--bun"
+      ],
+      "description": "Run Node-targeted scripts with Bun."
+     }
+    ],
+    "args": [
+     {
+      "name": "script",
+      "type": "name",
+      "description": "Script name from package.json `scripts`, followed by its arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "install": {
+    "description": "Installs all dependencies (writes bun.lock).",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--production"
+      ],
+      "description": "Skip devDependencies."
+     },
+     {
+      "flags": [
+       "--frozen-lockfile"
+      ],
+      "description": "Fail if the lockfile needs changes."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "i": {
+    "description": "Alias of `bun install`.",
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "add": {
+    "description": "Adds dependencies.",
+    "options": [
+     {
+      "flags": [
+       "-d",
+       "--dev"
+      ],
+      "description": "Add to devDependencies."
+     },
+     {
+      "flags": [
+       "-E",
+       "--exact"
+      ],
+      "description": "Save an exact version."
+     },
+     {
+      "flags": [
+       "-g",
+       "--global"
+      ],
+      "description": "Install globally.",
+      "risks": [
+       "system-modification"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "description": "Package specs such as `react` or `vite@latest`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "remove": {
+    "description": "Removes dependencies.",
+    "args": [
+     {
+      "name": "packages",
+      "type": "name",
+      "description": "Package names.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "update": {
+    "description": "Updates dependencies.",
+    "options": [
+     {
+      "flags": [
+       "--latest"
+      ],
+      "description": "Ignore ranges."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "name",
+      "description": "Packages.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "x": {
+    "description": "Runs a package binary, downloading it if needed (same as `bunx`).",
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Command followed by its arguments."
+     }
+    ],
+    "risks": [
+     "network",
+     "unknown"
+    ]
+   },
+   "test": {
+    "description": "Runs tests with Bun's built-in test runner.",
+    "options": [
+     {
+      "flags": [
+       "--watch"
+      ],
+      "description": "Rerun on changes."
+     },
+     {
+      "flags": [
+       "-t",
+       "--test-name-pattern"
+      ],
+      "description": "Only tests whose names match.",
+      "arg": "pattern",
+      "argType": "pattern"
+     },
+     {
+      "flags": [
+       "--coverage"
+      ],
+      "description": "Report coverage."
+     },
+     {
+      "flags": [
+       "--bail"
+      ],
+      "description": "Stop after the first failure."
+     }
+    ],
+    "args": [
+     {
+      "name": "filters",
+      "type": "path",
+      "description": "File path filters.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "build": {
+    "description": "Bundles files for the browser, Bun or Node.",
+    "options": [
+     {
+      "flags": [
+       "--outdir"
+      ],
+      "description": "Output directory.",
+      "arg": "dir",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "--outfile"
+      ],
+      "description": "Output file.",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "description": "`browser`, `bun` or `node`.",
+      "arg": "target",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--minify"
+      ],
+      "description": "Minify output."
+     },
+     {
+      "flags": [
+       "--compile"
+      ],
+      "description": "Produce a standalone executable."
+     }
+    ],
+    "args": [
+     {
+      "name": "entrypoints",
+      "type": "file",
+      "description": "Entry files.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "init": {
+    "description": "Creates a new project.",
+    "options": [
+     {
+      "flags": [
+       "-y",
+       "--yes"
+      ],
+      "description": "Accept defaults."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "create": {
+    "description": "Creates a project from a template.",
+    "args": [
+     {
+      "name": "template",
+      "type": "any",
+      "description": "Template and arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "pm": {
+    "description": "Package manager utilities, e.g. `bun pm ls`, `bun pm cache rm`.",
+    "args": [
+     {
+      "name": "args",
+      "type": "any",
+      "description": "Subcommand and arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "upgrade": {
+    "description": "Upgrades Bun itself.",
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   }
+  },
+  "related": [
+   "node",
+   "npm",
+   "deno"
+  ],
+  "docs": "https://bun.sh/docs/cli/run",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "Bun documentation"
+  }
+ },
+ {
+  "name": "deno",
+  "title": "Deno JavaScript and TypeScript runtime",
+  "description": "Runs JavaScript and TypeScript with no file, network or environment access unless granted by `--allow-*` flags. Includes formatter, linter and test runner.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "Deno",
+  "category": "javascript",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the Deno version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "subcommands": {
+   "run": {
+    "description": "Runs a script.",
+    "options": [
+     {
+      "flags": [
+       "-A",
+       "--allow-all"
+      ],
+      "description": "Grant every permission. Removes Deno's sandbox.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-R",
+       "--allow-read"
+      ],
+      "description": "Allow file reads (all, or paths given as `--allow-read=./data`)."
+     },
+     {
+      "flags": [
+       "-W",
+       "--allow-write"
+      ],
+      "description": "Allow file writes (all, or given paths).",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-N",
+       "--allow-net"
+      ],
+      "description": "Allow network access (all, or given hosts).",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "-E",
+       "--allow-env"
+      ],
+      "description": "Allow reading environment variables.",
+      "risks": [
+       "privacy"
+      ]
+     },
+     {
+      "flags": [
+       "--allow-run"
+      ],
+      "description": "Allow running subprocesses.",
+      "risks": [
+       "unknown"
+      ]
+     },
+     {
+      "flags": [
+       "--allow-sys"
+      ],
+      "description": "Allow reading system information."
+     },
+     {
+      "flags": [
+       "--allow-ffi"
+      ],
+      "description": "Allow loading native libraries.",
+      "risks": [
+       "unknown"
+      ]
+     },
+     {
+      "flags": [
+       "--watch"
+      ],
+      "description": "Restart on file changes."
+     },
+     {
+      "flags": [
+       "--env-file"
+      ],
+      "description": "Load environment variables from a .env file (default `.env` when given without a value)."
+     },
+     {
+      "flags": [
+       "--check"
+      ],
+      "description": "Type-check before running."
+     }
+    ],
+    "args": [
+     {
+      "name": "script",
+      "type": "file",
+      "description": "Script file or URL, then arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.deno.com/runtime/reference/cli/run/"
+   },
+   "serve": {
+    "description": "Runs a server from a module's default `fetch` export.",
+    "options": [
+     {
+      "flags": [
+       "-A",
+       "--allow-all"
+      ],
+      "description": "Grant every permission. Removes Deno's sandbox.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-R",
+       "--allow-read"
+      ],
+      "description": "Allow file reads (all, or paths given as `--allow-read=./data`)."
+     },
+     {
+      "flags": [
+       "-W",
+       "--allow-write"
+      ],
+      "description": "Allow file writes (all, or given paths).",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-N",
+       "--allow-net"
+      ],
+      "description": "Allow network access (all, or given hosts).",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "-E",
+       "--allow-env"
+      ],
+      "description": "Allow reading environment variables.",
+      "risks": [
+       "privacy"
+      ]
+     },
+     {
+      "flags": [
+       "--allow-run"
+      ],
+      "description": "Allow running subprocesses.",
+      "risks": [
+       "unknown"
+      ]
+     },
+     {
+      "flags": [
+       "--allow-sys"
+      ],
+      "description": "Allow reading system information."
+     },
+     {
+      "flags": [
+       "--allow-ffi"
+      ],
+      "description": "Allow loading native libraries.",
+      "risks": [
+       "unknown"
+      ]
+     },
+     {
+      "flags": [
+       "--watch"
+      ],
+      "description": "Restart on file changes."
+     },
+     {
+      "flags": [
+       "--env-file"
+      ],
+      "description": "Load environment variables from a .env file (default `.env` when given without a value)."
+     },
+     {
+      "flags": [
+       "--check"
+      ],
+      "description": "Type-check before running."
+     },
+     {
+      "flags": [
+       "--port"
+      ],
+      "description": "Port to listen on.",
+      "arg": "port",
+      "argType": "port"
+     }
+    ],
+    "args": [
+     {
+      "name": "script",
+      "type": "file",
+      "description": "Server module."
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://docs.deno.com/runtime/reference/cli/serve/"
+   },
+   "task": {
+    "description": "Runs a task from deno.json (or a package.json script).",
+    "args": [
+     {
+      "name": "task",
+      "type": "name",
+      "description": "Task name and arguments.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.deno.com/runtime/reference/cli/task/"
+   },
+   "test": {
+    "description": "Runs tests.",
+    "options": [
+     {
+      "flags": [
+       "-A",
+       "--allow-all"
+      ],
+      "description": "Grant every permission. Removes Deno's sandbox.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-R",
+       "--allow-read"
+      ],
+      "description": "Allow file reads (all, or paths given as `--allow-read=./data`)."
+     },
+     {
+      "flags": [
+       "-W",
+       "--allow-write"
+      ],
+      "description": "Allow file writes (all, or given paths).",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-N",
+       "--allow-net"
+      ],
+      "description": "Allow network access (all, or given hosts).",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "-E",
+       "--allow-env"
+      ],
+      "description": "Allow reading environment variables.",
+      "risks": [
+       "privacy"
+      ]
+     },
+     {
+      "flags": [
+       "--allow-run"
+      ],
+      "description": "Allow running subprocesses.",
+      "risks": [
+       "unknown"
+      ]
+     },
+     {
+      "flags": [
+       "--allow-sys"
+      ],
+      "description": "Allow reading system information."
+     },
+     {
+      "flags": [
+       "--allow-ffi"
+      ],
+      "description": "Allow loading native libraries.",
+      "risks": [
+       "unknown"
+      ]
+     },
+     {
+      "flags": [
+       "--watch"
+      ],
+      "description": "Restart on file changes."
+     },
+     {
+      "flags": [
+       "--env-file"
+      ],
+      "description": "Load environment variables from a .env file (default `.env` when given without a value)."
+     },
+     {
+      "flags": [
+       "--check"
+      ],
+      "description": "Type-check before running."
+     },
+     {
+      "flags": [
+       "--filter"
+      ],
+      "description": "Only tests whose names match.",
+      "arg": "pattern",
+      "argType": "pattern"
+     },
+     {
+      "flags": [
+       "--coverage"
+      ],
+      "description": "Collect coverage into a directory."
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "path",
+      "description": "Test files.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.deno.com/runtime/reference/cli/test/"
+   },
+   "fmt": {
+    "description": "Formats source files in place.",
+    "options": [
+     {
+      "flags": [
+       "--check"
+      ],
+      "description": "Only check; do not write."
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "path",
+      "description": "Files.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.deno.com/runtime/reference/cli/fmt/"
+   },
+   "lint": {
+    "description": "Lints source files.",
+    "options": [
+     {
+      "flags": [
+       "--fix"
+      ],
+      "description": "Fix problems where possible."
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "path",
+      "description": "Files.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.deno.com/runtime/reference/cli/lint/"
+   },
+   "check": {
+    "description": "Type-checks without running.",
+    "args": [
+     {
+      "name": "files",
+      "type": "file",
+      "description": "Files.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.deno.com/runtime/reference/cli/check/"
+   },
+   "add": {
+    "description": "Adds dependencies to deno.json, e.g. `jsr:@std/path` or `npm:express`.",
+    "options": [
+     {
+      "flags": [
+       "-D",
+       "--dev"
+      ],
+      "description": "Add as a dev dependency."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "description": "Package specs such as `react` or `vite@latest`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://docs.deno.com/runtime/reference/cli/add/"
+   },
+   "remove": {
+    "description": "Removes dependencies.",
+    "args": [
+     {
+      "name": "packages",
+      "type": "name",
+      "description": "Package names.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "install": {
+    "description": "Installs dependencies, or with -g a script as a global command.",
+    "options": [
+     {
+      "flags": [
+       "-g",
+       "--global"
+      ],
+      "description": "Install a global command.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-A",
+       "--allow-all"
+      ],
+      "description": "Grant every permission. Removes Deno's sandbox.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-R",
+       "--allow-read"
+      ],
+      "description": "Allow file reads (all, or paths given as `--allow-read=./data`)."
+     },
+     {
+      "flags": [
+       "-W",
+       "--allow-write"
+      ],
+      "description": "Allow file writes (all, or given paths).",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-N",
+       "--allow-net"
+      ],
+      "description": "Allow network access (all, or given hosts).",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "-E",
+       "--allow-env"
+      ],
+      "description": "Allow reading environment variables.",
+      "risks": [
+       "privacy"
+      ]
+     },
+     {
+      "flags": [
+       "--allow-run"
+      ],
+      "description": "Allow running subprocesses.",
+      "risks": [
+       "unknown"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "any",
+      "description": "Package specs such as `react`, `vite@latest`, `@types/node@^22` or a local path.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://docs.deno.com/runtime/reference/cli/install/"
+   },
+   "compile": {
+    "description": "Compiles a script into a standalone executable.",
+    "options": [
+     {
+      "flags": [
+       "-A",
+       "--allow-all"
+      ],
+      "description": "Grant every permission. Removes Deno's sandbox.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-R",
+       "--allow-read"
+      ],
+      "description": "Allow file reads (all, or paths given as `--allow-read=./data`)."
+     },
+     {
+      "flags": [
+       "-W",
+       "--allow-write"
+      ],
+      "description": "Allow file writes (all, or given paths).",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-N",
+       "--allow-net"
+      ],
+      "description": "Allow network access (all, or given hosts).",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "-E",
+       "--allow-env"
+      ],
+      "description": "Allow reading environment variables.",
+      "risks": [
+       "privacy"
+      ]
+     },
+     {
+      "flags": [
+       "--allow-run"
+      ],
+      "description": "Allow running subprocesses.",
+      "risks": [
+       "unknown"
+      ]
+     },
+     {
+      "flags": [
+       "--allow-sys"
+      ],
+      "description": "Allow reading system information."
+     },
+     {
+      "flags": [
+       "--allow-ffi"
+      ],
+      "description": "Allow loading native libraries.",
+      "risks": [
+       "unknown"
+      ]
+     },
+     {
+      "flags": [
+       "--watch"
+      ],
+      "description": "Restart on file changes."
+     },
+     {
+      "flags": [
+       "--env-file"
+      ],
+      "description": "Load environment variables from a .env file (default `.env` when given without a value)."
+     },
+     {
+      "flags": [
+       "--check"
+      ],
+      "description": "Type-check before running."
+     },
+     {
+      "flags": [
+       "-o",
+       "--output"
+      ],
+      "description": "Output file.",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "description": "Target platform triple.",
+      "arg": "target",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "script",
+      "type": "file",
+      "description": "Entry script."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.deno.com/runtime/reference/cli/compile/"
+   },
+   "init": {
+    "description": "Creates a starter project.",
+    "args": [
+     {
+      "name": "dir",
+      "type": "directory",
+      "description": "Directory.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "repl": {
+    "description": "Starts an interactive REPL.",
+    "args": [],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "eval": {
+    "description": "Evaluates a code string.",
+    "args": [
+     {
+      "name": "code",
+      "type": "text",
+      "description": "Code."
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "upgrade": {
+    "description": "Upgrades Deno itself.",
+    "args": [
+     {
+      "name": "version",
+      "type": "text",
+      "description": "Version or channel.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "info": {
+    "description": "Shows cache and dependency information.",
+    "args": [
+     {
+      "name": "module",
+      "type": "path",
+      "description": "Module.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "doc": {
+    "description": "Shows documentation for a module.",
+    "args": [
+     {
+      "name": "module",
+      "type": "path",
+      "description": "Module.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   }
+  },
+  "docs": "https://docs.deno.com/runtime/reference/cli/",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "Deno CLI reference"
+  }
+ },
+ {
+  "name": "tsc",
+  "title": "TypeScript compiler",
+  "description": "Type-checks TypeScript and compiles it to JavaScript. With no files it uses tsconfig.json.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "TypeScript",
+  "category": "javascript",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-p",
+     "--project"
+    ],
+    "description": "Compile the project with this tsconfig.json or directory.",
+    "arg": "path",
+    "argType": "path"
+   },
+   {
+    "flags": [
+     "-b",
+     "--build"
+    ],
+    "description": "Build the project and its references incrementally."
+   },
+   {
+    "flags": [
+     "-w",
+     "--watch"
+    ],
+    "description": "Recompile on changes."
+   },
+   {
+    "flags": [
+     "--noEmit"
+    ],
+    "description": "Only type-check; do not write files."
+   },
+   {
+    "flags": [
+     "--init"
+    ],
+    "description": "Create a tsconfig.json."
+   },
+   {
+    "flags": [
+     "--outDir"
+    ],
+    "description": "Write output to this directory.",
+    "arg": "dir",
+    "argType": "directory"
+   },
+   {
+    "flags": [
+     "--outFile"
+    ],
+    "description": "Bundle output into one file.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "-t",
+     "--target"
+    ],
+    "description": "JavaScript version to emit, e.g. `es2022`.",
+    "arg": "version",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-m",
+     "--module"
+    ],
+    "description": "Module system, e.g. `nodenext` or `esnext`.",
+    "arg": "kind",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--strict"
+    ],
+    "description": "Enable all strict type-checking options."
+   },
+   {
+    "flags": [
+     "-d",
+     "--declaration"
+    ],
+    "description": "Also emit .d.ts files."
+   },
+   {
+    "flags": [
+     "--sourceMap"
+    ],
+    "description": "Emit .map files."
+   },
+   {
+    "flags": [
+     "--incremental"
+    ],
+    "description": "Save build info to speed up later builds."
+   },
+   {
+    "flags": [
+     "--skipLibCheck"
+    ],
+    "description": "Skip type-checking .d.ts files."
+   },
+   {
+    "flags": [
+     "--listFiles"
+    ],
+    "description": "Print files in the compilation."
+   },
+   {
+    "flags": [
+     "--showConfig"
+    ],
+    "description": "Print the final configuration and exit."
+   },
+   {
+    "flags": [
+     "--pretty"
+    ],
+    "description": "Color and format errors."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Files to compile (ignores tsconfig.json when given).",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "node",
+   "npx"
+  ],
+  "docs": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+  "verification": {
+   "status": "curated",
+   "lastVerified": "2026-12-11",
+   "source": "TypeScript compiler options"
+  }
  }
 ]

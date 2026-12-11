@@ -164,7 +164,7 @@ export function ExplainView({ result }: { result: Explanation }) {
               onFocus={() => setActive(n.id)}>
               <div className="head">
                 <code>{n.raw}</code>
-                <span className="kind">{KIND_LABEL[n.kind] ?? n.kind}{n.role && n.kind !== 'program' ? ` · ${n.role}` : ''}</span>
+                <span className="kind">{KIND_LABEL[n.kind] ?? n.kind}{n.role && n.kind !== 'program' && <span className="role"> · {n.role}</span>}</span>
                 {n.confidence !== 'verified' && <span className={`chip ${n.confidence === 'unknown' ? 'warn' : ''}`}>{CONF_TEXT[n.confidence]}</span>}
               </div>
               <div className="body"><InlineMarkdown source={n.explanation ?? ''} /></div>

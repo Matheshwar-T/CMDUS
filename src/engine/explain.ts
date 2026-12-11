@@ -399,7 +399,14 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
       const vw = words[i + 1];
       if (!vw) { ctx.diagnostics.push({ severity: 'warning', message: `${raw} expects a value (${o.arg}) but none follows.`, start: w.start, end: w.end }); return 1; }
       out.push(valueNode(o, vw, n.id));
-      return 2;
+      let used = 2;
+      for (const m of o.moreArgs ?? []) {
+        const mw = words[i + used];
+        if (!mw) { ctx.diagnostics.push({ severity: 'warning', message: `${raw} expects a value (${m.name}) but none follows.`, start: w.start, end: w.end }); break; }
+        out.push(typedValue(ctx, mw, m.type, `Value for ${o.flags[0]}: ${m.name}.`, n.id, program));
+        used++;
+      }
+      return used;
     }
     return 1;
   }

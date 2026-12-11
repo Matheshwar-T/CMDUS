@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 — 2026-12-11
+
+- jq everywhere: curated `jq` spec (all jq 1.7 options), jq cheat sheet and a "plain text out of JSON" tip.
+- Options can now take more than one value (`moreArgs`), so `jq --arg name value` explains both words.
+- Explanation cards keep the case of option names (`-r` no longer shows as `-R`).
+
 ## 0.5.0 — 2026-12-11
 
 - JavaScript everywhere: curated `node`, `npm` (30 subcommands), `npx`, `yarn`, `pnpm`, `bun`, `deno` (with `--allow-*` permission flags) and `tsc`.

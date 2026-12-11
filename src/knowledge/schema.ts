@@ -11,6 +11,8 @@ export interface OptionSpec {
   /** Name of the value this option takes, if any. */
   arg?: string;
   argType?: ArgType;
+  /** Names of further values the option consumes after `arg`, e.g. jq's `--arg name value`. */
+  moreArgs?: { name: string; type: ArgType }[];
   description: string;
   risks?: RiskTag[];
 }

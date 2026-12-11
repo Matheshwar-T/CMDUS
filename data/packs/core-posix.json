@@ -13813,5 +13813,274 @@
    "lastVerified": "2026-12-11",
    "source": "TypeScript compiler options"
   }
+ },
+ {
+  "name": "jq",
+  "title": "Command-line JSON processor",
+  "description": "Reads JSON from files or stdin, applies a filter program to it, and prints the result as JSON. The filter `.` prints the input unchanged but pretty-printed.",
+  "synopsis": [
+   "jq [options] <filter> [files...]",
+   "jq [options] --args <filter> [arguments...]"
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "jq 1.7",
+  "category": "json",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-r",
+     "--raw-output"
+    ],
+    "description": "Print strings without JSON quotes, e.g. `hello` instead of `\"hello\"`."
+   },
+   {
+    "flags": [
+     "-j",
+     "--join-output"
+    ],
+    "description": "Like -r, and print no newline after each output."
+   },
+   {
+    "flags": [
+     "--raw-output0"
+    ],
+    "description": "Like -r, and print a NUL character after each output (jq 1.7+)."
+   },
+   {
+    "flags": [
+     "-c",
+     "--compact-output"
+    ],
+    "description": "Print each JSON value on one line."
+   },
+   {
+    "flags": [
+     "-s",
+     "--slurp"
+    ],
+    "description": "Read every input value into one array and run the filter once on it."
+   },
+   {
+    "flags": [
+     "-n",
+     "--null-input"
+    ],
+    "description": "Ignore input; run the filter once with `null` as input."
+   },
+   {
+    "flags": [
+     "-R",
+     "--raw-input"
+    ],
+    "description": "Read each line as a string instead of parsing JSON."
+   },
+   {
+    "flags": [
+     "-e",
+     "--exit-status"
+    ],
+    "description": "Set the exit status from the last output: 1 if it is false or null, 4 if there was no output."
+   },
+   {
+    "flags": [
+     "-S",
+     "--sort-keys"
+    ],
+    "description": "Print object keys in sorted order."
+   },
+   {
+    "flags": [
+     "-C",
+     "--color-output"
+    ],
+    "description": "Force colored output, even when piped."
+   },
+   {
+    "flags": [
+     "-M",
+     "--monochrome-output"
+    ],
+    "description": "Disable colored output."
+   },
+   {
+    "flags": [
+     "-a",
+     "--ascii-output"
+    ],
+    "description": "Escape non-ASCII characters as \\uXXXX."
+   },
+   {
+    "flags": [
+     "--tab"
+    ],
+    "description": "Indent with tabs."
+   },
+   {
+    "flags": [
+     "--indent"
+    ],
+    "description": "Indent with this many spaces (max 7).",
+    "arg": "n",
+    "argType": "number"
+   },
+   {
+    "flags": [
+     "--seq"
+    ],
+    "description": "Use the application/json-seq format (RS before each output)."
+   },
+   {
+    "flags": [
+     "--stream"
+    ],
+    "description": "Parse input as a stream of [path, leaf] events, for very large files."
+   },
+   {
+    "flags": [
+     "-f",
+     "--from-file"
+    ],
+    "description": "Read the filter from this file instead of the command line.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "description": "Add this directory to the module search path.",
+    "arg": "directory",
+    "argType": "directory"
+   },
+   {
+    "flags": [
+     "--arg"
+    ],
+    "description": "Bind `$name` to a string value. Written `--arg name value`.",
+    "arg": "name",
+    "argType": "name",
+    "moreArgs": [
+     {
+      "name": "value",
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "flags": [
+     "--argjson"
+    ],
+    "description": "Bind `$name` to a parsed JSON value. Written `--argjson name json`.",
+    "arg": "name",
+    "argType": "name",
+    "moreArgs": [
+     {
+      "name": "json",
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "flags": [
+     "--slurpfile"
+    ],
+    "description": "Bind `$name` to an array of the JSON values in a file. Written `--slurpfile name file`.",
+    "arg": "name",
+    "argType": "name",
+    "moreArgs": [
+     {
+      "name": "file",
+      "type": "file"
+     }
+    ]
+   },
+   {
+    "flags": [
+     "--rawfile"
+    ],
+    "description": "Bind `$name` to the contents of a file as a string. Written `--rawfile name file`.",
+    "arg": "name",
+    "argType": "name",
+    "moreArgs": [
+     {
+      "name": "file",
+      "type": "file"
+     }
+    ]
+   },
+   {
+    "flags": [
+     "--args"
+    ],
+    "description": "Treat remaining arguments as strings, available as `$ARGS.positional`."
+   },
+   {
+    "flags": [
+     "--jsonargs"
+    ],
+    "description": "Treat remaining arguments as JSON values, available as `$ARGS.positional`."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the jq version."
+   },
+   {
+    "flags": [
+     "--build-configuration"
+    ],
+    "description": "Print how jq was built (jq 1.7.1+)."
+   }
+  ],
+  "args": [
+   {
+    "name": "filter",
+    "type": "text",
+    "description": "jq program, e.g. `.items[] | select(.active) | .name`. Quote it so the shell does not change it."
+   },
+   {
+    "name": "files",
+    "type": "file",
+    "description": "JSON files to read (default: stdin).",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "yq",
+   "gron",
+   "jo",
+   "fx",
+   "curl"
+  ],
+  "docs": "https://jqlang.org/manual/",
+  "verification": {
+   "status": "curated",
+   "source": "jq 1.7 manual",
+   "lastVerified": "2026-12-11"
+  }
  }
 ]

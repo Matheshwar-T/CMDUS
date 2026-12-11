@@ -94,6 +94,7 @@ label { font-size: 13px; color: var(--muted); }
 .ex-card code { color: inherit; font-weight: 600; }
 .ex-card .body { color: var(--text); margin-top: 2px; }
 .ex-card .kind { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.ex-card .kind .role { text-transform: none; letter-spacing: 0; font-family: var(--font-code); }
 .children { margin: 6px 0 0 4px; padding-left: 12px; border-left: 1px solid var(--border); display: grid; gap: 4px; }
 .child { font-size: 14px; }
 .child code { font-weight: 600; }

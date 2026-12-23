@@ -1,36 +1,13 @@
-/** Explainers for non-shell languages used in cheat sheets: YAML, TOML, CSS, Markdown, regex and key sequences. */
+/** Explainers for non-shell languages used in cheat sheets: YAML, TOML, HTML, CSS, Markdown, regex and key sequences. */
 import { explainRegex } from '../toolbox/tools';
 import { MAX_DEPTH } from './script';
-import type { Confidence, Diagnostic, Environment, SyntaxKind, SyntaxNode } from './types';
+import { Builder, code, type Out } from './builder';
+import { html } from './html';
+import type { Confidence, Environment, SyntaxKind, SyntaxNode } from './types';
 
-export type Lang = Extract<Environment, 'yaml' | 'toml' | 'css' | 'markdown' | 'regex' | 'keys'>;
-export const LANGS: Lang[] = ['yaml', 'toml', 'css', 'markdown', 'regex', 'keys'];
+export type Lang = Extract<Environment, 'yaml' | 'toml' | 'html' | 'css' | 'markdown' | 'regex' | 'keys'>;
+export const LANGS: Lang[] = ['yaml', 'toml', 'html', 'css', 'markdown', 'regex', 'keys'];
 export const isLang = (e: Environment): e is Lang => (LANGS as Environment[]).includes(e);
-
-interface Out { nodes: SyntaxNode[]; diagnostics: Diagnostic[] }
-
-class Builder {
-  nodes: SyntaxNode[] = [];
-  diagnostics: Diagnostic[] = [];
-  /** Nesting of inline collections; deeper than MAX_DEPTH they are shown whole. */
-  depth = 0;
-  private n = 0;
-  constructor(readonly src: string) {}
-  /** Adds a node; surrounding whitespace is trimmed off its range. */
-  add(kind: SyntaxKind, start: number, end: number, text: string, parent?: SyntaxNode, confidence: Confidence = 'verified'): SyntaxNode | undefined {
-    while (start < end && /\s/.test(this.src[start])) start++;
-    while (end > start && /\s/.test(this.src[end - 1])) end--;
-    if (start >= end) return undefined;
-    const node: SyntaxNode = { id: `n${this.n++}`, kind, start, end, raw: this.src.slice(start, end), explanation: text, confidence, children: [], parent: parent?.id };
-    (parent ? parent.children : this.nodes).push(node);
-    return node;
-  }
-  error(message: string, start: number, end: number) { this.diagnostics.push({ severity: 'error', message, start, end }); }
-  warn(message: string, start: number, end: number) { this.diagnostics.push({ severity: 'warning', message, start, end }); }
-  lineEnd(i: number) { const e = this.src.indexOf('\n', i); return e < 0 ? this.src.length : e; }
-}
-
-const code = (s: string) => `\`${s.replace(/`/g, "'").replace(/\s+/g, ' ').trim().slice(0, 80)}\``;
 
 /** End of a quoted string starting at i (index after the closing quote), or -1. */
 function quoteEnd(src: string, i: number, escapes: boolean, doubled = false): number {
@@ -530,5 +507,5 @@ function keys(src: string): Out {
   return b;
 }
 
-const IMPL: Record<Lang, (s: string) => Out> = { yaml, toml, css, markdown, regex, keys };
+const IMPL: Record<Lang, (s: string) => Out> = { yaml, toml, html: s => html(s, css), css, markdown, regex, keys };
 export function explainLang(src: string, lang: Lang): Out { const { nodes, diagnostics } = IMPL[lang](src); return { nodes, diagnostics }; }

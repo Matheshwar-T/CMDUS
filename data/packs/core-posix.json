@@ -45909,6 +45909,341 @@
   }
  },
  {
+  "name": "tidy",
+  "title": "HTML checker and formatter",
+  "description": "Finds errors in HTML, corrects them and prints clean HTML. The files stay unchanged without `-modify` or `-output`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "html",
+  "options": [
+   {
+    "flags": [
+     "-output",
+     "-o"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the result to this file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-modify",
+     "-m"
+    ],
+    "description": "Change the files in place.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the settings from this file."
+   },
+   {
+    "flags": [
+     "-file",
+     "-f"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write errors and warnings to this file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-indent",
+     "-i"
+    ],
+    "description": "Indent the elements."
+   },
+   {
+    "flags": [
+     "-wrap",
+     "-w"
+    ],
+    "arg": "column",
+    "argType": "number",
+    "description": "Break lines at this column; 0 turns it off."
+   },
+   {
+    "flags": [
+     "-upper",
+     "-u"
+    ],
+    "description": "Write tags in capital letters."
+   },
+   {
+    "flags": [
+     "-clean",
+     "-c"
+    ],
+    "description": "Replace old formatting tags such as `<font>` with CSS."
+   },
+   {
+    "flags": [
+     "-bare",
+     "-b"
+    ],
+    "description": "Replace curly quotes and long dashes with plain characters."
+   },
+   {
+    "flags": [
+     "-gdoc",
+     "-g"
+    ],
+    "description": "Clean up HTML from Google Docs."
+   },
+   {
+    "flags": [
+     "-numeric",
+     "-n"
+    ],
+    "description": "Write entities as numbers."
+   },
+   {
+    "flags": [
+     "-errors",
+     "-e"
+    ],
+    "description": "Show only errors and warnings, not the HTML."
+   },
+   {
+    "flags": [
+     "-quiet",
+     "-q"
+    ],
+    "description": "Print less."
+   },
+   {
+    "flags": [
+     "-omit"
+    ],
+    "description": "Leave out optional tags."
+   },
+   {
+    "flags": [
+     "-xml"
+    ],
+    "description": "Read the input as XML."
+   },
+   {
+    "flags": [
+     "-asxml",
+     "-asxhtml"
+    ],
+    "description": "Convert HTML to XHTML."
+   },
+   {
+    "flags": [
+     "-ashtml"
+    ],
+    "description": "Write HTML."
+   },
+   {
+    "flags": [
+     "-access"
+    ],
+    "arg": "level",
+    "description": "Check accessibility, level 0 to 3."
+   },
+   {
+    "flags": [
+     "-utf8"
+    ],
+    "description": "Read and write UTF-8."
+   },
+   {
+    "flags": [
+     "-raw"
+    ],
+    "description": "Keep characters above 127 as they are."
+   },
+   {
+    "flags": [
+     "-ascii"
+    ],
+    "description": "Write ASCII with entities."
+   },
+   {
+    "flags": [
+     "-latin1"
+    ],
+    "description": "Read and write Latin-1."
+   },
+   {
+    "flags": [
+     "-version",
+     "-v"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-help",
+     "-h",
+     "-?"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-help-config"
+    ],
+    "description": "List all settings."
+   },
+   {
+    "flags": [
+     "-show-config"
+    ],
+    "description": "Print the current settings."
+   },
+   {
+    "flags": [
+     "-help-option"
+    ],
+    "arg": "name",
+    "description": "Explain one setting."
+   },
+   {
+    "flags": [
+     "--indent"
+    ],
+    "arg": "mode",
+    "description": "`auto`, `yes` or `no`."
+   },
+   {
+    "flags": [
+     "--indent-spaces"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Spaces for each level."
+   },
+   {
+    "flags": [
+     "--wrap"
+    ],
+    "arg": "column",
+    "argType": "number",
+    "description": "Break lines at this column; 0 turns it off."
+   },
+   {
+    "flags": [
+     "--tidy-mark"
+    ],
+    "arg": "yes|no",
+    "description": "Whether to add a tag that names Tidy."
+   },
+   {
+    "flags": [
+     "--show-body-only"
+    ],
+    "arg": "yes|no|auto",
+    "description": "Print only the content of `<body>`."
+   },
+   {
+    "flags": [
+     "--drop-empty-elements"
+    ],
+    "arg": "yes|no",
+    "description": "Whether to remove empty elements."
+   },
+   {
+    "flags": [
+     "--show-warnings"
+    ],
+    "arg": "yes|no",
+    "description": "Whether to show warnings."
+   },
+   {
+    "flags": [
+     "--force-output"
+    ],
+    "arg": "yes|no",
+    "description": "Write a result even after errors. Check it, content can be missing."
+   },
+   {
+    "flags": [
+     "--write-back"
+    ],
+    "arg": "yes|no",
+    "description": "Change the files in place.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--output-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the result to this file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--new-blocklevel-tags"
+    ],
+    "arg": "names",
+    "description": "Custom elements that count as blocks."
+   },
+   {
+    "flags": [
+     "--hide-comments"
+    ],
+    "arg": "yes|no",
+    "description": "Whether to remove comments."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "HTML files; default is standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "htmlq",
+   "prettier"
+  ],
+  "combinable": false,
+  "mistakes": [
+   "Using `-modify` without a copy or Git: Tidy also changes code that it reads differently from you."
+  ],
+  "docs": "https://api.html-tidy.org/tidy/tidylib_api_next/tidy_cmd.html",
+  "verification": {
+   "status": "curated",
+   "source": "HTML Tidy source (options table)",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
   "name": "sass",
   "title": "Sass compiler (Dart Sass)",
   "description": "Compiles Sass (.scss and .sass) into CSS. `sass in.scss out.css` compiles one file; `sass src:dist` compiles a directory.",

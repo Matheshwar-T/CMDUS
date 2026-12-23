@@ -7,13 +7,14 @@ import { dockerRunToCompose } from '../toolbox/compose';
 import { InlineMarkdown } from '../components/Markdown';
 import { jsonToPhp, jsonToPhpCode, phpToJson } from '../toolbox/php';
 import { jsonToProperties, propertiesToJson, propertiesToYaml } from '../toolbox/properties';
+import { escapeAscii, escapeHtml, unescapeHtml } from '../toolbox/html';
 import { cppToText, textToCpp, textToRaw } from '../toolbox/cppstring';
 import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../toolbox/tools';
 
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'Regex tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['html', 'HTML escape / unescape'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -190,6 +191,28 @@ function Json() {
   );
 }
 
+const HTML_MODES = {
+  escape: ['Text → HTML', (s: string) => ({ text: escapeHtml(s), unknown: [] as string[] })],
+  ascii: ['Text → HTML, ASCII only', (s: string) => ({ text: escapeAscii(s), unknown: [] as string[] })],
+  text: ['HTML → text', unescapeHtml],
+} as const;
+
+function Html() {
+  const [t, setT] = useState('<a href="/?a=1&b=2">Zoë & Tom</a>');
+  const [mode, setMode] = useState<keyof typeof HTML_MODES>('escape');
+  const [r, err] = attempt(() => HTML_MODES[mode][1](t));
+  return (
+    <div className="stack">
+      <textarea rows={6} aria-label={mode === 'text' ? 'HTML' : 'Text'} value={t} spellCheck={false} onChange={e => setT(e.target.value)} />
+      <div className="row"><label htmlFor="h-dir">Convert</label><select id="h-dir" value={mode} onChange={e => setMode(e.target.value as keyof typeof HTML_MODES)}>{Object.entries(HTML_MODES).map(([k, [label]]) => <option key={k} value={k}>{label}</option>)}</select>{r && <button onClick={() => navigator.clipboard?.writeText(r.text)}>Copy</button>}</div>
+      <p className="muted">The result is safe as text and inside quoted attribute values. It is not safe inside <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code> or a link address. HTML → text decodes entities; it keeps tags.</p>
+      <Err msg={err} />
+      {r && r.unknown.length > 0 && <p className="note">Not decoded: {r.unknown.slice(0, 20).join(' ')}</p>}
+      {r && <pre className="code out">{r.text}</pre>}
+    </div>
+  );
+}
+
 function Css() {
   const [t, setT] = useState('.card{padding:1rem;color:#333}\n.card:hover{outline:2px solid var(--accent)}\n@media (width >= 48rem){.grid{display:grid;gap:1rem}}');
   const [mode, setMode] = useState<'format' | 'minify'>('format');
@@ -339,7 +362,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, css: Css, yaml: Yaml, toml: Toml, compose: Compose, php: Php, properties: Properties, cpp: Cpp, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, html: Html, css: Css, yaml: Yaml, toml: Toml, compose: Compose, php: Php, properties: Properties, cpp: Cpp, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.15.0 — 2026-12-23
+
+- HTML everywhere: a new explainer for every element and attribute of the HTML standard, character references, and CSS in `<style>` and `style`. It warns about unclosed tags, repeated ids, missing `alt` text, obsolete elements and similar mistakes.
+- HTML is detected automatically in Explain.
+- HTML category, cheat sheet and a tip about checking HTML, plus a full spec for `tidy`.
+- Toolbox: escape text for HTML, and decode entities.
+
 ## 0.14.0 — 2026-12-23
 
 - C++ everywhere: new specs for `g++`, `gcc`, `clang++`, `clang`, `cmake`, `ctest`, `make`, `ninja`, `gdb`, `valgrind`, `clang-format`, `clang-tidy` and `cppcheck`, with option names checked against the official manuals and sources. Versioned names such as `g++-14` work too.

@@ -101,8 +101,8 @@ describe('engine additions', () => {
     expect(kinds('<Ctrl b><d>')[0].explanation).toContain('Hold');
   });
   it('finishes on malformed and hostile input', () => {
-    const inputs = ['['.repeat(4000) + ']'.repeat(4000), 'a = ' + '['.repeat(4000) + ']'.repeat(4000), 'a: ' + '""'.repeat(4000), '| '.repeat(5000), 'a: ' + '['.repeat(4000), '[\n'.repeat(5000), '['.repeat(5000), '{'.repeat(5000), '"'.repeat(4999), '*a '.repeat(4000), '<Ctrl '.repeat(3000), '(('.repeat(5000), '`'.repeat(5000), '&a '.repeat(4000), '- '.repeat(8000), '"""', "'''x", ': : :', '/*', '@media ('];
-    for (const env of ['yaml', 'toml', 'css', 'markdown', 'regex', 'keys', 'bash'] as Environment[]) for (const s of inputs) {
+    const inputs = ['['.repeat(4000) + ']'.repeat(4000), 'a = ' + '['.repeat(4000) + ']'.repeat(4000), 'a: ' + '""'.repeat(4000), '| '.repeat(5000), 'a: ' + '['.repeat(4000), '[\n'.repeat(5000), '['.repeat(5000), '{'.repeat(5000), '"'.repeat(4999), '*a '.repeat(4000), '<Ctrl '.repeat(3000), '(('.repeat(5000), '`'.repeat(5000), '&a '.repeat(4000), '- '.repeat(8000), '"""', "'''x", ': : :', '/*', '@media (', '<a>'.repeat(5000), '<a>'.repeat(2500) + '</b>'.repeat(2500), '<a '.repeat(5000), '<a b="'.repeat(3000), '<!--'.repeat(4000), '<style>'.repeat(2500), '<svg><'.repeat(2500), '&amp;'.repeat(3000), '<p style="' + '{'.repeat(4000)];
+    for (const env of ['yaml', 'toml', 'html', 'css', 'markdown', 'regex', 'keys', 'bash'] as Environment[]) for (const s of inputs) {
       const t = performance.now();
       for (const n of flat(explain(s, env).nodes)) expect(n.raw).toBe(s.slice(n.start, n.end));
       expect(performance.now() - t, `${env}: ${s.slice(0, 12)}`).toBeLessThan(2000);

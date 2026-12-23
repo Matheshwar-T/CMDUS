@@ -25,6 +25,9 @@ export function lookup(name: string, env: Environment): CommandSpec | undefined 
   if (!m) return undefined;
   // Tools installed in a project keep their name: vendor/bin/phpunit, node_modules/.bin/eslint, composer.phar.
   const base = name.replace(/^(?:.*[\\/])?(?:vendor[\\/]bin|node_modules[\\/]\.bin)[\\/](?=[^\\/]+$)/, '').replace(/^\.{1,2}[\\/](?=(?:[^\\/]+\.phar|gradlew|gradlew\.bat|mvnw|mvnw\.cmd)$)/, '').replace(/^(gradlew\.bat|mvnw\.cmd)$/i, s => s.slice(0, -4)).replace(/\.(exe|phar)$/i, '').replace(/^(gcc|g\+\+|clang(?:\+\+|-format|-tidy)?)-\d{1,2}$/, '$1');
+  // bin/rails and the other start files of a Ruby project.
+  const ruby = /^(?:\.[\\/])?bin[\\/](rails|rake|bundle|rspec|rubocop)$/.exec(base);
+  if (ruby) return m.get(ruby[1]);
   return env === 'bash' ? m.get(base) : m.get(base.toLowerCase());
 }
 

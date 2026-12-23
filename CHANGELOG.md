@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.26.0 — 2026-12-23
+
+- Ruby everywhere: new specs for `ruby`, `irb`, `erb`, `gem`, `bundle`, `rake`, `rails`, `rspec`, `rubocop` and `rbenv`. Most option names are checked against the official sources.
+- Database tasks of Rails such as `db:reset` and `db:drop` are marked as possible data loss, with `rails`, `bin/rails` and `rake`.
+- `bin/rails`, `bin/rake`, `bin/bundle`, `bin/rspec` and `bin/rubocop` are recognized.
+- Joined options such as `ruby -pi -e` and `ruby -pi.bak -e` are read correctly.
+- Ruby category, cheat sheet and a tip about `bundle exec`.
+- Toolbox: JSON to Ruby classes with `Data.define`. The output was run with Ruby 3.3.4.
+
 ## 0.25.0 — 2026-12-23
 
 - React everywhere: the JavaScript explainer reads JSX and describes elements, components, props, events, keys, hooks and the exports of `react` and `react-dom`. Code with JSX is detected automatically, and `jsx` blocks in Markdown have an Explain button.

@@ -13,6 +13,7 @@ import { csvToJson, jsonProblems, jsonToCsv } from '../toolbox/csv';
 import { cppToText, textToCpp, textToRaw } from '../toolbox/cppstring';
 import { jsonToC } from '../toolbox/cstruct';
 import { jsonToSwift } from '../toolbox/swift';
+import { jsonToRuby } from '../toolbox/ruby';
 import { jsonToKotlin } from '../toolbox/kotlin';
 import { jsonToRust } from '../toolbox/rust';
 import { jsonToCsharp } from '../toolbox/csharp';
@@ -22,7 +23,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'Regex tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -410,6 +411,7 @@ function Jsx() {
 
 const Dart = () => <JsonClass convert={jsonToDart}>JSON does not tell <code>1.0</code> from <code>1</code>: change <code>int</code> to <code>double</code> where fractions are possible. Dates stay <code>String</code>.</JsonClass>;
 const C = () => <JsonClass convert={jsonToC}>C cannot read JSON by itself, so the result has the types and also the data as constants. It needs C99 or later. JSON does not tell <code>1.0</code> from <code>1</code>: change <code>int</code> to <code>double</code> where fractions are possible. Whole numbers above 2<sup>53</sup> are rounded.</JsonClass>;
+const Ruby = () => <JsonClass convert={jsonToRuby}>Needs Ruby 3.2 or later. Read with <code>User.from_h(JSON.parse(text))</code> and write with <code>JSON.generate(user)</code>. Ruby does not check the types; they are only comments.</JsonClass>;
 const Swift = () => <JsonClass convert={jsonToSwift}>The structs work with <code>JSONDecoder</code> and <code>JSONEncoder</code> from Foundation. JSON does not tell <code>1.0</code> from <code>1</code>: change <code>Int</code> to <code>Double</code> where fractions are possible. Dates stay <code>String</code>.</JsonClass>;
 const Kotlin = () => <JsonClass convert={jsonToKotlin}>The classes need the library <code>kotlinx-serialization-json</code> and the Kotlin serialization plugin. JSON does not tell <code>1.0</code> from <code>1</code>: change <code>Int</code> to <code>Double</code> where fractions are possible. Dates stay <code>String</code>.</JsonClass>;
 const Rust = () => <JsonClass convert={jsonToRust}>The structs need <code>serde</code> with the feature <code>derive</code>, and <code>serde_json</code>. JSON does not tell <code>1.0</code> from <code>1</code>: change <code>i64</code> to <code>f64</code> where fractions are possible. Dates stay <code>String</code>.</JsonClass>;
@@ -431,7 +433,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, jsx: Jsx, css: Css, yaml: Yaml, toml: Toml, compose: Compose, php: Php, properties: Properties, cpp: Cpp, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, jsx: Jsx, css: Css, yaml: Yaml, toml: Toml, compose: Compose, php: Php, properties: Properties, cpp: Cpp, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

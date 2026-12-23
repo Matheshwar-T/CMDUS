@@ -79259,6 +79259,7096 @@
   }
  },
  {
+  "name": "ruby",
+  "title": "Ruby interpreter",
+  "description": "Runs a Ruby program from a file, from `-e`, or from standard input.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "ruby",
+  "options": [
+   {
+    "flags": [
+     "-e"
+    ],
+    "arg": "code",
+    "description": "Run this Ruby code. May be given several times."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "description": "Check the syntax without running the program.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "description": "Show all warnings."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "level",
+    "description": "Which warnings to show: `0` none, `1` normal, `2` all, or a kind such as `:no-deprecated`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "arg": "library",
+    "description": "Load this library first, e.g. `json`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for libraries in this directory first.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Change to this directory first.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Run the code once for each input line. The line is in `$_`."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "Like `-n`, and print `$_` after each line."
+   },
+   {
+    "flags": [
+     "-a"
+    ],
+    "description": "Split each line into `$F`. With `-n` or `-p`."
+   },
+   {
+    "flags": [
+     "-F"
+    ],
+    "arg": "pattern",
+    "description": "Separator for `-a`, e.g. `-F,`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Remove line ends from the input and add them to the output."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "extension",
+    "description": "Change the input files themselves. With an ending, such as `-i.bak`, the old file is kept.",
+    "risks": [
+     "file-modification"
+    ],
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-0"
+    ],
+    "arg": "octal",
+    "description": "Character that ends a line, as an octal number. `-00` reads paragraphs, `-0777` whole files.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Turn options after the script name into global variables."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "description": "Look for the script in the directories of PATH."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "arg": "directory",
+    "description": "Skip everything before the first line with `#!ruby`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show the version and turn on more messages."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--verbose"
+    ],
+    "description": "Turn on more messages, without the version."
+   },
+   {
+    "flags": [
+     "-d",
+     "--debug"
+    ],
+    "description": "Turn on `$DEBUG`."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "arg": "external[",
+    "argType": "internal]",
+    "description": "Set the default text encodings, e.g. `UTF-8`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--encoding"
+    ],
+    "arg": "external[",
+    "argType": "internal]",
+    "description": "Set the default text encodings."
+   },
+   {
+    "flags": [
+     "--external-encoding"
+    ],
+    "arg": "encoding",
+    "description": "Encoding of the input."
+   },
+   {
+    "flags": [
+     "--internal-encoding"
+    ],
+    "arg": "encoding",
+    "description": "Encoding inside the program."
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "description": "Use UTF-8 inside the program."
+   },
+   {
+    "flags": [
+     "--jit"
+    ],
+    "description": "Turn on the default JIT compiler."
+   },
+   {
+    "flags": [
+     "--yjit"
+    ],
+    "description": "Turn on YJIT, which makes long programs faster."
+   },
+   {
+    "flags": [
+     "--zjit"
+    ],
+    "description": "Turn on ZJIT, a newer JIT compiler."
+   },
+   {
+    "flags": [
+     "--enable"
+    ],
+    "arg": "feature",
+    "description": "Turn on a feature, e.g. `frozen-string-literal`."
+   },
+   {
+    "flags": [
+     "--disable"
+    ],
+    "arg": "feature",
+    "description": "Turn off a feature, e.g. `gems`."
+   },
+   {
+    "flags": [
+     "--dump"
+    ],
+    "arg": "items",
+    "description": "Print inner data, e.g. `insns` or `parsetree`."
+   },
+   {
+    "flags": [
+     "--parser"
+    ],
+    "arg": "parser",
+    "description": "Parser to use: `prism` or `parse.y`."
+   },
+   {
+    "flags": [
+     "--backtrace-limit"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Highest number of lines in an error trace."
+   },
+   {
+    "flags": [
+     "--copyright"
+    ],
+    "description": "Show the copyright.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "script",
+    "type": "file",
+    "description": "Ruby program to run. Words after it go to the program.",
+    "optional": true
+   },
+   {
+    "name": "argument",
+    "type": "any",
+    "description": "Argument for the program, in `ARGV`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "irb",
+   "gem",
+   "bundle",
+   "rake"
+  ],
+  "combinable": true,
+  "programArgs": true,
+  "mistakes": [
+   "Changing files with `-i` without an ending. There is then no copy of the old file.",
+   "Using double quotes around `-e` code in Bash. The shell replaces `$_` and `$F` before Ruby sees them."
+  ],
+  "docs": "https://docs.ruby-lang.org/en/master/language/options_md.html",
+  "verification": {
+   "status": "curated",
+   "source": "Ruby source: ruby.c and doc/language/options.md",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "irb",
+  "title": "Interactive Ruby",
+  "description": "Reads Ruby code line by line and shows the result of each line.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "ruby",
+  "options": [
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Do not read the file `.irbrc`."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Turn on `$DEBUG`."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "description": "Show all warnings."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "level",
+    "description": "Which warnings to show: `0`, `1` or `2`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "arg": "library",
+    "description": "Load this library first.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for libraries in this directory first.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "description": "Use UTF-8."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "arg": "external[",
+    "argType": "internal]",
+    "description": "Set the text encodings.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--inspect"
+    ],
+    "description": "Show results with `inspect` (default)."
+   },
+   {
+    "flags": [
+     "--noinspect"
+    ],
+    "description": "Show results without `inspect`."
+   },
+   {
+    "flags": [
+     "--no-pager"
+    ],
+    "description": "Do not use a pager for long output."
+   },
+   {
+    "flags": [
+     "--singleline"
+    ],
+    "description": "Edit one line at a time."
+   },
+   {
+    "flags": [
+     "--multiline"
+    ],
+    "description": "Edit several lines at a time (default)."
+   },
+   {
+    "flags": [
+     "--echo"
+    ],
+    "description": "Show results (default)."
+   },
+   {
+    "flags": [
+     "--noecho"
+    ],
+    "description": "Do not show results."
+   },
+   {
+    "flags": [
+     "--colorize"
+    ],
+    "description": "Use colors."
+   },
+   {
+    "flags": [
+     "--nocolorize"
+    ],
+    "description": "Use no colors."
+   },
+   {
+    "flags": [
+     "--autocomplete"
+    ],
+    "description": "Suggest names while typing (default)."
+   },
+   {
+    "flags": [
+     "--noautocomplete"
+    ],
+    "description": "Do not suggest names."
+   },
+   {
+    "flags": [
+     "--type-completor"
+    ],
+    "description": "Suggest names from types."
+   },
+   {
+    "flags": [
+     "--prompt"
+    ],
+    "arg": "mode",
+    "description": "Look of the prompt, e.g. `simple` or `null`."
+   },
+   {
+    "flags": [
+     "--simple-prompt"
+    ],
+    "description": "Use a short prompt."
+   },
+   {
+    "flags": [
+     "--noprompt"
+    ],
+    "description": "Show no prompt."
+   },
+   {
+    "flags": [
+     "--script"
+    ],
+    "description": "Treat the first argument as a script (default)."
+   },
+   {
+    "flags": [
+     "--noscript"
+    ],
+    "description": "Treat arguments as data for `ARGV`."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "script",
+    "type": "file",
+    "description": "Ruby file to run first.",
+    "optional": true
+   },
+   {
+    "name": "argument",
+    "type": "any",
+    "description": "Argument for the script.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "ruby",
+   "pry"
+  ],
+  "combinable": false,
+  "docs": "https://ruby.github.io/irb/",
+  "verification": {
+   "status": "curated",
+   "source": "IRB source: lib/irb/init.rb",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "gem",
+  "title": "RubyGems package manager",
+  "description": "Installs, updates, builds and publishes Ruby packages (gems).",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "ruby",
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-V",
+     "--verbose"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "--no-verbose"
+    ],
+    "description": "Less output."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "No progress display."
+   },
+   {
+    "flags": [
+     "--silent"
+    ],
+    "description": "No output at all."
+   },
+   {
+    "flags": [
+     "--config-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this configuration file."
+   },
+   {
+    "flags": [
+     "--backtrace"
+    ],
+    "description": "Show the whole trace after an error."
+   },
+   {
+    "flags": [
+     "--debug"
+    ],
+    "description": "Turn on debugging."
+   },
+   {
+    "flags": [
+     "--norc"
+    ],
+    "description": "Do not read `.gemrc` files."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "bundle",
+   "ruby",
+   "rake"
+  ],
+  "subcommands": {
+   "install": {
+    "description": "Downloads and installs gems. A gem can run code while it is installed.",
+    "options": [
+     {
+      "flags": [
+       "-v",
+       "--version"
+      ],
+      "arg": "version",
+      "description": "Version, e.g. `1.2.0` or `~> 1.2`."
+     },
+     {
+      "flags": [
+       "--platform"
+      ],
+      "arg": "platform",
+      "description": "Platform, e.g. `ruby` or `x86_64-linux`."
+     },
+     {
+      "flags": [
+       "--pre",
+       "--prerelease"
+      ],
+      "description": "Allow test versions."
+     },
+     {
+      "flags": [
+       "--no-prerelease"
+      ],
+      "description": "Do not allow test versions."
+     },
+     {
+      "flags": [
+       "-l",
+       "--local"
+      ],
+      "description": "Use only this computer."
+     },
+     {
+      "flags": [
+       "-r",
+       "--remote"
+      ],
+      "description": "Use only the server."
+     },
+     {
+      "flags": [
+       "-b",
+       "--both"
+      ],
+      "description": "Use this computer and the server."
+     },
+     {
+      "flags": [
+       "-s",
+       "--source"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Take gems from this server. Gems can run code during the installation, so use only servers that you trust."
+     },
+     {
+      "flags": [
+       "--clear-sources"
+      ],
+      "description": "Forget the configured servers."
+     },
+     {
+      "flags": [
+       "-p",
+       "--http-proxy"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Use this proxy.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--no-http-proxy"
+      ],
+      "description": "Use no proxy."
+     },
+     {
+      "flags": [
+       "-i",
+       "--install-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Install into this directory."
+     },
+     {
+      "flags": [
+       "-n",
+       "--bindir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for programs."
+     },
+     {
+      "flags": [
+       "--document"
+      ],
+      "arg": "types",
+      "description": "Create documentation: `ri`, `rdoc` or both.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "-N",
+       "--no-document"
+      ],
+      "description": "Create no documentation. Faster."
+     },
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Install even if something does not fit."
+     },
+     {
+      "flags": [
+       "--ignore-dependencies"
+      ],
+      "description": "Do not install dependencies."
+     },
+     {
+      "flags": [
+       "--user-install"
+      ],
+      "description": "Install into your home directory. Needs no administrator rights."
+     },
+     {
+      "flags": [
+       "--no-user-install"
+      ],
+      "description": "Do not install into the home directory."
+     },
+     {
+      "flags": [
+       "--development"
+      ],
+      "description": "Also install the gems for developing."
+     },
+     {
+      "flags": [
+       "--conservative"
+      ],
+      "description": "Do not update gems that already fit."
+     },
+     {
+      "flags": [
+       "--minimal-deps"
+      ],
+      "description": "Keep dependencies that already fit."
+     },
+     {
+      "flags": [
+       "-g",
+       "--file"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read the gems from a Gemfile.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--without"
+      ],
+      "arg": "groups",
+      "description": "Leave out these groups of the Gemfile."
+     },
+     {
+      "flags": [
+       "--default"
+      ],
+      "description": "Install only the files that Ruby itself needs."
+     },
+     {
+      "flags": [
+       "--explain"
+      ],
+      "description": "Show what would be installed, change nothing.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "-P",
+       "--trust-policy"
+      ],
+      "arg": "policy",
+      "description": "How strict to check signatures, e.g. `HighSecurity`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--build-jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs for compiling."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem, or a `.gem` file.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "system-modification"
+    ],
+    "aliases": [
+     "i"
+    ]
+   },
+   "uninstall": {
+    "description": "Removes gems.",
+    "options": [
+     {
+      "flags": [
+       "-v",
+       "--version"
+      ],
+      "arg": "version",
+      "description": "Version, e.g. `1.2.0` or `~> 1.2`."
+     },
+     {
+      "flags": [
+       "--platform"
+      ],
+      "arg": "platform",
+      "description": "Platform, e.g. `ruby` or `x86_64-linux`."
+     },
+     {
+      "flags": [
+       "-a",
+       "--all"
+      ],
+      "description": "Remove all versions."
+     },
+     {
+      "flags": [
+       "-I",
+       "--ignore-dependencies"
+      ],
+      "description": "Remove it even if other gems need it."
+     },
+     {
+      "flags": [
+       "-x",
+       "--executables"
+      ],
+      "description": "Also remove its programs, without asking."
+     },
+     {
+      "flags": [
+       "-i",
+       "--install-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory where it is installed."
+     },
+     {
+      "flags": [
+       "-n",
+       "--bindir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory with its programs."
+     },
+     {
+      "flags": [
+       "--user-install"
+      ],
+      "description": "Remove it from your home directory."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Remove all versions without asking."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "update": {
+    "description": "Updates installed gems. Without a name it updates all.",
+    "options": [
+     {
+      "flags": [
+       "--system"
+      ],
+      "arg": "version",
+      "description": "Update RubyGems itself.",
+      "risks": [
+       "system-modification"
+      ],
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--platform"
+      ],
+      "arg": "platform",
+      "description": "Platform, e.g. `ruby` or `x86_64-linux`."
+     },
+     {
+      "flags": [
+       "--pre",
+       "--prerelease"
+      ],
+      "description": "Allow test versions."
+     },
+     {
+      "flags": [
+       "--no-prerelease"
+      ],
+      "description": "Do not allow test versions."
+     },
+     {
+      "flags": [
+       "-l",
+       "--local"
+      ],
+      "description": "Use only this computer."
+     },
+     {
+      "flags": [
+       "-r",
+       "--remote"
+      ],
+      "description": "Use only the server."
+     },
+     {
+      "flags": [
+       "-b",
+       "--both"
+      ],
+      "description": "Use this computer and the server."
+     },
+     {
+      "flags": [
+       "-s",
+       "--source"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Take gems from this server. Gems can run code during the installation, so use only servers that you trust."
+     },
+     {
+      "flags": [
+       "--clear-sources"
+      ],
+      "description": "Forget the configured servers."
+     },
+     {
+      "flags": [
+       "-p",
+       "--http-proxy"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Use this proxy.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--no-http-proxy"
+      ],
+      "description": "Use no proxy."
+     },
+     {
+      "flags": [
+       "-i",
+       "--install-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Install into this directory."
+     },
+     {
+      "flags": [
+       "-n",
+       "--bindir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for programs."
+     },
+     {
+      "flags": [
+       "--document"
+      ],
+      "arg": "types",
+      "description": "Create documentation: `ri`, `rdoc` or both.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "-N",
+       "--no-document"
+      ],
+      "description": "Create no documentation. Faster."
+     },
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Install even if something does not fit."
+     },
+     {
+      "flags": [
+       "--ignore-dependencies"
+      ],
+      "description": "Do not install dependencies."
+     },
+     {
+      "flags": [
+       "--user-install"
+      ],
+      "description": "Install into your home directory. Needs no administrator rights."
+     },
+     {
+      "flags": [
+       "--no-user-install"
+      ],
+      "description": "Do not install into the home directory."
+     },
+     {
+      "flags": [
+       "--development"
+      ],
+      "description": "Also install the gems for developing."
+     },
+     {
+      "flags": [
+       "--conservative"
+      ],
+      "description": "Do not update gems that already fit."
+     },
+     {
+      "flags": [
+       "--minimal-deps"
+      ],
+      "description": "Keep dependencies that already fit."
+     },
+     {
+      "flags": [
+       "-g",
+       "--file"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read the gems from a Gemfile.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--without"
+      ],
+      "arg": "groups",
+      "description": "Leave out these groups of the Gemfile."
+     },
+     {
+      "flags": [
+       "--default"
+      ],
+      "description": "Install only the files that Ruby itself needs."
+     },
+     {
+      "flags": [
+       "--explain"
+      ],
+      "description": "Show what would be installed, change nothing.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "-P",
+       "--trust-policy"
+      ],
+      "arg": "policy",
+      "description": "How strict to check signatures, e.g. `HighSecurity`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--build-jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs for compiling."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "system-modification"
+    ]
+   },
+   "list": {
+    "description": "Lists installed gems.",
+    "options": [
+     {
+      "flags": [
+       "-i",
+       "--installed"
+      ],
+      "description": "Tell whether the gem is installed."
+     },
+     {
+      "flags": [
+       "-I",
+       "--no-installed"
+      ],
+      "description": "Tell whether the gem is missing."
+     },
+     {
+      "flags": [
+       "-v",
+       "--version"
+      ],
+      "arg": "version",
+      "description": "Version, e.g. `1.2.0` or `~> 1.2`."
+     },
+     {
+      "flags": [
+       "--versions"
+      ],
+      "description": "Show versions."
+     },
+     {
+      "flags": [
+       "--no-versions"
+      ],
+      "description": "Show only names."
+     },
+     {
+      "flags": [
+       "-d",
+       "--details"
+      ],
+      "description": "Show details."
+     },
+     {
+      "flags": [
+       "-a",
+       "--all"
+      ],
+      "description": "Show all versions."
+     },
+     {
+      "flags": [
+       "-e",
+       "--exact"
+      ],
+      "description": "The name must fit exactly."
+     },
+     {
+      "flags": [
+       "--pre",
+       "--prerelease"
+      ],
+      "description": "Allow test versions."
+     },
+     {
+      "flags": [
+       "--no-prerelease"
+      ],
+      "description": "Do not allow test versions."
+     },
+     {
+      "flags": [
+       "-l",
+       "--local"
+      ],
+      "description": "Use only this computer."
+     },
+     {
+      "flags": [
+       "-r",
+       "--remote"
+      ],
+      "description": "Use only the server."
+     },
+     {
+      "flags": [
+       "-b",
+       "--both"
+      ],
+      "description": "Use this computer and the server."
+     },
+     {
+      "flags": [
+       "-s",
+       "--source"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Take gems from this server. Gems can run code during the installation, so use only servers that you trust."
+     },
+     {
+      "flags": [
+       "--clear-sources"
+      ],
+      "description": "Forget the configured servers."
+     },
+     {
+      "flags": [
+       "-p",
+       "--http-proxy"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Use this proxy.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--no-http-proxy"
+      ],
+      "description": "Use no proxy."
+     }
+    ],
+    "args": [
+     {
+      "name": "pattern",
+      "type": "regex",
+      "description": "Show only gems with this in the name.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "search": {
+    "description": "Searches gems on the server.",
+    "options": [
+     {
+      "flags": [
+       "-i",
+       "--installed"
+      ],
+      "description": "Tell whether the gem is installed."
+     },
+     {
+      "flags": [
+       "-I",
+       "--no-installed"
+      ],
+      "description": "Tell whether the gem is missing."
+     },
+     {
+      "flags": [
+       "-v",
+       "--version"
+      ],
+      "arg": "version",
+      "description": "Version, e.g. `1.2.0` or `~> 1.2`."
+     },
+     {
+      "flags": [
+       "--versions"
+      ],
+      "description": "Show versions."
+     },
+     {
+      "flags": [
+       "--no-versions"
+      ],
+      "description": "Show only names."
+     },
+     {
+      "flags": [
+       "-d",
+       "--details"
+      ],
+      "description": "Show details."
+     },
+     {
+      "flags": [
+       "-a",
+       "--all"
+      ],
+      "description": "Show all versions."
+     },
+     {
+      "flags": [
+       "-e",
+       "--exact"
+      ],
+      "description": "The name must fit exactly."
+     },
+     {
+      "flags": [
+       "--pre",
+       "--prerelease"
+      ],
+      "description": "Allow test versions."
+     },
+     {
+      "flags": [
+       "--no-prerelease"
+      ],
+      "description": "Do not allow test versions."
+     },
+     {
+      "flags": [
+       "-l",
+       "--local"
+      ],
+      "description": "Use only this computer."
+     },
+     {
+      "flags": [
+       "-r",
+       "--remote"
+      ],
+      "description": "Use only the server."
+     },
+     {
+      "flags": [
+       "-b",
+       "--both"
+      ],
+      "description": "Use this computer and the server."
+     },
+     {
+      "flags": [
+       "-s",
+       "--source"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Take gems from this server. Gems can run code during the installation, so use only servers that you trust."
+     },
+     {
+      "flags": [
+       "--clear-sources"
+      ],
+      "description": "Forget the configured servers."
+     },
+     {
+      "flags": [
+       "-p",
+       "--http-proxy"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Use this proxy.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--no-http-proxy"
+      ],
+      "description": "Use no proxy."
+     }
+    ],
+    "args": [
+     {
+      "name": "pattern",
+      "type": "regex",
+      "description": "Text or regular expression for the name.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "info": {
+    "description": "Shows details of a gem.",
+    "options": [
+     {
+      "flags": [
+       "-i",
+       "--installed"
+      ],
+      "description": "Tell whether the gem is installed."
+     },
+     {
+      "flags": [
+       "-I",
+       "--no-installed"
+      ],
+      "description": "Tell whether the gem is missing."
+     },
+     {
+      "flags": [
+       "-v",
+       "--version"
+      ],
+      "arg": "version",
+      "description": "Version, e.g. `1.2.0` or `~> 1.2`."
+     },
+     {
+      "flags": [
+       "--versions"
+      ],
+      "description": "Show versions."
+     },
+     {
+      "flags": [
+       "--no-versions"
+      ],
+      "description": "Show only names."
+     },
+     {
+      "flags": [
+       "-d",
+       "--details"
+      ],
+      "description": "Show details."
+     },
+     {
+      "flags": [
+       "-a",
+       "--all"
+      ],
+      "description": "Show all versions."
+     },
+     {
+      "flags": [
+       "-e",
+       "--exact"
+      ],
+      "description": "The name must fit exactly."
+     },
+     {
+      "flags": [
+       "--pre",
+       "--prerelease"
+      ],
+      "description": "Allow test versions."
+     },
+     {
+      "flags": [
+       "--no-prerelease"
+      ],
+      "description": "Do not allow test versions."
+     },
+     {
+      "flags": [
+       "-l",
+       "--local"
+      ],
+      "description": "Use only this computer."
+     },
+     {
+      "flags": [
+       "-r",
+       "--remote"
+      ],
+      "description": "Use only the server."
+     },
+     {
+      "flags": [
+       "-b",
+       "--both"
+      ],
+      "description": "Use this computer and the server."
+     },
+     {
+      "flags": [
+       "-s",
+       "--source"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Take gems from this server. Gems can run code during the installation, so use only servers that you trust."
+     },
+     {
+      "flags": [
+       "--clear-sources"
+      ],
+      "description": "Forget the configured servers."
+     },
+     {
+      "flags": [
+       "-p",
+       "--http-proxy"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Use this proxy.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--no-http-proxy"
+      ],
+      "description": "Use no proxy."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "outdated": {
+    "description": "Lists installed gems that have a newer version.",
+    "options": [
+     {
+      "flags": [
+       "--platform"
+      ],
+      "arg": "platform",
+      "description": "Platform, e.g. `ruby` or `x86_64-linux`."
+     },
+     {
+      "flags": [
+       "-l",
+       "--local"
+      ],
+      "description": "Use only this computer."
+     },
+     {
+      "flags": [
+       "-r",
+       "--remote"
+      ],
+      "description": "Use only the server."
+     },
+     {
+      "flags": [
+       "-b",
+       "--both"
+      ],
+      "description": "Use this computer and the server."
+     },
+     {
+      "flags": [
+       "-s",
+       "--source"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Take gems from this server. Gems can run code during the installation, so use only servers that you trust."
+     },
+     {
+      "flags": [
+       "--clear-sources"
+      ],
+      "description": "Forget the configured servers."
+     },
+     {
+      "flags": [
+       "-p",
+       "--http-proxy"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Use this proxy.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--no-http-proxy"
+      ],
+      "description": "Use no proxy."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network"
+    ]
+   },
+   "cleanup": {
+    "description": "Removes old versions of installed gems.",
+    "options": [
+     {
+      "flags": [
+       "-n",
+       "-d",
+       "--dry-run"
+      ],
+      "description": "Show what would be removed.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "-D",
+       "--check-development"
+      ],
+      "description": "Keep gems that others need for developing."
+     },
+     {
+      "flags": [
+       "--user-install"
+      ],
+      "description": "Clean up in your home directory."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification",
+     "data-loss"
+    ]
+   },
+   "dependency": {
+    "description": "Shows what a gem depends on.",
+    "options": [
+     {
+      "flags": [
+       "-v",
+       "--version"
+      ],
+      "arg": "version",
+      "description": "Version, e.g. `1.2.0` or `~> 1.2`."
+     },
+     {
+      "flags": [
+       "--platform"
+      ],
+      "arg": "platform",
+      "description": "Platform, e.g. `ruby` or `x86_64-linux`."
+     },
+     {
+      "flags": [
+       "--pre",
+       "--prerelease"
+      ],
+      "description": "Allow test versions."
+     },
+     {
+      "flags": [
+       "--no-prerelease"
+      ],
+      "description": "Do not allow test versions."
+     },
+     {
+      "flags": [
+       "-l",
+       "--local"
+      ],
+      "description": "Use only this computer."
+     },
+     {
+      "flags": [
+       "-r",
+       "--remote"
+      ],
+      "description": "Use only the server."
+     },
+     {
+      "flags": [
+       "-b",
+       "--both"
+      ],
+      "description": "Use this computer and the server."
+     },
+     {
+      "flags": [
+       "-s",
+       "--source"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Take gems from this server. Gems can run code during the installation, so use only servers that you trust."
+     },
+     {
+      "flags": [
+       "--clear-sources"
+      ],
+      "description": "Forget the configured servers."
+     },
+     {
+      "flags": [
+       "-p",
+       "--http-proxy"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Use this proxy.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--no-http-proxy"
+      ],
+      "description": "Use no proxy."
+     },
+     {
+      "flags": [
+       "-R",
+       "--reverse-dependencies"
+      ],
+      "description": "Show which gems depend on it."
+     },
+     {
+      "flags": [
+       "--pipe"
+      ],
+      "description": "Print one line per dependency, for other programs."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "contents": {
+    "description": "Lists the files of an installed gem.",
+    "options": [
+     {
+      "flags": [
+       "-v",
+       "--version"
+      ],
+      "arg": "version",
+      "description": "Version, e.g. `1.2.0` or `~> 1.2`."
+     },
+     {
+      "flags": [
+       "--all"
+      ],
+      "description": "Files of all gems."
+     },
+     {
+      "flags": [
+       "-l",
+       "--lib-only"
+      ],
+      "description": "Only files that the gem can load."
+     },
+     {
+      "flags": [
+       "--no-prefix"
+      ],
+      "description": "Show short paths."
+     },
+     {
+      "flags": [
+       "--show-install-dir"
+      ],
+      "description": "Show only the directory."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "environment": {
+    "description": "Shows paths, versions and settings of RubyGems.",
+    "options": [],
+    "args": [
+     {
+      "name": "item",
+      "type": "name",
+      "description": "Show only this, e.g. `gemdir` or `gempath`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "aliases": [
+     "env"
+    ]
+   },
+   "which": {
+    "description": "Shows which file `require` would load.",
+    "options": [],
+    "args": [
+     {
+      "name": "file",
+      "type": "name",
+      "description": "Name as in `require`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "open": {
+    "description": "Opens the source of an installed gem in your editor.",
+    "options": [
+     {
+      "flags": [
+       "-e",
+       "--editor"
+      ],
+      "arg": "command",
+      "description": "Editor to use."
+     },
+     {
+      "flags": [
+       "-v",
+       "--version"
+      ],
+      "arg": "version",
+      "description": "Version, e.g. `1.2.0` or `~> 1.2`."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem."
+     }
+    ],
+    "risks": []
+   },
+   "build": {
+    "description": "Makes a `.gem` file.",
+    "options": [
+     {
+      "flags": [
+       "--platform"
+      ],
+      "arg": "platform",
+      "description": "Platform, e.g. `ruby` or `x86_64-linux`."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Ignore warnings."
+     },
+     {
+      "flags": [
+       "--strict"
+      ],
+      "description": "Stop at warnings."
+     },
+     {
+      "flags": [
+       "-o",
+       "--output"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Name of the result."
+     }
+    ],
+    "args": [
+     {
+      "name": "gemspec",
+      "type": "file",
+      "description": "The `.gemspec` file.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "push": {
+    "description": "Publishes a gem for everybody.",
+    "options": [
+     {
+      "flags": [
+       "--host"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the gem server."
+     },
+     {
+      "flags": [
+       "-k",
+       "--key"
+      ],
+      "arg": "name",
+      "description": "Use this key from `~/.gem/credentials`."
+     },
+     {
+      "flags": [
+       "--otp"
+      ],
+      "arg": "code",
+      "description": "One-time code for the login. It can stay in the history of the shell."
+     },
+     {
+      "flags": [
+       "--attestation"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "File that proves where the gem was built."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "file",
+      "description": "The `.gem` file."
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "yank": {
+    "description": "Removes a published version from the server. Projects that need it can then not install it.",
+    "options": [
+     {
+      "flags": [
+       "-v",
+       "--version"
+      ],
+      "arg": "version",
+      "description": "Version, e.g. `1.2.0` or `~> 1.2`."
+     },
+     {
+      "flags": [
+       "--platform"
+      ],
+      "arg": "platform",
+      "description": "Platform, e.g. `ruby` or `x86_64-linux`."
+     },
+     {
+      "flags": [
+       "--host"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the gem server."
+     },
+     {
+      "flags": [
+       "-k",
+       "--key"
+      ],
+      "arg": "name",
+      "description": "Use this key from `~/.gem/credentials`."
+     },
+     {
+      "flags": [
+       "--otp"
+      ],
+      "arg": "code",
+      "description": "One-time code for the login. It can stay in the history of the shell."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem."
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "owner": {
+    "description": "Shows or changes who may publish a gem.",
+    "options": [
+     {
+      "flags": [
+       "-a",
+       "--add"
+      ],
+      "arg": "email",
+      "description": "Add this person."
+     },
+     {
+      "flags": [
+       "-r",
+       "--remove"
+      ],
+      "arg": "email",
+      "description": "Remove this person."
+     },
+     {
+      "flags": [
+       "--host"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the gem server."
+     },
+     {
+      "flags": [
+       "-k",
+       "--key"
+      ],
+      "arg": "name",
+      "description": "Use this key from `~/.gem/credentials`."
+     },
+     {
+      "flags": [
+       "--otp"
+      ],
+      "arg": "code",
+      "description": "One-time code for the login. It can stay in the history of the shell."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem."
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "signin": {
+    "description": "Logs in to the gem server and saves a key.",
+    "options": [
+     {
+      "flags": [
+       "--host"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the gem server."
+     },
+     {
+      "flags": [
+       "--otp"
+      ],
+      "arg": "code",
+      "description": "One-time code for the login. It can stay in the history of the shell."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network"
+    ]
+   },
+   "signout": {
+    "description": "Deletes the saved keys.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "exec": {
+    "description": "Runs a program from a gem and installs it if needed.",
+    "options": [
+     {
+      "flags": [
+       "-v",
+       "--version"
+      ],
+      "arg": "version",
+      "description": "Version, e.g. `1.2.0` or `~> 1.2`."
+     },
+     {
+      "flags": [
+       "--pre",
+       "--prerelease"
+      ],
+      "description": "Allow test versions."
+     },
+     {
+      "flags": [
+       "--no-prerelease"
+      ],
+      "description": "Do not allow test versions."
+     },
+     {
+      "flags": [
+       "-s",
+       "--source"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Take the gem from this server."
+     },
+     {
+      "flags": [
+       "-g",
+       "--gem"
+      ],
+      "arg": "name",
+      "description": "Gem with the program."
+     },
+     {
+      "flags": [
+       "--conservative"
+      ],
+      "description": "Use the installed version if there is one."
+     }
+    ],
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Program and its arguments."
+     }
+    ],
+    "risks": [
+     "network",
+     "unknown"
+    ]
+   },
+   "fetch": {
+    "description": "Downloads gems into this directory without installing them.",
+    "options": [
+     {
+      "flags": [
+       "-v",
+       "--version"
+      ],
+      "arg": "version",
+      "description": "Version, e.g. `1.2.0` or `~> 1.2`."
+     },
+     {
+      "flags": [
+       "--platform"
+      ],
+      "arg": "platform",
+      "description": "Platform, e.g. `ruby` or `x86_64-linux`."
+     },
+     {
+      "flags": [
+       "--pre",
+       "--prerelease"
+      ],
+      "description": "Allow test versions."
+     },
+     {
+      "flags": [
+       "--no-prerelease"
+      ],
+      "description": "Do not allow test versions."
+     },
+     {
+      "flags": [
+       "-s",
+       "--source"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Take gems from this server."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "unpack": {
+    "description": "Unpacks a gem into this directory.",
+    "options": [
+     {
+      "flags": [
+       "-v",
+       "--version"
+      ],
+      "arg": "version",
+      "description": "Version, e.g. `1.2.0` or `~> 1.2`."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the files."
+     },
+     {
+      "flags": [
+       "--spec"
+      ],
+      "description": "Only the description of the gem."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "pristine": {
+    "description": "Restores installed gems to their original files. Your changes in them are lost.",
+    "options": [
+     {
+      "flags": [
+       "-v",
+       "--version"
+      ],
+      "arg": "version",
+      "description": "Version, e.g. `1.2.0` or `~> 1.2`."
+     },
+     {
+      "flags": [
+       "--all"
+      ],
+      "description": "Restore all gems."
+     },
+     {
+      "flags": [
+       "--skip"
+      ],
+      "arg": "gem",
+      "description": "Leave out this gem."
+     },
+     {
+      "flags": [
+       "--extensions"
+      ],
+      "description": "Also compile again."
+     },
+     {
+      "flags": [
+       "--no-extensions"
+      ],
+      "description": "Do not compile again."
+     },
+     {
+      "flags": [
+       "--only-missing-extensions"
+      ],
+      "description": "Only gems that were not compiled."
+     },
+     {
+      "flags": [
+       "--only-executables"
+      ],
+      "description": "Only the programs."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification",
+     "data-loss"
+    ]
+   },
+   "sources": {
+    "description": "Shows or changes the servers for gems.",
+    "options": [
+     {
+      "flags": [
+       "-l",
+       "--list"
+      ],
+      "description": "Show the servers.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "-a",
+       "--add"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Add a server.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-r",
+       "--remove"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Remove a server.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-c",
+       "--clear-all"
+      ],
+      "description": "Delete the cache.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-u",
+       "--update"
+      ],
+      "description": "Load the cache again."
+     }
+    ],
+    "args": [],
+    "risks": []
+   },
+   "specification": {
+    "description": "Shows the description of a gem.",
+    "options": [
+     {
+      "flags": [
+       "-v",
+       "--version"
+      ],
+      "arg": "version",
+      "description": "Version, e.g. `1.2.0` or `~> 1.2`."
+     },
+     {
+      "flags": [
+       "--all"
+      ],
+      "description": "All versions."
+     },
+     {
+      "flags": [
+       "--ruby"
+      ],
+      "description": "As Ruby code."
+     },
+     {
+      "flags": [
+       "--yaml"
+      ],
+      "description": "As YAML."
+     },
+     {
+      "flags": [
+       "-l",
+       "--local"
+      ],
+      "description": "Use only this computer."
+     },
+     {
+      "flags": [
+       "-r",
+       "--remote"
+      ],
+      "description": "Use only the server."
+     },
+     {
+      "flags": [
+       "-b",
+       "--both"
+      ],
+      "description": "Use this computer and the server."
+     },
+     {
+      "flags": [
+       "-s",
+       "--source"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Take gems from this server. Gems can run code during the installation, so use only servers that you trust."
+     },
+     {
+      "flags": [
+       "--clear-sources"
+      ],
+      "description": "Forget the configured servers."
+     },
+     {
+      "flags": [
+       "-p",
+       "--http-proxy"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Use this proxy.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--no-http-proxy"
+      ],
+      "description": "Use no proxy."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem."
+     },
+     {
+      "name": "field",
+      "type": "name",
+      "description": "Show only this field.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "help": {
+    "description": "Shows help.",
+    "options": [],
+    "args": [
+     {
+      "name": "topic",
+      "type": "name",
+      "description": "A command, or `commands`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   }
+  },
+  "combinable": true,
+  "mistakes": [
+   "Using `sudo gem install` with the Ruby of the system. Use `rbenv` or `--user-install`."
+  ],
+  "docs": "https://guides.rubygems.org/command-reference/",
+  "verification": {
+   "status": "curated",
+   "source": "RubyGems source: lib/rubygems/commands",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "bundle",
+  "title": "Bundler",
+  "description": "Installs the gems that a project lists in its Gemfile, always in the same versions. Without a subcommand it does the same as `bundle install`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "ruby",
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--verbose"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "--no-color"
+    ],
+    "description": "Use no colors."
+   },
+   {
+    "flags": [
+     "--retry"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "How often to try network access again."
+   }
+  ],
+  "args": [],
+  "risks": [
+   "file-modification",
+   "network"
+  ],
+  "related": [
+   "gem",
+   "ruby",
+   "rake",
+   "rails"
+  ],
+  "subcommands": {
+   "install": {
+    "description": "Installs the gems of the Gemfile and writes Gemfile.lock.",
+    "options": [
+     {
+      "flags": [
+       "--gemfile"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Use this Gemfile."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs."
+     },
+     {
+      "flags": [
+       "--local"
+      ],
+      "description": "Do not use the network."
+     },
+     {
+      "flags": [
+       "--quiet"
+      ],
+      "description": "Show only warnings and errors."
+     },
+     {
+      "flags": [
+       "--full-index"
+      ],
+      "description": "Load the full index of all gems. Slower."
+     },
+     {
+      "flags": [
+       "--cooldown"
+      ],
+      "arg": "days",
+      "argType": "number",
+      "description": "Use only versions that are at least this many days old. Protects from harmful new releases."
+     },
+     {
+      "flags": [
+       "--prefer-local"
+      ],
+      "description": "Use installed gems when they fit."
+     },
+     {
+      "flags": [
+       "--force",
+       "--redownload"
+      ],
+      "description": "Install everything again."
+     },
+     {
+      "flags": [
+       "--no-cache"
+      ],
+      "description": "Do not update `vendor/cache`."
+     },
+     {
+      "flags": [
+       "--no-lock"
+      ],
+      "description": "Write no lock file."
+     },
+     {
+      "flags": [
+       "--lockfile"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Use this lock file."
+     },
+     {
+      "flags": [
+       "--standalone"
+      ],
+      "arg": "groups",
+      "description": "Make a bundle that works without Bundler.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "-P",
+       "--trust-policy"
+      ],
+      "arg": "policy",
+      "description": "How strict to check signatures."
+     },
+     {
+      "flags": [
+       "--deployment"
+      ],
+      "description": "Install as on a server. Removed in Bundler 4: use `bundle config set deployment true`."
+     },
+     {
+      "flags": [
+       "--frozen"
+      ],
+      "description": "Do not change Gemfile.lock. Removed in Bundler 4: use `bundle config set frozen true`."
+     },
+     {
+      "flags": [
+       "--path"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Install into this directory. Removed in Bundler 4: use `bundle config set path DIR`."
+     },
+     {
+      "flags": [
+       "--without"
+      ],
+      "arg": "groups",
+      "description": "Leave out these groups. Removed in Bundler 4: use `bundle config set without GROUPS`."
+     },
+     {
+      "flags": [
+       "--with"
+      ],
+      "arg": "groups",
+      "description": "Include these groups. Removed in Bundler 4: use `bundle config set with GROUPS`."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "aliases": [
+     "i"
+    ]
+   },
+   "update": {
+    "description": "Looks for newer versions of gems and changes Gemfile.lock.",
+    "options": [
+     {
+      "flags": [
+       "--gemfile"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Use this Gemfile."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs."
+     },
+     {
+      "flags": [
+       "--local"
+      ],
+      "description": "Do not use the network."
+     },
+     {
+      "flags": [
+       "--quiet"
+      ],
+      "description": "Show only warnings and errors."
+     },
+     {
+      "flags": [
+       "--full-index"
+      ],
+      "description": "Load the full index of all gems. Slower."
+     },
+     {
+      "flags": [
+       "--cooldown"
+      ],
+      "arg": "days",
+      "argType": "number",
+      "description": "Use only versions that are at least this many days old. Protects from harmful new releases."
+     },
+     {
+      "flags": [
+       "--patch"
+      ],
+      "description": "Prefer only new patch versions."
+     },
+     {
+      "flags": [
+       "--minor"
+      ],
+      "description": "Prefer only new minor versions."
+     },
+     {
+      "flags": [
+       "--major"
+      ],
+      "description": "Allow the newest version (default)."
+     },
+     {
+      "flags": [
+       "--pre"
+      ],
+      "description": "Allow test versions."
+     },
+     {
+      "flags": [
+       "--strict"
+      ],
+      "description": "Never go above the chosen level."
+     },
+     {
+      "flags": [
+       "--conservative"
+      ],
+      "description": "Leave shared dependencies as they are."
+     },
+     {
+      "flags": [
+       "--all"
+      ],
+      "description": "Update everything."
+     },
+     {
+      "flags": [
+       "-g",
+       "--group"
+      ],
+      "arg": "group",
+      "description": "Update only this group."
+     },
+     {
+      "flags": [
+       "--source"
+      ],
+      "arg": "name",
+      "description": "Update only gems from this source."
+     },
+     {
+      "flags": [
+       "--force",
+       "--redownload"
+      ],
+      "description": "Install everything again."
+     },
+     {
+      "flags": [
+       "--ruby"
+      ],
+      "description": "Update the Ruby version in the lock file."
+     },
+     {
+      "flags": [
+       "--bundler"
+      ],
+      "arg": "version",
+      "description": "Update Bundler in the lock file.",
+      "optionalValue": true
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Update only this gem.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "exec": {
+    "description": "Runs a program with the gem versions of the project.",
+    "options": [
+     {
+      "flags": [
+       "--gemfile"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Use this Gemfile."
+     }
+    ],
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Program and its arguments."
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "aliases": [
+     "e",
+     "ex",
+     "exe"
+    ]
+   },
+   "add": {
+    "description": "Adds a gem to the Gemfile and installs it.",
+    "options": [
+     {
+      "flags": [
+       "-v",
+       "--version"
+      ],
+      "arg": "version",
+      "description": "Version, e.g. `1.2.0` or `~> 1.2`."
+     },
+     {
+      "flags": [
+       "-g",
+       "--group"
+      ],
+      "arg": "groups",
+      "description": "Group, e.g. `development`."
+     },
+     {
+      "flags": [
+       "-s",
+       "--source"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Server for this gem."
+     },
+     {
+      "flags": [
+       "-r",
+       "--require"
+      ],
+      "arg": "path",
+      "description": "What to load, or `false`."
+     },
+     {
+      "flags": [
+       "--path"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Use the gem from this directory."
+     },
+     {
+      "flags": [
+       "--git"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Use the gem from this Git repository."
+     },
+     {
+      "flags": [
+       "--github"
+      ],
+      "arg": "repository",
+      "description": "Use the gem from GitHub, as `owner/name`."
+     },
+     {
+      "flags": [
+       "--branch"
+      ],
+      "arg": "branch",
+      "description": "Git branch."
+     },
+     {
+      "flags": [
+       "--ref"
+      ],
+      "arg": "ref",
+      "description": "Git commit or tag."
+     },
+     {
+      "flags": [
+       "--skip-install"
+      ],
+      "description": "Change only the Gemfile."
+     },
+     {
+      "flags": [
+       "--pessimistic"
+      ],
+      "description": "Write the version as `~>`."
+     },
+     {
+      "flags": [
+       "--strict"
+      ],
+      "description": "Write the exact version."
+     },
+     {
+      "flags": [
+       "--quiet"
+      ],
+      "description": "Show only warnings and errors."
+     },
+     {
+      "flags": [
+       "--cooldown"
+      ],
+      "arg": "days",
+      "argType": "number",
+      "description": "Use only versions that are at least this many days old. Protects from harmful new releases."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "remove": {
+    "description": "Removes gems from the Gemfile.",
+    "options": [],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "check": {
+    "description": "Checks whether all gems of the Gemfile are installed.",
+    "options": [
+     {
+      "flags": [
+       "--gemfile"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Use this Gemfile."
+     },
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Do not write the lock file."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "outdated": {
+    "description": "Lists gems that have a newer version.",
+    "options": [
+     {
+      "flags": [
+       "--local"
+      ],
+      "description": "Do not use the network."
+     },
+     {
+      "flags": [
+       "--cooldown"
+      ],
+      "arg": "days",
+      "argType": "number",
+      "description": "Use only versions that are at least this many days old. Protects from harmful new releases."
+     },
+     {
+      "flags": [
+       "--patch"
+      ],
+      "description": "Prefer only new patch versions."
+     },
+     {
+      "flags": [
+       "--minor"
+      ],
+      "description": "Prefer only new minor versions."
+     },
+     {
+      "flags": [
+       "--major"
+      ],
+      "description": "Allow the newest version (default)."
+     },
+     {
+      "flags": [
+       "--pre"
+      ],
+      "description": "Allow test versions."
+     },
+     {
+      "flags": [
+       "--strict"
+      ],
+      "description": "Never go above the chosen level."
+     },
+     {
+      "flags": [
+       "--group"
+      ],
+      "arg": "group",
+      "description": "Only this group."
+     },
+     {
+      "flags": [
+       "--groups"
+      ],
+      "description": "Sort by group."
+     },
+     {
+      "flags": [
+       "--source"
+      ],
+      "arg": "name",
+      "description": "Only this source."
+     },
+     {
+      "flags": [
+       "--filter-strict"
+      ],
+      "description": "Only versions that the Gemfile allows."
+     },
+     {
+      "flags": [
+       "--update-strict"
+      ],
+      "description": "Never go above the chosen level."
+     },
+     {
+      "flags": [
+       "--filter-major"
+      ],
+      "description": "Only major updates."
+     },
+     {
+      "flags": [
+       "--filter-minor"
+      ],
+      "description": "Only minor updates."
+     },
+     {
+      "flags": [
+       "--filter-patch"
+      ],
+      "description": "Only patch updates."
+     },
+     {
+      "flags": [
+       "--parseable",
+       "--porcelain"
+      ],
+      "description": "Short output for programs."
+     },
+     {
+      "flags": [
+       "--only-explicit"
+      ],
+      "description": "Only gems that the Gemfile names."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "list": {
+    "description": "Lists the gems of the project.",
+    "options": [
+     {
+      "flags": [
+       "--name-only"
+      ],
+      "description": "Only names."
+     },
+     {
+      "flags": [
+       "--paths"
+      ],
+      "description": "Only paths."
+     },
+     {
+      "flags": [
+       "--only-group"
+      ],
+      "arg": "groups",
+      "description": "Only these groups."
+     },
+     {
+      "flags": [
+       "--without-group"
+      ],
+      "arg": "groups",
+      "description": "Without these groups."
+     },
+     {
+      "flags": [
+       "--format"
+      ],
+      "arg": "format",
+      "description": "`json`."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "aliases": [
+     "ls"
+    ]
+   },
+   "info": {
+    "description": "Shows details of a gem in the project.",
+    "options": [
+     {
+      "flags": [
+       "--path"
+      ],
+      "description": "Only the path."
+     },
+     {
+      "flags": [
+       "--version"
+      ],
+      "description": "Only the version."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "show": {
+    "description": "Shows where a gem is installed.",
+    "options": [
+     {
+      "flags": [
+       "--paths"
+      ],
+      "description": "Paths of all gems."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "open": {
+    "description": "Opens the source of a gem in your editor.",
+    "options": [
+     {
+      "flags": [
+       "--path"
+      ],
+      "arg": "path",
+      "description": "File or directory inside the gem."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem."
+     }
+    ],
+    "risks": []
+   },
+   "init": {
+    "description": "Creates a Gemfile.",
+    "options": [
+     {
+      "flags": [
+       "--gemspec"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Take the gems from this `.gemspec` file."
+     },
+     {
+      "flags": [
+       "--gemfile"
+      ],
+      "arg": "name",
+      "description": "Another name for the file."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "lock": {
+    "description": "Writes Gemfile.lock without installing.",
+    "options": [
+     {
+      "flags": [
+       "--gemfile"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Use this Gemfile."
+     },
+     {
+      "flags": [
+       "--local"
+      ],
+      "description": "Do not use the network."
+     },
+     {
+      "flags": [
+       "--full-index"
+      ],
+      "description": "Load the full index of all gems. Slower."
+     },
+     {
+      "flags": [
+       "--cooldown"
+      ],
+      "arg": "days",
+      "argType": "number",
+      "description": "Use only versions that are at least this many days old. Protects from harmful new releases."
+     },
+     {
+      "flags": [
+       "--patch"
+      ],
+      "description": "Prefer only new patch versions."
+     },
+     {
+      "flags": [
+       "--minor"
+      ],
+      "description": "Prefer only new minor versions."
+     },
+     {
+      "flags": [
+       "--major"
+      ],
+      "description": "Allow the newest version (default)."
+     },
+     {
+      "flags": [
+       "--pre"
+      ],
+      "description": "Allow test versions."
+     },
+     {
+      "flags": [
+       "--strict"
+      ],
+      "description": "Never go above the chosen level."
+     },
+     {
+      "flags": [
+       "--conservative"
+      ],
+      "description": "Leave shared dependencies as they are."
+     },
+     {
+      "flags": [
+       "--update"
+      ],
+      "arg": "gems",
+      "description": "Look for newer versions of all or these gems.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--print"
+      ],
+      "description": "Print the result, write nothing.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--lockfile"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "File to write."
+     },
+     {
+      "flags": [
+       "--add-platform"
+      ],
+      "arg": "platforms",
+      "description": "Add a platform, e.g. `x86_64-linux`."
+     },
+     {
+      "flags": [
+       "--remove-platform"
+      ],
+      "arg": "platforms",
+      "description": "Remove a platform."
+     },
+     {
+      "flags": [
+       "--normalize-platforms"
+      ],
+      "description": "Clean up the platforms."
+     },
+     {
+      "flags": [
+       "--add-checksums"
+      ],
+      "description": "Write checksums of the gems."
+     },
+     {
+      "flags": [
+       "--bundler"
+      ],
+      "arg": "version",
+      "description": "Update Bundler in the lock file.",
+      "optionalValue": true
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "config": {
+    "description": "Shows or changes settings of Bundler.",
+    "options": [
+     {
+      "flags": [
+       "--global"
+      ],
+      "description": "For all projects of this user."
+     },
+     {
+      "flags": [
+       "--local"
+      ],
+      "description": "For this project."
+     },
+     {
+      "flags": [
+       "--parseable"
+      ],
+      "description": "Short output."
+     }
+    ],
+    "args": [
+     {
+      "name": "action",
+      "type": "name",
+      "description": "What to do, or the name of a setting.",
+      "optional": true,
+      "values": {
+       "get": "Shows a setting.",
+       "set": "Changes a setting.",
+       "unset": "Removes a setting.",
+       "list": "Shows all settings."
+      }
+     },
+     {
+      "name": "name",
+      "type": "name",
+      "description": "Name of the setting.",
+      "optional": true
+     },
+     {
+      "name": "value",
+      "type": "any",
+      "description": "New value.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "cache": {
+    "description": "Copies the `.gem` files into `vendor/cache`.",
+    "options": [
+     {
+      "flags": [
+       "--all-platforms"
+      ],
+      "description": "For all platforms of the lock file."
+     },
+     {
+      "flags": [
+       "--cache-path"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Another directory."
+     },
+     {
+      "flags": [
+       "--gemfile"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Use this Gemfile."
+     },
+     {
+      "flags": [
+       "--no-install"
+      ],
+      "description": "Only update the cache."
+     },
+     {
+      "flags": [
+       "--quiet"
+      ],
+      "description": "Show only warnings and errors."
+     },
+     {
+      "flags": [
+       "--cooldown"
+      ],
+      "arg": "days",
+      "argType": "number",
+      "description": "Use only versions that are at least this many days old. Protects from harmful new releases."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification",
+     "network"
+    ],
+    "aliases": [
+     "package",
+     "pack"
+    ]
+   },
+   "clean": {
+    "description": "Removes installed gems that the project does not use.",
+    "options": [
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Show what would be removed.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Also remove from the shared directory. Other projects may need these gems.",
+      "risks": [
+       "data-loss"
+      ]
+     }
+    ],
+    "args": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "binstubs": {
+    "description": "Writes start files for programs into `bin`.",
+    "options": [
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Overwrite existing files."
+     },
+     {
+      "flags": [
+       "--all"
+      ],
+      "description": "For all gems."
+     },
+     {
+      "flags": [
+       "--standalone"
+      ],
+      "description": "Files that work without Bundler."
+     },
+     {
+      "flags": [
+       "--shebang"
+      ],
+      "arg": "program",
+      "description": "Program in the first line."
+     }
+    ],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "gem": {
+    "description": "Creates the skeleton of a new gem.",
+    "options": [
+     {
+      "flags": [
+       "-b",
+       "--bin",
+       "--exe"
+      ],
+      "description": "Add a program."
+     },
+     {
+      "flags": [
+       "--no-exe"
+      ],
+      "description": "Add no program."
+     },
+     {
+      "flags": [
+       "--coc"
+      ],
+      "description": "Add a code of conduct."
+     },
+     {
+      "flags": [
+       "--no-coc"
+      ],
+      "description": "Add no code of conduct."
+     },
+     {
+      "flags": [
+       "--mit"
+      ],
+      "description": "Add the MIT license."
+     },
+     {
+      "flags": [
+       "--no-mit"
+      ],
+      "description": "Add no license."
+     },
+     {
+      "flags": [
+       "-e",
+       "--edit"
+      ],
+      "arg": "editor",
+      "description": "Open the gem in an editor.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--ext"
+      ],
+      "arg": "language",
+      "description": "Add an extension, e.g. in `c` or `rust`.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "-t",
+       "--test"
+      ],
+      "arg": "framework",
+      "description": "Tests: `rspec`, `minitest` or `test-unit`.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--ci"
+      ],
+      "arg": "service",
+      "description": "CI: `github`, `gitlab` or `circle`.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--linter"
+      ],
+      "arg": "linter",
+      "description": "Linter: `rubocop` or `standard`.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--changelog"
+      ],
+      "description": "Add a changelog."
+     },
+     {
+      "flags": [
+       "--no-git"
+      ],
+      "description": "Create no Git repository."
+     }
+    ],
+    "args": [
+     {
+      "name": "name",
+      "type": "name",
+      "description": "Name of the gem."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "pristine": {
+    "description": "Restores gems to their original files. Your changes in them are lost.",
+    "options": [],
+    "args": [
+     {
+      "name": "gem",
+      "type": "name",
+      "description": "Name of the gem.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification",
+     "data-loss"
+    ]
+   },
+   "fund": {
+    "description": "Shows gems whose authors ask for money.",
+    "options": [
+     {
+      "flags": [
+       "-g",
+       "--group"
+      ],
+      "arg": "group",
+      "description": "Only this group."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "platform": {
+    "description": "Shows the platform and Ruby version of the project.",
+    "options": [
+     {
+      "flags": [
+       "--ruby"
+      ],
+      "description": "Only the Ruby version."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "doctor": {
+    "description": "Finds common problems.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "env": {
+    "description": "Shows details for bug reports.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "version": {
+    "description": "Shows the version.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "licenses": {
+    "description": "Shows the licenses of all gems.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "console": {
+    "description": "Opens a Ruby console with the gems loaded.",
+    "options": [],
+    "args": [
+     {
+      "name": "group",
+      "type": "name",
+      "description": "Load only this group.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   }
+  },
+  "combinable": false,
+  "aliases": [
+   "bundler"
+  ],
+  "mistakes": [
+   "Running `rake` or `rspec` without `bundle exec`. They can then use other versions than the project."
+  ],
+  "docs": "https://bundler.io/man/bundle.1.html",
+  "verification": {
+   "status": "curated",
+   "source": "Bundler source: cli.rb",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "rake",
+  "title": "Ruby build tool",
+  "description": "Runs tasks from a Rakefile.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "ruby",
+  "options": [
+   {
+    "flags": [
+     "-T",
+     "--tasks"
+    ],
+    "arg": "pattern",
+    "description": "List tasks that have a description.",
+    "risks": [
+     "read-only"
+    ],
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-A",
+     "--all"
+    ],
+    "description": "With `-T`: also tasks without a description."
+   },
+   {
+    "flags": [
+     "-D",
+     "--describe"
+    ],
+    "arg": "pattern",
+    "description": "Show the full descriptions.",
+    "risks": [
+     "read-only"
+    ],
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-W",
+     "--where"
+    ],
+    "arg": "pattern",
+    "description": "Show where the tasks are defined.",
+    "risks": [
+     "read-only"
+    ],
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-P",
+     "--prereqs"
+    ],
+    "description": "Show the tasks with what they need first.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-n",
+     "--dry-run"
+    ],
+    "description": "Show the order of the tasks, run nothing.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-f",
+     "--rakefile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this Rakefile.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-C",
+     "--directory"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Change to this directory first.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-N",
+     "--no-search",
+     "--nosearch"
+    ],
+    "description": "Do not look for a Rakefile in the directories above."
+   },
+   {
+    "flags": [
+     "-R",
+     "--rakelibdir",
+     "--rakelib"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory with more `.rake` files."
+   },
+   {
+    "flags": [
+     "-I",
+     "--libdir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for libraries here."
+   },
+   {
+    "flags": [
+     "-r",
+     "--require"
+    ],
+    "arg": "module",
+    "description": "Load this library first."
+   },
+   {
+    "flags": [
+     "-j",
+     "--jobs"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Highest number of parallel tasks.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-m",
+     "--multitask"
+    ],
+    "description": "Run what a task needs in parallel."
+   },
+   {
+    "flags": [
+     "--job-stats"
+    ],
+    "arg": "level",
+    "description": "Show how many jobs ran.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-B",
+     "--build-all"
+    ],
+    "description": "Run all steps, even if files are up to date."
+   },
+   {
+    "flags": [
+     "-e",
+     "--execute"
+    ],
+    "arg": "code",
+    "description": "Run this Ruby code and stop.",
+    "risks": [
+     "unknown"
+    ]
+   },
+   {
+    "flags": [
+     "-p",
+     "--execute-print"
+    ],
+    "arg": "code",
+    "description": "Run this Ruby code, print the result and stop.",
+    "risks": [
+     "unknown"
+    ]
+   },
+   {
+    "flags": [
+     "-E",
+     "--execute-continue"
+    ],
+    "arg": "code",
+    "description": "Run this Ruby code, then the tasks.",
+    "risks": [
+     "unknown"
+    ]
+   },
+   {
+    "flags": [
+     "-t",
+     "--trace"
+    ],
+    "arg": "output",
+    "description": "Show each step and the whole trace of errors.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--backtrace"
+    ],
+    "arg": "output",
+    "description": "Show the whole trace of errors.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--comments"
+    ],
+    "description": "Show only tasks with comments."
+   },
+   {
+    "flags": [
+     "--rules"
+    ],
+    "description": "Show how rules are applied."
+   },
+   {
+    "flags": [
+     "--suppress-backtrace"
+    ],
+    "arg": "pattern",
+    "description": "Leave these lines out of traces."
+   },
+   {
+    "flags": [
+     "-g",
+     "--system"
+    ],
+    "description": "Use the Rakefiles of the system."
+   },
+   {
+    "flags": [
+     "-G",
+     "--no-system",
+     "--nosystem"
+    ],
+    "description": "Do not use the Rakefiles of the system."
+   },
+   {
+    "flags": [
+     "-X",
+     "--no-deprecation-warnings"
+    ],
+    "description": "Hide warnings about old features."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Do not show the commands."
+   },
+   {
+    "flags": [
+     "-s",
+     "--silent"
+    ],
+    "description": "Like `-q`, and hide the message about the directory."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Show the commands."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-h",
+     "-H",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "task",
+    "type": "any",
+    "description": "Task to run. Arguments stand in brackets, as in `\"add[1,2]\"`; `NAME=value` sets a variable.",
+    "variadic": true,
+    "optional": true,
+    "values": {
+     "default": "The task that runs without a name.",
+     "test": "Runs the tests.",
+     "spec": "Runs the tests with RSpec.",
+     "build": "Builds the gem.",
+     "install": "Builds and installs the gem.",
+     "release": {
+      "description": "Tags the version in Git and publishes the gem.",
+      "risks": [
+       "network"
+      ]
+     },
+     "clean": "Deletes files that are made in between.",
+     "clobber": "Deletes everything that Rake made.",
+     "rubocop": "Checks the code with RuboCop.",
+     "db:create": "Creates the databases.",
+     "db:migrate": {
+      "description": "Applies the new migrations to the database.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     "db:migrate:status": {
+      "description": "Shows which migrations were applied.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     "db:rollback": {
+      "description": "Reverts the last migration. Data in removed columns or tables is lost.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     "db:seed": {
+      "description": "Runs `db/seeds.rb` to add start data.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     "db:setup": {
+      "description": "Creates the database, loads the schema and adds start data.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     "db:reset": {
+      "description": "Deletes the database, then creates it again with start data.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     "db:drop": {
+      "description": "Deletes the databases with all data.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     "db:prepare": {
+      "description": "Creates or migrates the database, as needed.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     "db:schema:load": {
+      "description": "Creates the tables from the schema file. Existing tables are replaced.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     "db:schema:dump": {
+      "description": "Writes the structure of the database to the schema file.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "db:test:prepare": {
+      "description": "Prepares the test database.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     "db:version": {
+      "description": "Shows the version of the schema.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    }
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "bundle",
+   "rails",
+   "ruby",
+   "make"
+  ],
+  "combinable": false,
+  "mistakes": [
+   "Writing `rake add[1,2]` without quotes in Zsh. Zsh reads the brackets as a pattern."
+  ],
+  "docs": "https://ruby.github.io/rake/",
+  "verification": {
+   "status": "curated",
+   "source": "Rake source: lib/rake/application.rb",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "rails",
+  "title": "Ruby on Rails command line",
+  "description": "Creates, runs and maintains Rails apps. Inside an app, `bin/rails` is the same with the right version.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "ruby",
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-T",
+     "--tasks"
+    ],
+    "description": "List the tasks.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "task",
+    "type": "any",
+    "description": "Own task of the app, from `lib/tasks`.",
+    "variadic": true,
+    "optional": true,
+    "topLevel": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "bundle",
+   "rake",
+   "ruby",
+   "rspec"
+  ],
+  "subcommands": {
+   "new": {
+    "description": "Creates a new Rails app.",
+    "options": [
+     {
+      "flags": [
+       "-d",
+       "--database"
+      ],
+      "arg": "name",
+      "description": "Database: `sqlite3` (default), `postgresql`, `mysql`, `trilogy` and others."
+     },
+     {
+      "flags": [
+       "-j",
+       "--javascript",
+       "--js"
+      ],
+      "arg": "name",
+      "description": "How to handle JavaScript: `importmap` (default), `bun`, `webpack`, `esbuild` or `rollup`."
+     },
+     {
+      "flags": [
+       "-c",
+       "--css"
+      ],
+      "arg": "name",
+      "description": "CSS tool, e.g. `tailwind`, `bootstrap` or `sass`."
+     },
+     {
+      "flags": [
+       "--api"
+      ],
+      "description": "Only an API, without pages."
+     },
+     {
+      "flags": [
+       "--minimal"
+      ],
+      "description": "Leave out most parts."
+     },
+     {
+      "flags": [
+       "-m",
+       "--template"
+      ],
+      "arg": "path",
+      "description": "Apply this template. It is Ruby code and runs on your computer.",
+      "risks": [
+       "unknown"
+      ]
+     },
+     {
+      "flags": [
+       "-n",
+       "--name"
+      ],
+      "arg": "name",
+      "description": "Name of the app."
+     },
+     {
+      "flags": [
+       "-B",
+       "--skip-bundle"
+      ],
+      "description": "Do not run `bundle install`."
+     },
+     {
+      "flags": [
+       "--devcontainer"
+      ],
+      "description": "Add files for a development container."
+     },
+     {
+      "flags": [
+       "--edge"
+      ],
+      "description": "Use the current development version of Rails."
+     },
+     {
+      "flags": [
+       "--main",
+       "--master"
+      ],
+      "description": "Use the main branch of Rails."
+     },
+     {
+      "flags": [
+       "--dev"
+      ],
+      "description": "Use your own copy of Rails."
+     },
+     {
+      "flags": [
+       "--rc"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "File with more options."
+     },
+     {
+      "flags": [
+       "--no-rc"
+      ],
+      "description": "Do not read `.railsrc`."
+     },
+     {
+      "flags": [
+       "--package-manager"
+      ],
+      "arg": "name",
+      "description": "`yarn`, `npm` or `pnpm`."
+     },
+     {
+      "flags": [
+       "-G",
+       "--skip-git"
+      ],
+      "description": "Create no Git files."
+     },
+     {
+      "flags": [
+       "--skip-docker"
+      ],
+      "description": "Create no Docker files."
+     },
+     {
+      "flags": [
+       "-M",
+       "--skip-action-mailer"
+      ],
+      "description": "Create no Action Mailer."
+     },
+     {
+      "flags": [
+       "--skip-action-mailbox"
+      ],
+      "description": "Create no Action Mailbox."
+     },
+     {
+      "flags": [
+       "--skip-action-text"
+      ],
+      "description": "Create no Action Text."
+     },
+     {
+      "flags": [
+       "-O",
+       "--skip-active-record"
+      ],
+      "description": "Create no Active Record, so no database."
+     },
+     {
+      "flags": [
+       "--skip-active-job"
+      ],
+      "description": "Create no Active Job."
+     },
+     {
+      "flags": [
+       "--skip-active-storage"
+      ],
+      "description": "Create no Active Storage."
+     },
+     {
+      "flags": [
+       "-C",
+       "--skip-action-cable"
+      ],
+      "description": "Create no Action Cable."
+     },
+     {
+      "flags": [
+       "-A",
+       "--skip-asset-pipeline"
+      ],
+      "description": "Create no asset pipeline."
+     },
+     {
+      "flags": [
+       "-J",
+       "--skip-javascript"
+      ],
+      "description": "Create no JavaScript."
+     },
+     {
+      "flags": [
+       "--skip-hotwire"
+      ],
+      "description": "Create no Hotwire."
+     },
+     {
+      "flags": [
+       "--skip-jbuilder"
+      ],
+      "description": "Create no jbuilder."
+     },
+     {
+      "flags": [
+       "-T",
+       "--skip-test"
+      ],
+      "description": "Create no test files, e.g. to use RSpec."
+     },
+     {
+      "flags": [
+       "--skip-system-test"
+      ],
+      "description": "Create no system tests."
+     },
+     {
+      "flags": [
+       "--skip-bootsnap"
+      ],
+      "description": "Create no bootsnap."
+     },
+     {
+      "flags": [
+       "--skip-rubocop"
+      ],
+      "description": "Create no RuboCop."
+     },
+     {
+      "flags": [
+       "--skip-brakeman"
+      ],
+      "description": "Create no Brakeman."
+     },
+     {
+      "flags": [
+       "--skip-ci"
+      ],
+      "description": "Create no CI files."
+     },
+     {
+      "flags": [
+       "--skip-kamal"
+      ],
+      "description": "Create no Kamal."
+     },
+     {
+      "flags": [
+       "--skip-solid"
+      ],
+      "description": "Create no Solid Cache, Queue and Cable."
+     },
+     {
+      "flags": [
+       "--skip-thruster"
+      ],
+      "description": "Create no Thruster."
+     },
+     {
+      "flags": [
+       "--skip-dev-gems"
+      ],
+      "description": "Create no gems for developing."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Overwrite existing files.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "-p",
+       "--pretend"
+      ],
+      "description": "Show what would happen, write nothing.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "-s",
+       "--skip"
+      ],
+      "description": "Keep existing files."
+     },
+     {
+      "flags": [
+       "-q",
+       "--quiet"
+      ],
+      "description": "No output."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory for the app."
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "network"
+    ]
+   },
+   "server": {
+    "description": "Starts the web server.",
+    "options": [
+     {
+      "flags": [
+       "-e",
+       "--environment"
+      ],
+      "arg": "name",
+      "description": "Environment: `development`, `test` or `production`."
+     },
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Port to listen on (default: 3000)."
+     },
+     {
+      "flags": [
+       "-b",
+       "--binding"
+      ],
+      "arg": "address",
+      "description": "Address to listen on. With `0.0.0.0`, other devices in the network can connect.",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "-c",
+       "--config"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Rackup file."
+     },
+     {
+      "flags": [
+       "-d",
+       "--daemon"
+      ],
+      "description": "Run in the background."
+     },
+     {
+      "flags": [
+       "-u",
+       "--using"
+      ],
+      "arg": "name",
+      "description": "Server program, e.g. `puma`."
+     },
+     {
+      "flags": [
+       "-P",
+       "--pid"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "File for the process number."
+     },
+     {
+      "flags": [
+       "-C",
+       "--dev-caching"
+      ],
+      "description": "Use the cache in development."
+     },
+     {
+      "flags": [
+       "--no-dev-caching"
+      ],
+      "description": "Do not use the cache in development."
+     },
+     {
+      "flags": [
+       "--early-hints"
+      ],
+      "description": "Send HTTP/2 early hints."
+     },
+     {
+      "flags": [
+       "--log-to-stdout"
+      ],
+      "description": "Show the log here."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [],
+    "risks": [],
+    "aliases": [
+     "s"
+    ]
+   },
+   "console": {
+    "description": "Opens a Ruby console with the app loaded. It can change real data.",
+    "options": [
+     {
+      "flags": [
+       "-s",
+       "--sandbox"
+      ],
+      "description": "Undo all database changes at the end."
+     },
+     {
+      "flags": [
+       "-w",
+       "--skip-executor"
+      ],
+      "description": "Do not use the Rails Executor."
+     },
+     {
+      "flags": [
+       "-q",
+       "--query-cache"
+      ],
+      "description": "Use the query cache."
+     },
+     {
+      "flags": [
+       "--no-banner"
+      ],
+      "description": "Do not show the start text."
+     },
+     {
+      "flags": [
+       "-e",
+       "--environment"
+      ],
+      "arg": "name",
+      "description": "Environment: `development`, `test` or `production`."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [],
+    "risks": [
+     "unknown"
+    ],
+    "aliases": [
+     "c"
+    ]
+   },
+   "dbconsole": {
+    "description": "Opens the console of the database.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--include-password"
+      ],
+      "description": "Take the password from database.yml."
+     },
+     {
+      "flags": [
+       "--mode"
+      ],
+      "arg": "mode",
+      "description": "Output of SQLite: `html`, `list`, `line` or `column`."
+     },
+     {
+      "flags": [
+       "--header"
+      ],
+      "description": "Show the names of the columns."
+     },
+     {
+      "flags": [
+       "--database",
+       "--db"
+      ],
+      "arg": "name",
+      "description": "Database to use."
+     },
+     {
+      "flags": [
+       "-e",
+       "--environment"
+      ],
+      "arg": "name",
+      "description": "Environment: `development`, `test` or `production`."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [],
+    "risks": [
+     "unknown"
+    ],
+    "aliases": [
+     "db"
+    ]
+   },
+   "generate": {
+    "description": "Creates code for a model, controller and more.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--pretend"
+      ],
+      "description": "Show what would happen, write nothing.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Overwrite existing files.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "-s",
+       "--skip"
+      ],
+      "description": "Keep existing files."
+     },
+     {
+      "flags": [
+       "-q",
+       "--quiet"
+      ],
+      "description": "No output."
+     },
+     {
+      "flags": [
+       "--no-test-framework"
+      ],
+      "description": "Create no tests."
+     },
+     {
+      "flags": [
+       "--no-migration"
+      ],
+      "description": "Create no migration."
+     },
+     {
+      "flags": [
+       "--parent"
+      ],
+      "arg": "class",
+      "description": "Parent class."
+     },
+     {
+      "flags": [
+       "--api"
+      ],
+      "description": "Create no pages."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "generator",
+      "type": "name",
+      "description": "What to create.",
+      "values": {
+       "model": "Creates a model with a migration and tests.",
+       "controller": "Creates a controller with views.",
+       "scaffold": "Creates a model, migration, controller, views and routes together.",
+       "migration": "Creates a migration, which changes the database.",
+       "resource": "Creates a model, controller and route.",
+       "job": "Creates a background job.",
+       "mailer": "Creates a mailer.",
+       "channel": "Creates an Action Cable channel.",
+       "helper": "Creates a helper.",
+       "task": "Creates a Rake task.",
+       "authentication": "Creates login with sessions and passwords.",
+       "system_test": "Creates a system test.",
+       "integration_test": "Creates an integration test."
+      }
+     },
+     {
+      "name": "name",
+      "type": "name",
+      "description": "Name, e.g. `Post`.",
+      "optional": true
+     },
+     {
+      "name": "field",
+      "type": "any",
+      "description": "Field as `name:type`, e.g. `title:string`, or an action of a controller.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "aliases": [
+     "g"
+    ]
+   },
+   "destroy": {
+    "description": "Deletes the files that `generate` created, with your changes.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--pretend"
+      ],
+      "description": "Show what would happen, write nothing.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Overwrite existing files.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "-s",
+       "--skip"
+      ],
+      "description": "Keep existing files."
+     },
+     {
+      "flags": [
+       "-q",
+       "--quiet"
+      ],
+      "description": "No output."
+     },
+     {
+      "flags": [
+       "--no-test-framework"
+      ],
+      "description": "Create no tests."
+     },
+     {
+      "flags": [
+       "--no-migration"
+      ],
+      "description": "Create no migration."
+     },
+     {
+      "flags": [
+       "--parent"
+      ],
+      "arg": "class",
+      "description": "Parent class."
+     },
+     {
+      "flags": [
+       "--api"
+      ],
+      "description": "Create no pages."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "generator",
+      "type": "name",
+      "description": "What to create.",
+      "values": {
+       "model": "Creates a model with a migration and tests.",
+       "controller": "Creates a controller with views.",
+       "scaffold": "Creates a model, migration, controller, views and routes together.",
+       "migration": "Creates a migration, which changes the database.",
+       "resource": "Creates a model, controller and route.",
+       "job": "Creates a background job.",
+       "mailer": "Creates a mailer.",
+       "channel": "Creates an Action Cable channel.",
+       "helper": "Creates a helper.",
+       "task": "Creates a Rake task.",
+       "authentication": "Creates login with sessions and passwords.",
+       "system_test": "Creates a system test.",
+       "integration_test": "Creates an integration test."
+      }
+     },
+     {
+      "name": "name",
+      "type": "name",
+      "description": "Name, e.g. `Post`.",
+      "optional": true
+     },
+     {
+      "name": "field",
+      "type": "any",
+      "description": "Field as `name:type`, e.g. `title:string`, or an action of a controller.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "data-loss"
+    ],
+    "aliases": [
+     "d"
+    ]
+   },
+   "test": {
+    "description": "Runs the tests.",
+    "options": [
+     {
+      "flags": [
+       "-e",
+       "--environment"
+      ],
+      "arg": "name",
+      "description": "Environment: `development`, `test` or `production`."
+     },
+     {
+      "flags": [
+       "-n",
+       "--name"
+      ],
+      "arg": "pattern",
+      "description": "Run only tests with this name."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Show each test."
+     },
+     {
+      "flags": [
+       "-f",
+       "--fail-fast"
+      ],
+      "description": "Stop at the first failure."
+     },
+     {
+      "flags": [
+       "-b",
+       "--backtrace"
+      ],
+      "description": "Show the whole trace."
+     },
+     {
+      "flags": [
+       "-d",
+       "--defer-output"
+      ],
+      "description": "Show failures at the end."
+     },
+     {
+      "flags": [
+       "-s",
+       "--seed"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Start value of the random order."
+     },
+     {
+      "flags": [
+       "-w",
+       "--warnings"
+      ],
+      "description": "Show Ruby warnings."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "file",
+      "type": "file",
+      "description": "Test file or directory. `file.rb:27` runs the test in line 27.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [],
+    "aliases": [
+     "t"
+    ]
+   },
+   "test:system": {
+    "description": "Runs the system tests in a browser.",
+    "options": [],
+    "args": [],
+    "risks": []
+   },
+   "test:all": {
+    "description": "Runs all tests, also the system tests.",
+    "options": [],
+    "args": [],
+    "risks": []
+   },
+   "runner": {
+    "description": "Runs Ruby code or a file with the app loaded.",
+    "options": [
+     {
+      "flags": [
+       "-e",
+       "--environment"
+      ],
+      "arg": "name",
+      "description": "Environment: `development`, `test` or `production`."
+     },
+     {
+      "flags": [
+       "-w",
+       "--skip-executor"
+      ],
+      "description": "Do not use the Rails Executor."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "code",
+      "type": "any",
+      "description": "Ruby code or a file."
+     },
+     {
+      "name": "argument",
+      "type": "any",
+      "description": "Argument.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "aliases": [
+     "r"
+    ]
+   },
+   "routes": {
+    "description": "Lists all routes.",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--controller"
+      ],
+      "arg": "name",
+      "description": "Only this controller."
+     },
+     {
+      "flags": [
+       "-g",
+       "--grep"
+      ],
+      "arg": "pattern",
+      "description": "Only routes that fit."
+     },
+     {
+      "flags": [
+       "-E",
+       "--expanded"
+      ],
+      "description": "One line for each detail."
+     },
+     {
+      "flags": [
+       "-u",
+       "--unused"
+      ],
+      "description": "Only routes that lead nowhere."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "credentials:edit": {
+    "description": "Opens the encrypted passwords and keys in your editor.",
+    "options": [
+     {
+      "flags": [
+       "-e",
+       "--environment"
+      ],
+      "arg": "name",
+      "description": "Environment: `development`, `test` or `production`."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "credentials:show": {
+    "description": "Prints the decrypted passwords and keys.",
+    "options": [
+     {
+      "flags": [
+       "-e",
+       "--environment"
+      ],
+      "arg": "name",
+      "description": "Environment: `development`, `test` or `production`."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "privacy"
+    ]
+   },
+   "assets:precompile": {
+    "description": "Prepares CSS, JavaScript and images for production.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "assets:clobber": {
+    "description": "Deletes the prepared assets.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "log:clear": {
+    "description": "Empties the log files.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "data-loss"
+    ]
+   },
+   "tmp:clear": {
+    "description": "Deletes temporary files and the cache.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "secret": {
+    "description": "Prints a new random key.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "about": {
+    "description": "Shows versions and settings.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "stats": {
+    "description": "Counts lines of code.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "notes": {
+    "description": "Lists comments such as TODO.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "app:update": {
+    "description": "Updates the configuration files after a new Rails version.",
+    "options": [
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Overwrite without asking.",
+      "risks": [
+       "data-loss"
+      ]
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "zeitwerk:check": {
+    "description": "Checks whether file names fit the class names.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "restart": {
+    "description": "Restarts the server.",
+    "options": [],
+    "args": [],
+    "risks": []
+   },
+   "dev:cache": {
+    "description": "Turns the cache in development on or off.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "db:create": {
+    "description": "Creates the databases.",
+    "options": [
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "variable",
+      "type": "any",
+      "description": "Variable for the task, e.g. `VERSION=20260101000000`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": []
+   },
+   "db:migrate": {
+    "description": "Applies the new migrations to the database.",
+    "options": [
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "variable",
+      "type": "any",
+      "description": "Variable for the task, e.g. `VERSION=20260101000000`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "db:migrate:status": {
+    "description": "Shows which migrations were applied.",
+    "options": [
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "variable",
+      "type": "any",
+      "description": "Variable for the task, e.g. `VERSION=20260101000000`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "db:rollback": {
+    "description": "Reverts the last migration. Data in removed columns or tables is lost.",
+    "options": [
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "variable",
+      "type": "any",
+      "description": "Variable for the task, e.g. `VERSION=20260101000000`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "data-loss"
+    ]
+   },
+   "db:seed": {
+    "description": "Runs `db/seeds.rb` to add start data.",
+    "options": [
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "variable",
+      "type": "any",
+      "description": "Variable for the task, e.g. `VERSION=20260101000000`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "db:setup": {
+    "description": "Creates the database, loads the schema and adds start data.",
+    "options": [
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "variable",
+      "type": "any",
+      "description": "Variable for the task, e.g. `VERSION=20260101000000`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "db:reset": {
+    "description": "Deletes the database, then creates it again with start data.",
+    "options": [
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "variable",
+      "type": "any",
+      "description": "Variable for the task, e.g. `VERSION=20260101000000`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "data-loss"
+    ]
+   },
+   "db:drop": {
+    "description": "Deletes the databases with all data.",
+    "options": [
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "variable",
+      "type": "any",
+      "description": "Variable for the task, e.g. `VERSION=20260101000000`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "data-loss"
+    ]
+   },
+   "db:prepare": {
+    "description": "Creates or migrates the database, as needed.",
+    "options": [
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "variable",
+      "type": "any",
+      "description": "Variable for the task, e.g. `VERSION=20260101000000`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "db:schema:load": {
+    "description": "Creates the tables from the schema file. Existing tables are replaced.",
+    "options": [
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "variable",
+      "type": "any",
+      "description": "Variable for the task, e.g. `VERSION=20260101000000`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "data-loss"
+    ]
+   },
+   "db:schema:dump": {
+    "description": "Writes the structure of the database to the schema file.",
+    "options": [
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "variable",
+      "type": "any",
+      "description": "Variable for the task, e.g. `VERSION=20260101000000`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "db:test:prepare": {
+    "description": "Prepares the test database.",
+    "options": [
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "variable",
+      "type": "any",
+      "description": "Variable for the task, e.g. `VERSION=20260101000000`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "db:version": {
+    "description": "Shows the version of the schema.",
+    "options": [
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "variable",
+      "type": "any",
+      "description": "Variable for the task, e.g. `VERSION=20260101000000`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   }
+  },
+  "combinable": false,
+  "mistakes": [
+   "Changing a migration that others already applied. Write a new one instead."
+  ],
+  "docs": "https://guides.rubyonrails.org/command_line.html",
+  "verification": {
+   "status": "curated",
+   "source": "Rails source: railties, and Rails Guides",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "rspec",
+  "title": "RSpec test runner",
+  "description": "Runs the tests of a Ruby project, from the directory `spec`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "ruby",
+  "options": [
+   {
+    "flags": [
+     "-e",
+     "--example"
+    ],
+    "arg": "text",
+    "description": "Run only tests whose full name has this text."
+   },
+   {
+    "flags": [
+     "-E",
+     "--example-matches"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Run only tests whose full name matches."
+   },
+   {
+    "flags": [
+     "-t",
+     "--tag"
+    ],
+    "arg": "tag",
+    "description": "Run only tests with this tag. `~tag` leaves them out."
+   },
+   {
+    "flags": [
+     "-P",
+     "--pattern"
+    ],
+    "arg": "pattern",
+    "argType": "glob",
+    "description": "Files to load (default: `spec/**/*_spec.rb`)."
+   },
+   {
+    "flags": [
+     "--exclude-pattern"
+    ],
+    "arg": "pattern",
+    "argType": "glob",
+    "description": "Files to leave out."
+   },
+   {
+    "flags": [
+     "--only-failures"
+    ],
+    "description": "Run only tests that failed the last time."
+   },
+   {
+    "flags": [
+     "-n",
+     "--next-failure"
+    ],
+    "description": "Like `--only-failures`, but stop at the first failure."
+   },
+   {
+    "flags": [
+     "--fail-fast"
+    ],
+    "description": "Stop at the first failure, or after `=n` failures."
+   },
+   {
+    "flags": [
+     "--no-fail-fast"
+    ],
+    "description": "Run all tests."
+   },
+   {
+    "flags": [
+     "--order"
+    ],
+    "arg": "order",
+    "description": "Order: `defined`, `rand` or `rand:123`."
+   },
+   {
+    "flags": [
+     "--seed"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Run in the same random order as before."
+   },
+   {
+    "flags": [
+     "--bisect"
+    ],
+    "description": "Find the smallest group of tests that causes a failure."
+   },
+   {
+    "flags": [
+     "--dry-run"
+    ],
+    "description": "List the tests without running them.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-f",
+     "--format"
+    ],
+    "arg": "format",
+    "description": "Output: `progress`, `documentation`, `html`, `json` or `failures`."
+   },
+   {
+    "flags": [
+     "-o",
+     "--out"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the output to a file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-p",
+     "--profile"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Show the slowest tests.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--no-profile"
+    ],
+    "description": "Do not show the slowest tests."
+   },
+   {
+    "flags": [
+     "-b",
+     "--backtrace"
+    ],
+    "description": "Show the whole trace."
+   },
+   {
+    "flags": [
+     "--force-color",
+     "--force-colour"
+    ],
+    "description": "Always use colors."
+   },
+   {
+    "flags": [
+     "--no-color",
+     "--no-colour"
+    ],
+    "description": "Never use colors."
+   },
+   {
+    "flags": [
+     "-w",
+     "--warnings"
+    ],
+    "description": "Show Ruby warnings."
+   },
+   {
+    "flags": [
+     "--deprecation-out"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write warnings about old features to a file."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for libraries here.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-r",
+     "--require"
+    ],
+    "arg": "file",
+    "description": "Load this file first."
+   },
+   {
+    "flags": [
+     "-O",
+     "--options"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with options."
+   },
+   {
+    "flags": [
+     "--default-path"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory of the tests."
+   },
+   {
+    "flags": [
+     "--failure-exit-code"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Exit code when tests fail."
+   },
+   {
+    "flags": [
+     "--error-exit-code"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Exit code when an error stops RSpec."
+   },
+   {
+    "flags": [
+     "--init"
+    ],
+    "description": "Create `.rspec` and `spec/spec_helper.rb`.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "Test file or directory. `file.rb:83` runs the test in line 83.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "bundle",
+   "rails",
+   "ruby"
+  ],
+  "combinable": false,
+  "docs": "https://rspec.info/documentation/",
+  "verification": {
+   "status": "curated",
+   "source": "RSpec source: option_parser.rb",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "rubocop",
+  "title": "RuboCop linter and formatter",
+  "description": "Checks Ruby code for mistakes and style, and can correct it.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "ruby",
+  "options": [
+   {
+    "flags": [
+     "-a",
+     "--autocorrect",
+     "--auto-correct"
+    ],
+    "description": "Correct problems where that is safe.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-A",
+     "--autocorrect-all",
+     "--auto-correct-all"
+    ],
+    "description": "Correct all problems. Some corrections can change what the code does.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--safe-auto-correct"
+    ],
+    "description": "Old name of `--autocorrect`.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-x",
+     "--fix-layout"
+    ],
+    "description": "Correct only the layout, such as spaces.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--disable-uncorrectable"
+    ],
+    "description": "Add comments that turn off rules where correcting is not possible.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-l",
+     "--lint"
+    ],
+    "description": "Use only the rules that find mistakes."
+   },
+   {
+    "flags": [
+     "--only"
+    ],
+    "arg": "cops",
+    "description": "Use only these rules, separated by commas."
+   },
+   {
+    "flags": [
+     "--except"
+    ],
+    "arg": "cops",
+    "description": "Leave out these rules."
+   },
+   {
+    "flags": [
+     "--safe"
+    ],
+    "description": "Use only safe rules."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fail-fast"
+    ],
+    "description": "Stop after the first file with problems."
+   },
+   {
+    "flags": [
+     "--fail-level"
+    ],
+    "arg": "severity",
+    "description": "Lowest severity that counts as a failure, e.g. `W` or `error`."
+   },
+   {
+    "flags": [
+     "--enable-pending-cops"
+    ],
+    "description": "Use new rules too."
+   },
+   {
+    "flags": [
+     "--disable-pending-cops"
+    ],
+    "description": "Do not use new rules."
+   },
+   {
+    "flags": [
+     "--enable-all-cops"
+    ],
+    "description": "Use all rules."
+   },
+   {
+    "flags": [
+     "--disable-all-cops"
+    ],
+    "description": "Use only rules that are turned on."
+   },
+   {
+    "flags": [
+     "--ignore-disable-comments"
+    ],
+    "description": "Ignore comments that turn rules off."
+   },
+   {
+    "flags": [
+     "-f",
+     "--format"
+    ],
+    "arg": "format",
+    "description": "Output, e.g. `progress`, `simple`, `offenses`, `json` or `github`."
+   },
+   {
+    "flags": [
+     "-o",
+     "--out"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the output to a file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-D",
+     "--display-cop-names"
+    ],
+    "description": "Show the names of the rules (default)."
+   },
+   {
+    "flags": [
+     "--no-display-cop-names"
+    ],
+    "description": "Do not show the names of the rules."
+   },
+   {
+    "flags": [
+     "-E",
+     "--extra-details"
+    ],
+    "description": "Show more details."
+   },
+   {
+    "flags": [
+     "-S",
+     "--display-style-guide"
+    ],
+    "description": "Show links to the style guide."
+   },
+   {
+    "flags": [
+     "--display-only-failed"
+    ],
+    "description": "Show only files with problems."
+   },
+   {
+    "flags": [
+     "--display-only-correctable"
+    ],
+    "description": "Show only problems that can be corrected."
+   },
+   {
+    "flags": [
+     "--display-only-safe-correctable"
+    ],
+    "description": "Show only problems that can be corrected safely."
+   },
+   {
+    "flags": [
+     "--display-time"
+    ],
+    "description": "Show the time."
+   },
+   {
+    "flags": [
+     "--auto-gen-config"
+    ],
+    "description": "Write `.rubocop_todo.yml`, which allows all existing problems for now.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--regenerate-todo"
+    ],
+    "description": "Write the TODO file again with the same options.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--exclude-limit"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Highest number of files in one list of the TODO file."
+   },
+   {
+    "flags": [
+     "--no-exclude-limit"
+    ],
+    "description": "No limit for these lists."
+   },
+   {
+    "flags": [
+     "--show-cops"
+    ],
+    "arg": "cops",
+    "description": "Show the rules and their settings.",
+    "risks": [
+     "read-only"
+    ],
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--show-docs-url"
+    ],
+    "arg": "cops",
+    "description": "Show the address of the documentation.",
+    "risks": [
+     "read-only"
+    ],
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-L",
+     "--list-target-files"
+    ],
+    "description": "Show which files would be checked.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--init"
+    ],
+    "description": "Create `.rubocop.yml`.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-c",
+     "--config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Configuration file."
+   },
+   {
+    "flags": [
+     "--force-exclusion"
+    ],
+    "description": "Also leave out excluded files that are named directly."
+   },
+   {
+    "flags": [
+     "--force-default-config"
+    ],
+    "description": "Ignore configuration files."
+   },
+   {
+    "flags": [
+     "-r",
+     "--require"
+    ],
+    "arg": "file",
+    "description": "Load this file first."
+   },
+   {
+    "flags": [
+     "--plugin"
+    ],
+    "arg": "name",
+    "description": "Load this plugin."
+   },
+   {
+    "flags": [
+     "-P",
+     "--parallel"
+    ],
+    "description": "Use several processor cores."
+   },
+   {
+    "flags": [
+     "--no-parallel"
+    ],
+    "description": "Use one processor core."
+   },
+   {
+    "flags": [
+     "-C",
+     "--cache"
+    ],
+    "arg": "flag",
+    "description": "Use the cache: `true` or `false`."
+   },
+   {
+    "flags": [
+     "--cache-root"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for the cache."
+   },
+   {
+    "flags": [
+     "-s",
+     "--stdin"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the code from standard input. The name is for messages."
+   },
+   {
+    "flags": [
+     "--stderr"
+    ],
+    "description": "Write problems to standard error."
+   },
+   {
+    "flags": [
+     "--lsp"
+    ],
+    "description": "Run as a language server for editors."
+   },
+   {
+    "flags": [
+     "--server"
+    ],
+    "description": "Use a server in the background, for a faster start."
+   },
+   {
+    "flags": [
+     "--no-server"
+    ],
+    "description": "Do not use the server."
+   },
+   {
+    "flags": [
+     "--start-server"
+    ],
+    "description": "Start the server."
+   },
+   {
+    "flags": [
+     "--stop-server"
+    ],
+    "description": "Stop the server."
+   },
+   {
+    "flags": [
+     "--restart-server"
+    ],
+    "description": "Restart the server."
+   },
+   {
+    "flags": [
+     "--server-status"
+    ],
+    "description": "Show whether the server runs.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--color"
+    ],
+    "description": "Use colors."
+   },
+   {
+    "flags": [
+     "--no-color"
+    ],
+    "description": "Use no colors."
+   },
+   {
+    "flags": [
+     "-d",
+     "--debug"
+    ],
+    "description": "Show debug messages."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-V",
+     "--verbose-version"
+    ],
+    "description": "Show the versions of all parts.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File or directory to check.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "bundle",
+   "ruby"
+  ],
+  "combinable": false,
+  "docs": "https://docs.rubocop.org/rubocop/usage/basic_usage.html",
+  "verification": {
+   "status": "curated",
+   "source": "RuboCop source: options.rb",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "rbenv",
+  "title": "Ruby version manager",
+  "description": "Installs and selects Ruby versions, for each project on its own.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "category": "ruby",
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "rvm",
+   "ruby",
+   "bundle"
+  ],
+  "subcommands": {
+   "install": {
+    "description": "Downloads and builds a Ruby version. Needs the plugin ruby-build.",
+    "options": [
+     {
+      "flags": [
+       "-l",
+       "--list"
+      ],
+      "description": "List the newest stable versions.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "-L",
+       "--list-all"
+      ],
+      "description": "List all versions.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Install again over an existing version."
+     },
+     {
+      "flags": [
+       "-s",
+       "--skip-existing"
+      ],
+      "description": "Do nothing if it is installed."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Show the output of the build."
+     },
+     {
+      "flags": [
+       "-k",
+       "--keep"
+      ],
+      "description": "Keep the source."
+     },
+     {
+      "flags": [
+       "-p",
+       "--patch"
+      ],
+      "description": "Read a patch from standard input."
+     },
+     {
+      "flags": [
+       "--version"
+      ],
+      "description": "Show the version.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "version",
+      "type": "name",
+      "description": "Ruby version, e.g. `3.4.1`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "system-modification"
+    ]
+   },
+   "uninstall": {
+    "description": "Deletes a Ruby version with all its gems.",
+    "options": [
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Do not ask."
+     }
+    ],
+    "args": [
+     {
+      "name": "version",
+      "type": "name",
+      "description": "Ruby version, e.g. `3.4.1`."
+     }
+    ],
+    "risks": [
+     "system-modification",
+     "data-loss"
+    ]
+   },
+   "versions": {
+    "description": "Lists the installed versions.",
+    "options": [
+     {
+      "flags": [
+       "--bare"
+      ],
+      "description": "Only the versions."
+     },
+     {
+      "flags": [
+       "--skip-aliases"
+      ],
+      "description": "Leave out links to other versions."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "version": {
+    "description": "Shows the current version and where it is set.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "global": {
+    "description": "Shows or sets the default version.",
+    "options": [],
+    "args": [
+     {
+      "name": "version",
+      "type": "name",
+      "description": "Ruby version, e.g. `3.4.1`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "local": {
+    "description": "Shows or sets the version for this directory, in `.ruby-version`.",
+    "options": [
+     {
+      "flags": [
+       "--unset"
+      ],
+      "description": "Remove the setting."
+     }
+    ],
+    "args": [
+     {
+      "name": "version",
+      "type": "name",
+      "description": "Ruby version, e.g. `3.4.1`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "shell": {
+    "description": "Shows or sets the version for this shell.",
+    "options": [
+     {
+      "flags": [
+       "--unset"
+      ],
+      "description": "Remove the setting."
+     }
+    ],
+    "args": [
+     {
+      "name": "version",
+      "type": "name",
+      "description": "Ruby version, e.g. `3.4.1`.",
+      "optional": true
+     }
+    ],
+    "risks": []
+   },
+   "rehash": {
+    "description": "Makes programs of new gems available.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "which": {
+    "description": "Shows the full path of a program.",
+    "options": [],
+    "args": [
+     {
+      "name": "program",
+      "type": "name",
+      "description": "Name of the program."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "whence": {
+    "description": "Lists the versions that have this program.",
+    "options": [
+     {
+      "flags": [
+       "--path"
+      ],
+      "description": "Show paths."
+     }
+    ],
+    "args": [
+     {
+      "name": "program",
+      "type": "name",
+      "description": "Name of the program."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "exec": {
+    "description": "Runs a program with the selected version.",
+    "options": [],
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Program and its arguments."
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "init": {
+    "description": "Sets up the shell for rbenv.",
+    "options": [
+     {
+      "flags": [
+       "--no-rehash"
+      ],
+      "description": "Do not rehash at the start."
+     }
+    ],
+    "args": [
+     {
+      "name": "shell",
+      "type": "any",
+      "description": "Shell, or `-` to print the code.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "prefix": {
+    "description": "Shows the directory of a version.",
+    "options": [],
+    "args": [
+     {
+      "name": "version",
+      "type": "name",
+      "description": "Ruby version, e.g. `3.4.1`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "root": {
+    "description": "Shows the directory of rbenv.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "shims": {
+    "description": "Lists the start files.",
+    "options": [
+     {
+      "flags": [
+       "--short"
+      ],
+      "description": "Only names."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "commands": {
+    "description": "Lists all commands.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   }
+  },
+  "combinable": false,
+  "docs": "https://github.com/rbenv/rbenv#readme",
+  "verification": {
+   "status": "curated",
+   "source": "rbenv and ruby-build source",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "erb",
+  "title": "ERB templates",
+  "description": "Fills in a template with Ruby code and prints the result.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "ruby",
+  "options": [
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Print the Ruby code of the template instead."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "With `-x`: add line numbers."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show more messages."
+   },
+   {
+    "flags": [
+     "-d",
+     "--debug"
+    ],
+    "description": "Turn on `$DEBUG`."
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "arg": "library",
+    "description": "Load this library first.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "arg": "mode",
+    "description": "How to handle line ends: `-`, `0`, `1` or `2`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "description": "Do not read lines that start with `%` as Ruby."
+   },
+   {
+    "flags": [
+     "-E",
+     "--encoding"
+    ],
+    "arg": "external[",
+    "argType": "internal]",
+    "description": "Set the text encodings."
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "description": "Use UTF-8."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "any",
+    "description": "Template file, or `name=value` for a variable.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "ruby"
+  ],
+  "combinable": false,
+  "mistakes": [
+   "Filling in a template from somebody else. It can run any Ruby code."
+  ],
+  "docs": "https://docs.ruby-lang.org/en/master/ERB.html",
+  "verification": {
+   "status": "curated",
+   "source": "ERB source: libexec/erb",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
   "name": "jar",
   "title": "Java archive tool",
   "description": "Creates, lists, extracts and updates JAR files, which are ZIP archives.",

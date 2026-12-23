@@ -617,14 +617,14 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
     }
   }
   // Tools such as docker and kubectl read -it in every shell.
-  const combinable = levels[0].combinable && /^-[A-Za-z0-9]{2,}$/.test(raw) && (ctx.env === 'bash' || [...raw.slice(1)].every(c => findOption(levels, `-${c}`, false)));
+  const combinable = levels[0].combinable && (/^-[A-Za-z0-9]{2,}$/.test(raw) || /^-[a-z]+i\.\w+$/.test(raw) && findOption(levels, '-i', false)?.attached === 'only') && (ctx.env === 'bash' || [...raw.slice(1).replace(/\..*/, '')].every(c => findOption(levels, `-${c}`, false)));
   if (combinable) {
     const n = expandBundle(ctx, w, 1, levels, program, parent, risks, false);
     out.push(n);
     // A bundled option that takes a value as its last letter consumes the next word (tar -czf file).
     const last = findOption(levels, `-${raw[raw.length - 1]}`, false);
     const attached = n.children.some(c => c.kind === 'option-value');
-    if (last?.arg && !attached) {
+    if (last?.arg && last.attached !== 'only' && !attached) {
       const vw = words[i + 1];
       if (vw) { out.push(valueNode(last, vw, n.id)); return 2; }
       ctx.diagnostics.push({ severity: 'warning', message: `-${raw[raw.length - 1]} expects a value (${last.arg}) but none follows.`, start: w.start, end: w.end });

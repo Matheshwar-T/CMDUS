@@ -10,6 +10,7 @@ import { jsonToProperties, propertiesToJson, propertiesToYaml } from '../toolbox
 import { escapeAscii, escapeHtml, unescapeHtml } from '../toolbox/html';
 import { csvToJson, jsonProblems, jsonToCsv } from '../toolbox/csv';
 import { cppToText, textToCpp, textToRaw } from '../toolbox/cppstring';
+import { jsonToC } from '../toolbox/cstruct';
 import { jsonToRust } from '../toolbox/rust';
 import { jsonToCsharp } from '../toolbox/csharp';
 import { jsonToDart } from '../toolbox/dart';
@@ -18,7 +19,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'Regex tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -388,6 +389,7 @@ function JsonClass({ convert, children }: { convert: (json: string, name: string
 }
 
 const Dart = () => <JsonClass convert={jsonToDart}>JSON does not tell <code>1.0</code> from <code>1</code>: change <code>int</code> to <code>double</code> where fractions are possible. Dates stay <code>String</code>.</JsonClass>;
+const C = () => <JsonClass convert={jsonToC}>C cannot read JSON by itself, so the result has the types and also the data as constants. It needs C99 or later. JSON does not tell <code>1.0</code> from <code>1</code>: change <code>int</code> to <code>double</code> where fractions are possible. Whole numbers above 2<sup>53</sup> are rounded.</JsonClass>;
 const Rust = () => <JsonClass convert={jsonToRust}>The structs need <code>serde</code> with the feature <code>derive</code>, and <code>serde_json</code>. JSON does not tell <code>1.0</code> from <code>1</code>: change <code>i64</code> to <code>f64</code> where fractions are possible. Dates stay <code>String</code>.</JsonClass>;
 const Csharp = () => <JsonClass convert={jsonToCsharp}>The classes work with <code>System.Text.Json</code> and need C# 11 (.NET 7) or later. JSON does not tell <code>1.0</code> from <code>1</code>: change <code>int</code> to <code>double</code> or <code>decimal</code> where fractions are possible. Dates stay <code>string</code>.</JsonClass>;
 
@@ -407,7 +409,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, css: Css, yaml: Yaml, toml: Toml, compose: Compose, php: Php, properties: Properties, cpp: Cpp, dart: Dart, csharp: Csharp, rust: Rust, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, css: Css, yaml: Yaml, toml: Toml, compose: Compose, php: Php, properties: Properties, cpp: Cpp, dart: Dart, csharp: Csharp, rust: Rust, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

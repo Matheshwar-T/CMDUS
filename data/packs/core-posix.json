@@ -23956,7 +23956,7 @@
    "bsd",
    "windows"
   ],
-  "category": "cpp",
+  "category": "c",
   "options": [
    {
     "flags": [
@@ -23999,7 +23999,7 @@
      "-std"
     ],
     "arg": "standard",
-    "description": "Language standard, e.g. `-std=c++20`. `gnu++20` adds compiler extensions."
+    "description": "Language standard, e.g. `-std=c17` for C or `-std=c++20` for C++. `gnu17` adds compiler extensions."
    },
    {
     "flags": [
@@ -24503,6 +24503,60 @@
      "-static-libgcc"
     ],
     "description": "Link the GCC library into the program."
+   },
+   {
+    "flags": [
+     "-Wstrict-prototypes"
+    ],
+    "description": "Warn about functions declared without the types of their parameters, as in `int f()`."
+   },
+   {
+    "flags": [
+     "-Wmissing-prototypes"
+    ],
+    "description": "Warn when a global function has no declaration before it."
+   },
+   {
+    "flags": [
+     "-Wimplicit-function-declaration"
+    ],
+    "description": "Warn when a function is used before it is declared."
+   },
+   {
+    "flags": [
+     "-Wvla"
+    ],
+    "description": "Warn about arrays whose size is only known at run time."
+   },
+   {
+    "flags": [
+     "-Wformat"
+    ],
+    "description": "Check the arguments of `printf` and `scanf`."
+   },
+   {
+    "flags": [
+     "-ffreestanding"
+    ],
+    "description": "Build for a system without a normal C library, e.g. a microcontroller."
+   },
+   {
+    "flags": [
+     "-fno-strict-aliasing"
+    ],
+    "description": "Allow access to the same memory through different types."
+   },
+   {
+    "flags": [
+     "-fwrapv"
+    ],
+    "description": "Let signed numbers wrap around on overflow."
+   },
+   {
+    "flags": [
+     "--coverage"
+    ],
+    "description": "Add counters for a coverage report with `gcov`."
    }
   ],
   "args": [
@@ -24535,6 +24589,2266 @@
    "Forgetting `-Wall -Wextra`: without them the compiler hides many real mistakes.",
    "Writing `-lfoo` before the source files: the linker then may not find its functions."
   ]
+ },
+ {
+  "name": "cc",
+  "title": "C compiler of the system",
+  "description": "Compiles C source files with the standard compiler of the system: usually GCC on Linux and Clang on macOS.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "category": "c",
+  "options": [
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Name of the output file. Without it a program is called a.out."
+   },
+   {
+    "flags": [
+     "-c",
+     "--compile"
+    ],
+    "description": "Compile only, without linking. Writes an object file (.o)."
+   },
+   {
+    "flags": [
+     "-S",
+     "--assemble"
+    ],
+    "description": "Stop after compiling and write assembly code (.s)."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Run only the preprocessor and print the result."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "arg": "language",
+    "description": "Treat the following files as this language, e.g. `c++`."
+   },
+   {
+    "flags": [
+     "-std"
+    ],
+    "arg": "standard",
+    "description": "Language standard, e.g. `-std=c17` for C or `-std=c++20` for C++. `gnu17` adds compiler extensions."
+   },
+   {
+    "flags": [
+     "-ansi"
+    ],
+    "description": "Use the C90 or C++98 standard."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for header files in this directory first.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-isystem"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for header files here and hide warnings from them. Good for libraries."
+   },
+   {
+    "flags": [
+     "-iquote"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look here for headers in quotes only."
+   },
+   {
+    "flags": [
+     "-include"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Include this file before the first line."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "arg": "name[=value]",
+    "description": "Define a macro, e.g. `-DNDEBUG` turns `assert` off.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "arg": "name",
+    "description": "Remove a macro.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for libraries in this directory.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "arg": "library",
+    "description": "Link this library: `-lm` uses libm. Put it after the files that need it.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-static"
+    ],
+    "description": "Link libraries into the program instead of loading them at start."
+   },
+   {
+    "flags": [
+     "-shared"
+    ],
+    "description": "Create a shared library."
+   },
+   {
+    "flags": [
+     "-pthread"
+    ],
+    "description": "Turn on support for threads."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Remove symbols from the program."
+   },
+   {
+    "flags": [
+     "-nostdlib"
+    ],
+    "description": "Do not link the standard libraries."
+   },
+   {
+    "flags": [
+     "-rdynamic"
+    ],
+    "description": "Export all symbols, for stack traces and plugins."
+   },
+   {
+    "flags": [
+     "-Wl",
+     ""
+    ],
+    "arg": "options",
+    "description": "Pass these options to the linker. Commas separate them.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Xlinker"
+    ],
+    "arg": "option",
+    "description": "Pass one option to the linker."
+   },
+   {
+    "flags": [
+     "-O0"
+    ],
+    "description": "No optimization. This is the default and the best for debugging."
+   },
+   {
+    "flags": [
+     "-O",
+     "-O1"
+    ],
+    "description": "Light optimization."
+   },
+   {
+    "flags": [
+     "-O2"
+    ],
+    "description": "Normal optimization. The usual choice for release builds."
+   },
+   {
+    "flags": [
+     "-O3"
+    ],
+    "description": "Strong optimization. Can make the program larger."
+   },
+   {
+    "flags": [
+     "-Os"
+    ],
+    "description": "Optimize for size."
+   },
+   {
+    "flags": [
+     "-Oz"
+    ],
+    "description": "Optimize for size, more strongly than `-Os`."
+   },
+   {
+    "flags": [
+     "-Og"
+    ],
+    "description": "Optimize, but keep debugging possible."
+   },
+   {
+    "flags": [
+     "-Ofast"
+    ],
+    "description": "Like `-O3`, but breaks standard rules for floating-point math. Results can change."
+   },
+   {
+    "flags": [
+     "-g",
+     "--debug"
+    ],
+    "description": "Add debugging information."
+   },
+   {
+    "flags": [
+     "-g3"
+    ],
+    "description": "Add more debugging information, with macros."
+   },
+   {
+    "flags": [
+     "-ggdb"
+    ],
+    "description": "Add debugging information for GDB."
+   },
+   {
+    "flags": [
+     "-Wall"
+    ],
+    "description": "Turn on common warnings. It does not turn on all of them."
+   },
+   {
+    "flags": [
+     "-Wextra"
+    ],
+    "description": "Turn on more warnings."
+   },
+   {
+    "flags": [
+     "-Wpedantic",
+     "-pedantic"
+    ],
+    "description": "Warn about code that is not standard."
+   },
+   {
+    "flags": [
+     "-pedantic-errors"
+    ],
+    "description": "Report code that is not standard as an error."
+   },
+   {
+    "flags": [
+     "-Werror"
+    ],
+    "description": "Treat warnings as errors."
+   },
+   {
+    "flags": [
+     "-Werror="
+    ],
+    "arg": "warning",
+    "description": "Treat this warning as an error.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Wshadow"
+    ],
+    "description": "Warn when a variable hides another one."
+   },
+   {
+    "flags": [
+     "-Wconversion"
+    ],
+    "description": "Warn about conversions that can change a value."
+   },
+   {
+    "flags": [
+     "-Wsign-conversion"
+    ],
+    "description": "Warn about conversions between signed and unsigned."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "description": "Hide all warnings."
+   },
+   {
+    "flags": [
+     "-Wno-"
+    ],
+    "arg": "warning",
+    "description": "Turn this warning off.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "warning",
+    "description": "Turn this warning on.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-fsanitize"
+    ],
+    "arg": "checks",
+    "description": "Add checks at run time, e.g. `address`, `undefined` or `thread`. Slower; for testing."
+   },
+   {
+    "flags": [
+     "-fno-omit-frame-pointer"
+    ],
+    "description": "Keep the frame pointer, for better stack traces."
+   },
+   {
+    "flags": [
+     "-fPIC"
+    ],
+    "description": "Create code that works at any address. Needed for shared libraries."
+   },
+   {
+    "flags": [
+     "-fPIE"
+    ],
+    "description": "Create code for a program that can load at any address."
+   },
+   {
+    "flags": [
+     "-pie"
+    ],
+    "description": "Create a program that can load at any address."
+   },
+   {
+    "flags": [
+     "-flto"
+    ],
+    "description": "Optimize across all files when linking."
+   },
+   {
+    "flags": [
+     "-fno-exceptions"
+    ],
+    "description": "Turn off C++ exceptions."
+   },
+   {
+    "flags": [
+     "-fno-rtti"
+    ],
+    "description": "Turn off type information at run time."
+   },
+   {
+    "flags": [
+     "-fopenmp"
+    ],
+    "description": "Turn on OpenMP."
+   },
+   {
+    "flags": [
+     "-fvisibility"
+    ],
+    "arg": "mode",
+    "description": "Default visibility of symbols: `default` or `hidden`."
+   },
+   {
+    "flags": [
+     "-fstack-protector-strong"
+    ],
+    "description": "Add checks against stack overflows."
+   },
+   {
+    "flags": [
+     "-fno-"
+    ],
+    "arg": "feature",
+    "description": "Turn this compiler feature off.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "arg": "feature",
+    "description": "Turn this compiler feature on.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-march"
+    ],
+    "arg": "cpu",
+    "description": "Use the instructions of this CPU. `native` means this computer; the program may not run on others."
+   },
+   {
+    "flags": [
+     "-mtune"
+    ],
+    "arg": "cpu",
+    "description": "Tune for this CPU, but still run on others."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "arg": "setting",
+    "description": "Machine setting, e.g. `-m32` or `-mavx2`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "description": "Print the dependencies of a file as a Make rule."
+   },
+   {
+    "flags": [
+     "-MM"
+    ],
+    "description": "Like `-M`, without system headers."
+   },
+   {
+    "flags": [
+     "-MD"
+    ],
+    "description": "Write the dependencies to a .d file while compiling."
+   },
+   {
+    "flags": [
+     "-MMD"
+    ],
+    "description": "Like `-MD`, without system headers."
+   },
+   {
+    "flags": [
+     "-MP"
+    ],
+    "description": "Add an empty rule for each header, so a deleted header does not stop Make."
+   },
+   {
+    "flags": [
+     "-MF"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File for the dependencies."
+   },
+   {
+    "flags": [
+     "-MT"
+    ],
+    "arg": "target",
+    "description": "Target name in the dependency rule."
+   },
+   {
+    "flags": [
+     "-save-temps"
+    ],
+    "description": "Keep the intermediate files."
+   },
+   {
+    "flags": [
+     "-pipe"
+    ],
+    "description": "Use pipes instead of temporary files."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Print the commands that run."
+   },
+   {
+    "flags": [
+     "-###"
+    ],
+    "description": "Print the commands, but do not run them."
+   },
+   {
+    "flags": [
+     "--sysroot"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Root directory for headers and libraries."
+   },
+   {
+    "flags": [
+     "-dumpversion"
+    ],
+    "description": "Print the version number only."
+   },
+   {
+    "flags": [
+     "-dumpmachine"
+    ],
+    "description": "Print the target system."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-fanalyzer"
+    ],
+    "description": "Look for bugs with static analysis. Slower; made for C."
+   },
+   {
+    "flags": [
+     "-fmodules-ts",
+     "-fmodules"
+    ],
+    "description": "Turn on C++ modules."
+   },
+   {
+    "flags": [
+     "-static-libstdc++"
+    ],
+    "description": "Link the C++ library into the program."
+   },
+   {
+    "flags": [
+     "-static-libgcc"
+    ],
+    "description": "Link the GCC library into the program."
+   },
+   {
+    "flags": [
+     "-Wstrict-prototypes"
+    ],
+    "description": "Warn about functions declared without the types of their parameters, as in `int f()`."
+   },
+   {
+    "flags": [
+     "-Wmissing-prototypes"
+    ],
+    "description": "Warn when a global function has no declaration before it."
+   },
+   {
+    "flags": [
+     "-Wimplicit-function-declaration"
+    ],
+    "description": "Warn when a function is used before it is declared."
+   },
+   {
+    "flags": [
+     "-Wvla"
+    ],
+    "description": "Warn about arrays whose size is only known at run time."
+   },
+   {
+    "flags": [
+     "-Wformat"
+    ],
+    "description": "Check the arguments of `printf` and `scanf`."
+   },
+   {
+    "flags": [
+     "-ffreestanding"
+    ],
+    "description": "Build for a system without a normal C library, e.g. a microcontroller."
+   },
+   {
+    "flags": [
+     "-fno-strict-aliasing"
+    ],
+    "description": "Allow access to the same memory through different types."
+   },
+   {
+    "flags": [
+     "-fwrapv"
+    ],
+    "description": "Let signed numbers wrap around on overflow."
+   },
+   {
+    "flags": [
+     "--coverage"
+    ],
+    "description": "Add counters for a coverage report with `gcov`."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Source, object or library files.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "gcc",
+   "clang",
+   "make"
+  ],
+  "combinable": false,
+  "docs": "https://gcc.gnu.org/onlinedocs/gcc/Invoking-GCC.html",
+  "verification": {
+   "status": "curated",
+   "source": "GCC 15 manual",
+   "lastVerified": "2026-12-23"
+  },
+  "mistakes": [
+   "Forgetting `-Wall -Wextra`: without them the compiler hides many real mistakes.",
+   "Writing `-lfoo` before the source files: the linker then may not find its functions."
+  ],
+  "aliases": [
+   "c99"
+  ]
+ },
+ {
+  "name": "ar",
+  "title": "Static library tool",
+  "description": "Creates, changes and lists static libraries (.a files), which are collections of object files.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "c",
+  "options": [
+   {
+    "flags": [
+     "--thin"
+    ],
+    "description": "Create a library that only points to the object files."
+   },
+   {
+    "flags": [
+     "--target"
+    ],
+    "arg": "format",
+    "description": "Format of the object files."
+   },
+   {
+    "flags": [
+     "--output"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for extracted files."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "operation",
+    "type": "text",
+    "description": "Letters: `r` adds or replaces, `c` creates without a message, `s` writes an index, `t` lists, `x` extracts, `d` deletes, `p` prints, `u` takes only newer files, `v` shows more, `D` leaves out dates.",
+    "values": {
+     "rcs": {
+      "description": "Add or replace files, create the library if needed, and write an index. The usual choice.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "rs": {
+      "description": "Add or replace files and write an index.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "cr": {
+      "description": "Create the library and add files.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "rc": {
+      "description": "Create the library and add files.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "crs": {
+      "description": "Same as `rcs`.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "r": {
+      "description": "Add or replace files.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "t": "List the files.",
+     "tv": "List the files with size and date.",
+     "x": {
+      "description": "Extract files into the current directory.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "xv": {
+      "description": "Extract files and print their names.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "d": {
+      "description": "Delete files from the library.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "s": {
+      "description": "Write an index, like `ranlib`.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "p": "Print the content of files."
+    }
+   },
+   {
+    "name": "library",
+    "type": "file",
+    "description": "Library, e.g. `libfoo.a`."
+   },
+   {
+    "name": "members",
+    "type": "file",
+    "description": "Files to add, extract or delete.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [],
+  "related": [
+   "nm",
+   "ranlib",
+   "gcc"
+  ],
+  "combinable": false,
+  "mistakes": [
+   "Leaving out `s` in `ar rcs`. The linker may then report that the library has no index."
+  ],
+  "docs": "https://sourceware.org/binutils/docs/binutils/ar.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU binutils manual",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "nm",
+  "title": "Symbol lister",
+  "description": "Lists the names of functions and variables in object files, libraries and programs.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "c",
+  "options": [
+   {
+    "flags": [
+     "-g",
+     "--extern-only"
+    ],
+    "description": "Only names that other files can use."
+   },
+   {
+    "flags": [
+     "-u",
+     "--undefined-only"
+    ],
+    "description": "Only names that are used but not defined here."
+   },
+   {
+    "flags": [
+     "-U",
+     "--defined-only"
+    ],
+    "description": "Only names that are defined here."
+   },
+   {
+    "flags": [
+     "-C",
+     "--demangle"
+    ],
+    "description": "Show C++ names in readable form."
+   },
+   {
+    "flags": [
+     "-D",
+     "--dynamic"
+    ],
+    "description": "Names of a shared library that are used at run time."
+   },
+   {
+    "flags": [
+     "-a",
+     "--debug-syms"
+    ],
+    "description": "Also names for debuggers."
+   },
+   {
+    "flags": [
+     "-n",
+     "-v",
+     "--numeric-sort"
+    ],
+    "description": "Sort by address."
+   },
+   {
+    "flags": [
+     "-p",
+     "--no-sort"
+    ],
+    "description": "Do not sort."
+   },
+   {
+    "flags": [
+     "-r",
+     "--reverse-sort"
+    ],
+    "description": "Sort in reverse order."
+   },
+   {
+    "flags": [
+     "-S",
+     "--print-size"
+    ],
+    "description": "Also show the size."
+   },
+   {
+    "flags": [
+     "--size-sort"
+    ],
+    "description": "Sort by size."
+   },
+   {
+    "flags": [
+     "-l",
+     "--line-numbers"
+    ],
+    "description": "Show file and line, if there is debugging information."
+   },
+   {
+    "flags": [
+     "-A",
+     "-o",
+     "--print-file-name"
+    ],
+    "description": "Show the file name in every line."
+   },
+   {
+    "flags": [
+     "-P",
+     "--portability"
+    ],
+    "description": "Use the POSIX format."
+   },
+   {
+    "flags": [
+     "-f",
+     "--format"
+    ],
+    "arg": "format",
+    "description": "`bsd`, `sysv`, `posix` or `just-symbols`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-t",
+     "--radix"
+    ],
+    "arg": "base",
+    "description": "Base for numbers: `d`, `o` or `x`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-s",
+     "--print-armap"
+    ],
+    "description": "Also print the index of a library."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Object files, libraries or programs.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "objdump",
+   "readelf",
+   "ar"
+  ],
+  "docs": "https://sourceware.org/binutils/docs/binutils/nm.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU binutils manual",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "objdump",
+  "title": "Object file viewer",
+  "description": "Shows machine code and other content of object files and programs. It does not run them.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "c",
+  "options": [
+   {
+    "flags": [
+     "-d",
+     "--disassemble"
+    ],
+    "description": "Show the machine code as assembly."
+   },
+   {
+    "flags": [
+     "-D",
+     "--disassemble-all"
+    ],
+    "description": "Show all sections as assembly, also data."
+   },
+   {
+    "flags": [
+     "-S",
+     "--source"
+    ],
+    "description": "Mix in the source code, if there is debugging information."
+   },
+   {
+    "flags": [
+     "-l",
+     "--line-numbers"
+    ],
+    "description": "Show file names and line numbers."
+   },
+   {
+    "flags": [
+     "-M",
+     "--disassembler-options"
+    ],
+    "arg": "options",
+    "description": "How to write assembly, e.g. `intel`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-j",
+     "--section"
+    ],
+    "arg": "section",
+    "description": "Only this section, e.g. `.text`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-s",
+     "--full-contents"
+    ],
+    "description": "Show the content as hexadecimal numbers."
+   },
+   {
+    "flags": [
+     "-h",
+     "--section-headers",
+     "--headers"
+    ],
+    "description": "List the sections."
+   },
+   {
+    "flags": [
+     "-x",
+     "--all-headers"
+    ],
+    "description": "Show all headers."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file-headers"
+    ],
+    "description": "Show the file header."
+   },
+   {
+    "flags": [
+     "-p",
+     "--private-headers"
+    ],
+    "description": "Show headers of the format, e.g. which libraries are needed."
+   },
+   {
+    "flags": [
+     "-t",
+     "--syms"
+    ],
+    "description": "Show the symbol table."
+   },
+   {
+    "flags": [
+     "-T",
+     "--dynamic-syms"
+    ],
+    "description": "Show the symbols that are used at run time."
+   },
+   {
+    "flags": [
+     "-r",
+     "--reloc"
+    ],
+    "description": "Show relocations."
+   },
+   {
+    "flags": [
+     "-R",
+     "--dynamic-reloc"
+    ],
+    "description": "Show relocations for run time."
+   },
+   {
+    "flags": [
+     "-C",
+     "--demangle"
+    ],
+    "description": "Show C++ names in readable form."
+   },
+   {
+    "flags": [
+     "-a",
+     "--archive-headers"
+    ],
+    "description": "List the files in a library."
+   },
+   {
+    "flags": [
+     "-b",
+     "--target"
+    ],
+    "arg": "format",
+    "description": "Format of the file.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-m",
+     "--architecture"
+    ],
+    "arg": "machine",
+    "description": "Processor to assume.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-g",
+     "--debugging"
+    ],
+    "description": "Show debugging information."
+   },
+   {
+    "flags": [
+     "-w",
+     "--wide"
+    ],
+    "description": "Allow long lines."
+   },
+   {
+    "flags": [
+     "--no-show-raw-insn"
+    ],
+    "description": "Leave out the bytes of each instruction."
+   },
+   {
+    "flags": [
+     "--start-address"
+    ],
+    "arg": "address",
+    "description": "Start here."
+   },
+   {
+    "flags": [
+     "--stop-address"
+    ],
+    "arg": "address",
+    "description": "Stop here."
+   },
+   {
+    "flags": [
+     "--visualize-jumps"
+    ],
+    "description": "Draw lines for jumps."
+   },
+   {
+    "flags": [
+     "--disassembler-color"
+    ],
+    "arg": "mode",
+    "description": "Color for assembly: `off`, `terminal`, `on` or `extended`."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-H",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Object files, libraries or programs.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "nm",
+   "readelf",
+   "gdb"
+  ],
+  "docs": "https://sourceware.org/binutils/docs/binutils/objdump.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU binutils manual",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "readelf",
+  "title": "ELF file viewer",
+  "description": "Shows details about ELF files, the format of programs and libraries on Linux. It does not run them.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "c",
+  "options": [
+   {
+    "flags": [
+     "-a",
+     "--all"
+    ],
+    "description": "Show nearly everything."
+   },
+   {
+    "flags": [
+     "-h",
+     "--file-header"
+    ],
+    "description": "Show the file header, e.g. processor and type."
+   },
+   {
+    "flags": [
+     "-l",
+     "--program-headers",
+     "--segments"
+    ],
+    "description": "Show the parts that are loaded into memory."
+   },
+   {
+    "flags": [
+     "-S",
+     "--section-headers",
+     "--sections"
+    ],
+    "description": "List the sections."
+   },
+   {
+    "flags": [
+     "-e",
+     "--headers"
+    ],
+    "description": "Show all headers."
+   },
+   {
+    "flags": [
+     "-s",
+     "--syms",
+     "--symbols"
+    ],
+    "description": "Show the symbol tables."
+   },
+   {
+    "flags": [
+     "--dyn-syms"
+    ],
+    "description": "Show the symbols that are used at run time."
+   },
+   {
+    "flags": [
+     "-d",
+     "--dynamic"
+    ],
+    "description": "Show the dynamic section, e.g. needed libraries."
+   },
+   {
+    "flags": [
+     "-n",
+     "--notes"
+    ],
+    "description": "Show notes, e.g. the build ID."
+   },
+   {
+    "flags": [
+     "-r",
+     "--relocs"
+    ],
+    "description": "Show relocations."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version-info"
+    ],
+    "description": "Show versions of symbols."
+   },
+   {
+    "flags": [
+     "-p",
+     "--string-dump"
+    ],
+    "arg": "section",
+    "description": "Show the text in this section.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-x",
+     "--hex-dump"
+    ],
+    "arg": "section",
+    "description": "Show this section as hexadecimal numbers.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-w",
+     "--debug-dump"
+    ],
+    "description": "Show debugging information. Letters after it choose parts.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-C",
+     "--demangle"
+    ],
+    "description": "Show C++ names in readable form."
+   },
+   {
+    "flags": [
+     "-W",
+     "--wide"
+    ],
+    "description": "Allow long lines."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-H",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Object files, libraries or programs.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "objdump",
+   "nm",
+   "ldd"
+  ],
+  "docs": "https://sourceware.org/binutils/docs/binutils/readelf.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU binutils manual",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "objcopy",
+  "title": "Object file converter",
+  "description": "Copies an object file and changes it on the way, e.g. into another format.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "c",
+  "options": [
+   {
+    "flags": [
+     "-S",
+     "--strip-all"
+    ],
+    "description": "Remove all symbols and debugging information."
+   },
+   {
+    "flags": [
+     "-g",
+     "--strip-debug"
+    ],
+    "description": "Remove only debugging information."
+   },
+   {
+    "flags": [
+     "--strip-unneeded"
+    ],
+    "description": "Remove everything that linking does not need."
+   },
+   {
+    "flags": [
+     "-K",
+     "--keep-symbol"
+    ],
+    "arg": "name",
+    "description": "Keep this symbol."
+   },
+   {
+    "flags": [
+     "-N",
+     "--strip-symbol"
+    ],
+    "arg": "name",
+    "description": "Remove this symbol."
+   },
+   {
+    "flags": [
+     "-x",
+     "--discard-all"
+    ],
+    "description": "Remove local symbols."
+   },
+   {
+    "flags": [
+     "-R",
+     "--remove-section"
+    ],
+    "arg": "section",
+    "description": "Remove this section.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-p",
+     "--preserve-dates"
+    ],
+    "description": "Keep the date of the file."
+   },
+   {
+    "flags": [
+     "--only-keep-debug"
+    ],
+    "description": "Keep only the debugging information."
+   },
+   {
+    "flags": [
+     "-w",
+     "--wildcard"
+    ],
+    "description": "Allow `*` in symbol names."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Print what is changed."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-O",
+     "--output-target"
+    ],
+    "arg": "format",
+    "description": "Format of the result, e.g. `binary` or `ihex`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-I",
+     "--input-target"
+    ],
+    "arg": "format",
+    "description": "Format of the source file.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-j",
+     "--only-section"
+    ],
+    "arg": "section",
+    "description": "Copy only this section.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-B",
+     "--binary-architecture"
+    ],
+    "arg": "machine",
+    "description": "Processor for the result.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--add-gnu-debuglink"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Add a link to a file with debugging information."
+   },
+   {
+    "flags": [
+     "--add-section"
+    ],
+    "arg": "name=file",
+    "description": "Add a section with the content of a file."
+   },
+   {
+    "flags": [
+     "--redefine-sym"
+    ],
+    "arg": "old=new",
+    "description": "Rename a symbol."
+   },
+   {
+    "flags": [
+     "--rename-section"
+    ],
+    "arg": "old=new",
+    "description": "Rename a section."
+   },
+   {
+    "flags": [
+     "--gap-fill"
+    ],
+    "arg": "value",
+    "description": "Fill gaps with this byte."
+   },
+   {
+    "flags": [
+     "--pad-to"
+    ],
+    "arg": "address",
+    "description": "Fill up to this address."
+   },
+   {
+    "flags": [
+     "--compress-debug-sections"
+    ],
+    "description": "Compress debugging information."
+   }
+  ],
+  "args": [
+   {
+    "name": "source",
+    "type": "file",
+    "description": "File to read."
+   },
+   {
+    "name": "target",
+    "type": "file",
+    "description": "File to write. Without it, the source file is changed.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "strip",
+   "objdump"
+  ],
+  "docs": "https://sourceware.org/binutils/docs/binutils/objcopy.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU binutils manual",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "strip",
+  "title": "Symbol remover",
+  "description": "Removes names and debugging information from programs, which makes them smaller. It changes the file itself unless `-o` is given.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "c",
+  "options": [
+   {
+    "flags": [
+     "-s",
+     "--strip-all"
+    ],
+    "description": "Remove all symbols (default)."
+   },
+   {
+    "flags": [
+     "-g",
+     "-S",
+     "-d",
+     "--strip-debug"
+    ],
+    "description": "Remove only debugging information."
+   },
+   {
+    "flags": [
+     "--strip-unneeded"
+    ],
+    "description": "Remove everything that linking does not need."
+   },
+   {
+    "flags": [
+     "-K",
+     "--keep-symbol"
+    ],
+    "arg": "name",
+    "description": "Keep this symbol."
+   },
+   {
+    "flags": [
+     "-N",
+     "--strip-symbol"
+    ],
+    "arg": "name",
+    "description": "Remove this symbol."
+   },
+   {
+    "flags": [
+     "-x",
+     "--discard-all"
+    ],
+    "description": "Remove local symbols."
+   },
+   {
+    "flags": [
+     "-R",
+     "--remove-section"
+    ],
+    "arg": "section",
+    "description": "Remove this section.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-p",
+     "--preserve-dates"
+    ],
+    "description": "Keep the date of the file."
+   },
+   {
+    "flags": [
+     "--only-keep-debug"
+    ],
+    "description": "Keep only the debugging information."
+   },
+   {
+    "flags": [
+     "-w",
+     "--wildcard"
+    ],
+    "description": "Allow `*` in symbol names."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Print what is changed."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the result to this file and keep the original."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Object files, libraries or programs.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "objcopy",
+   "gcc"
+  ],
+  "mistakes": [
+   "Running `strip` on a static library without `-g`. The library can then no longer be linked."
+  ],
+  "docs": "https://sourceware.org/binutils/docs/binutils/strip.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU binutils manual",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "size",
+  "title": "Section size viewer",
+  "description": "Shows how much space code and data need in a program or library.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "c",
+  "options": [
+   {
+    "flags": [
+     "-A"
+    ],
+    "description": "List every section (System V format)."
+   },
+   {
+    "flags": [
+     "-B"
+    ],
+    "description": "Short table (default)."
+   },
+   {
+    "flags": [
+     "-G"
+    ],
+    "description": "Table in GNU format."
+   },
+   {
+    "flags": [
+     "--format"
+    ],
+    "arg": "format",
+    "description": "`sysv`, `berkeley` or `gnu`."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Decimal numbers."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "description": "Octal numbers."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Hexadecimal numbers."
+   },
+   {
+    "flags": [
+     "--radix"
+    ],
+    "arg": "base",
+    "description": "Base for numbers: `8`, `10` or `16`."
+   },
+   {
+    "flags": [
+     "-t",
+     "--totals"
+    ],
+    "description": "Also print the sum."
+   },
+   {
+    "flags": [
+     "--common"
+    ],
+    "description": "Print the size of common symbols."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the version.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Object files, libraries or programs.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "nm",
+   "strip"
+  ],
+  "docs": "https://sourceware.org/binutils/docs/binutils/size.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU binutils manual",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "ldd",
+  "title": "Shared library lister",
+  "description": "Lists the shared libraries that a program needs. It can run code from the file, so do not use it on programs you do not trust.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "category": "c",
+  "options": [
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Show all details, e.g. versions."
+   },
+   {
+    "flags": [
+     "-u",
+     "--unused"
+    ],
+    "description": "Show libraries that are linked but not used."
+   },
+   {
+    "flags": [
+     "-d",
+     "--data-relocs"
+    ],
+    "description": "Report missing data objects."
+   },
+   {
+    "flags": [
+     "-r",
+     "--function-relocs"
+    ],
+    "description": "Report missing data objects and functions."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Programs or shared libraries.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "readelf",
+   "objdump"
+  ],
+  "docs": "https://man7.org/linux/man-pages/man1/ldd.1.html",
+  "verification": {
+   "status": "curated",
+   "source": "Linux manual pages",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "gcov",
+  "title": "Coverage report",
+  "description": "Shows which lines of a program ran. The program must be built with `gcc --coverage` and run first.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "c",
+  "options": [
+   {
+    "flags": [
+     "-a",
+     "--all-blocks"
+    ],
+    "description": "Show counts for every block, not only for every line."
+   },
+   {
+    "flags": [
+     "-b",
+     "--branch-probabilities"
+    ],
+    "description": "Also show how often branches were taken."
+   },
+   {
+    "flags": [
+     "-c",
+     "--branch-counts"
+    ],
+    "description": "Show branches as counts, not as percentages."
+   },
+   {
+    "flags": [
+     "-f",
+     "--function-summaries"
+    ],
+    "description": "Show a summary for every function."
+   },
+   {
+    "flags": [
+     "-n",
+     "--no-output"
+    ],
+    "description": "Write no file; only print the summary."
+   },
+   {
+    "flags": [
+     "-o",
+     "--object-directory"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where the .gcno and .gcda files are.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-p",
+     "--preserve-paths"
+    ],
+    "description": "Keep the directories in the names of the results."
+   },
+   {
+    "flags": [
+     "-r",
+     "--relative-only"
+    ],
+    "description": "Only files with a relative path, no system headers."
+   },
+   {
+    "flags": [
+     "-s",
+     "--source-prefix"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Remove this start from paths.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-t",
+     "--stdout"
+    ],
+    "description": "Print the result instead of writing files."
+   },
+   {
+    "flags": [
+     "-j",
+     "--json-format"
+    ],
+    "description": "Write JSON."
+   },
+   {
+    "flags": [
+     "-m",
+     "--demangled-names"
+    ],
+    "description": "Show C++ names in readable form."
+   },
+   {
+    "flags": [
+     "-k",
+     "--use-colors"
+    ],
+    "description": "Use colors."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Source or object files.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "gcc"
+  ],
+  "docs": "https://gcc.gnu.org/onlinedocs/gcc/Gcov.html",
+  "verification": {
+   "status": "curated",
+   "source": "GCC manual",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "pkg-config",
+  "title": "Compiler options for libraries",
+  "description": "Prints the compiler options that a library needs. Often used inside a compiler command with `$(...)`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "c",
+  "options": [
+   {
+    "flags": [
+     "--cflags"
+    ],
+    "description": "Options for compiling, e.g. `-I`."
+   },
+   {
+    "flags": [
+     "--libs"
+    ],
+    "description": "Options for linking, e.g. `-l`."
+   },
+   {
+    "flags": [
+     "--static"
+    ],
+    "description": "Also what static linking needs."
+   },
+   {
+    "flags": [
+     "--modversion"
+    ],
+    "description": "Print the version of the library."
+   },
+   {
+    "flags": [
+     "--exists"
+    ],
+    "description": "Only return whether the library is there."
+   },
+   {
+    "flags": [
+     "--atleast-version"
+    ],
+    "arg": "version",
+    "description": "Succeed only if the version is at least this."
+   },
+   {
+    "flags": [
+     "--exact-version"
+    ],
+    "arg": "version",
+    "description": "Succeed only if the version is exactly this."
+   },
+   {
+    "flags": [
+     "--max-version"
+    ],
+    "arg": "version",
+    "description": "Succeed only if the version is at most this."
+   },
+   {
+    "flags": [
+     "--list-all"
+    ],
+    "description": "List all known libraries."
+   },
+   {
+    "flags": [
+     "--variable"
+    ],
+    "arg": "name",
+    "description": "Print this variable."
+   },
+   {
+    "flags": [
+     "--print-errors"
+    ],
+    "description": "Print errors."
+   },
+   {
+    "flags": [
+     "--print-requires"
+    ],
+    "description": "List the libraries that this one needs."
+   },
+   {
+    "flags": [
+     "--cflags-only-I"
+    ],
+    "description": "Only the `-I` options."
+   },
+   {
+    "flags": [
+     "--libs-only-l"
+    ],
+    "description": "Only the `-l` options."
+   },
+   {
+    "flags": [
+     "--libs-only-L"
+    ],
+    "description": "Only the `-L` options."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version of pkg-config."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "libraries",
+    "type": "name",
+    "description": "Library, e.g. `openssl`, or a condition such as `\"zlib >= 1.2\"`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "gcc",
+   "cmake"
+  ],
+  "docs": "https://www.freedesktop.org/wiki/Software/pkg-config/",
+  "verification": {
+   "status": "curated",
+   "source": "pkgconf manual",
+   "lastVerified": "2026-12-23"
+  }
  },
  {
   "name": "clang++",
@@ -25179,7 +27493,7 @@
    "bsd",
    "windows"
   ],
-  "category": "cpp",
+  "category": "c",
   "options": [
    {
     "flags": [
@@ -25222,7 +27536,7 @@
      "-std"
     ],
     "arg": "standard",
-    "description": "Language standard, e.g. `-std=c++20`. `gnu++20` adds compiler extensions."
+    "description": "Language standard, e.g. `-std=c17` for C or `-std=c++20` for C++. `gnu17` adds compiler extensions."
    },
    {
     "flags": [
@@ -25759,6 +28073,60 @@
      "-static-libstdc++"
     ],
     "description": "Link the C++ library into the program."
+   },
+   {
+    "flags": [
+     "-Wstrict-prototypes"
+    ],
+    "description": "Warn about functions declared without the types of their parameters, as in `int f()`."
+   },
+   {
+    "flags": [
+     "-Wmissing-prototypes"
+    ],
+    "description": "Warn when a global function has no declaration before it."
+   },
+   {
+    "flags": [
+     "-Wimplicit-function-declaration"
+    ],
+    "description": "Warn when a function is used before it is declared."
+   },
+   {
+    "flags": [
+     "-Wvla"
+    ],
+    "description": "Warn about arrays whose size is only known at run time."
+   },
+   {
+    "flags": [
+     "-Wformat"
+    ],
+    "description": "Check the arguments of `printf` and `scanf`."
+   },
+   {
+    "flags": [
+     "-ffreestanding"
+    ],
+    "description": "Build for a system without a normal C library, e.g. a microcontroller."
+   },
+   {
+    "flags": [
+     "-fno-strict-aliasing"
+    ],
+    "description": "Allow access to the same memory through different types."
+   },
+   {
+    "flags": [
+     "-fwrapv"
+    ],
+    "description": "Let signed numbers wrap around on overflow."
+   },
+   {
+    "flags": [
+     "--coverage"
+    ],
+    "description": "Add counters for a coverage report with `gcov`."
    }
   ],
   "args": [

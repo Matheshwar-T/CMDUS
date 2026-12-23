@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.20.0 — 2026-12-23
+
+- C everywhere: new specs for `cc`, `ar`, `nm`, `objdump`, `readelf`, `objcopy`, `strip`, `size`, `ldd`, `gcov` and `pkg-config`, checked against the official manuals.
+- `gcc` and `clang`: more options for C, such as `-Wstrict-prototypes`, `-Wvla` and `--coverage`.
+- C category, cheat sheet (with `printf` formats) and a tip about `int f(void)`. `gcc` and `clang` moved from the C++ to the C category.
+- Toolbox: JSON to C structs, with the data as constants.
+
 ## 0.19.0 — 2026-12-23
 
 - Rust everywhere: new specs for `cargo`, `rustc`, `rustup` and `rustfmt`, checked against the tools of Rust 1.100.

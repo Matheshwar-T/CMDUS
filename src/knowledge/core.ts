@@ -24,7 +24,7 @@ export function lookup(name: string, env: Environment): CommandSpec | undefined 
   const m = byEnv.get(env);
   if (!m) return undefined;
   // Tools installed in a project keep their name: vendor/bin/phpunit, node_modules/.bin/eslint, composer.phar.
-  const base = name.replace(/^(?:.*[\\/])?(?:vendor[\\/]bin|node_modules[\\/]\.bin)[\\/](?=[^\\/]+$)/, '').replace(/^\.[\\/](?=[^\\/]+\.phar$)/, '').replace(/\.(exe|phar)$/i, '');
+  const base = name.replace(/^(?:.*[\\/])?(?:vendor[\\/]bin|node_modules[\\/]\.bin)[\\/](?=[^\\/]+$)/, '').replace(/^\.{1,2}[\\/](?=(?:[^\\/]+\.phar|gradlew|gradlew\.bat|mvnw|mvnw\.cmd)$)/, '').replace(/^(gradlew\.bat|mvnw\.cmd)$/i, s => s.slice(0, -4)).replace(/\.(exe|phar)$/i, '');
   return env === 'bash' ? m.get(base) : m.get(base.toLowerCase());
 }
 

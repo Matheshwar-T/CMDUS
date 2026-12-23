@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.13.0 — 2026-12-23
+
+- Java everywhere: new specs for `java`, `javac`, `jar`, `jshell`, `javap`, `javadoc`, `jdeps`, `jlink`, `jps`, `jstack`, `jmap`, `jcmd`, `keytool`, Maven and Gradle (with `mvnw` and `gradlew`), checked against the JDK 25 manual pages, the Maven source and the Gradle user guide.
+- Java category, cheat sheet and a tip about option order.
+- Toolbox: Java `.properties` to JSON or YAML, and JSON to `.properties`.
+- Options with a directly attached value, such as `-Xmx2g`, `-Dname=value` and `-Xlint:all`, are split into option and value.
+- Common Maven phases and goals and Gradle tasks have their own explanations and risks.
+- Warns when a Java option comes after the program, where Java ignores it.
+
 ## 0.12.0 — 2026-12-23
 
 - PHP everywhere: new specs for `php`, `composer`, `phpunit`, `phpstan`, `php-cs-fixer`, `phpcs`, `phpcbf`, `pint` and Laravel's `php artisan`, with option names checked against the official references.

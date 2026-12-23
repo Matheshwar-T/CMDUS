@@ -23347,6 +23347,4174 @@
   }
  },
  {
+  "name": "java",
+  "title": "Java launcher",
+  "description": "Runs a Java program: a class, a JAR file, a module or a single .java source file.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "java",
+  "options": [
+   {
+    "flags": [
+     "-jar"
+    ],
+    "arg": "jarfile",
+    "argType": "file",
+    "description": "Run this JAR file. Its manifest names the main class, and `-cp` is ignored."
+   },
+   {
+    "flags": [
+     "-m",
+     "--module"
+    ],
+    "arg": "module[/class]",
+    "description": "Run the main class of this module."
+   },
+   {
+    "flags": [
+     "-cp",
+     "-classpath",
+     "--class-path"
+    ],
+    "arg": "classpath",
+    "argType": "path",
+    "description": "Where to look for classes and JAR files. Separate entries with `:` on Linux and macOS, `;` on Windows."
+   },
+   {
+    "flags": [
+     "-p",
+     "--module-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for modules."
+   },
+   {
+    "flags": [
+     "--upgrade-module-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Modules that replace modules of the runtime."
+   },
+   {
+    "flags": [
+     "--add-modules"
+    ],
+    "arg": "modules",
+    "description": "Also load these modules."
+   },
+   {
+    "flags": [
+     "--limit-modules"
+    ],
+    "arg": "modules",
+    "description": "Use only these modules."
+   },
+   {
+    "flags": [
+     "--patch-module"
+    ],
+    "arg": "module=path",
+    "description": "Add or replace classes in a module."
+   },
+   {
+    "flags": [
+     "--add-reads"
+    ],
+    "arg": "module=modules",
+    "description": "Let a module read other modules."
+   },
+   {
+    "flags": [
+     "--add-exports"
+    ],
+    "arg": "module/package=modules",
+    "description": "Open a package of a module to other code."
+   },
+   {
+    "flags": [
+     "--add-opens"
+    ],
+    "arg": "module/package=modules",
+    "description": "Open a package for reflection. Old libraries often need it."
+   },
+   {
+    "flags": [
+     "--enable-native-access"
+    ],
+    "arg": "modules",
+    "description": "Allow these modules to call native code; `ALL-UNNAMED` means the class path."
+   },
+   {
+    "flags": [
+     "--list-modules"
+    ],
+    "description": "List the modules."
+   },
+   {
+    "flags": [
+     "-d",
+     "--describe-module"
+    ],
+    "arg": "module",
+    "description": "Describe a module."
+   },
+   {
+    "flags": [
+     "--dry-run"
+    ],
+    "description": "Load the main class, but do not run it."
+   },
+   {
+    "flags": [
+     "--validate-modules"
+    ],
+    "description": "Check the modules."
+   },
+   {
+    "flags": [
+     "--enable-preview"
+    ],
+    "description": "Allow preview language features."
+   },
+   {
+    "flags": [
+     "--source"
+    ],
+    "arg": "version",
+    "description": "Java version of the source file, when you run a .java file directly."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "arg": "property=value",
+    "description": "Set a system property, e.g. `-Dfile.encoding=UTF-8`. It must come before the class or `-jar`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-ea",
+     "-enableassertions"
+    ],
+    "arg": "",
+    "argType": "package",
+    "description": "Turn on `assert` statements, for all classes or one package.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-da",
+     "-disableassertions"
+    ],
+    "arg": "",
+    "argType": "package",
+    "description": "Turn off `assert` statements.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-esa",
+     "-enablesystemassertions"
+    ],
+    "description": "Turn on assertions in system classes."
+   },
+   {
+    "flags": [
+     "-dsa",
+     "-disablesystemassertions"
+    ],
+    "description": "Turn off assertions in system classes."
+   },
+   {
+    "flags": [
+     "-agentlib:"
+    ],
+    "arg": "library[=options]",
+    "description": "Load a native agent. `jdwp` opens a debugger port; anyone who can reach it can run code.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-agentpath:"
+    ],
+    "arg": "path[=options]",
+    "description": "Load a native agent by its path.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-javaagent:"
+    ],
+    "arg": "jarfile[=options]",
+    "description": "Load a Java agent, e.g. for monitoring.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--show-version"
+    ],
+    "description": "Print the version and continue."
+   },
+   {
+    "flags": [
+     "-showversion"
+    ],
+    "description": "Print the version to standard error and continue."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-version"
+    ],
+    "description": "Print the version to standard error."
+   },
+   {
+    "flags": [
+     "-?",
+     "-h",
+     "-help",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-X",
+     "--help-extra"
+    ],
+    "description": "Show help for extra options."
+   },
+   {
+    "flags": [
+     "--show-module-resolution"
+    ],
+    "description": "Show how modules are found at startup."
+   },
+   {
+    "flags": [
+     "-splash:"
+    ],
+    "arg": "image",
+    "description": "Show this image at startup.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-verbose:"
+    ],
+    "arg": "topic",
+    "description": "Print messages about `class`, `gc`, `jni` or `module`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Xmx"
+    ],
+    "arg": "size",
+    "description": "Largest heap size, e.g. `-Xmx2g`. Other memory comes on top of it.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Xms"
+    ],
+    "arg": "size",
+    "description": "Heap size at startup, e.g. `-Xms512m`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Xmn"
+    ],
+    "arg": "size",
+    "description": "Size of the young generation.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Xss"
+    ],
+    "arg": "size",
+    "description": "Stack size of each thread.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Xlog:"
+    ],
+    "arg": "options",
+    "description": "Logging of the virtual machine, e.g. `-Xlog:gc`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Xint"
+    ],
+    "description": "Interpret only, without compiling. Very slow."
+   },
+   {
+    "flags": [
+     "-Xcomp"
+    ],
+    "description": "Compile every method on its first call."
+   },
+   {
+    "flags": [
+     "-Xmixed"
+    ],
+    "description": "Interpret and compile. This is the default."
+   },
+   {
+    "flags": [
+     "-Xbatch"
+    ],
+    "description": "Compile in the foreground."
+   },
+   {
+    "flags": [
+     "-Xcheck:jni"
+    ],
+    "description": "Check calls to native code more strictly."
+   },
+   {
+    "flags": [
+     "-Xdiag"
+    ],
+    "description": "Print more details about errors."
+   },
+   {
+    "flags": [
+     "-Xrs"
+    ],
+    "description": "Do not handle signals such as Ctrl+C."
+   },
+   {
+    "flags": [
+     "-Xnoclassgc"
+    ],
+    "description": "Do not unload classes."
+   },
+   {
+    "flags": [
+     "-Xshare:"
+    ],
+    "arg": "mode",
+    "description": "Class data sharing: `auto`, `on`, `off` or `dump`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-XshowSettings"
+    ],
+    "arg": "",
+    "argType": "category",
+    "description": "Print settings and continue.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Xbootclasspath/a:"
+    ],
+    "arg": "path",
+    "description": "Add to the end of the boot class path.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-XX:MaxDirectMemorySize"
+    ],
+    "arg": "size",
+    "description": "Limit for direct buffers."
+   },
+   {
+    "flags": [
+     "-XX:ActiveProcessorCount"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Number of processors to assume."
+   },
+   {
+    "flags": [
+     "-XX:OnOutOfMemoryError"
+    ],
+    "arg": "command",
+    "description": "Run this command after the first OutOfMemoryError."
+   },
+   {
+    "flags": [
+     "-XX:NativeMemoryTracking"
+    ],
+    "arg": "mode",
+    "description": "Track native memory: `off`, `summary` or `detail`. Read it with `jcmd`."
+   },
+   {
+    "flags": [
+     "-XX:ErrorFile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Where to write the log after a crash."
+   },
+   {
+    "flags": [
+     "-XX:+HeapDumpOnOutOfMemoryError"
+    ],
+    "description": "Write the heap to a file after an OutOfMemoryError. The file can hold passwords and personal data.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-XX:HeapDumpPath"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to write the heap dump."
+   },
+   {
+    "flags": [
+     "-XX:MaxRAMPercentage"
+    ],
+    "arg": "percent",
+    "argType": "number",
+    "description": "Largest heap as a percentage of the memory. Useful in containers."
+   },
+   {
+    "flags": [
+     "-XX:InitialRAMPercentage"
+    ],
+    "arg": "percent",
+    "argType": "number",
+    "description": "First heap size as a percentage of the memory."
+   },
+   {
+    "flags": [
+     "-XX:+UseG1GC"
+    ],
+    "description": "Use the G1 garbage collector."
+   },
+   {
+    "flags": [
+     "-XX:+UseZGC"
+    ],
+    "description": "Use the ZGC garbage collector, which has very short pauses."
+   },
+   {
+    "flags": [
+     "-XX:+UseParallelGC"
+    ],
+    "description": "Use the parallel garbage collector, which aims for throughput."
+   },
+   {
+    "flags": [
+     "-XX:+UseSerialGC"
+    ],
+    "description": "Use the serial garbage collector, for small heaps."
+   },
+   {
+    "flags": [
+     "-XX:MaxGCPauseMillis"
+    ],
+    "arg": "ms",
+    "argType": "number",
+    "description": "Pause time that the garbage collector aims for."
+   },
+   {
+    "flags": [
+     "-XX:StartFlightRecording"
+    ],
+    "description": "Record events with Flight Recorder; settings follow after `:` or `=`."
+   },
+   {
+    "flags": [
+     "-XX:"
+    ],
+    "arg": "setting",
+    "description": "Advanced setting of the virtual machine: `+` turns it on, `-` turns it off, `name=value` sets it.",
+    "attached": "only"
+   }
+  ],
+  "args": [
+   {
+    "name": "class",
+    "type": "name",
+    "description": "Main class, or a .java source file.",
+    "optional": true,
+    "topLevel": true
+   },
+   {
+    "name": "args",
+    "type": "text",
+    "description": "Arguments for the program.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "javac",
+   "jar",
+   "jcmd",
+   "mvn",
+   "gradle"
+  ],
+  "combinable": false,
+  "examples": [
+   {
+    "command": "java -Xmx512m -jar app.jar",
+    "description": "Run a JAR file with a heap limit"
+   },
+   {
+    "command": "java -cp build:libs/* com.example.Main",
+    "description": "Run a class"
+   }
+  ],
+  "mistakes": [
+   "Writing `-Dname=value` or `-Xmx` after `-jar app.jar`: the program receives it as an argument, and Java ignores it."
+  ],
+  "docs": "https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html",
+  "verification": {
+   "status": "curated",
+   "source": "OpenJDK 25 manual page for java",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "javac",
+  "title": "Java compiler",
+  "description": "Compiles .java source files to .class files.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "java",
+  "options": [
+   {
+    "flags": [
+     "-d"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Where to write the class files."
+   },
+   {
+    "flags": [
+     "-cp",
+     "-classpath",
+     "--class-path"
+    ],
+    "arg": "classpath",
+    "argType": "path",
+    "description": "Where to look for classes and JAR files. Separate entries with `:` on Linux and macOS, `;` on Windows."
+   },
+   {
+    "flags": [
+     "-p",
+     "--module-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for modules."
+   },
+   {
+    "flags": [
+     "--release"
+    ],
+    "arg": "version",
+    "description": "Compile for this Java version and its API. Prefer it to `-source` and `-target`."
+   },
+   {
+    "flags": [
+     "-source",
+     "--source"
+    ],
+    "arg": "version",
+    "description": "Accept the language of this Java version."
+   },
+   {
+    "flags": [
+     "-target",
+     "--target"
+    ],
+    "arg": "version",
+    "description": "Write class files for this Java version."
+   },
+   {
+    "flags": [
+     "-sourcepath",
+     "--source-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for source files."
+   },
+   {
+    "flags": [
+     "--module-source-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for the source of modules."
+   },
+   {
+    "flags": [
+     "-m",
+     "--module"
+    ],
+    "arg": "modules",
+    "description": "Compile these modules."
+   },
+   {
+    "flags": [
+     "-encoding"
+    ],
+    "arg": "encoding",
+    "description": "Encoding of the source files, e.g. `UTF-8`."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "description": "Include all debugging information."
+   },
+   {
+    "flags": [
+     "-g:"
+    ],
+    "arg": "parts",
+    "description": "Debugging information to include: `lines`, `vars`, `source` or `none`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-parameters"
+    ],
+    "description": "Keep parameter names for reflection."
+   },
+   {
+    "flags": [
+     "-nowarn"
+    ],
+    "description": "Hide warnings that are not required."
+   },
+   {
+    "flags": [
+     "-Werror"
+    ],
+    "description": "Stop when there are warnings."
+   },
+   {
+    "flags": [
+     "-Xlint"
+    ],
+    "description": "Turn on all recommended warnings."
+   },
+   {
+    "flags": [
+     "-Xlint:"
+    ],
+    "arg": "names",
+    "description": "Turn warnings on, or off with `-`, e.g. `-Xlint:all,-serial`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-deprecation"
+    ],
+    "description": "Show where deprecated API is used."
+   },
+   {
+    "flags": [
+     "-verbose"
+    ],
+    "description": "Print each class that is loaded and compiled."
+   },
+   {
+    "flags": [
+     "-proc:"
+    ],
+    "arg": "mode",
+    "description": "Annotation processing: `none`, `only` or `full`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-processor"
+    ],
+    "arg": "classes",
+    "description": "Annotation processors to run."
+   },
+   {
+    "flags": [
+     "-processorpath",
+     "--processor-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for annotation processors."
+   },
+   {
+    "flags": [
+     "--processor-module-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Module path for annotation processors."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "arg": "key[=value]",
+    "description": "Option for the annotation processors.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Where to write generated source files."
+   },
+   {
+    "flags": [
+     "-h"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Where to write native header files."
+   },
+   {
+    "flags": [
+     "-implicit:"
+    ],
+    "arg": "mode",
+    "description": "Write class files for sources that were found automatically: `none` or `class`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--enable-preview"
+    ],
+    "description": "Allow preview language features."
+   },
+   {
+    "flags": [
+     "--add-modules"
+    ],
+    "arg": "modules",
+    "description": "Also load these modules."
+   },
+   {
+    "flags": [
+     "--limit-modules"
+    ],
+    "arg": "modules",
+    "description": "Use only these modules."
+   },
+   {
+    "flags": [
+     "--patch-module"
+    ],
+    "arg": "module=path",
+    "description": "Add or replace classes in a module."
+   },
+   {
+    "flags": [
+     "--add-reads"
+    ],
+    "arg": "module=modules",
+    "description": "Let a module read other modules."
+   },
+   {
+    "flags": [
+     "--add-exports"
+    ],
+    "arg": "module/package=modules",
+    "description": "Open a package of a module to other code."
+   },
+   {
+    "flags": [
+     "--system"
+    ],
+    "arg": "jdk",
+    "description": "Use the system modules of another JDK, or `none`."
+   },
+   {
+    "flags": [
+     "--upgrade-module-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Modules that replace modules of the runtime."
+   },
+   {
+    "flags": [
+     "--module-version"
+    ],
+    "arg": "version",
+    "description": "Version to store in the modules."
+   },
+   {
+    "flags": [
+     "-Xmaxerrs"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Largest number of errors to print."
+   },
+   {
+    "flags": [
+     "-Xmaxwarns"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Largest number of warnings to print."
+   },
+   {
+    "flags": [
+     "-Xdoclint"
+    ],
+    "description": "Check the documentation comments."
+   },
+   {
+    "flags": [
+     "-Xdoclint:"
+    ],
+    "arg": "groups",
+    "description": "Documentation checks to use.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Xdiags:"
+    ],
+    "arg": "mode",
+    "description": "Detail of the messages: `compact` or `verbose`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Xplugin:"
+    ],
+    "arg": "name",
+    "description": "Compiler plugin to run.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Xstdout"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write messages to this file."
+   },
+   {
+    "flags": [
+     "-J"
+    ],
+    "arg": "option",
+    "description": "Pass this option to the Java virtual machine that runs the tool, e.g. `-J-Xmx1g`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-?",
+     "-help",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-X",
+     "--help-extra"
+    ],
+    "description": "Show help for extra options."
+   },
+   {
+    "flags": [
+     "--help-lint"
+    ],
+    "description": "List the names for `-Xlint`."
+   },
+   {
+    "flags": [
+     "-version",
+     "--version"
+    ],
+    "description": "Print the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Source files, or `@file` with a list of arguments.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "java",
+   "jar"
+  ],
+  "combinable": false,
+  "docs": "https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html",
+  "verification": {
+   "status": "curated",
+   "source": "OpenJDK 25 manual page for javac",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "jar",
+  "title": "Java archive tool",
+  "description": "Creates, lists, extracts and updates JAR files, which are ZIP archives.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "java",
+  "options": [
+   {
+    "flags": [
+     "-c",
+     "--create"
+    ],
+    "description": "Create an archive.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-t",
+     "--list"
+    ],
+    "description": "List the contents.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-x",
+     "--extract"
+    ],
+    "description": "Extract files to the current directory; existing files are overwritten.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-u",
+     "--update"
+    ],
+    "description": "Add or replace files in the archive.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-i",
+     "--generate-index"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write an index into the archive. Deprecated.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-d",
+     "--describe-module"
+    ],
+    "description": "Describe the module in the archive.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--validate"
+    ],
+    "description": "Check the archive.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Change to this directory for the next file.",
+    "moreArgs": [
+     {
+      "name": "file",
+      "type": "path"
+     }
+    ]
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Name of the archive."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Print details."
+   },
+   {
+    "flags": [
+     "-e",
+     "--main-class"
+    ],
+    "arg": "class",
+    "description": "Main class, so `java -jar` can run the archive."
+   },
+   {
+    "flags": [
+     "-m",
+     "--manifest"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Add the lines of this file to the manifest."
+   },
+   {
+    "flags": [
+     "-M",
+     "--no-manifest"
+    ],
+    "description": "Create no manifest."
+   },
+   {
+    "flags": [
+     "--release"
+    ],
+    "arg": "version",
+    "description": "Put the following files in the version directory for this Java version."
+   },
+   {
+    "flags": [
+     "--module-version"
+    ],
+    "arg": "version",
+    "description": "Version of the module."
+   },
+   {
+    "flags": [
+     "--hash-modules"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Store hashes of dependent modules."
+   },
+   {
+    "flags": [
+     "-p",
+     "--module-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for modules."
+   },
+   {
+    "flags": [
+     "-0",
+     "--no-compress"
+    ],
+    "description": "Store without compression."
+   },
+   {
+    "flags": [
+     "--date"
+    ],
+    "arg": "timestamp",
+    "description": "Timestamp for all entries, for reproducible builds."
+   },
+   {
+    "flags": [
+     "--dir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Extract to this directory."
+   },
+   {
+    "flags": [
+     "-k",
+     "--keep-old-files"
+    ],
+    "description": "Do not overwrite existing files."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "--help-extra"
+    ],
+    "description": "Show help for extra options."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "path",
+    "description": "Files or directories in the archive.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "java",
+   "javac",
+   "keytool"
+  ],
+  "docs": "https://docs.oracle.com/en/java/javase/25/docs/specs/man/jar.html",
+  "verification": {
+   "status": "curated",
+   "source": "OpenJDK 25 manual page for jar",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "jshell",
+  "title": "Java interactive shell",
+  "description": "Runs Java statements as you type them.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "java",
+  "options": [
+   {
+    "flags": [
+     "--class-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for classes."
+   },
+   {
+    "flags": [
+     "--module-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for modules."
+   },
+   {
+    "flags": [
+     "--add-modules"
+    ],
+    "arg": "modules",
+    "description": "Also load these modules."
+   },
+   {
+    "flags": [
+     "--add-exports"
+    ],
+    "arg": "module/package",
+    "description": "Open a package of a module."
+   },
+   {
+    "flags": [
+     "--enable-preview"
+    ],
+    "description": "Allow preview language features."
+   },
+   {
+    "flags": [
+     "--startup"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Run this file first. `DEFAULT`, `PRINTING` and `JAVASE` are built in."
+   },
+   {
+    "flags": [
+     "--no-startup"
+    ],
+    "description": "Run no startup code."
+   },
+   {
+    "flags": [
+     "--feedback"
+    ],
+    "arg": "mode",
+    "description": "Amount of output: `verbose`, `normal`, `concise` or `silent`."
+   },
+   {
+    "flags": [
+     "--execution"
+    ],
+    "arg": "specification",
+    "description": "Execution engine."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "description": "Less output."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Print no feedback."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "arg": "flag",
+    "description": "Option for the compiler.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "arg": "flag",
+    "description": "Option for the virtual machine that runs your code.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-J"
+    ],
+    "arg": "option",
+    "description": "Pass this option to the Java virtual machine that runs the tool, e.g. `-J-Xmx1g`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-?",
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-X",
+     "--help-extra"
+    ],
+    "description": "Show help for extra options."
+   },
+   {
+    "flags": [
+     "--show-version"
+    ],
+    "description": "Print the version and continue."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Files to run first; `-` reads standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "java"
+  ],
+  "combinable": false,
+  "docs": "https://docs.oracle.com/en/java/javase/25/docs/specs/man/jshell.html",
+  "verification": {
+   "status": "curated",
+   "source": "OpenJDK 25 manual page for jshell",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "javap",
+  "title": "Java class file viewer",
+  "description": "Shows what is in a class file.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "java",
+  "options": [
+   {
+    "flags": [
+     "-c"
+    ],
+    "description": "Print the bytecode of the methods."
+   },
+   {
+    "flags": [
+     "-v",
+     "-verbose"
+    ],
+    "description": "Print everything, including the class file version."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Print line numbers and local variables."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Print type signatures."
+   },
+   {
+    "flags": [
+     "-public"
+    ],
+    "description": "Only public members."
+   },
+   {
+    "flags": [
+     "-protected"
+    ],
+    "description": "Protected and public members."
+   },
+   {
+    "flags": [
+     "-package"
+    ],
+    "description": "All but private members. This is the default."
+   },
+   {
+    "flags": [
+     "-p",
+     "-private"
+    ],
+    "description": "All members."
+   },
+   {
+    "flags": [
+     "-sysinfo"
+    ],
+    "description": "Print path, size, date and hash."
+   },
+   {
+    "flags": [
+     "-verify"
+    ],
+    "description": "Print details of the verification."
+   },
+   {
+    "flags": [
+     "-constants"
+    ],
+    "description": "Print constant values."
+   },
+   {
+    "flags": [
+     "-cp",
+     "-classpath",
+     "--class-path"
+    ],
+    "arg": "classpath",
+    "argType": "path",
+    "description": "Where to look for classes and JAR files. Separate entries with `:` on Linux and macOS, `;` on Windows."
+   },
+   {
+    "flags": [
+     "-m",
+     "--module"
+    ],
+    "arg": "module",
+    "description": "Module that contains the class."
+   },
+   {
+    "flags": [
+     "--module-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for modules."
+   },
+   {
+    "flags": [
+     "--system"
+    ],
+    "arg": "jdk",
+    "argType": "path",
+    "description": "Use another JDK."
+   },
+   {
+    "flags": [
+     "-bootclasspath"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Boot class path."
+   },
+   {
+    "flags": [
+     "--multi-release"
+    ],
+    "arg": "version",
+    "description": "Version to use from multi-release JAR files."
+   },
+   {
+    "flags": [
+     "-J"
+    ],
+    "arg": "option",
+    "description": "Pass this option to the Java virtual machine that runs the tool, e.g. `-J-Xmx1g`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-?",
+     "-h",
+     "-help",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-version"
+    ],
+    "description": "Print the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "classes",
+    "type": "any",
+    "description": "Class names, or .class files.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "javac",
+   "jar"
+  ],
+  "combinable": false,
+  "docs": "https://docs.oracle.com/en/java/javase/25/docs/specs/man/javap.html",
+  "verification": {
+   "status": "curated",
+   "source": "OpenJDK 25 manual page for javap",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "javadoc",
+  "title": "Java documentation generator",
+  "description": "Creates HTML documentation from comments in Java source files.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "java",
+  "options": [
+   {
+    "flags": [
+     "-d"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Where to write the pages."
+   },
+   {
+    "flags": [
+     "-cp",
+     "-classpath",
+     "--class-path"
+    ],
+    "arg": "classpath",
+    "argType": "path",
+    "description": "Where to look for classes and JAR files. Separate entries with `:` on Linux and macOS, `;` on Windows."
+   },
+   {
+    "flags": [
+     "-p",
+     "--module-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for modules."
+   },
+   {
+    "flags": [
+     "-sourcepath",
+     "--source-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for source files."
+   },
+   {
+    "flags": [
+     "-subpackages"
+    ],
+    "arg": "packages",
+    "description": "Packages to document, with all packages below them."
+   },
+   {
+    "flags": [
+     "-exclude"
+    ],
+    "arg": "packages",
+    "description": "Packages to leave out."
+   },
+   {
+    "flags": [
+     "-encoding"
+    ],
+    "arg": "encoding",
+    "description": "Encoding of the source files."
+   },
+   {
+    "flags": [
+     "-docencoding"
+    ],
+    "arg": "encoding",
+    "description": "Encoding of the pages."
+   },
+   {
+    "flags": [
+     "-charset"
+    ],
+    "arg": "charset",
+    "description": "Character set named in the pages."
+   },
+   {
+    "flags": [
+     "-public"
+    ],
+    "description": "Only public classes and members."
+   },
+   {
+    "flags": [
+     "-protected"
+    ],
+    "description": "Protected and public members. This is the default."
+   },
+   {
+    "flags": [
+     "-package"
+    ],
+    "description": "All but private members."
+   },
+   {
+    "flags": [
+     "-private"
+    ],
+    "description": "All members."
+   },
+   {
+    "flags": [
+     "-author"
+    ],
+    "description": "Include `@author`."
+   },
+   {
+    "flags": [
+     "-version"
+    ],
+    "description": "Include `@version`."
+   },
+   {
+    "flags": [
+     "-use"
+    ],
+    "description": "Create pages that show where each class is used."
+   },
+   {
+    "flags": [
+     "-windowtitle"
+    ],
+    "arg": "title",
+    "description": "Title of the browser window."
+   },
+   {
+    "flags": [
+     "-doctitle"
+    ],
+    "arg": "html",
+    "description": "Title of the overview page."
+   },
+   {
+    "flags": [
+     "-overview"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the text of the overview page."
+   },
+   {
+    "flags": [
+     "-link"
+    ],
+    "arg": "url",
+    "argType": "url",
+    "description": "Link to the documentation of other libraries."
+   },
+   {
+    "flags": [
+     "-linkoffline"
+    ],
+    "arg": "url",
+    "argType": "url",
+    "description": "Link to other documentation, with a local package list.",
+    "moreArgs": [
+     {
+      "name": "package-list",
+      "type": "path"
+     }
+    ]
+   },
+   {
+    "flags": [
+     "-doclet"
+    ],
+    "arg": "class",
+    "description": "Use another doclet."
+   },
+   {
+    "flags": [
+     "-docletpath"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for the doclet."
+   },
+   {
+    "flags": [
+     "-tag"
+    ],
+    "arg": "name",
+    "argType": "locations:header",
+    "description": "Define your own tag."
+   },
+   {
+    "flags": [
+     "-notimestamp"
+    ],
+    "description": "Leave out the time of creation."
+   },
+   {
+    "flags": [
+     "-nodeprecated"
+    ],
+    "description": "Leave out deprecated API."
+   },
+   {
+    "flags": [
+     "-quiet"
+    ],
+    "description": "Print only errors and warnings."
+   },
+   {
+    "flags": [
+     "-verbose"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "--release"
+    ],
+    "arg": "version",
+    "description": "Java version of the source."
+   },
+   {
+    "flags": [
+     "--enable-preview"
+    ],
+    "description": "Allow preview language features."
+   },
+   {
+    "flags": [
+     "-J"
+    ],
+    "arg": "option",
+    "description": "Pass this option to the Java virtual machine.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-help",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "sources",
+    "type": "any",
+    "description": "Packages or source files.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "javac"
+  ],
+  "combinable": false,
+  "docs": "https://docs.oracle.com/en/java/javase/25/docs/specs/man/javadoc.html",
+  "verification": {
+   "status": "curated",
+   "source": "OpenJDK 25 manual page for javadoc and the standard doclet",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "jdeps",
+  "title": "Java dependency analyzer",
+  "description": "Shows which packages and modules a class or JAR file needs.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "java",
+  "options": [
+   {
+    "flags": [
+     "-s",
+     "-summary"
+    ],
+    "description": "Print only a summary."
+   },
+   {
+    "flags": [
+     "-v",
+     "-verbose"
+    ],
+    "description": "Print dependencies between classes."
+   },
+   {
+    "flags": [
+     "-verbose:package"
+    ],
+    "description": "Print dependencies between packages."
+   },
+   {
+    "flags": [
+     "-verbose:class"
+    ],
+    "description": "Print dependencies between classes."
+   },
+   {
+    "flags": [
+     "-dotoutput",
+     "--dot-output"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Write DOT graph files.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-apionly",
+     "--api-only"
+    ],
+    "description": "Only dependencies in the public API."
+   },
+   {
+    "flags": [
+     "-jdkinternals",
+     "--jdk-internals"
+    ],
+    "description": "Find uses of internal JDK classes, which may disappear."
+   },
+   {
+    "flags": [
+     "-cp",
+     "-classpath",
+     "--class-path"
+    ],
+    "arg": "classpath",
+    "argType": "path",
+    "description": "Where to look for classes and JAR files. Separate entries with `:` on Linux and macOS, `;` on Windows."
+   },
+   {
+    "flags": [
+     "--module-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for modules."
+   },
+   {
+    "flags": [
+     "--add-modules"
+    ],
+    "arg": "modules",
+    "description": "Also load these modules."
+   },
+   {
+    "flags": [
+     "--multi-release"
+    ],
+    "arg": "version",
+    "description": "Version to use from multi-release JAR files."
+   },
+   {
+    "flags": [
+     "-q",
+     "-quiet"
+    ],
+    "description": "Do not warn about missing dependencies."
+   },
+   {
+    "flags": [
+     "-m",
+     "--module"
+    ],
+    "arg": "module",
+    "description": "Module to analyze."
+   },
+   {
+    "flags": [
+     "--generate-module-info"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Write a module-info.java.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--check"
+    ],
+    "arg": "modules",
+    "description": "Check the dependencies of modules."
+   },
+   {
+    "flags": [
+     "--list-deps"
+    ],
+    "description": "List the modules that are needed."
+   },
+   {
+    "flags": [
+     "--print-module-deps"
+    ],
+    "description": "Print the needed modules in the format for `jlink --add-modules`."
+   },
+   {
+    "flags": [
+     "--ignore-missing-deps"
+    ],
+    "description": "Ignore missing dependencies."
+   },
+   {
+    "flags": [
+     "--missing-deps"
+    ],
+    "description": "Find missing dependencies."
+   },
+   {
+    "flags": [
+     "-p",
+     "-package",
+     "--package"
+    ],
+    "arg": "package",
+    "description": "Find uses of this package."
+   },
+   {
+    "flags": [
+     "-e",
+     "-regex",
+     "--regex"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Find uses that match."
+   },
+   {
+    "flags": [
+     "-f",
+     "-filter"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Leave out dependencies that match."
+   },
+   {
+    "flags": [
+     "-include"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Analyze only matching classes."
+   },
+   {
+    "flags": [
+     "-R",
+     "--recursive"
+    ],
+    "description": "Follow all dependencies."
+   },
+   {
+    "flags": [
+     "--no-recursive"
+    ],
+    "description": "Do not follow dependencies."
+   },
+   {
+    "flags": [
+     "-I",
+     "--inverse"
+    ],
+    "description": "Show what depends on the given code."
+   },
+   {
+    "flags": [
+     "--compile-time"
+    ],
+    "description": "Follow dependencies as the compiler sees them."
+   },
+   {
+    "flags": [
+     "-?",
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-version",
+     "--version"
+    ],
+    "description": "Print the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "path",
+    "description": "Class files, directories or JAR files.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "jlink",
+   "javap"
+  ],
+  "combinable": false,
+  "docs": "https://docs.oracle.com/en/java/javase/25/docs/specs/man/jdeps.html",
+  "verification": {
+   "status": "curated",
+   "source": "OpenJDK 25 manual page for jdeps",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "jlink",
+  "title": "Java runtime builder",
+  "description": "Builds a small Java runtime with only the modules you need.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "java",
+  "options": [
+   {
+    "flags": [
+     "--add-modules"
+    ],
+    "arg": "modules",
+    "description": "Also load these modules."
+   },
+   {
+    "flags": [
+     "-p",
+     "--module-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for modules."
+   },
+   {
+    "flags": [
+     "--output"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for the new runtime. It must not exist."
+   },
+   {
+    "flags": [
+     "--bind-services"
+    ],
+    "description": "Also include modules that provide services."
+   },
+   {
+    "flags": [
+     "-c",
+     "--compress"
+    ],
+    "arg": "level",
+    "description": "Compress the files."
+   },
+   {
+    "flags": [
+     "--launcher"
+    ],
+    "arg": "name=module[/class]",
+    "description": "Create a start command."
+   },
+   {
+    "flags": [
+     "--limit-modules"
+    ],
+    "arg": "modules",
+    "description": "Use only these modules."
+   },
+   {
+    "flags": [
+     "--no-header-files"
+    ],
+    "description": "Leave out header files."
+   },
+   {
+    "flags": [
+     "--no-man-pages"
+    ],
+    "description": "Leave out manual pages."
+   },
+   {
+    "flags": [
+     "--strip-debug"
+    ],
+    "description": "Leave out debugging information."
+   },
+   {
+    "flags": [
+     "--ignore-signing-information"
+    ],
+    "description": "Allow signed JAR files; the signatures are lost."
+   },
+   {
+    "flags": [
+     "--endian"
+    ],
+    "arg": "order",
+    "description": "Byte order: `little` or `big`."
+   },
+   {
+    "flags": [
+     "--disable-plugin"
+    ],
+    "arg": "name",
+    "description": "Turn off a plugin."
+   },
+   {
+    "flags": [
+     "--list-plugins"
+    ],
+    "description": "List plugins."
+   },
+   {
+    "flags": [
+     "--save-opts"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Save the options in this file."
+   },
+   {
+    "flags": [
+     "--suggest-providers"
+    ],
+    "description": "Suggest modules that provide a service; names follow after `=`."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   }
+  ],
+  "args": [],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "jdeps",
+   "java"
+  ],
+  "combinable": false,
+  "docs": "https://docs.oracle.com/en/java/javase/25/docs/specs/man/jlink.html",
+  "verification": {
+   "status": "curated",
+   "source": "OpenJDK 25 manual page for jlink",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "jps",
+  "title": "Java process list",
+  "description": "Lists the running Java programs of the current user.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "java",
+  "options": [
+   {
+    "flags": [
+     "-q"
+    ],
+    "description": "Print only process IDs."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Show the arguments of the program."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Show the full class name or JAR path."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show the options of the virtual machine. They can contain passwords.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-h",
+     "-help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "host",
+    "type": "host",
+    "description": "Host to ask; default is this machine.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "jstack",
+   "jmap",
+   "jcmd"
+  ],
+  "docs": "https://docs.oracle.com/en/java/javase/25/docs/specs/man/jps.html",
+  "verification": {
+   "status": "curated",
+   "source": "OpenJDK 25 manual page for jps",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "jstack",
+  "title": "Java thread dump",
+  "description": "Prints what each thread of a Java program is doing. It also finds deadlocks.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "java",
+  "options": [
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Also print details about locks."
+   },
+   {
+    "flags": [
+     "-h",
+     "-help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "pid",
+    "type": "number",
+    "description": "Process ID of the Java program. `jps` lists them.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "jps",
+   "jcmd"
+  ],
+  "docs": "https://docs.oracle.com/en/java/javase/25/docs/specs/man/jstack.html",
+  "verification": {
+   "status": "curated",
+   "source": "OpenJDK 25 manual page for jstack",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "jmap",
+  "title": "Java memory map",
+  "description": "Shows or saves the heap of a Java program.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "java",
+  "options": [
+   {
+    "flags": [
+     "-histo"
+    ],
+    "arg": "",
+    "argType": "live",
+    "description": "Count objects by class. `:live` runs a full garbage collection first, which stops the program for a moment.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-dump:"
+    ],
+    "arg": "options",
+    "description": "Write the heap to a file, e.g. `-dump:live,format=b,file=heap.hprof`. The program stops meanwhile, and the file can hold passwords and personal data.",
+    "risks": [
+     "file-modification",
+     "privacy"
+    ],
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-clstats"
+    ],
+    "description": "Show statistics of class loaders."
+   },
+   {
+    "flags": [
+     "-finalizerinfo"
+    ],
+    "description": "Show objects that wait for finalization."
+   },
+   {
+    "flags": [
+     "-h",
+     "-help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "pid",
+    "type": "number",
+    "description": "Process ID of the Java program. `jps` lists them.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "jps",
+   "jcmd"
+  ],
+  "combinable": false,
+  "docs": "https://docs.oracle.com/en/java/javase/25/docs/specs/man/jmap.html",
+  "verification": {
+   "status": "curated",
+   "source": "OpenJDK 25 manual page for jmap",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "jcmd",
+  "title": "Java diagnostic commands",
+  "description": "Sends a diagnostic command to a running Java program. Without arguments it lists the programs.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "java",
+  "options": [
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "List the running Java programs."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the commands from this file."
+   },
+   {
+    "flags": [
+     "-h",
+     "-help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "process",
+    "type": "text",
+    "description": "Process ID or main class; 0 means all Java programs.",
+    "optional": true
+   },
+   {
+    "name": "command",
+    "type": "name",
+    "description": "Diagnostic command. `jcmd PID help` lists them.",
+    "optional": true,
+    "values": {
+     "Thread.print": "Print all threads and their stacks.",
+     "Thread.dump_to_file": "Write a thread dump, with virtual threads, to a file.",
+     "GC.heap_dump": "Write the heap to a file. The program stops meanwhile, and the file can hold passwords and personal data.",
+     "GC.heap_info": "Show the state of the heap.",
+     "GC.class_histogram": "Count objects by class.",
+     "GC.run": "Run the garbage collector.",
+     "JFR.start": "Start a Flight Recorder recording.",
+     "JFR.dump": "Save a recording to a file.",
+     "JFR.stop": "Stop a recording.",
+     "JFR.check": "Show the active recordings.",
+     "VM.flags": "Show the settings of the virtual machine.",
+     "VM.command_line": "Show how the program was started.",
+     "VM.system_properties": "Show the system properties. They can contain passwords.",
+     "VM.native_memory": "Show the use of native memory. Needs `-XX:NativeMemoryTracking`.",
+     "VM.uptime": "Show how long the program has been running.",
+     "VM.version": "Show the version.",
+     "VM.info": "Show details about the virtual machine and its state.",
+     "VM.log": "Change the logging.",
+     "VM.classloader_stats": "Show statistics of class loaders.",
+     "VM.metaspace": "Show the use of metaspace.",
+     "help": "List the commands that this program supports."
+    }
+   },
+   {
+    "name": "options",
+    "type": "text",
+    "description": "Option of the diagnostic command.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "jps",
+   "jstack",
+   "jmap"
+  ],
+  "combinable": false,
+  "docs": "https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html",
+  "verification": {
+   "status": "curated",
+   "source": "OpenJDK 25 manual page for jcmd",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "keytool",
+  "title": "Java key and certificate tool",
+  "description": "Manages keys and certificates in a Java keystore.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "java",
+  "options": [
+   {
+    "flags": [
+     "-genkeypair"
+    ],
+    "description": "Create a key pair with a self-signed certificate.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-genseckey"
+    ],
+    "description": "Create a secret key.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-gencert"
+    ],
+    "description": "Sign a certificate request.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-importcert",
+     "-import"
+    ],
+    "description": "Import a certificate or a chain. Check its fingerprint first, because Java will trust it.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-importpass"
+    ],
+    "description": "Import a password.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-importkeystore"
+    ],
+    "description": "Copy entries from another keystore, or convert it.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-certreq"
+    ],
+    "description": "Create a certificate signing request."
+   },
+   {
+    "flags": [
+     "-exportcert"
+    ],
+    "description": "Export a certificate."
+   },
+   {
+    "flags": [
+     "-list"
+    ],
+    "description": "List the entries."
+   },
+   {
+    "flags": [
+     "-printcert"
+    ],
+    "description": "Print a certificate."
+   },
+   {
+    "flags": [
+     "-printcertreq"
+    ],
+    "description": "Print a certificate signing request."
+   },
+   {
+    "flags": [
+     "-printcrl"
+    ],
+    "description": "Print a list of revoked certificates."
+   },
+   {
+    "flags": [
+     "-storepasswd"
+    ],
+    "description": "Change the password of the keystore.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-keypasswd"
+    ],
+    "description": "Change the password of a key.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-delete"
+    ],
+    "description": "Delete an entry. A private key without a backup is lost.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "-changealias"
+    ],
+    "description": "Rename an entry.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-showinfo"
+    ],
+    "description": "Show information about security."
+   },
+   {
+    "flags": [
+     "-version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-alias"
+    ],
+    "arg": "name",
+    "description": "Name of the entry."
+   },
+   {
+    "flags": [
+     "-keystore"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Keystore file; default is `.keystore` in your home directory."
+   },
+   {
+    "flags": [
+     "-cacerts"
+    ],
+    "description": "Use the trusted certificates of the Java installation."
+   },
+   {
+    "flags": [
+     "-storepass"
+    ],
+    "arg": "password",
+    "description": "Password of the keystore. It stays in the shell history; leave it out to be asked.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-keypass"
+    ],
+    "arg": "password",
+    "description": "Password of the key.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-storetype"
+    ],
+    "arg": "type",
+    "description": "Type of the keystore, e.g. `PKCS12`."
+   },
+   {
+    "flags": [
+     "-new"
+    ],
+    "arg": "password",
+    "description": "New password.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-keyalg"
+    ],
+    "arg": "algorithm",
+    "description": "Key algorithm, e.g. `RSA` or `EC`."
+   },
+   {
+    "flags": [
+     "-keysize"
+    ],
+    "arg": "bits",
+    "argType": "number",
+    "description": "Key size in bits."
+   },
+   {
+    "flags": [
+     "-groupname"
+    ],
+    "arg": "name",
+    "description": "Curve or group, e.g. `secp256r1`."
+   },
+   {
+    "flags": [
+     "-sigalg"
+    ],
+    "arg": "algorithm",
+    "description": "Signature algorithm."
+   },
+   {
+    "flags": [
+     "-validity"
+    ],
+    "arg": "days",
+    "argType": "number",
+    "description": "Days until the certificate expires."
+   },
+   {
+    "flags": [
+     "-startdate"
+    ],
+    "arg": "date",
+    "description": "Start of the validity."
+   },
+   {
+    "flags": [
+     "-dname"
+    ],
+    "arg": "name",
+    "description": "Owner, e.g. `CN=example.com, O=Example`."
+   },
+   {
+    "flags": [
+     "-ext"
+    ],
+    "arg": "extension",
+    "description": "Certificate extension, e.g. `SAN=dns:example.com`."
+   },
+   {
+    "flags": [
+     "-signer"
+    ],
+    "arg": "alias",
+    "description": "Key that signs the certificate."
+   },
+   {
+    "flags": [
+     "-signerkeypass"
+    ],
+    "arg": "password",
+    "description": "Password of that key.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File to read or write."
+   },
+   {
+    "flags": [
+     "-infile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Input file."
+   },
+   {
+    "flags": [
+     "-outfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Output file."
+   },
+   {
+    "flags": [
+     "-rfc"
+    ],
+    "description": "Use the PEM text format."
+   },
+   {
+    "flags": [
+     "-noprompt"
+    ],
+    "description": "Ask no questions."
+   },
+   {
+    "flags": [
+     "-trustcacerts"
+    ],
+    "description": "Also trust the certificates in cacerts."
+   },
+   {
+    "flags": [
+     "-sslserver"
+    ],
+    "arg": "host",
+    "argType": "port",
+    "description": "Read the certificate of this server.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-jarfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the certificates of a signed JAR file."
+   },
+   {
+    "flags": [
+     "-srckeystore"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Keystore to copy from."
+   },
+   {
+    "flags": [
+     "-destkeystore"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Keystore to copy to."
+   },
+   {
+    "flags": [
+     "-srcstoretype"
+    ],
+    "arg": "type",
+    "description": "Type of the source keystore."
+   },
+   {
+    "flags": [
+     "-deststoretype"
+    ],
+    "arg": "type",
+    "description": "Type of the target keystore."
+   },
+   {
+    "flags": [
+     "-srcstorepass"
+    ],
+    "arg": "password",
+    "description": "Password of the source keystore.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-deststorepass"
+    ],
+    "arg": "password",
+    "description": "Password of the target keystore.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-srcalias"
+    ],
+    "arg": "name",
+    "description": "Entry to copy."
+   },
+   {
+    "flags": [
+     "-destalias"
+    ],
+    "arg": "name",
+    "description": "New name of the entry."
+   },
+   {
+    "flags": [
+     "-srckeypass"
+    ],
+    "arg": "password",
+    "description": "Password of the source key.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-destkeypass"
+    ],
+    "arg": "password",
+    "description": "Password of the copied key.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-providername"
+    ],
+    "arg": "name",
+    "description": "Security provider."
+   },
+   {
+    "flags": [
+     "-addprovider"
+    ],
+    "arg": "name",
+    "description": "Add a security provider."
+   },
+   {
+    "flags": [
+     "-providerclass"
+    ],
+    "arg": "class",
+    "description": "Class of the security provider."
+   },
+   {
+    "flags": [
+     "-providerpath"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for the provider."
+   },
+   {
+    "flags": [
+     "-providerarg"
+    ],
+    "arg": "arg",
+    "description": "Argument for the provider."
+   },
+   {
+    "flags": [
+     "-protected"
+    ],
+    "description": "The password comes from a device, e.g. a PIN pad."
+   },
+   {
+    "flags": [
+     "-conf"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with default options."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "-h",
+     "-help",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "jar"
+  ],
+  "combinable": false,
+  "docs": "https://docs.oracle.com/en/java/javase/25/docs/specs/man/keytool.html",
+  "verification": {
+   "status": "curated",
+   "source": "OpenJDK 25 manual page for keytool",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "mvn",
+  "title": "Maven build tool",
+  "description": "Builds Java projects described by pom.xml. Each phase also runs the phases before it. Plugins and tests run code from the project.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "java",
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this pom.xml."
+   },
+   {
+    "flags": [
+     "-D",
+     "--define"
+    ],
+    "arg": "name[=value]",
+    "description": "Set a property, e.g. `-DskipTests`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-o",
+     "--offline"
+    ],
+    "description": "Work without the network."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Print only errors."
+   },
+   {
+    "flags": [
+     "-X",
+     "--debug"
+    ],
+    "description": "Print debugging output."
+   },
+   {
+    "flags": [
+     "-e",
+     "--errors"
+    ],
+    "description": "Print the full stack trace of errors."
+   },
+   {
+    "flags": [
+     "-N",
+     "--non-recursive"
+    ],
+    "description": "Do not build the modules below this project."
+   },
+   {
+    "flags": [
+     "-U",
+     "--update-snapshots"
+    ],
+    "description": "Check for newer snapshots and missing releases."
+   },
+   {
+    "flags": [
+     "-P",
+     "--activate-profiles"
+    ],
+    "arg": "profiles",
+    "description": "Profiles to turn on, separated by commas; `!name` turns one off.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-B",
+     "--batch-mode"
+    ],
+    "description": "Ask no questions. For CI."
+   },
+   {
+    "flags": [
+     "-nsu",
+     "--no-snapshot-updates"
+    ],
+    "description": "Do not look for newer snapshots."
+   },
+   {
+    "flags": [
+     "-C",
+     "--strict-checksums"
+    ],
+    "description": "Fail when a checksum is wrong."
+   },
+   {
+    "flags": [
+     "-c",
+     "--lax-checksums"
+    ],
+    "description": "Only warn when a checksum is wrong."
+   },
+   {
+    "flags": [
+     "-s",
+     "--settings"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this settings.xml."
+   },
+   {
+    "flags": [
+     "-gs",
+     "--global-settings"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this global settings.xml."
+   },
+   {
+    "flags": [
+     "-t",
+     "--toolchains"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this toolchains.xml."
+   },
+   {
+    "flags": [
+     "-gt",
+     "--global-toolchains"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this global toolchains.xml."
+   },
+   {
+    "flags": [
+     "-ff",
+     "--fail-fast"
+    ],
+    "description": "Stop at the first failed module."
+   },
+   {
+    "flags": [
+     "-fae",
+     "--fail-at-end"
+    ],
+    "description": "Build all modules that do not depend on a failed one, then fail."
+   },
+   {
+    "flags": [
+     "-fn",
+     "--fail-never"
+    ],
+    "description": "Never fail, even when the build is broken."
+   },
+   {
+    "flags": [
+     "-rf",
+     "--resume-from"
+    ],
+    "arg": "module",
+    "description": "Continue from this module."
+   },
+   {
+    "flags": [
+     "-pl",
+     "--projects"
+    ],
+    "arg": "modules",
+    "description": "Build only these modules, separated by commas."
+   },
+   {
+    "flags": [
+     "-am",
+     "--also-make"
+    ],
+    "description": "Also build the modules that the chosen ones need."
+   },
+   {
+    "flags": [
+     "-amd",
+     "--also-make-dependents"
+    ],
+    "description": "Also build the modules that need the chosen ones."
+   },
+   {
+    "flags": [
+     "-l",
+     "--log-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the output to this file."
+   },
+   {
+    "flags": [
+     "-V",
+     "--show-version"
+    ],
+    "description": "Print the version and continue."
+   },
+   {
+    "flags": [
+     "-emp",
+     "--encrypt-master-password"
+    ],
+    "description": "Encrypt a master password."
+   },
+   {
+    "flags": [
+     "-ep",
+     "--encrypt-password"
+    ],
+    "description": "Encrypt a password for settings.xml."
+   },
+   {
+    "flags": [
+     "-T",
+     "--threads"
+    ],
+    "arg": "n",
+    "description": "Number of threads, e.g. `4`, or `1C` for one per CPU core.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-b",
+     "--builder"
+    ],
+    "arg": "name",
+    "description": "Build strategy."
+   },
+   {
+    "flags": [
+     "-ntp",
+     "--no-transfer-progress"
+    ],
+    "description": "Hide the progress of downloads."
+   },
+   {
+    "flags": [
+     "-itr",
+     "--ignore-transitive-repositories"
+    ],
+    "description": "Ignore repositories that dependencies add."
+   },
+   {
+    "flags": [
+     "--color"
+    ],
+    "description": "Use colors: `auto`, `always` or `never`, after `=`."
+   }
+  ],
+  "args": [
+   {
+    "name": "goals",
+    "type": "name",
+    "description": "Phase, or goal as `plugin:goal`. A plugin defines what it does.",
+    "variadic": true,
+    "optional": true,
+    "values": {
+     "clean": {
+      "description": "Deletes the target directory with all build output.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "validate": "Checks that the project is complete.",
+     "compile": {
+      "description": "Compiles the source code.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "test-compile": {
+      "description": "Compiles the tests.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "test": {
+      "description": "Compiles and runs the unit tests.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "package": {
+      "description": "Also builds the JAR or WAR file in target/.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "verify": {
+      "description": "Also runs the integration tests and checks.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "install": {
+      "description": "Also copies the result to your local repository (~/.m2), for your other projects.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "deploy": {
+      "description": "Also uploads the result to the remote repository.",
+      "risks": [
+       "network"
+      ]
+     },
+     "site": {
+      "description": "Creates the project website.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "dependency:tree": "Shows all dependencies as a tree.",
+     "dependency:analyze": "Finds unused and undeclared dependencies.",
+     "dependency:resolve": {
+      "description": "Downloads all dependencies.",
+      "risks": [
+       "network"
+      ]
+     },
+     "dependency:go-offline": {
+      "description": "Downloads everything needed to work offline.",
+      "risks": [
+       "network"
+      ]
+     },
+     "dependency:copy-dependencies": {
+      "description": "Copies the dependencies to target/dependency.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "dependency:purge-local-repository": {
+      "description": "Deletes the project's dependencies from the local repository and downloads them again.",
+      "risks": [
+       "file-modification",
+       "network"
+      ]
+     },
+     "help:effective-pom": "Shows the pom.xml with all inherited settings.",
+     "help:describe": "Describes a plugin or goal.",
+     "help:active-profiles": "Shows the active profiles.",
+     "versions:display-dependency-updates": {
+      "description": "Lists dependencies that have a newer version.",
+      "risks": [
+       "network"
+      ]
+     },
+     "versions:set": {
+      "description": "Changes the version of the project.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "archetype:generate": {
+      "description": "Creates a new project from a template.",
+      "risks": [
+       "file-modification",
+       "network"
+      ]
+     },
+     "wrapper:wrapper": {
+      "description": "Adds the Maven Wrapper (`mvnw`) to the project.",
+      "risks": [
+       "file-modification",
+       "network"
+      ]
+     },
+     "spring-boot:run": {
+      "description": "Starts the Spring Boot application.",
+      "risks": [
+       "unknown"
+      ]
+     },
+     "exec:java": {
+      "description": "Runs a main class of the project.",
+      "risks": [
+       "unknown"
+      ]
+     }
+    }
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "gradle",
+   "java",
+   "javac"
+  ],
+  "combinable": false,
+  "aliases": [
+   "mvnw"
+  ],
+  "mistakes": [
+   "`-DskipTests` compiles the tests but does not run them; `-Dmaven.test.skip=true` also skips compiling them."
+  ],
+  "docs": "https://maven.apache.org/ref/current/maven-embedder/cli.html",
+  "verification": {
+   "status": "curated",
+   "source": "Maven 3.9 source (CLIManager) and documentation",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "gradle",
+  "title": "Gradle build tool",
+  "description": "Builds projects described by build.gradle or build.gradle.kts. The build script and the tests run code from the project.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "java",
+  "options": [
+   {
+    "flags": [
+     "-?",
+     "-h",
+     "--help"
+    ],
+    "description": "Show help. After a task name it shows the options of the task."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the versions of Gradle and Java."
+   },
+   {
+    "flags": [
+     "-V",
+     "--show-version"
+    ],
+    "description": "Print the version and continue."
+   },
+   {
+    "flags": [
+     "-S",
+     "--full-stacktrace"
+    ],
+    "description": "Print the full stack trace of errors."
+   },
+   {
+    "flags": [
+     "-s",
+     "--stacktrace"
+    ],
+    "description": "Print the stack trace of errors."
+   },
+   {
+    "flags": [
+     "--scan"
+    ],
+    "description": "Upload a report of the build to scans.gradle.com. It contains details about your project and machine.",
+    "risks": [
+     "network",
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--build-cache"
+    ],
+    "description": "Reuse results of earlier builds."
+   },
+   {
+    "flags": [
+     "--no-build-cache"
+    ],
+    "description": "Do not use the build cache."
+   },
+   {
+    "flags": [
+     "--configuration-cache"
+    ],
+    "description": "Save the configuration phase for the next build."
+   },
+   {
+    "flags": [
+     "--no-configuration-cache"
+    ],
+    "description": "Do not use the configuration cache."
+   },
+   {
+    "flags": [
+     "--configuration-cache-problems"
+    ],
+    "arg": "mode",
+    "description": "What to do with configuration cache problems: `fail` or `warn`."
+   },
+   {
+    "flags": [
+     "--configure-on-demand"
+    ],
+    "description": "Configure only the projects that are needed."
+   },
+   {
+    "flags": [
+     "--no-configure-on-demand"
+    ],
+    "description": "Configure all projects."
+   },
+   {
+    "flags": [
+     "--max-workers"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Largest number of parallel workers."
+   },
+   {
+    "flags": [
+     "--parallel"
+    ],
+    "description": "Build projects in parallel."
+   },
+   {
+    "flags": [
+     "--no-parallel"
+    ],
+    "description": "Build one project at a time."
+   },
+   {
+    "flags": [
+     "--priority"
+    ],
+    "arg": "level",
+    "description": "Process priority: `normal` or `low`."
+   },
+   {
+    "flags": [
+     "--profile"
+    ],
+    "description": "Write a report about build times."
+   },
+   {
+    "flags": [
+     "--watch-fs"
+    ],
+    "description": "Watch the file system for changes."
+   },
+   {
+    "flags": [
+     "--no-watch-fs"
+    ],
+    "description": "Do not watch the file system."
+   },
+   {
+    "flags": [
+     "--daemon"
+    ],
+    "description": "Use the background process. This is the default."
+   },
+   {
+    "flags": [
+     "--no-daemon"
+    ],
+    "description": "Stop the background process after the build."
+   },
+   {
+    "flags": [
+     "--foreground"
+    ],
+    "description": "Run the daemon in the foreground."
+   },
+   {
+    "flags": [
+     "--status"
+    ],
+    "description": "List the running daemons."
+   },
+   {
+    "flags": [
+     "--stop"
+    ],
+    "description": "Stop the daemons of this Gradle version."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Print only errors."
+   },
+   {
+    "flags": [
+     "-w",
+     "--warn"
+    ],
+    "description": "Print warnings and errors."
+   },
+   {
+    "flags": [
+     "-i",
+     "--info"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "-d",
+     "--debug"
+    ],
+    "description": "Print debugging output. It can contain secrets."
+   },
+   {
+    "flags": [
+     "--console"
+    ],
+    "arg": "mode",
+    "description": "Output style: `auto`, `plain`, `colored`, `rich` or `verbose`."
+   },
+   {
+    "flags": [
+     "--warning-mode"
+    ],
+    "arg": "mode",
+    "description": "How to show warnings: `all`, `fail`, `none` or `summary`."
+   },
+   {
+    "flags": [
+     "--include-build"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Include another build."
+   },
+   {
+    "flags": [
+     "--offline"
+    ],
+    "description": "Work without the network."
+   },
+   {
+    "flags": [
+     "-U",
+     "--refresh-dependencies"
+    ],
+    "description": "Check all dependencies again."
+   },
+   {
+    "flags": [
+     "--continue"
+    ],
+    "description": "Continue after a failed task."
+   },
+   {
+    "flags": [
+     "--no-continue"
+    ],
+    "description": "Stop after a failed task."
+   },
+   {
+    "flags": [
+     "-m",
+     "--dry-run"
+    ],
+    "description": "Show the tasks, but do not run them."
+   },
+   {
+    "flags": [
+     "--task-graph"
+    ],
+    "description": "Show the tasks as a graph, but do not run them."
+   },
+   {
+    "flags": [
+     "-t",
+     "--continuous"
+    ],
+    "description": "Run again when a file changes."
+   },
+   {
+    "flags": [
+     "--write-locks"
+    ],
+    "description": "Save the resolved dependency versions in lock files.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--update-locks"
+    ],
+    "arg": "modules",
+    "description": "Update these entries in the lock files.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-a",
+     "--no-rebuild"
+    ],
+    "description": "Do not rebuild project dependencies."
+   },
+   {
+    "flags": [
+     "-F",
+     "--dependency-verification"
+    ],
+    "arg": "mode",
+    "description": "Check of dependencies: `strict`, `lenient` or `off`. `off` is not safe."
+   },
+   {
+    "flags": [
+     "-M",
+     "--write-verification-metadata"
+    ],
+    "arg": "checksums",
+    "description": "Write checksums of the dependencies.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--refresh-keys"
+    ],
+    "description": "Download the public keys again."
+   },
+   {
+    "flags": [
+     "--export-keys"
+    ],
+    "description": "Export the public keys.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-g",
+     "--gradle-user-home"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for caches and settings; default is ~/.gradle."
+   },
+   {
+    "flags": [
+     "-p",
+     "--project-dir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory of the project."
+   },
+   {
+    "flags": [
+     "--project-cache-dir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Cache directory of the project."
+   },
+   {
+    "flags": [
+     "-D",
+     "--system-prop"
+    ],
+    "arg": "name=value",
+    "description": "Set a system property.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-I",
+     "--init-script"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Run this script first."
+   },
+   {
+    "flags": [
+     "-P",
+     "--project-prop"
+    ],
+    "arg": "name=value",
+    "description": "Set a project property.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--rerun"
+    ],
+    "description": "Run this task even when it is up to date."
+   },
+   {
+    "flags": [
+     "-x",
+     "--exclude-task"
+    ],
+    "arg": "task",
+    "description": "Do not run this task."
+   },
+   {
+    "flags": [
+     "-b",
+     "--build-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this build file. Removed in Gradle 9."
+   },
+   {
+    "flags": [
+     "--rerun-tasks"
+    ],
+    "description": "Run every task, even when it is up to date."
+   },
+   {
+    "flags": [
+     "--tests"
+    ],
+    "arg": "pattern",
+    "argType": "pattern",
+    "description": "For `test`: run only matching tests, e.g. `*LoginTest`."
+   },
+   {
+    "flags": [
+     "--configuration"
+    ],
+    "arg": "name",
+    "description": "For `dependencies` and `dependencyInsight`: the configuration to show, e.g. `runtimeClasspath`."
+   },
+   {
+    "flags": [
+     "--dependency"
+    ],
+    "arg": "name",
+    "description": "For `dependencyInsight`: the dependency to explain."
+   },
+   {
+    "flags": [
+     "--gradle-version"
+    ],
+    "arg": "version",
+    "description": "For `wrapper`: the Gradle version to use."
+   },
+   {
+    "flags": [
+     "--distribution-type"
+    ],
+    "arg": "type",
+    "description": "For `wrapper`: `bin`, or `all` with sources and documentation."
+   },
+   {
+    "flags": [
+     "--gradle-distribution-url"
+    ],
+    "arg": "url",
+    "argType": "url",
+    "description": "For `wrapper`: where to download Gradle."
+   },
+   {
+    "flags": [
+     "--type"
+    ],
+    "arg": "type",
+    "description": "For `init`: project type, e.g. `java-application`."
+   },
+   {
+    "flags": [
+     "--dsl"
+    ],
+    "arg": "language",
+    "description": "For `init`: build script language, `kotlin` or `groovy`."
+   },
+   {
+    "flags": [
+     "--test-framework"
+    ],
+    "arg": "name",
+    "description": "For `init`: test framework, e.g. `junit-jupiter`."
+   },
+   {
+    "flags": [
+     "--all"
+    ],
+    "description": "For `tasks`: show all tasks."
+   },
+   {
+    "flags": [
+     "--group"
+    ],
+    "arg": "name",
+    "description": "For `tasks`: show only this group."
+   },
+   {
+    "flags": [
+     "--args"
+    ],
+    "arg": "arguments",
+    "description": "For `run`: arguments for the program."
+   }
+  ],
+  "args": [
+   {
+    "name": "tasks",
+    "type": "name",
+    "description": "Task, optionally with a project path as `:app:task`. The build script or a plugin defines what it does.",
+    "variadic": true,
+    "optional": true,
+    "values": {
+     "build": {
+      "description": "Compiles, tests and packages the project.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "assemble": {
+      "description": "Builds the outputs without running the tests.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "check": {
+      "description": "Runs the tests and other checks.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "clean": {
+      "description": "Deletes the build directory.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "test": {
+      "description": "Runs the unit tests.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "run": {
+      "description": "Starts the application.",
+      "risks": [
+       "unknown"
+      ]
+     },
+     "jar": {
+      "description": "Builds the JAR file.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "classes": {
+      "description": "Compiles the main code.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "compileJava": {
+      "description": "Compiles the Java source code.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "javadoc": {
+      "description": "Creates the API documentation.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "tasks": "Lists the available tasks.",
+     "projects": "Lists the projects.",
+     "properties": "Lists the project properties. They can contain secrets.",
+     "dependencies": "Shows the dependencies as a tree.",
+     "dependencyInsight": "Shows why a dependency, in this version, is used.",
+     "buildEnvironment": "Shows the dependencies of the build script.",
+     "help": "Shows help.",
+     "init": {
+      "description": "Creates a new Gradle project.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "wrapper": {
+      "description": "Creates or updates the Gradle Wrapper (`gradlew`).",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "publish": {
+      "description": "Uploads the result to the configured repositories.",
+      "risks": [
+       "network"
+      ]
+     },
+     "publishToMavenLocal": {
+      "description": "Copies the result to the local Maven repository.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "bootRun": {
+      "description": "Starts the Spring Boot application.",
+      "risks": [
+       "unknown"
+      ]
+     },
+     "bootJar": {
+      "description": "Builds a Spring Boot JAR file that runs by itself.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "assembleRelease": {
+      "description": "Builds the release version of an Android app.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "assembleDebug": {
+      "description": "Builds the debug version of an Android app.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "installDebug": {
+      "description": "Installs the debug version on an Android device.",
+      "risks": [
+       "system-modification"
+      ]
+     }
+    }
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "mvn",
+   "java"
+  ],
+  "combinable": false,
+  "aliases": [
+   "gradlew"
+  ],
+  "mistakes": [
+   "Using an installed `gradle` when the project has `./gradlew`: the wrapper uses the version the project expects."
+  ],
+  "docs": "https://docs.gradle.org/current/userguide/command_line_interface.html",
+  "verification": {
+   "status": "curated",
+   "source": "Gradle user guide",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
   "name": "php",
   "title": "PHP interpreter",
   "description": "Runs PHP scripts and code on the command line.",

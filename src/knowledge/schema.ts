@@ -15,6 +15,8 @@ export interface OptionSpec {
   moreArgs?: { name: string; type: ArgType }[];
   description: string;
   risks?: RiskTag[];
+  /** The value is written directly after the flag (-Xmx2g). `also`: a separate word works too (mvn -D name). */
+  attached?: 'only' | 'also';
 }
 
 export interface ArgSpec {
@@ -25,6 +27,8 @@ export interface ArgSpec {
   optional?: boolean;
   /** Applies only when no subcommand was given, e.g. `yarn <script>`. */
   topLevel?: boolean;
+  /** Known values, e.g. Maven phases. */
+  values?: Record<string, string | { description: string; risks?: RiskTag[] }>;
 }
 
 export interface CommandSpec {

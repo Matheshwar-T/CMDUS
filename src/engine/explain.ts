@@ -258,8 +258,8 @@ function asLevel(s: CommandSpec | SubSpec, root?: CommandSpec): Level {
   };
 }
 
-/** Programs that stop reading their own options at the script name. */
-const INTERPRETERS = new Set(['php', 'python', 'node']);
+/** Programs that stop reading their own options at the script name, or after one of these options. */
+const INTERPRETERS = new Map<string, string[]>([['php', []], ['node', []], ['python', ['-c', '-m']], ['java', ['-jar', '-m', '--module']]]);
 
 function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): SyntaxNode[] {
   const out: SyntaxNode[] = [];
@@ -296,6 +296,10 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   let ended = false;
   let i = 1;
   const ci = level.ci;
+  /** Set after `java -jar app.jar`: the rest belongs to the program. */
+  let handedOver = false;
+  // jar tf x.jar, jar -cvfe x.jar Main .
+  const isJar = spec.name === 'jar' && /^(-?[cutxifvmeM0]{2,}|[cutx])$/.test(words[1]?.raw ?? '');
   const isTarOld = spec.name === 'tar' && words[1] && /^[ctxrujJzvfpC]+$/.test(words[1].raw) && !words[1].raw.startsWith('-');
 
   while (i < words.length) {
@@ -333,6 +337,18 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
       i += 2;
       continue;
     }
+    if (isJar && i === 1) {
+      const dash = raw.startsWith('-') ? 1 : 0;
+      const bundle = expandBundle(ctx, w, dash, levels, name, parent, risks, true);
+      bundle.explanation = `Combined option letters: ${raw.slice(dash).split('').map(c => `-${c}`).join(' ')}. Values follow in the same order.`;
+      out.push(bundle);
+      i++;
+      for (const c of raw.slice(dash)) {
+        const o = findOption(levels, `-${c}`, false);
+        if (o?.arg && words[i]) out.push(typedValue(ctx, words[i++], o.argType ?? 'text', `Value of ${c}: ${o.arg}. ${o.description}`, bundle.id));
+      }
+      continue;
+    }
     if (isTarOld && i === 1) {
       out.push(expandBundle(ctx, w, 0, levels, name, parent, risks, true));
       // tar's f takes the next word as the archive.
@@ -345,17 +361,20 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
       continue;
     }
     const optionLike = !ended && !w.quoted && (raw.startsWith('-') && raw.length > 1 || (ctx.env === 'cmd' && /^\/[^/]/.test(raw)) || (spec.name === 'ps' && raw === 'aux'));
-    if (raw === '--' && !ended && ctx.env === 'bash' && !(positionals.length && levels.length === 1 && INTERPRETERS.has(spec.name))) {
+    if (raw === '--' && !ended && ctx.env === 'bash' && !((positionals.length || handedOver) && levels.length === 1 && INTERPRETERS.has(spec.name))) {
       out.push(node(ctx, 'operator', w.start, w.end, raw, 'End of options: every following word is treated as an argument, even if it starts with -.', 'verified', { parent, command: name }));
       ended = true; i++; continue;
     }
-    if (positionals.length && levels.length === 1 && INTERPRETERS.has(spec.name) && (optionLike || raw === '--')) {
-      out.push(node(ctx, 'argument', w.start, w.end, raw, `Passed to the script. ${spec.name} does not read options after the script name.`, 'verified', { parent, command: name }));
+    if ((positionals.length || handedOver) && levels.length === 1 && INTERPRETERS.has(spec.name) && (optionLike || raw === '--' || (handedOver && spec.name === 'java'))) {
+      const early = spec.name === 'java' && /^-(D|X|javaagent|agentlib)/.test(raw);
+      if (early) ctx.diagnostics.push({ severity: 'warning', message: `${raw} comes after the program, so Java ignores it and passes it to the program. Put it before the class or -jar.`, start: w.start, end: w.end });
+      out.push(node(ctx, 'argument', w.start, w.end, raw, spec.name === 'java' ? 'Argument for the program, not for Java.' : `Passed to the script. ${spec.name} does not read options after the script name.`, 'verified', { parent, command: name }));
       i++; continue;
     }
     if (optionLike) {
       const consumed = explainOption(ctx, words, i, levels, name, parent, risks, out);
       i += consumed;
+      if (levels.length === 1 && INTERPRETERS.get(spec.name)?.includes(raw.split('=')[0])) handedOver = true;
       continue;
     }
     // `php vendor/bin/phpunit --filter x`: explain the tool, not only the script name.
@@ -388,7 +407,12 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
       out.push(node(ctx, 'argument', w.start, w.end, w.raw, `Extra argument not described in the ${name} documentation available offline.`, 'unknown', { parent, command: name }));
       continue;
     }
-    const tv = typedValue(ctx, w, a.type, a.description, parent, name);
+    // Gradle tasks can carry a project path: :app:test.
+    const key = w.value.startsWith(':') ? w.value.replace(/^.*:/, '') : w.value;
+    const known = a.values && Object.hasOwn(a.values, key) ? a.values[key] : undefined;
+    const text = known === undefined ? a.description : typeof known === 'string' ? known : known.description;
+    if (typeof known === 'object') known.risks?.forEach(r => risks.add(r));
+    const tv = typedValue(ctx, w, a.type, text, parent, name);
     tv.role = a.name;
     out.push(tv);
     if (a.type === 'url' || a.type === 'host' || a.type === 'user-host') risks.add('network');
@@ -423,6 +447,13 @@ function assignPositionals(words: Word[], specs: ArgSpec[]): (ArgSpec | undefine
   return words.map((_, k) => (k < vIdx ? specs[k] : k >= tailStart ? tail[k - tailStart] : specs[vIdx]));
 }
 
+/** The longest flag that the word starts with and that takes its value directly: -Xmx2g, -Dname=value. */
+function findAttached(levels: Level[], raw: string): [OptionSpec, string] | undefined {
+  let best: [OptionSpec, string] | undefined;
+  for (const l of levels) for (const o of l.options) if (o.attached) for (const f of o.flags) if (!f.startsWith('--') && raw.length > f.length && raw.startsWith(f) && f.length > (best?.[1].length ?? 0)) best = [o, f];
+  return best;
+}
+
 function findOption(levels: Level[], flag: string, ci: boolean): OptionSpec | undefined {
   for (let k = levels.length - 1; k >= 0; k--) {
     const o = levels[k].options.find(op => op.flags.some(f => (ci ? f.toLowerCase() === flag.toLowerCase() : f === flag)));
@@ -451,7 +482,8 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
   const eq = raw.indexOf('=');
   // Go tools also accept a single dash: -count=1.
   const eqSep = eq > 0 && (raw.startsWith('--') || (eq > 2 && findOption(levels, raw.slice(0, eq), ci)));
-  const sep = eqSep ? eq : ctx.env === 'bash' ? -1 : raw.indexOf(':');
+  const att = eqSep && findOption(levels, raw.slice(0, eq), ci) ? undefined : findAttached(levels, raw);
+  const sep = eqSep ? eq : ctx.env === 'bash' || att ? -1 : raw.indexOf(':');
   if (sep > 0) {
     const flag = raw.slice(0, sep);
     const o = ctx.env === 'powershell' && !eqSep ? findPsParam(levels, flag) : findOption(levels, flag, ci);
@@ -464,6 +496,15 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
     return 1;
   }
   const o = ctx.env === 'powershell' ? findPsParam(levels, raw) : findOption(levels, raw, ci);
+  if (o?.attached === 'only' || (!o && att)) {
+    const [ao, flag] = o ? [o, raw] : att!;
+    const n = node(ctx, 'option', w.start, w.end, raw, ao.description, 'verified', { parent, command: program, role: ao.flags.join(', ') });
+    const vs = w.start + flag.length, v = raw.slice(flag.length);
+    if (v) n.children.push(typedValue(ctx, { start: vs, end: w.end, raw: v, value: v, quoted: false, parts: [{ kind: 'literal', start: vs, end: w.end, raw: v }] }, ao.argType ?? 'text', `Value for ${flag}: ${ao.arg ?? 'value'}.`, n.id, program));
+    addRisk(ao);
+    out.push(n);
+    return 1;
+  }
   if (o) {
     const n = node(ctx, 'option', w.start, w.end, raw, o.description, 'verified', { parent, command: program, role: o.flags.join(', ') });
     addRisk(o);

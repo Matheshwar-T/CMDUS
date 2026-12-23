@@ -7,7 +7,7 @@ function Options({ options }: { options?: OptionSpec[] }) {
   return (
     <table>
       <thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead>
-      <tbody>{options.map(o => <tr key={o.flags.join()}><td><code>{o.flags.join(', ')}{o.arg ? ` <${o.arg}>` : ''}</code></td><td><InlineMarkdown source={o.description} />{o.risks?.includes('data-loss') && <span className="chip danger" style={{ marginLeft: 6 }}>data loss</span>}</td></tr>)}</tbody>
+      <tbody>{options.map(o => <tr key={o.flags.join()}><td><code>{o.flags.join(', ')}{o.arg ? (o.attached === 'only' ? `<${o.arg}>` : ` <${o.arg}>`) : ''}</code></td><td><InlineMarkdown source={o.description} />{o.risks?.includes('data-loss') && <span className="chip danger" style={{ marginLeft: 6 }}>data loss</span>}</td></tr>)}</tbody>
     </table>
   );
 }
@@ -32,7 +32,7 @@ export function SpecReference({ spec }: { spec: CommandSpec }) {
       <h2>Reference <span className="muted" style={{ fontSize: 14 }}>({spec.implementation ?? spec.envs.join(', ')})</span></h2>
       <p><InlineMarkdown source={spec.description} /></p>
       {spec.synopsis && <><h3>Synopsis</h3><pre className="code">{spec.synopsis.join('\n')}</pre></>}
-      {spec.args?.length ? <><h3>Arguments</h3><table><tbody>{spec.args.map(a => <tr key={a.name}><td><code>{a.name}</code>{a.variadic ? '…' : ''}{a.optional ? <span className="muted"> optional</span> : ''}</td><td><InlineMarkdown source={a.description ?? ''} /></td></tr>)}</tbody></table></> : null}
+      {spec.args?.length ? <><h3>Arguments</h3><table><tbody>{spec.args.map(a => <tr key={a.name}><td><code>{a.name}</code>{a.variadic ? '…' : ''}{a.optional ? <span className="muted"> optional</span> : ''}</td><td><InlineMarkdown source={a.description ?? ''} /></td></tr>)}</tbody></table>{spec.args.filter(a => a.values).map(a => <details key={a.name}><summary>Common {a.name}</summary><table><tbody>{Object.entries(a.values!).map(([k, v]) => <tr key={k}><td><code>{k}</code></td><td><InlineMarkdown source={typeof v === 'string' ? v : v.description} /></td></tr>)}</tbody></table></details>)}</> : null}
       {spec.options?.length ? <><h3>Options</h3><Options options={spec.options} /></> : null}
       {spec.subcommands && <><h3>Subcommands</h3>{Object.entries(spec.subcommands).map(([n, s]) => <Sub key={n} name={n} sub={s} prefix={spec.name} env={env} />)}</>}
       {spec.modules && <><h3>Modules</h3>{Object.entries(spec.modules).map(([n, s]) => <Sub key={n} name={n} sub={s} prefix={`${spec.name} -m`} env={env} />)}</>}

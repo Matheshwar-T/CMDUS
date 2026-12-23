@@ -5,12 +5,13 @@ import { explain } from '../engine/explain';
 import { CORE } from '../knowledge/core';
 import { dockerRunToCompose } from '../toolbox/compose';
 import { InlineMarkdown } from '../components/Markdown';
+import { jsonToPhp, jsonToPhpCode, phpToJson } from '../toolbox/php';
 import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../toolbox/tools';
 
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'Regex tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['compose', 'docker run → Compose'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -263,6 +264,23 @@ function Compose() {
   );
 }
 
+const PHP_MODES = { json: ['PHP serialized → JSON', phpToJson], php: ['JSON → PHP serialized', jsonToPhp], code: ['JSON → PHP array code', jsonToPhpCode] } as const;
+
+function Php() {
+  const [t, setT] = useState('a:2:{s:4:"name";s:3:"Ada";s:5:"roles";a:2:{i:0;s:5:"admin";i:1;s:6:"editor";}}');
+  const [mode, setMode] = useState<keyof typeof PHP_MODES>('json');
+  const [res, err] = attempt(() => PHP_MODES[mode][1](t));
+  return (
+    <div className="stack">
+      <textarea rows={6} aria-label={mode === 'json' ? 'Serialized PHP input' : 'JSON input'} value={t} spellCheck={false} onChange={e => setT(e.target.value)} />
+      <div className="row"><label htmlFor="p-dir">Convert</label><select id="p-dir" value={mode} onChange={e => setMode(e.target.value as keyof typeof PHP_MODES)}>{Object.entries(PHP_MODES).map(([k, [label]]) => <option key={k} value={k}>{label}</option>)}</select>{res !== null && <button onClick={() => navigator.clipboard?.writeText(res)}>Copy</button>}</div>
+      <p className="muted">Reads data only and creates no objects. In your own code, never call <code>unserialize()</code> on data from users: use <code>json_decode()</code>.</p>
+      <Err msg={err} />
+      {res !== null && <pre className="code out">{res}</pre>}
+    </div>
+  );
+}
+
 function Time() {
   const [t, setT] = useState(String(Math.floor(Date.now() / 1000)));
   const [d, setD] = useState(new Date().toISOString().slice(0, 16));
@@ -279,7 +297,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, css: Css, yaml: Yaml, toml: Toml, compose: Compose, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, css: Css, yaml: Yaml, toml: Toml, compose: Compose, php: Php, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

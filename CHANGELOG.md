@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0 — 2026-12-23
+
+- PHP everywhere: new specs for `php`, `composer`, `phpunit`, `phpstan`, `php-cs-fixer`, `phpcs`, `phpcbf`, `pint` and Laravel's `php artisan`, with option names checked against the official references.
+- PHP category, cheat sheet and a tip about `composer.lock`.
+- Toolbox: PHP `serialize` to JSON and back, and JSON to PHP array code. It reads data only and creates no objects.
+- Tools in `vendor/bin` and `node_modules/.bin`, and `.phar` files, are recognized by name. `php vendor/bin/phpunit` explains the tool too.
+- Fixed: options after a script name (`php job.php -v`, `python app.py -v`, `node app.js -p`) were explained as options of the interpreter. They belong to the script.
+
 ## 0.11.0 — 2026-12-23
 
 - Docker everywhere: the `docker` spec now covers containers, images, networks, volumes, contexts, system, Compose and Buildx, with flags checked against the official references. New specs for `docker-compose` and `hadolint`.

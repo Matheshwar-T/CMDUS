@@ -258,6 +258,9 @@ function asLevel(s: CommandSpec | SubSpec, root?: CommandSpec): Level {
   };
 }
 
+/** Programs that stop reading their own options at the script name. */
+const INTERPRETERS = new Set(['php', 'python', 'node']);
+
 function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): SyntaxNode[] {
   const out: SyntaxNode[] = [];
   const first = words[0];
@@ -342,14 +345,23 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
       continue;
     }
     const optionLike = !ended && !w.quoted && (raw.startsWith('-') && raw.length > 1 || (ctx.env === 'cmd' && /^\/[^/]/.test(raw)) || (spec.name === 'ps' && raw === 'aux'));
-    if (raw === '--' && !ended && ctx.env === 'bash') {
+    if (raw === '--' && !ended && ctx.env === 'bash' && !(positionals.length && levels.length === 1 && INTERPRETERS.has(spec.name))) {
       out.push(node(ctx, 'operator', w.start, w.end, raw, 'End of options: every following word is treated as an argument, even if it starts with -.', 'verified', { parent, command: name }));
       ended = true; i++; continue;
+    }
+    if (positionals.length && levels.length === 1 && INTERPRETERS.has(spec.name) && (optionLike || raw === '--')) {
+      out.push(node(ctx, 'argument', w.start, w.end, raw, `Passed to the script. ${spec.name} does not read options after the script name.`, 'verified', { parent, command: name }));
+      i++; continue;
     }
     if (optionLike) {
       const consumed = explainOption(ctx, words, i, levels, name, parent, risks, out);
       i += consumed;
       continue;
+    }
+    // `php vendor/bin/phpunit --filter x`: explain the tool, not only the script name.
+    if (spec.name === 'php' && !positionals.length && lookup(w.value, ctx.env)?.category === 'php' && w.value !== 'php') {
+      out.push(...explainWords(ctx, words.slice(i), parent));
+      break;
     }
     const pending = level.args.length ? level.args : levels.flatMap(l => l.args);
     const nextSpec = pending[positionals.length] ?? pending.find(a => a.variadic && pending.indexOf(a) <= positionals.length);

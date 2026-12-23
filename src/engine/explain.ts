@@ -267,6 +267,14 @@ const INTERPRETERS = new Map<string, string[]>([['php', []], ['node', []], ['pyt
 /** Programs that run a command in a Linux container or node, whatever shell started them. */
 const IN_LINUX = new Set(['kubectl', 'minikube', 'docker', 'podman']);
 function explainInner(ctx: Ctx, outer: string, words: Word[], parent: string | undefined): SyntaxNode[] {
+  if (outer === 'swiftly') {
+    // `swiftly run swift build +6.2`: the version may stand anywhere, until a lone ++.
+    const end = words.findIndex(w => w.raw === '++');
+    const own = words.filter((w, i) => /^\+[^+]/.test(w.raw) && (end < 0 || i < end) || i === end);
+    const rest = words.filter(w => !own.includes(w));
+    const versions = own.map(w => node(ctx, 'argument', w.start, w.end, w.raw, w.raw === '++' ? 'Later words that start with + belong to the command.' : `Swift version for this command: ${code(w.raw.slice(1))}.`, 'verified', { parent, command: outer }));
+    return [...(rest.length ? explainWords(ctx, rest, parent) : []), ...versions].sort((x, y) => x.start - y.start);
+  }
   if (ctx.env === 'bash' || !IN_LINUX.has(outer) || !lookup(words[0].value, 'bash')) return explainWords(ctx, words, parent);
   const env = ctx.env;
   ctx.env = 'bash';

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.24.0 — 2026-12-23
+
+- Swift everywhere: new specs for `swift` (with `build`, `run`, `test`, `package`, `sdk`, `format` and registries), `swiftc`, `swiftly`, `swift-format`, `swiftformat` and `swiftlint`. The option names are checked against the official sources.
+- `swiftly run` recognizes the version (`+6.2`) anywhere in the command.
+- Swift category, cheat sheet and a tip about debug and release builds.
+- Toolbox: JSON to Swift structs for `Codable`. The output was compiled and run with Swift 6.4.4.
+- New spec for the shell command `shift`.
+
 ## 0.23.0 — 2026-12-23
 
 - Kotlin everywhere: new specs for `kotlinc`, `kotlinc-js`, `kotlin`, `ktlint` and `detekt`. The option names are checked against the compiler of Kotlin 2.2.20 and the official sources.

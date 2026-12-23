@@ -54,7 +54,6 @@ describe('React mistakes', () => {
     ['const [a, setA] = useState([]); a.push(1);', '`setA`'], ['const [a, setA] = useState({}); a.b = 1;', '`setA`'],
     ['function A() { if (b) { useState(0); } }', 'in a condition'], ['function A() { if (b) return null; useState(0); }', 'after a `return`'], ['function A() { for (const x of y) useRef(x); }', 'in a loop'], ['function A() { const f = () => { useState(0); }; }', 'inside another function'], ['function A() { b && useState(0); }', 'in a condition'],
     ['function go() { useState(0); }', 'capital letter'], ['class A { b() { useState(0); } }', 'class components'], ['function card() {} <card />', 'capital letter'],
-    ['function A({ a }: Props) { return <p>{a}</p>; }', 'TypeScript'],
   ])('%s', (s, part) => { expect(messages(s)).toContain(part); });
   it.each([
     '<input value={a} onChange={f} />', '<input defaultValue="a" />', '<input type="submit" value="Go" />', '<input {...p} value={a} />', 'a.map(x => <li key={x.id}>{x}</li>)', 'a.map(x => <Li {...x} />)', 'a.map(x => x + 1)', '<Card class="a" />', '<my-tag class="a" />',

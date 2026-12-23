@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.30.0 — 2026-12-23
+
+- The JavaScript explainer now reads TypeScript, also with JSX: types, interfaces, enums, generics, classes with `private` and `abstract`, decorators, `as`, `satisfies` and more. It warns about `any`, missing type arguments, types that are used as values and plain values that do not fit their type.
+- `ts` and `tsx` code blocks in Markdown get an Explain button.
+- All options of `tsc` 7, and new specs for `tsx`, `ts-node`, `tsup` and `typedoc`, with option names checked against the sources. `tsc --strict false` is understood.
+- Toolbox: JSON to TypeScript interfaces. It tells a missing key (`?`) from `null`.
+- TypeScript category, cheat sheet and a tip about tools that do not check types.
+
 ## 0.29.0 — 2026-12-23
 
 - Perl everywhere: new specs for `perl`, `prove`, `cpan`, `cpanm`, `carton`, `perldoc`, `perltidy`, `perlcritic`, `plackup` and `perlbrew`, with option names checked against the sources.

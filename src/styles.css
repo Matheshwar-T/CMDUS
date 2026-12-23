@@ -84,7 +84,7 @@ label { font-size: 13px; color: var(--muted); }
 .k-program { color: var(--k-program); } .k-subcommand { color: var(--k-sub); } .k-option { color: var(--k-option); }
 .k-option-value, .k-number, .k-argument, .k-placeholder { color: var(--k-value); } .k-path, .k-url, .k-glob { color: var(--k-path); }
 .k-operator, .k-pipe, .k-redirect { color: var(--k-op); } .k-variable, .k-assignment, .k-substitution, .k-scriptblock { color: var(--k-var); }
-.k-string { color: var(--k-string); } .k-keyword, .k-clause { color: var(--k-keyword); } .k-identifier { color: var(--k-path); }
+.k-string { color: var(--k-string); } .k-keyword, .k-clause { color: var(--k-keyword); } .k-identifier { color: var(--k-path); } .k-type { color: var(--k-sub); }
 .k-comment, .k-unknown { color: var(--k-unknown); }
 .unk { border-bottom-style: dashed; }
 .cards { display: grid; gap: 8px; margin-top: 28px; }

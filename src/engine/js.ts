@@ -6,6 +6,7 @@ import { ELEMENTS } from './html';
 import { API, DIRECTIVES, EVENTS, FROM_REACT, HOOKS, SPECIAL, isComponent, isHook, jsxName } from './react';
 import { MAX_DEPTH } from './script';
 import { EXPORTS, FROM_SELENIUM, KEYS, METHODS as SELENIUM, mentionsSelenium } from './selenium';
+import { TypeWalker, directive, hasTypeArguments, parseTs } from './ts';
 import type { Confidence, SyntaxKind, SyntaxNode } from './types';
 
 const table = (s: string) => new Map(s.trim().split('\n').map(l => { const i = l.indexOf('|'); return [l.slice(0, i), l.slice(i + 1)] as const; }));
@@ -257,7 +258,7 @@ interface Note { s: number; e: number; kind: SyntaxKind; text: string; conf: Con
 
 const OPTIONS: Options = { ecmaVersion: 'latest', allowAwaitOutsideFunction: true, allowReturnOutsideFunction: true, allowHashBang: true };
 const JsxParser = Parser.extend(jsx());
-const DECLARES: Record<string, string> = { const: 'Constant', let: 'Variable', var: 'Variable', function: 'Function', class: 'Class', import: 'Imported name', parameter: 'Parameter', error: 'Error' };
+const DECLARES: Record<string, string> = { const: 'Constant', let: 'Variable', var: 'Variable', function: 'Function', class: 'Class', import: 'Imported name', parameter: 'Parameter', error: 'Error', using: 'Constant', 'await using': 'Constant', enum: 'Enum', namespace: 'Namespace' };
 
 export function looksLikeJs(src: string): boolean {
   return /^\s*(\/\/|\/\*)/.test(src) && /\b(const|let|function|import|class)\b/.test(src)
@@ -267,23 +268,46 @@ export function looksLikeJs(src: string): boolean {
     || /^\s*(export\s+(default\s+)?)?class\s+[A-Z][\w$]*(\s+extends\s+[\w$.]+)?\s*\{/.test(src)
     || /^\s*import\s+([\w${},*\s]+\s+from\s+)?['"][^'"]+['"]/.test(src)
     || /^\s*await\s+[\w$]+(\.[\w$]+)*\(/.test(src)
-    || /^\s*export\s+(\{|\*|default\s)/.test(src);
+    || /^\s*export\s+(\{|\*|default\s)/.test(src)
+    || looksLikeTs(src);
+}
+/** TypeScript that does not also look like plain JavaScript. */
+export function looksLikeTs(src: string): boolean {
+  src = src.slice(0, 4000).replace(/^(\s+|\/\/[^\n]*|\/\*[^]*?\*\/)+/, '');
+  return /^\s*(export\s+)?(const|let|var)\s+([\w$]+|\{[^}]*\}|\[[^\]]*\])!?\s*:\s*[\w$[{('"`]/.test(src)
+    || /^\s*(export\s+(default\s+)?)?(declare\s+)?interface\s+[A-Za-z_$][\w$]*\s*(<[^{}]*>\s*)?(extends\s[^{}]+)?\{/.test(src)
+    || /^\s*(export\s+)?(declare\s+)?type\s+[A-Za-z_$][\w$]*\s*(<[^{};]*>\s*)?=(?!=)/.test(src)
+    // PowerShell has enums too, but without commas.
+    || /^\s*(export\s+)?(declare\s+)?(const\s+)?enum\s+[A-Za-z_$][\w$]*\s*\{\s*[\w$'"-]+\s*(=[^,\n}]+)?[,}]/.test(src)
+    || /^\s*(export\s+)?declare\s+(const|let|var|function|class|abstract|module|namespace|global)\b/.test(src)
+    || /^\s*(export\s+)?namespace\s+[\w$.]+\s*\{/.test(src)
+    || /^\s*(export\s+(default\s+)?)?(abstract\s+)?class\s+[A-Z][\w$]*\s*(<[^{}]*>\s*)?((extends|implements)\s[^{}]+)?\{/.test(src)
+    || /^\s*(export\s+(default\s+)?)?(async\s+)?function\s*\*?\s*[\w$]+\s*(<[^(){}]*>\s*\(|\(\s*\)\s*:\s*\w|\(\s*[\w$]+\s*\??\s*:\s*[\w$[{('"])/.test(src)
+    || /^\s*import\s+type\s+([\w$]+|\{[^}]*\}|\*\s+as\s+[\w$]+)\s+from\s+['"]/.test(src) || /^\s*export\s+type\s+(\{|\*)/.test(src)
+    || /^\s*@[A-Z][\w$]*(\([^@]{0,2000}?\))?\s*(export\s+(default\s+)?)?(abstract\s+)?class\s/.test(src);
 }
 
 export function javascript(src: string): Out {
   const b = new Builder(src);
   const notes: Note[] = [];
   let tokens: Token[] = [];
-  const comment = (_block: boolean, _text: string, s: number, e: number) => { notes.push({ s, e, kind: 'comment', text: 'Comment: ignored.', conf: 'verified' }); };
+  const comment = (_block: boolean, text: string, s: number, e: number) => { notes.push({ s, e, kind: 'comment', text: directive(text) ?? 'Comment: ignored.', conf: 'verified' }); };
   let tree: N;
   let failure: { message: string; pos: number } | undefined;
-  for (const sourceType of ['module', 'script'] as const) {
+  const ts = () => {
+    const r = parseTs(src, OPTIONS, () => { tokens = []; notes.length = 0; return { onToken: tokens, onComment: comment }; });
+    tree = r.tree;
+    if (r.failure && (!failure || r.failure.pos > failure.pos)) failure = r.failure;
+  };
+  if (hasTypeArguments(src)) { ts(); failure = undefined; }
+  if (!tree) for (const sourceType of ['module', 'script'] as const) {
     tokens = []; notes.length = 0;
     try { tree = JsxParser.parse(src, { ...OPTIONS, sourceType, onToken: tokens, onComment: comment }); break; } catch (e) {
       const at = (e as { pos?: number }).pos;
       failure ??= at === undefined ? { message: 'The code is nested too deeply.', pos: 0 } : { message: `${(e as Error).message.replace(/ \(\d+:\d+\)$/, '')}.`, pos: at };
     }
   }
+  if (!tree) ts();
   if (tree) {
     try { new Walker(src, b, tokens, notes).program(tree); } catch (e) {
       if (!(e instanceof RangeError)) throw e;
@@ -292,7 +316,6 @@ export function javascript(src: string): Out {
     }
   } else {
     notes.length = 0;
-    if (/\binterface\s+\w+\s*\{|\btype\s+\w+\s*=|[)\w\]?]\s*:\s*(string|number|boolean|void|React\.\w+)\b|\}\s*:\s*[A-Z{][^()]*\)\s*(\{|=>)|\buse\w+<\w/.test(src)) b.warn('This looks like TypeScript. Types are not supported yet; remove them to get an explanation.', 0, src.length);
     b.error(failure!.message, Math.min(failure!.pos, Math.max(src.length - 1, 0)), Math.min(failure!.pos + 1, src.length));
     lexical(src, notes, comment);
   }
@@ -333,9 +356,10 @@ function build(b: Builder, notes: Note[]) {
   }
 }
 
-class Walker {
+export class Walker {
   /** How each name was declared; undefined when it was declared more than once. */
-  private names = new Map<string, string | undefined>();
+  readonly names = new Map<string, string | undefined>();
+  private ts = new TypeWalker(this);
   /** Names imported from React: local name → name in React. */
   private react = new Map<string, string>();
   /** State variables from useState and useReducer, and the functions that change them. */
@@ -344,7 +368,7 @@ class Walker {
   private selenium = false;
   private fromSelenium = new Map<string, string>();
   private values = new Map<string, N>();
-  constructor(private src: string, private b: Builder, private tokens: Token[], private notes: Note[]) {}
+  constructor(readonly src: string, readonly b: Builder, private tokens: Token[], private notes: Note[]) {}
 
   program(t: N) {
     this.selenium = mentionsSelenium(this.src);
@@ -355,10 +379,10 @@ class Walker {
     if (this.selenium) this.seleniumRules(t);
   }
 
-  private note(s: number, e: number, kind: SyntaxKind, text: string, conf: Confidence = 'verified') { this.notes.push({ s, e, kind, text, conf }); }
-  private raw(n: N) { return this.src.slice(n.start, n.end); }
+  note(s: number, e: number, kind: SyntaxKind, text: string, conf: Confidence = 'verified') { this.notes.push({ s, e, kind, text, conf }); }
+  raw(n: N) { return this.src.slice(n.start, n.end); }
   /** Marks the first token with this text at or after a position. */
-  private mark(from: number, word: string, kind: SyntaxKind, text: string) {
+  mark(from: number, word: string, kind: SyntaxKind, text: string) {
     let lo = 0, hi = this.tokens.length;
     while (lo < hi) { const m = (lo + hi) >> 1; if (this.tokens[m].start < from) lo = m + 1; else hi = m; }
     for (let i = lo; i < this.tokens.length; i++) {
@@ -375,7 +399,9 @@ class Walker {
     const declare = (p: N, how: string): void => {
       if (!p) return;
       switch (p.type) {
-        case 'Identifier': this.names.set(p.name, this.names.has(p.name) ? undefined : how); break;
+        // Overloads declare the same function several times.
+        case 'Identifier': this.names.set(p.name, this.names.has(p.name) && !(how === 'function' && this.names.get(p.name) === how) ? undefined : how); break;
+        case 'TSParameterProperty': declare(p.parameter, how); break;
         case 'ObjectPattern': p.properties.forEach((x: N) => declare(x.type === 'RestElement' ? x : x.value, how)); break;
         case 'ArrayPattern': p.elements.forEach((x: N) => declare(x, how)); break;
         case 'AssignmentPattern': declare(p.left, how); break;
@@ -385,6 +411,7 @@ class Walker {
     const stack: N[] = [root];
     while (stack.length) {
       const n = stack.pop();
+      this.ts.collect(n);
       if (n.type === 'ImportDeclaration' && FROM_REACT.test(n.source.value)) {
         for (const s of n.specifiers) this.react.set(s.local.name, s.type === 'ImportSpecifier' ? s.imported.name ?? s.imported.value : n.source.value.startsWith('react-dom') ? 'ReactDOM' : 'React');
       }
@@ -402,7 +429,10 @@ class Walker {
         if (n.type === 'ForOfStatement' && n.left.declarations?.[0]?.id.type === 'Identifier') this.values.set(n.left.declarations[0].id.name, { type: 'ItemOf', list: n.right });
       }
       if (n.type === 'VariableDeclaration') n.declarations.forEach((d: N) => declare(d.id, n.kind));
-      else if (n.type === 'FunctionDeclaration') declare(n.id, 'function');
+      else if (n.type === 'FunctionDeclaration' || n.type === 'TSDeclareFunction') declare(n.id, 'function');
+      else if (n.type === 'TSEnumDeclaration') declare(n.id, 'enum');
+      else if (n.type === 'TSModuleDeclaration' && !n.global) declare(n.id, 'namespace');
+      else if (n.type === 'TSImportEqualsDeclaration') declare(n.id, 'import');
       else if (n.type === 'ClassDeclaration') declare(n.id, 'class');
       else if (/^Import.*Specifier$/.test(n.type)) declare(n.local, 'import');
       else if (n.type === 'CatchClause') declare(n.param, 'error');
@@ -415,12 +445,22 @@ class Walker {
   }
 
   /** Names that get a value: declarations, parameters and destructuring. */
-  private pattern(p: N, text: string) {
+  pattern(p: N, text: string) {
     if (!p) return;
+    for (const d of p.decorators ?? []) this.visit(d);
+    // The range of a name with a type includes the type.
+    const end = p.type === 'Identifier' && this.src.startsWith(p.name, p.start) ? p.start + p.name.length : p.typeAnnotation?.start ?? p.end;
+    if (p.typeAnnotation) this.ts.annotation(p);
     switch (p.type) {
-      case 'Identifier': this.note(p.start, p.end, 'identifier', text); break;
+      case 'Identifier':
+        this.note(p.start, end, p.name === 'this' ? 'keyword' : 'identifier', p.name === 'this' ? 'Not a real parameter: tells the type of `this` in the function.' : text);
+        if (p.optional) this.ts.optional(end, 'it can be left out, and is then undefined');
+        break;
+      case 'TSParameterProperty':
+        this.ts.classMember(p, p.start);
+        this.pattern(p.parameter, 'Parameter that also becomes a field of the object.'); break;
       case 'ObjectPattern':
-        this.note(p.start, p.end, 'argument', 'Destructuring: takes properties out of an object (ES6).');
+        this.note(p.start, end, 'argument', 'Destructuring: takes properties out of an object (ES6).');
         for (const x of p.properties) {
           if (x.type === 'RestElement') { this.rest(x, 'an object with the remaining properties (ES2018)', text); continue; }
           const target = x.value.type === 'AssignmentPattern' ? x.value.left : x.value;
@@ -430,7 +470,7 @@ class Walker {
         }
         break;
       case 'ArrayPattern':
-        this.note(p.start, p.end, 'argument', 'Destructuring: takes items out of an array by position (ES6).');
+        this.note(p.start, end, 'argument', 'Destructuring: takes items out of an array by position (ES6).');
         p.elements.forEach((x: N, i: number) => { if (x?.type === 'RestElement') this.rest(x, 'an array with the remaining items', text); else this.pattern(x, `Item ${i + 1} of the array.`); });
         break;
       case 'AssignmentPattern': this.pattern(p.left, text); this.fallback(p); break;
@@ -438,12 +478,15 @@ class Walker {
       default: this.visit(p);
     }
   }
-  private fallback(p: N) { this.mark(p.left.end, '=', 'operator', 'Default value: used when the value is missing or undefined (ES6).'); this.visit(p.right); }
+  private fallback(p: N) { this.mark(p.left.end, '=', 'operator', 'Default value: used when the value is missing or undefined (ES6).'); this.ts.fits(p.left.typeAnnotation, p.right); this.visit(p.right); }
   private rest(p: N, what: string, text: string) { this.note(p.start, p.start + 3, 'operator', `Rest: makes ${what}${what.includes('(ES') ? '' : ' (ES6)'}.`); this.pattern(p.argument, text); }
 
-  private fn(n: N, start: number, name?: string) {
+  fn(n: N, start: number, name?: string) {
     if (n.async) this.mark(start, 'async', 'keyword', 'Asynchronous: the function returns a promise, and `await` works inside (ES2017).');
+    this.ts.generics(n.typeParameters);
     for (const p of n.params) this.pattern(p, name === 'set' ? 'New value.' : 'Parameter.');
+    this.ts.order(n.params);
+    if (n.returnType) this.visit(n.returnType);
     this.visit(n.body);
   }
 
@@ -475,28 +518,43 @@ class Walker {
   }
 
   private klass(n: N) {
-    this.keyword(n, 'class', 'Class: a plan for objects with the same methods (ES6).');
+    for (const d of n.decorators ?? []) this.visit(d);
+    const from = n.decorators?.at(-1)?.end ?? n.start;
+    if (n.declare) this.mark(from, 'declare', 'keyword', 'Tells that the class exists elsewhere; it makes no code.');
+    if (n.abstract) this.mark(from, 'abstract', 'keyword', 'Abstract class: no object can be made from it, only from classes that extend it.');
+    this.mark(from, 'class', 'keyword', 'Class: a plan for objects with the same methods (ES6).');
     if (n.id) this.note(n.id.start, n.id.end, 'identifier', 'Name of the class.');
-    if (n.superClass) { this.mark(n.id?.end ?? n.start, 'extends', 'keyword', 'The class gets everything from this parent class (ES6).'); this.visit(n.superClass); }
+    this.ts.generics(n.typeParameters);
+    if (n.superClass) { this.mark(n.id?.end ?? n.start, 'extends', 'keyword', 'The class gets everything from this parent class (ES6).'); this.visit(n.superClass); this.ts.args(n.superTypeArguments ?? n.superTypeParameters); }
+    if (n.implements?.length) { this.mark((n.superTypeArguments ?? n.superTypeParameters ?? n.superClass ?? n.typeParameters ?? n.id)?.end ?? n.start, 'implements', 'keyword', 'Checks that the class has everything that these types ask for. It adds nothing to the class.'); this.all(n.implements); }
     for (const m of n.body.body) {
       if (m.type === 'StaticBlock') { this.keyword(m, 'static', 'Static block: runs once when the class is created (ES2022).'); this.all(m.body); continue; }
-      if (m.static) this.keyword(m, 'static', 'Belongs to the class itself, not to its objects.');
+      if (m.type === 'TSIndexSignature') { this.visit(m); continue; }
+      for (const d of m.decorators ?? []) this.visit(d);
+      const at = m.decorators?.at(-1)?.end ?? m.start;
+      this.ts.classMember(m, at);
+      if (m.static) this.mark(at, 'static', 'keyword', 'Belongs to the class itself, not to its objects.');
       const priv = m.key.type === 'PrivateIdentifier';
-      if (m.kind === 'get' || m.kind === 'set') this.mark(m.start, m.kind, 'keyword', m.kind === 'get' ? 'Getter: runs when the property is read.' : 'Setter: runs when the property is assigned.');
-      if (m.value?.generator && m.type === 'MethodDefinition') this.mark(m.start, '*', 'operator', 'Generator method: gives out values one by one with `yield` (ES6).');
-      if (m.computed) { this.mark(m.start, '[', 'operator', 'Computed name: the value in brackets becomes the name (ES6).'); this.visit(m.key); }
+      if (m.kind === 'get' || m.kind === 'set') this.mark(at, m.kind, 'keyword', m.kind === 'get' ? 'Getter: runs when the property is read.' : 'Setter: runs when the property is assigned.');
+      if (m.value?.generator && m.type === 'MethodDefinition') this.mark(at, '*', 'operator', 'Generator method: gives out values one by one with `yield` (ES6).');
+      if (m.computed) { this.mark(at, '[', 'operator', 'Computed name: the value in brackets becomes the name (ES6).'); this.visit(m.key); }
       else if (m.kind === 'constructor') {
         this.note(m.key.start, m.key.end, 'keyword', 'Runs when an object is created with `new`.');
-        if (n.superClass && !/\bsuper\s*\(/.test(this.raw(m.value))) this.b.error('A class with `extends` must call `super()` in its constructor before it uses `this`.', m.key.start, m.key.end);
+        if (n.superClass && m.value.body && !/\bsuper\s*\(/.test(this.raw(m.value))) this.b.error('A class with `extends` must call `super()` in its constructor before it uses `this`.', m.key.start, m.key.end);
       } else this.note(m.key.start, m.key.end, 'identifier', `${priv ? 'Private ' : ''}${m.type === 'MethodDefinition' ? 'method' : 'field'}${priv ? ': only code inside the class can use it (ES2022)' : m.type === 'MethodDefinition' ? ' of the class' : ': every object gets it (ES2022)'}.`.replace(/^./, c => c.toUpperCase()));
-      if (m.type === 'MethodDefinition') this.fn(m.value, m.start, m.kind);
-      else if (m.value) { this.mark(m.key.end, '=', 'operator', 'Start value.'); this.visit(m.value); }
+      if (m.optional) this.ts.optional(m.key.end, 'the object may not have it');
+      if (m.definite) this.mark(m.key.end, '!', 'operator', 'Says that the field gets a value before it is used. Nothing checks this.');
+      if (m.typeAnnotation) this.visit(m.typeAnnotation);
+      this.ts.fits(m.typeAnnotation, m.value);
+      if (m.type === 'MethodDefinition') this.fn(m.value, at, m.kind);
+      else if (m.value) { this.mark(m.typeAnnotation?.end ?? m.key.end, '=', 'operator', 'Start value.'); this.visit(m.value); }
     }
   }
 
   private callee(n: N, call: boolean) {
     if (n.type === 'Identifier') {
       const react = this.fromReact(n.name) ?? this.seleniumName(n.name);
+      if (!this.names.has(n.name) && !GLOBALS.has(n.name)) this.ts.onlyType(n);
       if (react) this.note(n.start, n.end, 'program', react);
       else if (isHook(n.name) && n.name !== 'use') this.note(n.start, n.end, 'program', `Own hook ${code(n.name)}: a function that uses other hooks${this.names.has(n.name) ? '' : ', defined outside this code'}.`, 'structural');
       else if (!this.names.has(n.name) && GLOBALS.has(n.name)) this.visit(n);
@@ -509,7 +567,7 @@ class Walker {
     this.visit(t);
   }
 
-  private visit(n: N, called = false): void {
+  visit(n: N, called = false): void {
     if (!n) return;
     const { b } = this;
     switch (n.type) {
@@ -517,19 +575,26 @@ class Walker {
       case 'ExpressionStatement':
         if (n.directive) { this.note(n.expression.start, n.expression.end, 'keyword', n.directive === 'use strict' ? 'Strict mode: more mistakes become errors. Modules and classes are always strict (ES6).' : DIRECTIVES.get(n.directive) ?? 'Directive for the tool that reads this file.', n.directive === 'use strict' || DIRECTIVES.has(n.directive) ? 'verified' : 'structural'); return; }
         this.visit(n.expression); return;
-      case 'VariableDeclaration':
-        this.keyword(n, n.kind, n.kind === 'const' ? 'Constant: the name cannot be assigned again, but the content of an object or array can still change. It is valid in this block (ES6).'
+      case 'VariableDeclaration': {
+        const at = n.declare ? this.mark(n.start, 'declare', 'keyword', 'Tells that the name exists elsewhere; it makes no code.') : n.start;
+        if (n.kind === 'await using') this.mark(at, 'await', 'keyword', 'Waits until the value is closed.');
+        if (/using$/.test(n.kind)) this.mark(at, 'using', 'keyword', 'Constant that is closed at the end of the block, also after an error.');
+        else this.mark(at, n.kind, 'keyword', n.kind === 'const' ? 'Constant: the name cannot be assigned again, but the content of an object or array can still change. It is valid in this block (ES6).'
           : n.kind === 'let' ? 'Variable that can be assigned again. It is valid only in this block (ES6).' : 'Old way to declare a variable. It is valid in the whole function; prefer `let` or `const`.');
         for (const d of n.declarations) {
           if (d.id.type === 'ArrayPattern' && d.id.elements[0]?.type === 'Identifier' && this.state.has(d.id.elements[0].name)) {
             const [value, change] = d.id.elements;
-            this.note(d.id.start, d.id.end, 'argument', 'Destructuring: takes both results of the hook (ES6).');
+            this.note(d.id.start, d.id.typeAnnotation?.start ?? d.id.end, 'argument', 'Destructuring: takes both results of the hook (ES6).');
             this.note(value.start, value.end, 'identifier', 'The current state. It stays the same during one render.');
             if (change?.type === 'Identifier') this.note(change.start, change.end, 'identifier', d.init && /Reducer$/.test(this.raw(d.init.callee)) ? 'Function that sends an action to the reducer. React then renders again.' : 'Function that sets the state. React then renders again.');
+            if (d.id.typeAnnotation) this.visit(d.id.typeAnnotation);
           } else this.pattern(d.id, n.kind === 'const' ? 'Name of the constant.' : 'Name of the variable.');
+          if (d.definite) this.mark(d.id.start, '!', 'operator', 'Says that the variable gets a value before it is used. Nothing checks this.');
+          this.ts.fits(d.id.typeAnnotation, d.init);
           if (d.init) { this.mark(d.id.end, '=', 'operator', 'Assigns the value.'); this.visit(d.init); }
         }
         return;
+      }
       case 'FunctionDeclaration': case 'FunctionExpression':
         this.mark(n.start, 'function', 'keyword', `Function${n.type === 'FunctionDeclaration' ? '. It can be called before this line' : ' as a value. It has its own `this`'}.`);
         if (n.generator) this.mark(n.start, '*', 'operator', 'Generator: gives out values one by one with `yield` (ES6).');
@@ -562,7 +627,7 @@ class Walker {
       case 'ThrowStatement': this.keyword(n, 'throw', 'Reports an error. The code stops here unless a `catch` handles it.'); this.visit(n.argument); return;
       case 'TryStatement':
         this.keyword(n, 'try', 'Runs code that may fail.'); this.visit(n.block);
-        if (n.handler) { this.keyword(n.handler, 'catch', `Runs when an error happens${n.handler.param ? '' : '. The name of the error can be left out (ES2019)'}.`); this.pattern(n.handler.param, 'The error.'); this.visit(n.handler.body); }
+        if (n.handler) { this.keyword(n.handler, 'catch', `Runs when an error happens${n.handler.param ? '' : '. The name of the error can be left out (ES2019)'}.`); this.pattern(n.handler.param, 'The error.'); this.ts.caught(n.handler.param); this.visit(n.handler.body); }
         if (n.finalizer) { this.mark((n.handler ?? n.block).end, 'finally', 'keyword', 'Runs in every case, with or without an error.'); this.visit(n.finalizer); }
         return;
       case 'BlockStatement': this.all(n.body); return;
@@ -574,10 +639,12 @@ class Walker {
       // Modules
       case 'ImportDeclaration': {
         this.keyword(n, 'import', n.specifiers.length ? 'Loads names from another module (ES6).' : 'Runs another module without taking names from it (ES6).');
+        if (n.importKind === 'type') this.mark(n.start, 'type', 'keyword', 'Loads only types. The line disappears when the code is compiled.');
         for (const s of n.specifiers) {
+          if (s.importKind === 'type') this.mark(s.start, 'type', 'keyword', 'Loads only the type.');
           if (s.type === 'ImportDefaultSpecifier') this.note(s.start, s.end, 'identifier', 'Name for the default export of the module.');
           else if (s.type === 'ImportNamespaceSpecifier') { this.note(s.start, s.start + 1, 'operator', 'Everything that the module exports, as one object.'); this.note(s.local.start, s.local.end, 'identifier', 'Name of that object.'); }
-          else if (s.imported.start === s.local.start) this.note(s.start, s.end, 'identifier', `Takes the export ${code(this.raw(s))}.${this.fromReact(s.local.name) ? ` ${this.fromReact(s.local.name)}` : this.seleniumName(s.local.name) ? ` ${this.seleniumName(s.local.name)}` : ''}`);
+          else if (s.imported.start === s.local.start) this.note(s.local.start, s.local.end, 'identifier', `Takes the export ${code(this.raw(s.local))}.${this.fromReact(s.local.name) ? ` ${this.fromReact(s.local.name)}` : this.seleniumName(s.local.name) ? ` ${this.seleniumName(s.local.name)}` : ''}`);
           else { this.note(s.imported.start, s.imported.end, 'identifier', `Takes the export ${code(this.raw(s.imported))}.`); this.mark(s.imported.end, 'as', 'keyword', 'Gives it another name here.'); this.note(s.local.start, s.local.end, 'identifier', 'Name in this file.'); }
         }
         if (n.specifiers.length) this.mark(n.specifiers.at(-1).end, 'from', 'keyword', 'Names the module.');
@@ -585,20 +652,23 @@ class Walker {
       }
       case 'ExportNamedDeclaration':
         this.keyword(n, 'export', n.source ? 'Passes on exports of another module (ES6).' : 'Makes these names available to other modules (ES6).');
+        if (n.exportKind === 'type' && !n.declaration) this.mark(n.start, 'type', 'keyword', 'Passes on only types.');
         this.visit(n.declaration);
         for (const s of n.specifiers) {
+          if (s.exportKind === 'type') this.mark(s.start, 'type', 'keyword', 'Passes on only the type.');
           this.note(s.local.start, s.local.end, 'identifier', 'Exported name.');
           if (s.exported.start !== s.local.start) { this.mark(s.local.end, 'as', 'keyword', 'Exports it under another name.'); this.note(s.exported.start, s.exported.end, 'identifier', 'Name for other modules.'); }
         }
         if (n.source) { this.mark(n.specifiers.at(-1)?.end ?? n.start, 'from', 'keyword', 'Names the module.'); this.source(n.source); }
         return;
       case 'ExportDefaultDeclaration': this.keyword(n, 'export', 'Makes this available to other modules (ES6).'); this.mark(n.start, 'default', 'keyword', 'Main export of the module. Others choose the name when they import it.'); this.visit(n.declaration); return;
-      case 'ExportAllDeclaration': this.keyword(n, 'export', 'Passes on exports of another module (ES6).'); this.mark(n.start, '*', 'operator', 'All names, but not the default export.'); if (n.exported) this.note(n.exported.start, n.exported.end, 'identifier', 'Puts them into one object with this name (ES2020).'); this.source(n.source); return;
+      case 'ExportAllDeclaration': this.keyword(n, 'export', 'Passes on exports of another module (ES6).'); if (n.exportKind === 'type') this.mark(n.start, 'type', 'keyword', 'Passes on only types.'); this.mark(n.start, '*', 'operator', 'All names, but not the default export.'); if (n.exported) this.note(n.exported.start, n.exported.end, 'identifier', 'Puts them into one object with this name (ES2020).'); this.source(n.source); return;
       case 'ImportExpression': this.keyword(n, 'import', 'Loads a module while the code runs and returns a promise (ES2020).'); this.visit(n.source); return;
 
       // Expressions
       case 'Identifier': {
         const how = this.names.get(n.name);
+        if (!this.names.has(n.name) && !GLOBALS.has(n.name)) this.ts.onlyType(n);
         const react = this.fromReact(n.name) ?? this.seleniumName(n.name);
         if (react) this.note(n.start, n.end, 'variable', react);
         else if (!this.names.has(n.name) && GLOBALS.has(n.name)) {
@@ -619,10 +689,10 @@ class Walker {
         } else this.note(n.start, n.end, 'keyword', n.value === null ? 'Null: no value, on purpose.' : `Boolean ${n.value}.`);
         return;
       case 'TemplateLiteral': this.template(n); return;
-      case 'TaggedTemplateExpression': this.callee(n.tag, true); this.template(n.quasi, 'Tagged template: the function before it gets the text parts and the values (ES6).'); return;
+      case 'TaggedTemplateExpression': this.callee(n.tag, true); this.ts.args(n.typeArguments ?? n.typeParameters); this.template(n.quasi, 'Tagged template: the function before it gets the text parts and the values (ES6).'); return;
       case 'ArrowFunctionExpression': {
         const body = n.body, block = body.type === 'BlockStatement';
-        const at = n.params.length ? n.params.at(-1).end : n.start;
+        const at = n.returnType?.end ?? (n.params.length ? n.params.at(-1).end : n.typeParameters?.end ?? n.start);
         this.mark(at, '=>', 'operator', `Arrow function: ${block ? 'runs the block; it needs `return` to give back a value' : 'gives back the value on the right'}. It uses \`this\` from the code around it (ES6).`);
         if (block && body.body.length && body.body.every((x: N) => x.type === 'LabeledStatement')) b.warn('These braces are a block, not an object, so nothing is returned. Write `=> ({ ... })`.', body.start, body.end);
         this.fn(n, n.start); return;
@@ -633,6 +703,7 @@ class Walker {
         const m = n.callee.type === 'MemberExpression' && !n.callee.computed ? n.callee.property.name : '';
         if (m === 'forEach' && n.arguments[0]?.async) b.warn('`forEach` does not wait for an async function. Use `for...of` with `await`, or `Promise.all` with `map`.', n.arguments[0].start, n.arguments[0].end);
         if (m === 'sort' && !n.arguments.length) b.warn('Without a function, `sort` compares as text, so 10 comes before 9. For numbers write `sort((a, b) => a - b)`.', n.callee.property.start, n.end);
+        this.ts.args(n.typeArguments ?? n.typeParameters);
         this.reactCall(n, m);
         this.args(n.arguments); return;
       }
@@ -640,7 +711,7 @@ class Walker {
       case 'JSXText': if (n.value.trim()) this.note(n.start, n.end, 'string', 'Text on the page.'); return;
       case 'JSXExpressionContainer': case 'JSXSpreadChild': this.braces(n); return;
       case 'NewExpression':
-        this.keyword(n, 'new', 'Creates an object.'); this.callee(n.callee, false);
+        this.keyword(n, 'new', 'Creates an object.'); this.ts.creates(n.callee); this.callee(n.callee, false); this.ts.args(n.typeArguments ?? n.typeParameters);
         if (n.callee.name === 'Promise' && n.arguments[0]?.async) b.warn('An error in an async function inside `new Promise` is lost. Use the async function directly.', n.arguments[0].start, n.arguments[0].end);
         this.args(n.arguments); return;
       case 'ChainExpression': this.visit(n.expression, called); return;
@@ -681,10 +752,13 @@ class Walker {
       case 'AwaitExpression': this.keyword(n, 'await', 'Waits for the promise and gives its result; other code can run meanwhile. If the promise fails, it throws the error (ES2017).'); this.visit(n.argument); return;
       case 'YieldExpression': this.keyword(n, 'yield', n.delegate ? 'Gives out all values of another iterable, one by one (ES6).' : 'Gives out this value and pauses until the next one is needed (ES6).'); this.visit(n.argument); return;
       case 'SequenceExpression': this.all(n.expressions); return;
-      default: if (/Pattern$|^RestElement$/.test(n.type)) this.pattern(n, 'Gets a value.');
+      case 'Decorator': this.note(n.start, n.start + 1, 'operator', 'Decorator: a function that can watch or change the class or member after it.'); if (n.expression.type === 'Identifier') this.callee(n.expression, true); else this.visit(n.expression); return;
+      case 'TSNonNullExpression': this.visit(n.expression, called); this.note(n.end - 1, n.end, 'operator', 'Says that the value is not null or undefined. Nothing checks this when the code runs.'); return;
+      default: if (/Pattern$|^RestElement$/.test(n.type)) this.pattern(n, 'Gets a value.'); else if (n.type.startsWith('TS')) this.ts.visit(n);
     }
   }
 
+  isReact(name: string) { return this.react.has(name); }
   /** Explanation for a name from React. Names that nothing declares count too, because examples often leave out the import. */
   private fromReact(name: string): string | undefined {
     const own = this.react.get(name) ?? (this.names.has(name) || !(HOOKS.has(name) && name !== 'use' || /^(React|ReactDOM|createRoot|Suspense|StrictMode|Fragment)$/.test(name)) ? undefined : name);
@@ -732,6 +806,7 @@ class Walker {
         : this.fromReact(name) ?? (name.startsWith('React.') ? API.get(name.slice(6)) : undefined) ?? (/\.Provider$/.test(name) ? 'Gives the value to all components inside that read this context.' : `Shows the component ${code(name)}${this.names.has(name.split('.')[0]) ? '' : ', which is defined outside this code'}. The attributes are its props.`);
       this.note(open.start, open.end, html ? 'keyword' : 'program', text, html && !ELEMENTS.has(name) || !html && !this.names.has(name.split('.')[0]) && !this.fromReact(name) && !name.startsWith('React.') ? 'structural' : 'verified');
       if (html && this.names.has(name) && !ELEMENTS.has(name)) this.b.warn(`React reads ${code(`<${name}>`)} as an HTML element. The name of a component must start with a capital letter.`, open.name.start, open.name.end);
+      this.ts.args(open.typeArguments ?? open.typeParameters);
       this.props(open, name, html);
     }
     this.all(n.children);
@@ -790,6 +865,7 @@ class Walker {
       const { n, at, as } = stack.pop()!;
       if (!n || typeof n.type !== 'string') continue;
       if (/^Class(Decl|Expr)/.test(n.type)) { stack.push({ n: n.body, at: { fn: 'other', name: 'class' } }); continue; }
+      if (/^TS.*(Function|Method|Type|Declaration)/.test(n.type) && !/^TS(TypeAssertion|ModuleDeclaration|InstantiationExpression)$/.test(n.type)) continue;
       if (/Function/.test(n.type)) {
         const name: string | undefined = n.id?.name ?? as;
         const fn = at.name === 'class' ? 'other' : name ? (isComponent(name) || isHook(name) ? 'component' : at.fn === 'component' || at.fn === 'inner' ? 'inner' : 'other') : at.fn === 'component' || at.fn === 'inner' ? 'inner' : undefined;
@@ -913,9 +989,9 @@ class Walker {
       if (x.type === 'SpreadElement') { this.note(x.start, x.start + 3, 'operator', 'Spread: passes the items as single arguments (ES6).'); this.visit(x.argument); } else this.visit(x);
     }
   }
-  private source(s: N) { this.note(s.start, s.end, 'path', /^\.{0,2}\//.test(s.value) ? 'File of the module, from the place of this file.' : /^node:/.test(s.value) ? 'Module that is part of Node.js.' : /^https?:/.test(s.value) ? 'Module from this address.' : 'Installed package, or a name that is set up elsewhere.'); }
+  source(s: N) { this.note(s.start, s.end, 'path', /^\.{0,2}\//.test(s.value) ? 'File of the module, from the place of this file.' : /^node:/.test(s.value) ? 'Module that is part of Node.js.' : /^https?:/.test(s.value) ? 'Module from this address.' : 'Installed package, or a name that is set up elsewhere.'); }
   private attributes(n: N) { for (const a of n.attributes ?? []) { this.note(a.key.start, a.key.end, 'identifier', 'Tells how to load the file (ES2025).'); this.note(a.value.start, a.value.end, 'string', 'Kind of the file.'); } }
-  private template(n: N, text = 'Template literal: text that can contain values in `${...}` and several lines (ES6).') {
+  template(n: N, text = 'Template literal: text that can contain values in `${...}` and several lines (ES6).') {
     this.note(n.start, n.end, 'string', text);
     n.expressions.forEach((x: N, i: number) => {
       // From ${ to }: the text parts are next to them.

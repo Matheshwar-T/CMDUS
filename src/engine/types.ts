@@ -3,13 +3,13 @@
 export type Environment = 'bash' | 'powershell' | 'cmd' | 'sql' | 'dockerfile' | 'json' | 'yaml' | 'toml' | 'html' | 'css' | 'javascript' | 'markdown' | 'regex' | 'keys';
 /** Every environment, for menus and for validating stored settings. */
 export const ENV_LABELS: Record<Environment, string> = {
-  bash: 'Bash / POSIX / Zsh', powershell: 'PowerShell', cmd: 'Windows CMD', sql: 'SQL', dockerfile: 'Dockerfile', json: 'JSON', yaml: 'YAML', toml: 'TOML', html: 'HTML', css: 'CSS', javascript: 'JavaScript (ES6+, React)', markdown: 'Markdown', regex: 'Regular expression', keys: 'Key sequence',
+  bash: 'Bash / POSIX / Zsh', powershell: 'PowerShell', cmd: 'Windows CMD', sql: 'SQL', dockerfile: 'Dockerfile', json: 'JSON', yaml: 'YAML', toml: 'TOML', html: 'HTML', css: 'CSS', javascript: 'JavaScript / TypeScript (React)', markdown: 'Markdown', regex: 'Regular expression', keys: 'Key sequence',
 };
 
 export type SyntaxKind =
   | 'program' | 'subcommand' | 'option' | 'option-value' | 'argument' | 'path' | 'path-part'
   | 'operator' | 'pipe' | 'redirect' | 'variable' | 'assignment' | 'substitution' | 'string'
-  | 'keyword' | 'comment' | 'glob' | 'url' | 'number' | 'placeholder' | 'scriptblock'
+  | 'keyword' | 'type' | 'comment' | 'glob' | 'url' | 'number' | 'placeholder' | 'scriptblock'
   | 'identifier' | 'clause' | 'unknown';
 
 /** `tldr`: taken from an imported tldr page (its description or an example that uses the part). */

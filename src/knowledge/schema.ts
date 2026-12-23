@@ -71,6 +71,8 @@ export interface CommandSpec {
   combinable?: boolean;
   /** Options are case-insensitive (cmd, powershell). */
   caseInsensitive?: boolean;
+  /** Options without a value can be followed by `true` or `false`, as in `tsc --strict false`. */
+  booleanValues?: boolean;
   verification: { status: 'curated' | 'imported'; source: string; lastVerified: string };
 }
 

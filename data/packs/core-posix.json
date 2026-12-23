@@ -113815,7 +113815,7 @@
  {
   "name": "tsc",
   "title": "TypeScript compiler",
-  "description": "Type-checks TypeScript and compiles it to JavaScript. With no files it uses tsconfig.json.",
+  "description": "Checks the types of TypeScript code and compiles it to JavaScript. Without files it uses tsconfig.json.",
   "envs": [
    "bash",
    "cmd",
@@ -113827,8 +113827,7 @@
    "bsd",
    "windows"
   ],
-  "implementation": "TypeScript",
-  "category": "javascript",
+  "category": "typescript",
   "combinable": false,
   "options": [
    {
@@ -113836,139 +113835,936 @@
      "-p",
      "--project"
     ],
-    "description": "Compile the project with this tsconfig.json or directory.",
     "arg": "path",
-    "argType": "path"
+    "argType": "path",
+    "description": "Compile the project with this tsconfig.json or directory."
    },
    {
     "flags": [
      "-b",
      "--build"
     ],
-    "description": "Build the project and its references incrementally."
+    "description": "Build the project and its references. Only what changed is built again."
    },
    {
     "flags": [
      "-w",
      "--watch"
     ],
-    "description": "Recompile on changes."
-   },
-   {
-    "flags": [
-     "--noEmit"
-    ],
-    "description": "Only type-check; do not write files."
+    "description": "Keep running and compile again on every change."
    },
    {
     "flags": [
      "--init"
     ],
-    "description": "Create a tsconfig.json."
+    "description": "Create a tsconfig.json in the current directory.",
+    "risks": [
+     "file-modification"
+    ]
    },
    {
     "flags": [
-     "--outDir"
+     "--noEmit"
     ],
-    "description": "Write output to this directory.",
-    "arg": "dir",
-    "argType": "directory"
+    "description": "Only check types; do not write files."
    },
    {
     "flags": [
-     "--outFile"
+     "--all"
     ],
-    "description": "Bundle output into one file.",
-    "arg": "file",
-    "argType": "file"
-   },
-   {
-    "flags": [
-     "-t",
-     "--target"
-    ],
-    "description": "JavaScript version to emit, e.g. `es2022`.",
-    "arg": "version",
-    "argType": "name"
-   },
-   {
-    "flags": [
-     "-m",
-     "--module"
-    ],
-    "description": "Module system, e.g. `nodenext` or `esnext`.",
-    "arg": "kind",
-    "argType": "name"
-   },
-   {
-    "flags": [
-     "--strict"
-    ],
-    "description": "Enable all strict type-checking options."
-   },
-   {
-    "flags": [
-     "-d",
-     "--declaration"
-    ],
-    "description": "Also emit .d.ts files."
-   },
-   {
-    "flags": [
-     "--sourceMap"
-    ],
-    "description": "Emit .map files."
-   },
-   {
-    "flags": [
-     "--incremental"
-    ],
-    "description": "Save build info to speed up later builds."
-   },
-   {
-    "flags": [
-     "--skipLibCheck"
-    ],
-    "description": "Skip type-checking .d.ts files."
-   },
-   {
-    "flags": [
-     "--listFiles"
-    ],
-    "description": "Print files in the compilation."
-   },
-   {
-    "flags": [
-     "--showConfig"
-    ],
-    "description": "Print the final configuration and exit."
-   },
-   {
-    "flags": [
-     "--pretty"
-    ],
-    "description": "Color and format errors."
+    "description": "With `--help`: show every option."
    },
    {
     "flags": [
      "-v",
      "--version"
     ],
-    "description": "Print the version."
+    "description": "Show the version. With `-b`, `-v` means `--verbose`."
    },
    {
     "flags": [
      "-h",
+     "-?",
      "--help"
     ],
     "description": "Show help."
+   },
+   {
+    "flags": [
+     "--showConfig"
+    ],
+    "description": "Print the final configuration and stop."
+   },
+   {
+    "flags": [
+     "--listFilesOnly"
+    ],
+    "description": "Print the names of the files that would be compiled and stop."
+   },
+   {
+    "flags": [
+     "--ignoreConfig"
+    ],
+    "description": "Ignore tsconfig.json and use only the options and files of the command."
+   },
+   {
+    "flags": [
+     "--locale"
+    ],
+    "arg": "language",
+    "argType": "text",
+    "description": "Language of the messages, e.g. `de`."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Do not print errors."
+   },
+   {
+    "flags": [
+     "--checkers"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many type checkers run at the same time for each project."
+   },
+   {
+    "flags": [
+     "--singleThreaded"
+    ],
+    "description": "Do everything in one thread."
+   },
+   {
+    "flags": [
+     "--pprofDir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Write CPU and memory profiles of the compiler to this directory.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--allowArbitraryExtensions"
+    ],
+    "description": "Allow imports of files with any ending if there is a declaration file for them."
+   },
+   {
+    "flags": [
+     "--allowImportingTsExtensions"
+    ],
+    "description": "Allow `.ts` in import paths. Needs `--noEmit`, `--emitDeclarationOnly` or `--rewriteRelativeImportExtensions`."
+   },
+   {
+    "flags": [
+     "--allowUmdGlobalAccess"
+    ],
+    "description": "Allow global names of UMD libraries inside modules."
+   },
+   {
+    "flags": [
+     "--baseUrl"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for import paths that are not relative."
+   },
+   {
+    "flags": [
+     "--customConditions"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "More conditions for the `exports` and `imports` fields of packages."
+   },
+   {
+    "flags": [
+     "-m",
+     "--module"
+    ],
+    "arg": "kind",
+    "argType": "text",
+    "description": "Module system of the output, e.g. `nodenext`, `esnext`, `commonjs` or `preserve`."
+   },
+   {
+    "flags": [
+     "--moduleResolution"
+    ],
+    "arg": "way",
+    "argType": "text",
+    "description": "How to find imported modules: `node16`, `nodenext` or `bundler`."
+   },
+   {
+    "flags": [
+     "--moduleSuffixes"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Endings to try for each module, e.g. `.ios,.native`."
+   },
+   {
+    "flags": [
+     "--noResolve"
+    ],
+    "description": "Do not add imported or referenced files to the project."
+   },
+   {
+    "flags": [
+     "--noUncheckedSideEffectImports"
+    ],
+    "description": "Report imports such as `import './x.css'` when the file is not found."
+   },
+   {
+    "flags": [
+     "--paths"
+    ],
+    "arg": "map",
+    "argType": "text",
+    "description": "Other places for import paths. Only possible in tsconfig.json, except for `null`."
+   },
+   {
+    "flags": [
+     "--resolveJsonModule"
+    ],
+    "description": "Allow imports of `.json` files."
+   },
+   {
+    "flags": [
+     "--resolvePackageJsonExports"
+    ],
+    "description": "Follow the `exports` field of package.json."
+   },
+   {
+    "flags": [
+     "--resolvePackageJsonImports"
+    ],
+    "description": "Follow the `imports` field of package.json."
+   },
+   {
+    "flags": [
+     "--rewriteRelativeImportExtensions"
+    ],
+    "description": "Change `.ts` to `.js` in relative import paths of the output."
+   },
+   {
+    "flags": [
+     "--rootDir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Root of the source files. The output gets the same structure below it."
+   },
+   {
+    "flags": [
+     "--rootDirs"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Several directories that count as one for imports."
+   },
+   {
+    "flags": [
+     "--typeRoots"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Directories with type packages, instead of `node_modules/@types`."
+   },
+   {
+    "flags": [
+     "--types"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Type packages to include without an import, e.g. `node,jest`."
+   },
+   {
+    "flags": [
+     "--allowJs"
+    ],
+    "description": "Include JavaScript files."
+   },
+   {
+    "flags": [
+     "--checkJs"
+    ],
+    "description": "Also report type errors in JavaScript files."
+   },
+   {
+    "flags": [
+     "--maxNodeModuleJsDepth"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How deep to read JavaScript files in `node_modules`."
+   },
+   {
+    "flags": [
+     "--allowSyntheticDefaultImports"
+    ],
+    "description": "Allow a default import from a module that has no default export."
+   },
+   {
+    "flags": [
+     "--erasableSyntaxOnly"
+    ],
+    "description": "Report syntax that needs its own output code, such as enums and parameter properties. Node.js can then run the files directly."
+   },
+   {
+    "flags": [
+     "--esModuleInterop"
+    ],
+    "description": "Make default imports of CommonJS modules work."
+   },
+   {
+    "flags": [
+     "--forceConsistentCasingInFileNames"
+    ],
+    "description": "Report imports whose capital letters differ from the file name."
+   },
+   {
+    "flags": [
+     "--isolatedDeclarations"
+    ],
+    "description": "Ask for enough types on exports that other tools can write the `.d.ts` files."
+   },
+   {
+    "flags": [
+     "--isolatedModules"
+    ],
+    "description": "Report code that a tool cannot compile file by file."
+   },
+   {
+    "flags": [
+     "--preserveSymlinks"
+    ],
+    "description": "Use the path of a symbolic link, not of its target."
+   },
+   {
+    "flags": [
+     "--verbatimModuleSyntax"
+    ],
+    "description": "Keep all imports and exports in the output, except those with `type`."
+   },
+   {
+    "flags": [
+     "--allowUnreachableCode"
+    ],
+    "description": "Do not report code that never runs."
+   },
+   {
+    "flags": [
+     "--allowUnusedLabels"
+    ],
+    "description": "Do not report labels that nothing uses."
+   },
+   {
+    "flags": [
+     "--alwaysStrict"
+    ],
+    "description": "Always use the strict mode of JavaScript."
+   },
+   {
+    "flags": [
+     "--deduplicatePackages"
+    ],
+    "description": "Treat packages with the same name and version as one."
+   },
+   {
+    "flags": [
+     "--exactOptionalPropertyTypes"
+    ],
+    "description": "An optional property may be missing, but not be set to undefined."
+   },
+   {
+    "flags": [
+     "--noFallthroughCasesInSwitch"
+    ],
+    "description": "Report a `case` that runs on into the next one."
+   },
+   {
+    "flags": [
+     "--noImplicitAny"
+    ],
+    "description": "Report values whose type is not known and becomes `any`."
+   },
+   {
+    "flags": [
+     "--noImplicitOverride"
+    ],
+    "description": "Report class members that replace one of the parent without `override`."
+   },
+   {
+    "flags": [
+     "--noImplicitReturns"
+    ],
+    "description": "Report functions that do not return a value on every way."
+   },
+   {
+    "flags": [
+     "--noImplicitThis"
+    ],
+    "description": "Report `this` when its type is not known."
+   },
+   {
+    "flags": [
+     "--noPropertyAccessFromIndexSignature"
+    ],
+    "description": "Ask for `x[\"name\"]` when the name comes from an index signature."
+   },
+   {
+    "flags": [
+     "--noUncheckedIndexedAccess"
+    ],
+    "description": "Values read with an index can be undefined."
+   },
+   {
+    "flags": [
+     "--noUnusedLocals"
+    ],
+    "description": "Report local variables that nothing uses."
+   },
+   {
+    "flags": [
+     "--noUnusedParameters"
+    ],
+    "description": "Report parameters that nothing uses."
+   },
+   {
+    "flags": [
+     "--stableTypeOrdering"
+    ],
+    "description": "Keep the order of types the same in every run."
+   },
+   {
+    "flags": [
+     "--strict"
+    ],
+    "description": "Turn on all strict type checks."
+   },
+   {
+    "flags": [
+     "--strictBindCallApply"
+    ],
+    "description": "Check the arguments of `bind`, `call` and `apply`."
+   },
+   {
+    "flags": [
+     "--strictBuiltinIteratorReturn"
+    ],
+    "description": "Built-in iterators return `undefined` instead of `any` at the end."
+   },
+   {
+    "flags": [
+     "--strictFunctionTypes"
+    ],
+    "description": "Check the parameters of functions more strictly."
+   },
+   {
+    "flags": [
+     "--strictNullChecks"
+    ],
+    "description": "Report values that can be null or undefined."
+   },
+   {
+    "flags": [
+     "--strictPropertyInitialization"
+    ],
+    "description": "Report class fields that never get a value."
+   },
+   {
+    "flags": [
+     "--useUnknownInCatchVariables"
+    ],
+    "description": "Errors in `catch` have the type `unknown` instead of `any`."
+   },
+   {
+    "flags": [
+     "--assumeChangesOnlyAffectDirectDependencies"
+    ],
+    "description": "Check only files that use a changed file directly. Faster, but it can miss errors."
+   },
+   {
+    "flags": [
+     "--composite"
+    ],
+    "description": "Prepare the project so that other projects can refer to it."
+   },
+   {
+    "flags": [
+     "--disableReferencedProjectLoad"
+    ],
+    "description": "Editors load fewer projects by themselves."
+   },
+   {
+    "flags": [
+     "--disableSolutionSearching"
+    ],
+    "description": "Editors leave this project out when they search in several projects."
+   },
+   {
+    "flags": [
+     "--disableSourceOfProjectReferenceRedirect"
+    ],
+    "description": "Editors use the `.d.ts` files of referenced projects, not their source."
+   },
+   {
+    "flags": [
+     "-i",
+     "--incremental"
+    ],
+    "description": "Save build information, so that the next run is faster."
+   },
+   {
+    "flags": [
+     "--tsBuildInfoFile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File for the build information."
+   },
+   {
+    "flags": [
+     "-d",
+     "--declaration"
+    ],
+    "description": "Also write `.d.ts` files."
+   },
+   {
+    "flags": [
+     "--declarationDir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for the `.d.ts` files."
+   },
+   {
+    "flags": [
+     "--declarationMap"
+    ],
+    "description": "Write source maps for the `.d.ts` files."
+   },
+   {
+    "flags": [
+     "--downlevelIteration"
+    ],
+    "description": "Write more exact, but slower code for loops in old JavaScript versions."
+   },
+   {
+    "flags": [
+     "--emitBOM"
+    ],
+    "description": "Start every output file with a byte order mark."
+   },
+   {
+    "flags": [
+     "--emitDeclarationOnly"
+    ],
+    "description": "Write only `.d.ts` files, no JavaScript."
+   },
+   {
+    "flags": [
+     "--importHelpers"
+    ],
+    "description": "Load helper functions from the package `tslib` instead of writing them into every file."
+   },
+   {
+    "flags": [
+     "--inlineSourceMap"
+    ],
+    "description": "Put the source maps into the JavaScript files."
+   },
+   {
+    "flags": [
+     "--inlineSources"
+    ],
+    "description": "Put the source code into the source maps."
+   },
+   {
+    "flags": [
+     "--mapRoot"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Place where debuggers find the source maps."
+   },
+   {
+    "flags": [
+     "--newLine"
+    ],
+    "arg": "kind",
+    "argType": "text",
+    "description": "Line ends of the output: `lf` or `crlf`."
+   },
+   {
+    "flags": [
+     "--noEmitHelpers"
+    ],
+    "description": "Do not write helper functions into the output."
+   },
+   {
+    "flags": [
+     "--noEmitOnError"
+    ],
+    "description": "Write nothing when there are errors."
+   },
+   {
+    "flags": [
+     "--outDir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for the output."
+   },
+   {
+    "flags": [
+     "--outFile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Put all output into one file."
+   },
+   {
+    "flags": [
+     "--preserveConstEnums"
+    ],
+    "description": "Keep `const enum` in the output."
+   },
+   {
+    "flags": [
+     "--removeComments"
+    ],
+    "description": "Leave comments out of the output."
+   },
+   {
+    "flags": [
+     "--sourceMap"
+    ],
+    "description": "Write source maps (`.map` files)."
+   },
+   {
+    "flags": [
+     "--sourceRoot"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Place where debuggers find the source code."
+   },
+   {
+    "flags": [
+     "--stripInternal"
+    ],
+    "description": "Leave out declarations that are marked with `@internal`."
+   },
+   {
+    "flags": [
+     "--diagnostics"
+    ],
+    "description": "Show how long the compiler took."
+   },
+   {
+    "flags": [
+     "--explainFiles"
+    ],
+    "description": "Show why each file is part of the project."
+   },
+   {
+    "flags": [
+     "--extendedDiagnostics"
+    ],
+    "description": "Show in detail how long the compiler took."
+   },
+   {
+    "flags": [
+     "--generateCpuProfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write a CPU profile of the compiler.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--generateTrace"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Write a trace and a list of types to this directory.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--listEmittedFiles"
+    ],
+    "description": "Print the names of the written files."
+   },
+   {
+    "flags": [
+     "--listFiles"
+    ],
+    "description": "Print all files that were read."
+   },
+   {
+    "flags": [
+     "--noCheck"
+    ],
+    "description": "Skip the full type check and report only serious errors."
+   },
+   {
+    "flags": [
+     "--traceResolution"
+    ],
+    "description": "Show how each import was found."
+   },
+   {
+    "flags": [
+     "--disableSizeLimit"
+    ],
+    "description": "Remove the 20 MB limit for JavaScript files in editors."
+   },
+   {
+    "flags": [
+     "--plugins"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Plugins for editors. Only possible in tsconfig.json, except for `null`."
+   },
+   {
+    "flags": [
+     "--emitDecoratorMetadata"
+    ],
+    "description": "Write type information for decorators into the output."
+   },
+   {
+    "flags": [
+     "--experimentalDecorators"
+    ],
+    "description": "Use the old form of decorators, as Angular and NestJS do."
+   },
+   {
+    "flags": [
+     "--jsx"
+    ],
+    "arg": "way",
+    "argType": "text",
+    "description": "Output for JSX: `preserve`, `react`, `react-jsx`, `react-jsxdev` or `react-native`."
+   },
+   {
+    "flags": [
+     "--jsxFactory"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Function that makes elements with `--jsx react`, e.g. `h`."
+   },
+   {
+    "flags": [
+     "--jsxFragmentFactory"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name for fragments with `--jsx react`."
+   },
+   {
+    "flags": [
+     "--jsxImportSource"
+    ],
+    "arg": "package",
+    "argType": "text",
+    "description": "Package with the JSX functions, e.g. `preact`."
+   },
+   {
+    "flags": [
+     "--lib"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Built-in type libraries, e.g. `es2024,dom`."
+   },
+   {
+    "flags": [
+     "--libReplacement"
+    ],
+    "description": "Allow other packages to replace the built-in type libraries."
+   },
+   {
+    "flags": [
+     "--moduleDetection"
+    ],
+    "arg": "way",
+    "argType": "text",
+    "description": "How to decide which files are modules: `auto`, `legacy` or `force`."
+   },
+   {
+    "flags": [
+     "--noLib"
+    ],
+    "description": "Do not include the built-in type libraries."
+   },
+   {
+    "flags": [
+     "--reactNamespace"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Object with `createElement`. Use `--jsxFactory` instead."
+   },
+   {
+    "flags": [
+     "-t",
+     "--target"
+    ],
+    "arg": "version",
+    "argType": "text",
+    "description": "JavaScript version of the output, e.g. `es2022` or `esnext`."
+   },
+   {
+    "flags": [
+     "--useDefineForClassFields"
+    ],
+    "description": "Write class fields as the JavaScript standard says."
+   },
+   {
+    "flags": [
+     "--noErrorTruncation"
+    ],
+    "description": "Do not shorten long types in messages."
+   },
+   {
+    "flags": [
+     "--preserveWatchOutput"
+    ],
+    "description": "Do not clear the screen in watch mode."
+   },
+   {
+    "flags": [
+     "--pretty"
+    ],
+    "description": "Show errors with colors and code."
+   },
+   {
+    "flags": [
+     "--skipDefaultLibCheck"
+    ],
+    "description": "Do not check the type libraries that come with TypeScript."
+   },
+   {
+    "flags": [
+     "--skipLibCheck"
+    ],
+    "description": "Do not check `.d.ts` files."
+   },
+   {
+    "flags": [
+     "--watchInterval"
+    ],
+    "arg": "milliseconds",
+    "argType": "number",
+    "description": "Time between two checks in watch mode."
+   },
+   {
+    "flags": [
+     "--watchFile"
+    ],
+    "arg": "way",
+    "argType": "text",
+    "description": "How to watch files, e.g. `useFsEvents` or `fixedPollingInterval`."
+   },
+   {
+    "flags": [
+     "--watchDirectory"
+    ],
+    "arg": "way",
+    "argType": "text",
+    "description": "How to watch directories, e.g. `useFsEvents` or `dynamicPriorityPolling`."
+   },
+   {
+    "flags": [
+     "--fallbackPolling"
+    ],
+    "arg": "way",
+    "argType": "text",
+    "description": "How to check files when the system has no watchers left."
+   },
+   {
+    "flags": [
+     "--synchronousWatchDirectory"
+    ],
+    "description": "Handle directory changes at once."
+   },
+   {
+    "flags": [
+     "--excludeDirectories"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Directories that are not watched."
+   },
+   {
+    "flags": [
+     "--excludeFiles"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Files that are not watched."
+   },
+   {
+    "flags": [
+     "--verbose"
+    ],
+    "description": "With `-b`: show what happens and why."
+   },
+   {
+    "flags": [
+     "--dry"
+    ],
+    "description": "With `-b`: only show what would be built or deleted. Its short form is `-d`."
+   },
+   {
+    "flags": [
+     "-f",
+     "--force"
+    ],
+    "description": "With `-b`: build everything again."
+   },
+   {
+    "flags": [
+     "--clean"
+    ],
+    "description": "With `-b`: delete the output of all projects.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--builders"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "With `-b`: how many projects are built at the same time."
+   },
+   {
+    "flags": [
+     "--stopBuildOnErrors"
+    ],
+    "description": "With `-b`: skip projects that need a project with errors."
    }
   ],
   "args": [
    {
     "name": "files",
     "type": "file",
-    "description": "Files to compile (ignores tsconfig.json when given).",
+    "description": "Files to compile. With `-b`: projects to build.",
     "variadic": true,
     "optional": true
    }
@@ -113977,14 +114773,1487 @@
    "file-modification"
   ],
   "related": [
-   "node",
-   "npx"
+   "tsx",
+   "ts-node",
+   "tsup",
+   "typedoc"
   ],
-  "docs": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+  "caseInsensitive": true,
+  "booleanValues": true,
+  "implementation": "TypeScript",
+  "docs": "https://www.typescriptlang.org/tsconfig/",
   "verification": {
    "status": "curated",
-   "lastVerified": "2026-12-11",
-   "source": "TypeScript compiler options"
+   "source": "tsc --help --all, version 7.0.2",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "tsx",
+  "title": "Run TypeScript with Node.js",
+  "description": "Runs TypeScript files directly in Node.js. It removes the types without checking them, so run `tsc --noEmit` as well. All options of Node.js work, too.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "typescript",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "--no-cache"
+    ],
+    "description": "Do not use saved results of earlier runs."
+   },
+   {
+    "flags": [
+     "--tsconfig"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this tsconfig.json."
+   },
+   {
+    "flags": [
+     "-e",
+     "--eval"
+    ],
+    "description": "Evaluate this JavaScript code.",
+    "arg": "code",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-p",
+     "--print"
+    ],
+    "description": "Evaluate this code and print the result.",
+    "arg": "code",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-i",
+     "--interactive"
+    ],
+    "description": "Open the REPL even if stdin is not a terminal."
+   },
+   {
+    "flags": [
+     "-r",
+     "--require"
+    ],
+    "description": "Preload this CommonJS module before running.",
+    "arg": "module",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--import"
+    ],
+    "description": "Preload this ES module before running.",
+    "arg": "module",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-c",
+     "--check"
+    ],
+    "description": "Check the script's syntax without running it."
+   },
+   {
+    "flags": [
+     "--watch"
+    ],
+    "description": "Restart the script when it or its imports change."
+   },
+   {
+    "flags": [
+     "--watch-path"
+    ],
+    "description": "Watch this path (with --watch).",
+    "arg": "path",
+    "argType": "path"
+   },
+   {
+    "flags": [
+     "--test"
+    ],
+    "description": "Run tests with the built-in test runner (files like `*.test.js`)."
+   },
+   {
+    "flags": [
+     "--test-only"
+    ],
+    "description": "Run only tests marked `only`."
+   },
+   {
+    "flags": [
+     "--env-file"
+    ],
+    "description": "Load environment variables from this .env file.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "--inspect"
+    ],
+    "description": "Enable the inspector (debugger) on 127.0.0.1:9229, or on the given host:port when written `--inspect=host:port`."
+   },
+   {
+    "flags": [
+     "--inspect-brk"
+    ],
+    "description": "Like --inspect, and pause on the first line."
+   },
+   {
+    "flags": [
+     "--max-old-space-size"
+    ],
+    "description": "Set the old-generation heap limit in MB (written `--max-old-space-size=4096`)."
+   },
+   {
+    "flags": [
+     "--enable-source-maps"
+    ],
+    "description": "Use source maps in stack traces."
+   },
+   {
+    "flags": [
+     "--trace-warnings"
+    ],
+    "description": "Print stack traces for process warnings."
+   },
+   {
+    "flags": [
+     "--no-warnings"
+    ],
+    "description": "Silence process warnings."
+   },
+   {
+    "flags": [
+     "--experimental-strip-types"
+    ],
+    "description": "Run TypeScript files by stripping type annotations (Node 22.6+; on by default from 23.6)."
+   },
+   {
+    "flags": [
+     "--input-type"
+    ],
+    "description": "Treat `-e` or stdin input as `module` or `commonjs`.",
+    "arg": "type",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--run"
+    ],
+    "description": "Run a package.json script (Node 22+).",
+    "arg": "script",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--permission"
+    ],
+    "description": "Enable the permission model, restricting file system, child process and worker access."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the versions of tsx and Node.js."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Print command-line options."
+   }
+  ],
+  "args": [
+   {
+    "name": "script",
+    "type": "file",
+    "description": "TypeScript or JavaScript file to run.",
+    "optional": true
+   },
+   {
+    "name": "argument",
+    "type": "any",
+    "description": "Argument for the script.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "ts-node",
+   "tsc",
+   "node"
+  ],
+  "programArgs": true,
+  "subcommands": {
+   "watch": {
+    "description": "Runs the script and starts it again when a file changes.",
+    "options": [
+     {
+      "flags": [
+       "--no-cache"
+      ],
+      "description": "Do not use saved results of earlier runs."
+     },
+     {
+      "flags": [
+       "--tsconfig"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Use this tsconfig.json."
+     },
+     {
+      "flags": [
+       "--clear-screen"
+      ],
+      "description": "Clear the screen before each run. This is the default; `--clear-screen=false` turns it off."
+     },
+     {
+      "flags": [
+       "--include"
+      ],
+      "arg": "pattern",
+      "argType": "glob",
+      "description": "Also watch these files."
+     },
+     {
+      "flags": [
+       "--exclude"
+      ],
+      "arg": "pattern",
+      "argType": "glob",
+      "description": "Do not watch these files."
+     },
+     {
+      "flags": [
+       "--ignore"
+      ],
+      "arg": "pattern",
+      "argType": "glob",
+      "description": "Old name of `--exclude`."
+     }
+    ],
+    "args": [
+     {
+      "name": "script",
+      "type": "file",
+      "description": "TypeScript or JavaScript file to run."
+     },
+     {
+      "name": "argument",
+      "type": "any",
+      "description": "Argument for the script.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "programArgs": true,
+    "docs": "https://tsx.is/watch-mode"
+   }
+  },
+  "docs": "https://tsx.is/",
+  "verification": {
+   "status": "curated",
+   "source": "tsx source (src/cli.ts, src/watch)",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "ts-node",
+  "title": "TypeScript for Node.js",
+  "description": "Checks and runs TypeScript files in Node.js, or starts an interactive prompt.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "typescript",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-e",
+     "--eval"
+    ],
+    "arg": "code",
+    "argType": "text",
+    "description": "Run this code."
+   },
+   {
+    "flags": [
+     "-p",
+     "--print"
+    ],
+    "description": "Print the result of `--eval`."
+   },
+   {
+    "flags": [
+     "-r",
+     "--require"
+    ],
+    "arg": "module",
+    "argType": "text",
+    "description": "Load this module first."
+   },
+   {
+    "flags": [
+     "-i",
+     "--interactive"
+    ],
+    "description": "Start the interactive prompt, even when the input is not a terminal."
+   },
+   {
+    "flags": [
+     "--esm"
+    ],
+    "description": "Turn on full support for ES modules."
+   },
+   {
+    "flags": [
+     "--swc"
+    ],
+    "description": "Compile with the faster tool swc. Types are not checked."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version. `-vv` and `-vvv` show more."
+   },
+   {
+    "flags": [
+     "--showConfig",
+     "--show-config"
+    ],
+    "description": "Print the final configuration and stop."
+   },
+   {
+    "flags": [
+     "-T",
+     "--transpileOnly",
+     "--transpile-only"
+    ],
+    "description": "Only remove the types, without checking them. This is faster."
+   },
+   {
+    "flags": [
+     "--typeCheck",
+     "--type-check"
+    ],
+    "description": "Check types. This is the default and the opposite of `--transpileOnly`."
+   },
+   {
+    "flags": [
+     "-H",
+     "--compilerHost",
+     "--compiler-host"
+    ],
+    "description": "Use the compiler host API of TypeScript."
+   },
+   {
+    "flags": [
+     "-I",
+     "--ignore"
+    ],
+    "arg": "pattern",
+    "argType": "pattern",
+    "description": "Do not compile paths that fit this pattern. The default is `/node_modules/`."
+   },
+   {
+    "flags": [
+     "-P",
+     "--project"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Use this tsconfig.json. The `P` is a capital letter, unlike in `tsc -p`."
+   },
+   {
+    "flags": [
+     "-C",
+     "--compiler"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Use another TypeScript package."
+   },
+   {
+    "flags": [
+     "--transpiler"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Use this module to remove the types."
+   },
+   {
+    "flags": [
+     "-D",
+     "--ignoreDiagnostics",
+     "--ignore-diagnostics"
+    ],
+    "arg": "codes",
+    "argType": "text",
+    "description": "Ignore errors with these numbers."
+   },
+   {
+    "flags": [
+     "-O",
+     "--compilerOptions",
+     "--compiler-options"
+    ],
+    "arg": "json",
+    "argType": "text",
+    "description": "Compiler options as JSON. They win over tsconfig.json."
+   },
+   {
+    "flags": [
+     "--cwd",
+     "--dir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Work as if started in this directory."
+   },
+   {
+    "flags": [
+     "--files"
+    ],
+    "description": "Also load the `files`, `include` and `exclude` lists of tsconfig.json."
+   },
+   {
+    "flags": [
+     "--pretty"
+    ],
+    "description": "Show errors with colors and code."
+   },
+   {
+    "flags": [
+     "--cwdMode",
+     "--cwd-mode"
+    ],
+    "description": "Look for tsconfig.json from the current directory, not from the script."
+   },
+   {
+    "flags": [
+     "-s",
+     "--scriptMode",
+     "--script-mode"
+    ],
+    "description": "Look for tsconfig.json from the directory of the script. This is the default."
+   },
+   {
+    "flags": [
+     "--skipProject",
+     "--skip-project"
+    ],
+    "description": "Do not read tsconfig.json."
+   },
+   {
+    "flags": [
+     "--skipIgnore",
+     "--skip-ignore"
+    ],
+    "description": "Compile files in `node_modules`, too."
+   },
+   {
+    "flags": [
+     "--emit"
+    ],
+    "description": "Write the compiled files into the directory `.ts-node`.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--scope"
+    ],
+    "description": "Compile only files inside the directory of `--scopeDir`."
+   },
+   {
+    "flags": [
+     "--scopeDir",
+     "--scope-dir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for `--scope`."
+   },
+   {
+    "flags": [
+     "--preferTsExts",
+     "--prefer-ts-exts"
+    ],
+    "description": "Prefer TypeScript files when a JavaScript file with the same name exists."
+   },
+   {
+    "flags": [
+     "--logError",
+     "--log-error"
+    ],
+    "description": "Print type errors, but run the script anyway."
+   },
+   {
+    "flags": [
+     "--noExperimentalReplAwait",
+     "--no-experimental-repl-await"
+    ],
+    "description": "Turn off `await` at the top level of the interactive prompt."
+   },
+   {
+    "flags": [
+     "--experimentalSpecifierResolution",
+     "--experimental-specifier-resolution"
+    ],
+    "arg": "way",
+    "argType": "text",
+    "description": "How to find ES modules: `node` or `explicit`."
+   }
+  ],
+  "args": [
+   {
+    "name": "script",
+    "type": "file",
+    "description": "TypeScript or JavaScript file to run.",
+    "optional": true
+   },
+   {
+    "name": "argument",
+    "type": "any",
+    "description": "Argument for the script.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "tsx",
+   "tsc",
+   "node"
+  ],
+  "programArgs": true,
+  "aliases": [
+   "ts-node-esm",
+   "ts-node-script",
+   "ts-node-cwd",
+   "ts-node-transpile-only"
+  ],
+  "docs": "https://typestrong.org/ts-node/docs/options",
+  "verification": {
+   "status": "curated",
+   "source": "ts-node source (src/bin.ts)",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "tsup",
+  "title": "Bundle a TypeScript library",
+  "description": "Puts TypeScript files together into JavaScript files for publishing, with esbuild.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "typescript",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-d",
+     "--out-dir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for the output. The default is `dist`."
+   },
+   {
+    "flags": [
+     "--format"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Kinds of output: `cjs`, `esm` or `iife`, with commas between them."
+   },
+   {
+    "flags": [
+     "--dts"
+    ],
+    "optionalValue": true,
+    "arg": "file",
+    "argType": "file",
+    "description": "Also write `.d.ts` files."
+   },
+   {
+    "flags": [
+     "--dts-resolve"
+    ],
+    "description": "Put types from other packages into the `.d.ts` files."
+   },
+   {
+    "flags": [
+     "--dts-only"
+    ],
+    "description": "Write only `.d.ts` files."
+   },
+   {
+    "flags": [
+     "--experimental-dts"
+    ],
+    "optionalValue": true,
+    "arg": "file",
+    "argType": "file",
+    "description": "Write `.d.ts` files with API Extractor. This is experimental."
+   },
+   {
+    "flags": [
+     "--minify"
+    ],
+    "optionalValue": true,
+    "arg": "terser",
+    "argType": "text",
+    "description": "Make the output smaller. With the value `terser` that tool does it."
+   },
+   {
+    "flags": [
+     "--minify-whitespace"
+    ],
+    "description": "Only remove spaces and line breaks."
+   },
+   {
+    "flags": [
+     "--minify-identifiers"
+    ],
+    "description": "Only shorten names."
+   },
+   {
+    "flags": [
+     "--minify-syntax"
+    ],
+    "description": "Only write shorter syntax."
+   },
+   {
+    "flags": [
+     "--keep-names"
+    ],
+    "description": "Keep the names of functions and classes when names are shortened."
+   },
+   {
+    "flags": [
+     "--target"
+    ],
+    "arg": "version",
+    "argType": "text",
+    "description": "JavaScript version of the output, e.g. `es2022` or `node20`."
+   },
+   {
+    "flags": [
+     "--legacy-output"
+    ],
+    "description": "Put each format into its own directory instead of using different file endings."
+   },
+   {
+    "flags": [
+     "--sourcemap"
+    ],
+    "optionalValue": true,
+    "arg": "inline",
+    "argType": "text",
+    "description": "Write source maps. With the value `inline` they go into the output files."
+   },
+   {
+    "flags": [
+     "--watch"
+    ],
+    "optionalValue": true,
+    "arg": "path",
+    "argType": "path",
+    "description": "Build again on every change. Without a path it watches the current directory."
+   },
+   {
+    "flags": [
+     "--ignore-watch"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Do not watch this path."
+   },
+   {
+    "flags": [
+     "--onSuccess"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Run this command after each successful build.",
+    "risks": [
+     "unknown"
+    ]
+   },
+   {
+    "flags": [
+     "--inject"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Replace a global variable with an import from this file."
+   },
+   {
+    "flags": [
+     "--external"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Do not put this package into the output."
+   },
+   {
+    "flags": [
+     "--global-name"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name of the global variable for the format `iife`."
+   },
+   {
+    "flags": [
+     "--jsxFactory"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Function that makes JSX elements."
+   },
+   {
+    "flags": [
+     "--jsxFragment"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name for JSX fragments."
+   },
+   {
+    "flags": [
+     "--replaceNodeEnv"
+    ],
+    "description": "Replace `process.env.NODE_ENV` with its value."
+   },
+   {
+    "flags": [
+     "--no-splitting"
+    ],
+    "description": "Do not split shared code into its own files."
+   },
+   {
+    "flags": [
+     "--clean"
+    ],
+    "description": "Empty the output directory first.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--silent"
+    ],
+    "description": "Print only errors."
+   },
+   {
+    "flags": [
+     "--pure"
+    ],
+    "arg": "expression",
+    "argType": "text",
+    "description": "Mark this call as free of side effects, so that it can be removed."
+   },
+   {
+    "flags": [
+     "--metafile"
+    ],
+    "description": "Write a JSON file with information about the bundle."
+   },
+   {
+    "flags": [
+     "--platform"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Where the code runs: `node`, `browser` or `neutral`."
+   },
+   {
+    "flags": [
+     "--loader"
+    ],
+    "arg": "ending=loader",
+    "argType": "text",
+    "description": "How to load files with this ending, e.g. `.png=dataurl`."
+   },
+   {
+    "flags": [
+     "--tsconfig"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this tsconfig.json."
+   },
+   {
+    "flags": [
+     "--config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this configuration file."
+   },
+   {
+    "flags": [
+     "--no-config"
+    ],
+    "description": "Do not read a configuration file."
+   },
+   {
+    "flags": [
+     "--shims"
+    ],
+    "description": "Add code so that names such as `__dirname` and `import.meta.url` work in both formats."
+   },
+   {
+    "flags": [
+     "--inject-style"
+    ],
+    "description": "Put CSS into the page with a `style` tag."
+   },
+   {
+    "flags": [
+     "--treeshake"
+    ],
+    "optionalValue": true,
+    "arg": "preset",
+    "argType": "text",
+    "description": "Remove unused code with Rollup. Presets: `recommended`, `smallest` or `safest`."
+   },
+   {
+    "flags": [
+     "--publicDir"
+    ],
+    "optionalValue": true,
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Copy the files of this directory into the output."
+   },
+   {
+    "flags": [
+     "--killSignal"
+    ],
+    "arg": "signal",
+    "argType": "text",
+    "description": "Signal that ends the command of `--onSuccess`: `SIGTERM` or `SIGKILL`."
+   },
+   {
+    "flags": [
+     "--cjsInterop"
+    ],
+    "description": "Make the default export work with `require`."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "--env."
+    ],
+    "arg": "NAME=value",
+    "argType": "text",
+    "attached": "only",
+    "description": "Set an environment variable while building, e.g. `--env.NODE_ENV=production`."
+   },
+   {
+    "flags": [
+     "--define."
+    ],
+    "arg": "NAME=value",
+    "argType": "text",
+    "attached": "only",
+    "description": "Replace a name with this value, e.g. `--define.DEBUG=false`."
+   },
+   {
+    "flags": [
+     "--entry."
+    ],
+    "arg": "name=file",
+    "argType": "text",
+    "attached": "only",
+    "description": "Entry file with its own output name, e.g. `--entry.cli=src/main.ts`."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Entry files, e.g. `src/index.ts`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "tsc",
+   "esbuild",
+   "rollup"
+  ],
+  "docs": "https://tsup.egoist.dev/",
+  "verification": {
+   "status": "curated",
+   "source": "tsup source (src/cli-main.ts)",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "typedoc",
+  "title": "TypeScript documentation",
+  "description": "Makes documentation pages from the comments and types in TypeScript code.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "typescript",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "--options"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this configuration file instead of typedoc.json."
+   },
+   {
+    "flags": [
+     "--tsconfig"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this tsconfig.json."
+   },
+   {
+    "flags": [
+     "--lang"
+    ],
+    "arg": "language",
+    "argType": "text",
+    "description": "Language of the documentation and messages, e.g. `en`."
+   },
+   {
+    "flags": [
+     "--entryPoints"
+    ],
+    "arg": "path",
+    "argType": "glob",
+    "description": "File or directory to document. Repeat it for more."
+   },
+   {
+    "flags": [
+     "--entryPointStrategy"
+    ],
+    "arg": "way",
+    "argType": "text",
+    "description": "How to read the entry points: `resolve`, `expand`, `packages` or `merge`."
+   },
+   {
+    "flags": [
+     "--alwaysCreateEntryPointModule"
+    ],
+    "description": "Make a module page even for a single entry point."
+   },
+   {
+    "flags": [
+     "--projectDocuments"
+    ],
+    "arg": "file",
+    "argType": "glob",
+    "description": "Add this Markdown file to the documentation."
+   },
+   {
+    "flags": [
+     "--exclude"
+    ],
+    "arg": "pattern",
+    "argType": "glob",
+    "description": "Leave out files that fit this pattern."
+   },
+   {
+    "flags": [
+     "--externalPattern"
+    ],
+    "arg": "pattern",
+    "argType": "glob",
+    "description": "Files that count as external."
+   },
+   {
+    "flags": [
+     "--excludeExternals"
+    ],
+    "description": "Leave out names from external files."
+   },
+   {
+    "flags": [
+     "--excludeNotDocumented"
+    ],
+    "description": "Leave out names without a comment."
+   },
+   {
+    "flags": [
+     "--excludeInternal"
+    ],
+    "description": "Leave out names that are marked with `@internal`."
+   },
+   {
+    "flags": [
+     "--excludeCategories"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Leave out this category."
+   },
+   {
+    "flags": [
+     "--excludePrivate"
+    ],
+    "description": "Leave out private members. This is the default."
+   },
+   {
+    "flags": [
+     "--excludePrivateClassFields"
+    ],
+    "description": "Leave out `#private` fields. This is the default."
+   },
+   {
+    "flags": [
+     "--excludeProtected"
+    ],
+    "description": "Leave out protected members."
+   },
+   {
+    "flags": [
+     "--excludeReferences"
+    ],
+    "description": "Show a name only once when it is exported several times."
+   },
+   {
+    "flags": [
+     "--readme"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Markdown file for the first page, or `none`."
+   },
+   {
+    "flags": [
+     "--basePath"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory that links start from."
+   },
+   {
+    "flags": [
+     "--out"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for the documentation. The default is `docs`."
+   },
+   {
+    "flags": [
+     "--html"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Write HTML to this directory."
+   },
+   {
+    "flags": [
+     "--json"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the documentation as JSON to this file."
+   },
+   {
+    "flags": [
+     "--pretty"
+    ],
+    "description": "Indent the JSON file."
+   },
+   {
+    "flags": [
+     "--emit"
+    ],
+    "arg": "what",
+    "argType": "text",
+    "description": "What to write: `docs`, `both` (also the compiled code) or `none`."
+   },
+   {
+    "flags": [
+     "--theme"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Theme of the pages."
+   },
+   {
+    "flags": [
+     "--router"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "How files and addresses are named, e.g. `kind` or `structure`."
+   },
+   {
+    "flags": [
+     "--lightHighlightTheme"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Colors for code in the light mode."
+   },
+   {
+    "flags": [
+     "--darkHighlightTheme"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Colors for code in the dark mode."
+   },
+   {
+    "flags": [
+     "--highlightLanguages"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Language to load for colored code."
+   },
+   {
+    "flags": [
+     "--customCss"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Add this CSS file."
+   },
+   {
+    "flags": [
+     "--customJs"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Add this JavaScript file."
+   },
+   {
+    "flags": [
+     "--name"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Name of the project on the pages."
+   },
+   {
+    "flags": [
+     "--includeVersion"
+    ],
+    "description": "Show the version of the package."
+   },
+   {
+    "flags": [
+     "--disableSources"
+    ],
+    "description": "Do not link to the source code."
+   },
+   {
+    "flags": [
+     "--sourceLinkTemplate"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Pattern for links to the source code, with `{path}`, `{line}` and `{gitRevision}`."
+   },
+   {
+    "flags": [
+     "--gitRevision"
+    ],
+    "arg": "revision",
+    "argType": "text",
+    "description": "Git branch or commit for links to the source code."
+   },
+   {
+    "flags": [
+     "--gitRemote"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Git remote for links to the source code."
+   },
+   {
+    "flags": [
+     "--disableGit"
+    ],
+    "description": "Do not ask Git for links. Needs `--sourceLinkTemplate`."
+   },
+   {
+    "flags": [
+     "--cname"
+    ],
+    "arg": "domain",
+    "argType": "text",
+    "description": "Write a `CNAME` file for a domain of your own on GitHub Pages."
+   },
+   {
+    "flags": [
+     "--favicon"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Icon of the pages."
+   },
+   {
+    "flags": [
+     "--githubPages"
+    ],
+    "description": "Write a `.nojekyll` file for GitHub Pages. This is the default."
+   },
+   {
+    "flags": [
+     "--hostedBaseUrl"
+    ],
+    "arg": "address",
+    "argType": "url",
+    "description": "Address of the finished pages, for the sitemap."
+   },
+   {
+    "flags": [
+     "--hideGenerator"
+    ],
+    "description": "Leave out the link to TypeDoc."
+   },
+   {
+    "flags": [
+     "--searchInComments"
+    ],
+    "description": "Also search in comments. The search file becomes larger."
+   },
+   {
+    "flags": [
+     "--searchInDocuments"
+    ],
+    "description": "Also search in documents. The search file becomes larger."
+   },
+   {
+    "flags": [
+     "--cleanOutputDir"
+    ],
+    "description": "Empty the output directory first. This is the default.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--titleLink"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Address behind the title."
+   },
+   {
+    "flags": [
+     "--categorizeByGroup"
+    ],
+    "description": "Sort into categories inside each group."
+   },
+   {
+    "flags": [
+     "--defaultCategory"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Category for names without one."
+   },
+   {
+    "flags": [
+     "--categoryOrder"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Order of the categories. Repeat it for more."
+   },
+   {
+    "flags": [
+     "--groupOrder"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Order of the groups. Repeat it for more."
+   },
+   {
+    "flags": [
+     "--sort"
+    ],
+    "arg": "way",
+    "argType": "text",
+    "description": "Order of the names, e.g. `kind`, `alphabetical` or `source-order`."
+   },
+   {
+    "flags": [
+     "--watch"
+    ],
+    "description": "Build again on every change."
+   },
+   {
+    "flags": [
+     "--preserveWatchOutput"
+    ],
+    "description": "Do not clear the screen in watch mode."
+   },
+   {
+    "flags": [
+     "--skipErrorChecking"
+    ],
+    "description": "Do not check types first."
+   },
+   {
+    "flags": [
+     "--plugin"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Load this plugin.",
+    "risks": [
+     "unknown"
+    ]
+   },
+   {
+    "flags": [
+     "--logLevel"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "What to print: `Verbose`, `Info`, `Warn`, `Error` or `None`."
+   },
+   {
+    "flags": [
+     "--treatWarningsAsErrors"
+    ],
+    "description": "Fail when there is a warning."
+   },
+   {
+    "flags": [
+     "--treatValidationWarningsAsErrors"
+    ],
+    "description": "Fail when the check of the documentation gives a warning."
+   },
+   {
+    "flags": [
+     "--showConfig"
+    ],
+    "description": "Print the final configuration and stop."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "entryPoints",
+    "type": "file",
+    "description": "Files to document, e.g. `src/index.ts`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "tsc"
+  ],
+  "booleanValues": true,
+  "docs": "https://typedoc.org/options/",
+  "verification": {
+   "status": "curated",
+   "source": "TypeDoc source (sources/typedoc.ts)",
+   "lastVerified": "2026-12-23"
   }
  },
  {

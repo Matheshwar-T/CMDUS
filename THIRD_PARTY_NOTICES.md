@@ -8,7 +8,7 @@ Changes: pages were parsed into JSON, sharded and assigned categories. Text is o
 
 ## npm dependencies
 
-React, React DOM and react-router (MIT). acorn and acorn-jsx (MIT) parse JavaScript and JSX. The list of attribute names in `src/engine/react.ts` comes from the source of React (MIT, © Meta Platforms, Inc. and affiliates). yaml by Eemeli Aro (ISC), used by the YAML ⇄ JSON tool and loaded only when that tool opens. smol-toml (BSD-3-Clause), used by the TOML ⇄ JSON tool in the same way. Build and test tooling: Vite, Vitest, TypeScript and @vitejs/plugin-react (MIT / Apache-2.0). See `package-lock.json` for the full tree.
+React, React DOM and react-router (MIT). acorn and acorn-jsx (MIT) parse JavaScript and JSX, @sveltejs/acorn-typescript (MIT) parses TypeScript. The list of attribute names in `src/engine/react.ts` comes from the source of React (MIT, © Meta Platforms, Inc. and affiliates). yaml by Eemeli Aro (ISC), used by the YAML ⇄ JSON tool and loaded only when that tool opens. smol-toml (BSD-3-Clause), used by the TOML ⇄ JSON tool in the same way. Build and test tooling: Vite, Vitest, TypeScript and @vitejs/plugin-react (MIT / Apache-2.0). See `package-lock.json` for the full tree.
 
 ## Curated content
 

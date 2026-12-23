@@ -86349,6 +86349,4593 @@
   }
  },
  {
+  "name": "selenium-server",
+  "title": "Selenium Grid",
+  "description": "Runs browsers for tests on this or other computers. Same as `java -jar selenium-server.jar`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "selenium",
+  "options": [
+   {
+    "flags": [
+     "--ext"
+    ],
+    "arg": "classpath",
+    "description": "Add these JAR files. Must stand before the command."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "chromedriver",
+   "geckodriver",
+   "selenium-manager"
+  ],
+  "subcommands": {
+   "standalone": {
+    "description": "Runs a whole Grid in one process.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port to listen on. Standalone, hub and router use 4444."
+     },
+     {
+      "flags": [
+       "--host"
+      ],
+      "arg": "address",
+      "argType": "host",
+      "description": "Address of this server. Usually found automatically."
+     },
+     {
+      "flags": [
+       "--bind-host"
+      ],
+      "arg": "true|false",
+      "description": "Listen on the address of `--host`, or only report it."
+     },
+     {
+      "flags": [
+       "--external-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address under which others can reach this server."
+     },
+     {
+      "flags": [
+       "--max-threads"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Highest number of threads for connections."
+     },
+     {
+      "flags": [
+       "--allow-cors"
+      ],
+      "arg": "true|false",
+      "description": "Allow web pages from any other site to connect.",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--https-private-key"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Private key for HTTPS."
+     },
+     {
+      "flags": [
+       "--https-certificate"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Certificate for HTTPS."
+     },
+     {
+      "flags": [
+       "--registration-secret"
+      ],
+      "arg": "secret",
+      "description": "Secret that nodes need to register. It is visible in the list of processes."
+     },
+     {
+      "flags": [
+       "--self-signed-https"
+      ],
+      "description": "Use HTTPS with a certificate that the server makes itself."
+     },
+     {
+      "flags": [
+       "--relax-checks"
+      ],
+      "arg": "true|false",
+      "description": "Check the origin and content type of requests less strictly than the standard asks for."
+     },
+     {
+      "flags": [
+       "--username"
+      ],
+      "arg": "name",
+      "description": "User name that clients need. Only works together with `--password`."
+     },
+     {
+      "flags": [
+       "--password"
+      ],
+      "arg": "password",
+      "description": "Password that clients need. It is visible in the list of processes; a file for `--config` is safer."
+     },
+     {
+      "flags": [
+       "--sub-path"
+      ],
+      "arg": "path",
+      "description": "Path before all addresses of the server, e.g. `/selenium`."
+     },
+     {
+      "flags": [
+       "--disable-ui"
+      ],
+      "arg": "true|false",
+      "description": "Turn off the web page of the Grid."
+     },
+     {
+      "flags": [
+       "--tcp-tunnel"
+      ],
+      "arg": "true|false",
+      "description": "Pass WebSocket connections through directly."
+     },
+     {
+      "flags": [
+       "--hub"
+      ],
+      "arg": "address",
+      "description": "Address of the hub, e.g. `http://hub:4444`."
+     },
+     {
+      "flags": [
+       "--grid-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Public address of the whole Grid."
+     },
+     {
+      "flags": [
+       "--max-sessions"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Highest number of sessions at the same time. Default: number of processors."
+     },
+     {
+      "flags": [
+       "--override-max-sessions"
+      ],
+      "arg": "true|false",
+      "description": "Allow more sessions than processors. They can become slow or fail."
+     },
+     {
+      "flags": [
+       "--session-timeout"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "End a session after this time without a command. Default: 300."
+     },
+     {
+      "flags": [
+       "--connection-limit-per-session"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Highest number of WebSocket connections per session."
+     },
+     {
+      "flags": [
+       "--detect-drivers"
+      ],
+      "arg": "true|false",
+      "description": "Look for the browsers and drivers of this computer."
+     },
+     {
+      "flags": [
+       "--selenium-manager"
+      ],
+      "arg": "true|false",
+      "description": "Let Selenium Manager get missing drivers.",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "-I",
+       "--driver-implementation"
+      ],
+      "arg": "name",
+      "description": "Offer only this browser, e.g. `firefox`. May be given several times."
+     },
+     {
+      "flags": [
+       "--driver-factory"
+      ],
+      "arg": "class",
+      "description": "Java class that starts a browser, followed by its capabilities as JSON."
+     },
+     {
+      "flags": [
+       "--driver-configuration"
+      ],
+      "arg": "settings",
+      "description": "Settings of a browser. Easier to write in a file for `--config`."
+     },
+     {
+      "flags": [
+       "--register-cycle"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "Time between attempts to register."
+     },
+     {
+      "flags": [
+       "--register-period"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How long the node tries to register."
+     },
+     {
+      "flags": [
+       "--register-shutdown-on-failure"
+      ],
+      "description": "Stop the node if it cannot register in time."
+     },
+     {
+      "flags": [
+       "--heartbeat-period"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "Time between signs of life to the distributor."
+     },
+     {
+      "flags": [
+       "--vnc-env-var"
+      ],
+      "arg": "name",
+      "description": "Environment variable that tells whether the screen can be watched over VNC."
+     },
+     {
+      "flags": [
+       "--no-vnc-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the noVNC page."
+     },
+     {
+      "flags": [
+       "--drain-after-session-count"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Stop the node after this many sessions."
+     },
+     {
+      "flags": [
+       "--delete-session-on-ui"
+      ],
+      "arg": "true|false",
+      "description": "Allow ending sessions on the web page of the Grid."
+     },
+     {
+      "flags": [
+       "--enable-cdp"
+      ],
+      "arg": "true|false",
+      "description": "Pass on connections of the Chrome DevTools Protocol."
+     },
+     {
+      "flags": [
+       "--enable-bidi"
+      ],
+      "arg": "true|false",
+      "description": "Pass on connections of WebDriver BiDi."
+     },
+     {
+      "flags": [
+       "--node-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another node."
+     },
+     {
+      "flags": [
+       "--enable-managed-downloads"
+      ],
+      "arg": "true|false",
+      "description": "Keep the downloads of each session in a directory of its own, so tests can fetch them."
+     },
+     {
+      "flags": [
+       "--node-down-failure-threshold"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Mark the node as down after this many failed starts in a row."
+     },
+     {
+      "flags": [
+       "-D",
+       "--docker"
+      ],
+      "arg": "image",
+      "description": "Run browsers in containers of this image, followed by the capabilities as JSON."
+     },
+     {
+      "flags": [
+       "--docker-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the Docker daemon."
+     },
+     {
+      "flags": [
+       "--docker-host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Host of the Docker daemon."
+     },
+     {
+      "flags": [
+       "--docker-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the Docker daemon."
+     },
+     {
+      "flags": [
+       "--docker-api-version"
+      ],
+      "arg": "version",
+      "description": "Version of the Docker API."
+     },
+     {
+      "flags": [
+       "--docker-server-start-timeout"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How long to wait for the server in the container."
+     },
+     {
+      "flags": [
+       "--docker-host-config-keys"
+      ],
+      "arg": "names",
+      "description": "Docker settings to pass on to the browser containers."
+     },
+     {
+      "flags": [
+       "--docker-devices"
+      ],
+      "arg": "mapping",
+      "description": "Give a device to the containers."
+     },
+     {
+      "flags": [
+       "--docker-grouping-labels"
+      ],
+      "arg": "labels",
+      "description": "Labels for grouping the containers."
+     },
+     {
+      "flags": [
+       "--docker-video-image"
+      ],
+      "arg": "image",
+      "description": "Image that records videos."
+     },
+     {
+      "flags": [
+       "--docker-assets-path"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for videos and logs."
+     },
+     {
+      "flags": [
+       "--docker-stop-grace-period"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "Time for a container to stop by itself."
+     },
+     {
+      "flags": [
+       "--service-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Pass commands on to this server, e.g. Appium."
+     },
+     {
+      "flags": [
+       "--service-configuration"
+      ],
+      "arg": "settings",
+      "description": "Capabilities that the other server offers."
+     },
+     {
+      "flags": [
+       "--service-host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Host of the other server."
+     },
+     {
+      "flags": [
+       "--service-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the other server."
+     },
+     {
+      "flags": [
+       "--service-status-endpoint"
+      ],
+      "arg": "path",
+      "description": "Path that tells whether the other server is ready."
+     },
+     {
+      "flags": [
+       "--service-protocol-version"
+      ],
+      "arg": "version",
+      "description": "HTTP version for the status check."
+     },
+     {
+      "flags": [
+       "-d",
+       "--distributor"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the distributor."
+     },
+     {
+      "flags": [
+       "--distributor-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the distributor."
+     },
+     {
+      "flags": [
+       "--distributor-host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Host of the distributor."
+     },
+     {
+      "flags": [
+       "--distributor-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another distributor."
+     },
+     {
+      "flags": [
+       "--distributor-backend-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the data store for the distributor."
+     },
+     {
+      "flags": [
+       "--slot-matcher"
+      ],
+      "arg": "class",
+      "description": "Java class that decides whether a node fits a session."
+     },
+     {
+      "flags": [
+       "--slot-selector"
+      ],
+      "arg": "class",
+      "description": "Java class that chooses the node."
+     },
+     {
+      "flags": [
+       "--healthcheck-interval"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "Time between health checks of the nodes."
+     },
+     {
+      "flags": [
+       "--reject-unsupported-caps"
+      ],
+      "arg": "true|false",
+      "description": "Refuse a session at once if no node can run it."
+     },
+     {
+      "flags": [
+       "--newsession-threadpool-size"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of threads that create sessions."
+     },
+     {
+      "flags": [
+       "--purge-nodes-interval"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How often nodes that are down are removed."
+     },
+     {
+      "flags": [
+       "--sq",
+       "--sessionqueue"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the queue for new sessions."
+     },
+     {
+      "flags": [
+       "--sessionqueue-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the queue."
+     },
+     {
+      "flags": [
+       "--sessionqueue-host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Host of the queue."
+     },
+     {
+      "flags": [
+       "--session-request-timeout"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How long a request for a session waits in the queue."
+     },
+     {
+      "flags": [
+       "--session-request-timeout-period"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How often waiting requests are checked for their time limit."
+     },
+     {
+      "flags": [
+       "--session-retry-interval"
+      ],
+      "arg": "ms",
+      "argType": "number",
+      "description": "Time until a request is tried again when all nodes are busy."
+     },
+     {
+      "flags": [
+       "--sessionqueue-batch-size"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "How many requests are taken from the queue at once."
+     },
+     {
+      "flags": [
+       "--sessionqueue-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another queue."
+     },
+     {
+      "flags": [
+       "--sessionqueue-backend-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the data store for the queue."
+     },
+     {
+      "flags": [
+       "--publish-events"
+      ],
+      "arg": "address",
+      "description": "Address for sending events to the event bus, e.g. `tcp://hub:4442`."
+     },
+     {
+      "flags": [
+       "--subscribe-events"
+      ],
+      "arg": "address",
+      "description": "Address for receiving events, e.g. `tcp://hub:4443`."
+     },
+     {
+      "flags": [
+       "--bind-bus"
+      ],
+      "arg": "true|false",
+      "description": "Open the event bus here, or connect to another one."
+     },
+     {
+      "flags": [
+       "--events-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another event bus."
+     },
+     {
+      "flags": [
+       "--eventbus-heartbeat-period"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "Time between signs of life on the event bus."
+     },
+     {
+      "flags": [
+       "--config"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read settings from this TOML or JSON file. May be given several times."
+     },
+     {
+      "flags": [
+       "--dump-config"
+      ],
+      "description": "Print the settings as JSON.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--config-help"
+      ],
+      "description": "Show details about all settings.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--configure-logging"
+      ],
+      "arg": "true|false",
+      "description": "Let the server set up logging."
+     },
+     {
+      "flags": [
+       "--structured-logs"
+      ],
+      "arg": "true|false",
+      "description": "Write logs as structured data."
+     },
+     {
+      "flags": [
+       "--plain-logs"
+      ],
+      "arg": "true|false",
+      "description": "Write logs as plain lines."
+     },
+     {
+      "flags": [
+       "--tracing"
+      ],
+      "arg": "true|false",
+      "description": "Collect traces. On by default."
+     },
+     {
+      "flags": [
+       "--http-logs"
+      ],
+      "arg": "true|false",
+      "description": "Log HTTP requests. Needs tracing."
+     },
+     {
+      "flags": [
+       "--log"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Write logs to this file.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--log-encoding"
+      ],
+      "arg": "encoding",
+      "description": "Encoding of the logs."
+     },
+     {
+      "flags": [
+       "--log-level"
+      ],
+      "arg": "level",
+      "description": "How much to log, e.g. `INFO` or `FINE`."
+     },
+     {
+      "flags": [
+       "--log-timestamp-format"
+      ],
+      "arg": "format",
+      "description": "Format of times in the logs."
+     },
+     {
+      "flags": [
+       "-h",
+       "-help",
+       "--help",
+       "/?"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--version"
+      ],
+      "description": "Show the version.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://www.selenium.dev/documentation/grid/configuration/cli_options/"
+   },
+   "hub": {
+    "description": "Runs the center of a Grid, to which nodes connect.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port to listen on. Standalone, hub and router use 4444."
+     },
+     {
+      "flags": [
+       "--host"
+      ],
+      "arg": "address",
+      "argType": "host",
+      "description": "Address of this server. Usually found automatically."
+     },
+     {
+      "flags": [
+       "--bind-host"
+      ],
+      "arg": "true|false",
+      "description": "Listen on the address of `--host`, or only report it."
+     },
+     {
+      "flags": [
+       "--external-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address under which others can reach this server."
+     },
+     {
+      "flags": [
+       "--max-threads"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Highest number of threads for connections."
+     },
+     {
+      "flags": [
+       "--allow-cors"
+      ],
+      "arg": "true|false",
+      "description": "Allow web pages from any other site to connect.",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--https-private-key"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Private key for HTTPS."
+     },
+     {
+      "flags": [
+       "--https-certificate"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Certificate for HTTPS."
+     },
+     {
+      "flags": [
+       "--registration-secret"
+      ],
+      "arg": "secret",
+      "description": "Secret that nodes need to register. It is visible in the list of processes."
+     },
+     {
+      "flags": [
+       "--self-signed-https"
+      ],
+      "description": "Use HTTPS with a certificate that the server makes itself."
+     },
+     {
+      "flags": [
+       "--relax-checks"
+      ],
+      "arg": "true|false",
+      "description": "Check the origin and content type of requests less strictly than the standard asks for."
+     },
+     {
+      "flags": [
+       "--username"
+      ],
+      "arg": "name",
+      "description": "User name that clients need. Only works together with `--password`."
+     },
+     {
+      "flags": [
+       "--password"
+      ],
+      "arg": "password",
+      "description": "Password that clients need. It is visible in the list of processes; a file for `--config` is safer."
+     },
+     {
+      "flags": [
+       "--sub-path"
+      ],
+      "arg": "path",
+      "description": "Path before all addresses of the server, e.g. `/selenium`."
+     },
+     {
+      "flags": [
+       "--disable-ui"
+      ],
+      "arg": "true|false",
+      "description": "Turn off the web page of the Grid."
+     },
+     {
+      "flags": [
+       "--tcp-tunnel"
+      ],
+      "arg": "true|false",
+      "description": "Pass WebSocket connections through directly."
+     },
+     {
+      "flags": [
+       "-d",
+       "--distributor"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the distributor."
+     },
+     {
+      "flags": [
+       "--distributor-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the distributor."
+     },
+     {
+      "flags": [
+       "--distributor-host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Host of the distributor."
+     },
+     {
+      "flags": [
+       "--distributor-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another distributor."
+     },
+     {
+      "flags": [
+       "--distributor-backend-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the data store for the distributor."
+     },
+     {
+      "flags": [
+       "--slot-matcher"
+      ],
+      "arg": "class",
+      "description": "Java class that decides whether a node fits a session."
+     },
+     {
+      "flags": [
+       "--slot-selector"
+      ],
+      "arg": "class",
+      "description": "Java class that chooses the node."
+     },
+     {
+      "flags": [
+       "--healthcheck-interval"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "Time between health checks of the nodes."
+     },
+     {
+      "flags": [
+       "--reject-unsupported-caps"
+      ],
+      "arg": "true|false",
+      "description": "Refuse a session at once if no node can run it."
+     },
+     {
+      "flags": [
+       "--newsession-threadpool-size"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of threads that create sessions."
+     },
+     {
+      "flags": [
+       "--purge-nodes-interval"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How often nodes that are down are removed."
+     },
+     {
+      "flags": [
+       "--sq",
+       "--sessionqueue"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the queue for new sessions."
+     },
+     {
+      "flags": [
+       "--sessionqueue-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the queue."
+     },
+     {
+      "flags": [
+       "--sessionqueue-host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Host of the queue."
+     },
+     {
+      "flags": [
+       "--session-request-timeout"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How long a request for a session waits in the queue."
+     },
+     {
+      "flags": [
+       "--session-request-timeout-period"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How often waiting requests are checked for their time limit."
+     },
+     {
+      "flags": [
+       "--session-retry-interval"
+      ],
+      "arg": "ms",
+      "argType": "number",
+      "description": "Time until a request is tried again when all nodes are busy."
+     },
+     {
+      "flags": [
+       "--sessionqueue-batch-size"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "How many requests are taken from the queue at once."
+     },
+     {
+      "flags": [
+       "--sessionqueue-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another queue."
+     },
+     {
+      "flags": [
+       "--sessionqueue-backend-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the data store for the queue."
+     },
+     {
+      "flags": [
+       "--publish-events"
+      ],
+      "arg": "address",
+      "description": "Address for sending events to the event bus, e.g. `tcp://hub:4442`."
+     },
+     {
+      "flags": [
+       "--subscribe-events"
+      ],
+      "arg": "address",
+      "description": "Address for receiving events, e.g. `tcp://hub:4443`."
+     },
+     {
+      "flags": [
+       "--bind-bus"
+      ],
+      "arg": "true|false",
+      "description": "Open the event bus here, or connect to another one."
+     },
+     {
+      "flags": [
+       "--events-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another event bus."
+     },
+     {
+      "flags": [
+       "--eventbus-heartbeat-period"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "Time between signs of life on the event bus."
+     },
+     {
+      "flags": [
+       "--config"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read settings from this TOML or JSON file. May be given several times."
+     },
+     {
+      "flags": [
+       "--dump-config"
+      ],
+      "description": "Print the settings as JSON.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--config-help"
+      ],
+      "description": "Show details about all settings.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--configure-logging"
+      ],
+      "arg": "true|false",
+      "description": "Let the server set up logging."
+     },
+     {
+      "flags": [
+       "--structured-logs"
+      ],
+      "arg": "true|false",
+      "description": "Write logs as structured data."
+     },
+     {
+      "flags": [
+       "--plain-logs"
+      ],
+      "arg": "true|false",
+      "description": "Write logs as plain lines."
+     },
+     {
+      "flags": [
+       "--tracing"
+      ],
+      "arg": "true|false",
+      "description": "Collect traces. On by default."
+     },
+     {
+      "flags": [
+       "--http-logs"
+      ],
+      "arg": "true|false",
+      "description": "Log HTTP requests. Needs tracing."
+     },
+     {
+      "flags": [
+       "--log"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Write logs to this file.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--log-encoding"
+      ],
+      "arg": "encoding",
+      "description": "Encoding of the logs."
+     },
+     {
+      "flags": [
+       "--log-level"
+      ],
+      "arg": "level",
+      "description": "How much to log, e.g. `INFO` or `FINE`."
+     },
+     {
+      "flags": [
+       "--log-timestamp-format"
+      ],
+      "arg": "format",
+      "description": "Format of times in the logs."
+     },
+     {
+      "flags": [
+       "-h",
+       "-help",
+       "--help",
+       "/?"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--version"
+      ],
+      "description": "Show the version.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://www.selenium.dev/documentation/grid/configuration/cli_options/"
+   },
+   "node": {
+    "description": "Offers the browsers of this computer to a Grid.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port to listen on. Standalone, hub and router use 4444."
+     },
+     {
+      "flags": [
+       "--host"
+      ],
+      "arg": "address",
+      "argType": "host",
+      "description": "Address of this server. Usually found automatically."
+     },
+     {
+      "flags": [
+       "--bind-host"
+      ],
+      "arg": "true|false",
+      "description": "Listen on the address of `--host`, or only report it."
+     },
+     {
+      "flags": [
+       "--external-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address under which others can reach this server."
+     },
+     {
+      "flags": [
+       "--max-threads"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Highest number of threads for connections."
+     },
+     {
+      "flags": [
+       "--allow-cors"
+      ],
+      "arg": "true|false",
+      "description": "Allow web pages from any other site to connect.",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--https-private-key"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Private key for HTTPS."
+     },
+     {
+      "flags": [
+       "--https-certificate"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Certificate for HTTPS."
+     },
+     {
+      "flags": [
+       "--registration-secret"
+      ],
+      "arg": "secret",
+      "description": "Secret that nodes need to register. It is visible in the list of processes."
+     },
+     {
+      "flags": [
+       "--self-signed-https"
+      ],
+      "description": "Use HTTPS with a certificate that the server makes itself."
+     },
+     {
+      "flags": [
+       "--hub"
+      ],
+      "arg": "address",
+      "description": "Address of the hub, e.g. `http://hub:4444`."
+     },
+     {
+      "flags": [
+       "--grid-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Public address of the whole Grid."
+     },
+     {
+      "flags": [
+       "--max-sessions"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Highest number of sessions at the same time. Default: number of processors."
+     },
+     {
+      "flags": [
+       "--override-max-sessions"
+      ],
+      "arg": "true|false",
+      "description": "Allow more sessions than processors. They can become slow or fail."
+     },
+     {
+      "flags": [
+       "--session-timeout"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "End a session after this time without a command. Default: 300."
+     },
+     {
+      "flags": [
+       "--connection-limit-per-session"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Highest number of WebSocket connections per session."
+     },
+     {
+      "flags": [
+       "--detect-drivers"
+      ],
+      "arg": "true|false",
+      "description": "Look for the browsers and drivers of this computer."
+     },
+     {
+      "flags": [
+       "--selenium-manager"
+      ],
+      "arg": "true|false",
+      "description": "Let Selenium Manager get missing drivers.",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "-I",
+       "--driver-implementation"
+      ],
+      "arg": "name",
+      "description": "Offer only this browser, e.g. `firefox`. May be given several times."
+     },
+     {
+      "flags": [
+       "--driver-factory"
+      ],
+      "arg": "class",
+      "description": "Java class that starts a browser, followed by its capabilities as JSON."
+     },
+     {
+      "flags": [
+       "--driver-configuration"
+      ],
+      "arg": "settings",
+      "description": "Settings of a browser. Easier to write in a file for `--config`."
+     },
+     {
+      "flags": [
+       "--register-cycle"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "Time between attempts to register."
+     },
+     {
+      "flags": [
+       "--register-period"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How long the node tries to register."
+     },
+     {
+      "flags": [
+       "--register-shutdown-on-failure"
+      ],
+      "description": "Stop the node if it cannot register in time."
+     },
+     {
+      "flags": [
+       "--heartbeat-period"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "Time between signs of life to the distributor."
+     },
+     {
+      "flags": [
+       "--vnc-env-var"
+      ],
+      "arg": "name",
+      "description": "Environment variable that tells whether the screen can be watched over VNC."
+     },
+     {
+      "flags": [
+       "--no-vnc-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the noVNC page."
+     },
+     {
+      "flags": [
+       "--drain-after-session-count"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Stop the node after this many sessions."
+     },
+     {
+      "flags": [
+       "--delete-session-on-ui"
+      ],
+      "arg": "true|false",
+      "description": "Allow ending sessions on the web page of the Grid."
+     },
+     {
+      "flags": [
+       "--enable-cdp"
+      ],
+      "arg": "true|false",
+      "description": "Pass on connections of the Chrome DevTools Protocol."
+     },
+     {
+      "flags": [
+       "--enable-bidi"
+      ],
+      "arg": "true|false",
+      "description": "Pass on connections of WebDriver BiDi."
+     },
+     {
+      "flags": [
+       "--node-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another node."
+     },
+     {
+      "flags": [
+       "--enable-managed-downloads"
+      ],
+      "arg": "true|false",
+      "description": "Keep the downloads of each session in a directory of its own, so tests can fetch them."
+     },
+     {
+      "flags": [
+       "--node-down-failure-threshold"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Mark the node as down after this many failed starts in a row."
+     },
+     {
+      "flags": [
+       "-D",
+       "--docker"
+      ],
+      "arg": "image",
+      "description": "Run browsers in containers of this image, followed by the capabilities as JSON."
+     },
+     {
+      "flags": [
+       "--docker-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the Docker daemon."
+     },
+     {
+      "flags": [
+       "--docker-host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Host of the Docker daemon."
+     },
+     {
+      "flags": [
+       "--docker-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the Docker daemon."
+     },
+     {
+      "flags": [
+       "--docker-api-version"
+      ],
+      "arg": "version",
+      "description": "Version of the Docker API."
+     },
+     {
+      "flags": [
+       "--docker-server-start-timeout"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How long to wait for the server in the container."
+     },
+     {
+      "flags": [
+       "--docker-host-config-keys"
+      ],
+      "arg": "names",
+      "description": "Docker settings to pass on to the browser containers."
+     },
+     {
+      "flags": [
+       "--docker-devices"
+      ],
+      "arg": "mapping",
+      "description": "Give a device to the containers."
+     },
+     {
+      "flags": [
+       "--docker-grouping-labels"
+      ],
+      "arg": "labels",
+      "description": "Labels for grouping the containers."
+     },
+     {
+      "flags": [
+       "--docker-video-image"
+      ],
+      "arg": "image",
+      "description": "Image that records videos."
+     },
+     {
+      "flags": [
+       "--docker-assets-path"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for videos and logs."
+     },
+     {
+      "flags": [
+       "--docker-stop-grace-period"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "Time for a container to stop by itself."
+     },
+     {
+      "flags": [
+       "--service-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Pass commands on to this server, e.g. Appium."
+     },
+     {
+      "flags": [
+       "--service-configuration"
+      ],
+      "arg": "settings",
+      "description": "Capabilities that the other server offers."
+     },
+     {
+      "flags": [
+       "--service-host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Host of the other server."
+     },
+     {
+      "flags": [
+       "--service-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the other server."
+     },
+     {
+      "flags": [
+       "--service-status-endpoint"
+      ],
+      "arg": "path",
+      "description": "Path that tells whether the other server is ready."
+     },
+     {
+      "flags": [
+       "--service-protocol-version"
+      ],
+      "arg": "version",
+      "description": "HTTP version for the status check."
+     },
+     {
+      "flags": [
+       "--publish-events"
+      ],
+      "arg": "address",
+      "description": "Address for sending events to the event bus, e.g. `tcp://hub:4442`."
+     },
+     {
+      "flags": [
+       "--subscribe-events"
+      ],
+      "arg": "address",
+      "description": "Address for receiving events, e.g. `tcp://hub:4443`."
+     },
+     {
+      "flags": [
+       "--bind-bus"
+      ],
+      "arg": "true|false",
+      "description": "Open the event bus here, or connect to another one."
+     },
+     {
+      "flags": [
+       "--events-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another event bus."
+     },
+     {
+      "flags": [
+       "--eventbus-heartbeat-period"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "Time between signs of life on the event bus."
+     },
+     {
+      "flags": [
+       "--config"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read settings from this TOML or JSON file. May be given several times."
+     },
+     {
+      "flags": [
+       "--dump-config"
+      ],
+      "description": "Print the settings as JSON.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--config-help"
+      ],
+      "description": "Show details about all settings.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--configure-logging"
+      ],
+      "arg": "true|false",
+      "description": "Let the server set up logging."
+     },
+     {
+      "flags": [
+       "--structured-logs"
+      ],
+      "arg": "true|false",
+      "description": "Write logs as structured data."
+     },
+     {
+      "flags": [
+       "--plain-logs"
+      ],
+      "arg": "true|false",
+      "description": "Write logs as plain lines."
+     },
+     {
+      "flags": [
+       "--tracing"
+      ],
+      "arg": "true|false",
+      "description": "Collect traces. On by default."
+     },
+     {
+      "flags": [
+       "--http-logs"
+      ],
+      "arg": "true|false",
+      "description": "Log HTTP requests. Needs tracing."
+     },
+     {
+      "flags": [
+       "--log"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Write logs to this file.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--log-encoding"
+      ],
+      "arg": "encoding",
+      "description": "Encoding of the logs."
+     },
+     {
+      "flags": [
+       "--log-level"
+      ],
+      "arg": "level",
+      "description": "How much to log, e.g. `INFO` or `FINE`."
+     },
+     {
+      "flags": [
+       "--log-timestamp-format"
+      ],
+      "arg": "format",
+      "description": "Format of times in the logs."
+     },
+     {
+      "flags": [
+       "-h",
+       "-help",
+       "--help",
+       "/?"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--version"
+      ],
+      "description": "Show the version.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://www.selenium.dev/documentation/grid/configuration/cli_options/"
+   },
+   "router": {
+    "description": "Runs only the router, the entry of a Grid.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port to listen on. Standalone, hub and router use 4444."
+     },
+     {
+      "flags": [
+       "--host"
+      ],
+      "arg": "address",
+      "argType": "host",
+      "description": "Address of this server. Usually found automatically."
+     },
+     {
+      "flags": [
+       "--bind-host"
+      ],
+      "arg": "true|false",
+      "description": "Listen on the address of `--host`, or only report it."
+     },
+     {
+      "flags": [
+       "--external-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address under which others can reach this server."
+     },
+     {
+      "flags": [
+       "--max-threads"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Highest number of threads for connections."
+     },
+     {
+      "flags": [
+       "--allow-cors"
+      ],
+      "arg": "true|false",
+      "description": "Allow web pages from any other site to connect.",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--https-private-key"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Private key for HTTPS."
+     },
+     {
+      "flags": [
+       "--https-certificate"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Certificate for HTTPS."
+     },
+     {
+      "flags": [
+       "--registration-secret"
+      ],
+      "arg": "secret",
+      "description": "Secret that nodes need to register. It is visible in the list of processes."
+     },
+     {
+      "flags": [
+       "--self-signed-https"
+      ],
+      "description": "Use HTTPS with a certificate that the server makes itself."
+     },
+     {
+      "flags": [
+       "--relax-checks"
+      ],
+      "arg": "true|false",
+      "description": "Check the origin and content type of requests less strictly than the standard asks for."
+     },
+     {
+      "flags": [
+       "--username"
+      ],
+      "arg": "name",
+      "description": "User name that clients need. Only works together with `--password`."
+     },
+     {
+      "flags": [
+       "--password"
+      ],
+      "arg": "password",
+      "description": "Password that clients need. It is visible in the list of processes; a file for `--config` is safer."
+     },
+     {
+      "flags": [
+       "--sub-path"
+      ],
+      "arg": "path",
+      "description": "Path before all addresses of the server, e.g. `/selenium`."
+     },
+     {
+      "flags": [
+       "--disable-ui"
+      ],
+      "arg": "true|false",
+      "description": "Turn off the web page of the Grid."
+     },
+     {
+      "flags": [
+       "--tcp-tunnel"
+      ],
+      "arg": "true|false",
+      "description": "Pass WebSocket connections through directly."
+     },
+     {
+      "flags": [
+       "-d",
+       "--distributor"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the distributor."
+     },
+     {
+      "flags": [
+       "--distributor-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the distributor."
+     },
+     {
+      "flags": [
+       "--distributor-host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Host of the distributor."
+     },
+     {
+      "flags": [
+       "--distributor-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another distributor."
+     },
+     {
+      "flags": [
+       "--distributor-backend-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the data store for the distributor."
+     },
+     {
+      "flags": [
+       "--slot-matcher"
+      ],
+      "arg": "class",
+      "description": "Java class that decides whether a node fits a session."
+     },
+     {
+      "flags": [
+       "--slot-selector"
+      ],
+      "arg": "class",
+      "description": "Java class that chooses the node."
+     },
+     {
+      "flags": [
+       "--healthcheck-interval"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "Time between health checks of the nodes."
+     },
+     {
+      "flags": [
+       "--reject-unsupported-caps"
+      ],
+      "arg": "true|false",
+      "description": "Refuse a session at once if no node can run it."
+     },
+     {
+      "flags": [
+       "--newsession-threadpool-size"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of threads that create sessions."
+     },
+     {
+      "flags": [
+       "--purge-nodes-interval"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How often nodes that are down are removed."
+     },
+     {
+      "flags": [
+       "-s",
+       "--sessions"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the session map."
+     },
+     {
+      "flags": [
+       "--sessions-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the session map."
+     },
+     {
+      "flags": [
+       "--sessions-host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Host of the session map."
+     },
+     {
+      "flags": [
+       "--sessions-scheme"
+      ],
+      "arg": "scheme",
+      "description": "Kind of address, e.g. `http` or `redis`."
+     },
+     {
+      "flags": [
+       "--sessions-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another session map."
+     },
+     {
+      "flags": [
+       "--sq",
+       "--sessionqueue"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the queue for new sessions."
+     },
+     {
+      "flags": [
+       "--sessionqueue-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the queue."
+     },
+     {
+      "flags": [
+       "--sessionqueue-host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Host of the queue."
+     },
+     {
+      "flags": [
+       "--session-request-timeout"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How long a request for a session waits in the queue."
+     },
+     {
+      "flags": [
+       "--session-request-timeout-period"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How often waiting requests are checked for their time limit."
+     },
+     {
+      "flags": [
+       "--session-retry-interval"
+      ],
+      "arg": "ms",
+      "argType": "number",
+      "description": "Time until a request is tried again when all nodes are busy."
+     },
+     {
+      "flags": [
+       "--sessionqueue-batch-size"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "How many requests are taken from the queue at once."
+     },
+     {
+      "flags": [
+       "--sessionqueue-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another queue."
+     },
+     {
+      "flags": [
+       "--sessionqueue-backend-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the data store for the queue."
+     },
+     {
+      "flags": [
+       "--config"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read settings from this TOML or JSON file. May be given several times."
+     },
+     {
+      "flags": [
+       "--dump-config"
+      ],
+      "description": "Print the settings as JSON.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--config-help"
+      ],
+      "description": "Show details about all settings.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--configure-logging"
+      ],
+      "arg": "true|false",
+      "description": "Let the server set up logging."
+     },
+     {
+      "flags": [
+       "--structured-logs"
+      ],
+      "arg": "true|false",
+      "description": "Write logs as structured data."
+     },
+     {
+      "flags": [
+       "--plain-logs"
+      ],
+      "arg": "true|false",
+      "description": "Write logs as plain lines."
+     },
+     {
+      "flags": [
+       "--tracing"
+      ],
+      "arg": "true|false",
+      "description": "Collect traces. On by default."
+     },
+     {
+      "flags": [
+       "--http-logs"
+      ],
+      "arg": "true|false",
+      "description": "Log HTTP requests. Needs tracing."
+     },
+     {
+      "flags": [
+       "--log"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Write logs to this file.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--log-encoding"
+      ],
+      "arg": "encoding",
+      "description": "Encoding of the logs."
+     },
+     {
+      "flags": [
+       "--log-level"
+      ],
+      "arg": "level",
+      "description": "How much to log, e.g. `INFO` or `FINE`."
+     },
+     {
+      "flags": [
+       "--log-timestamp-format"
+      ],
+      "arg": "format",
+      "description": "Format of times in the logs."
+     },
+     {
+      "flags": [
+       "-h",
+       "-help",
+       "--help",
+       "/?"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--version"
+      ],
+      "description": "Show the version.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://www.selenium.dev/documentation/grid/configuration/cli_options/"
+   },
+   "distributor": {
+    "description": "Runs only the distributor, which gives sessions to nodes.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port to listen on. Standalone, hub and router use 4444."
+     },
+     {
+      "flags": [
+       "--host"
+      ],
+      "arg": "address",
+      "argType": "host",
+      "description": "Address of this server. Usually found automatically."
+     },
+     {
+      "flags": [
+       "--bind-host"
+      ],
+      "arg": "true|false",
+      "description": "Listen on the address of `--host`, or only report it."
+     },
+     {
+      "flags": [
+       "--external-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address under which others can reach this server."
+     },
+     {
+      "flags": [
+       "--max-threads"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Highest number of threads for connections."
+     },
+     {
+      "flags": [
+       "--allow-cors"
+      ],
+      "arg": "true|false",
+      "description": "Allow web pages from any other site to connect.",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--https-private-key"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Private key for HTTPS."
+     },
+     {
+      "flags": [
+       "--https-certificate"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Certificate for HTTPS."
+     },
+     {
+      "flags": [
+       "--registration-secret"
+      ],
+      "arg": "secret",
+      "description": "Secret that nodes need to register. It is visible in the list of processes."
+     },
+     {
+      "flags": [
+       "--self-signed-https"
+      ],
+      "description": "Use HTTPS with a certificate that the server makes itself."
+     },
+     {
+      "flags": [
+       "-d",
+       "--distributor"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the distributor."
+     },
+     {
+      "flags": [
+       "--distributor-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the distributor."
+     },
+     {
+      "flags": [
+       "--distributor-host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Host of the distributor."
+     },
+     {
+      "flags": [
+       "--distributor-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another distributor."
+     },
+     {
+      "flags": [
+       "--distributor-backend-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the data store for the distributor."
+     },
+     {
+      "flags": [
+       "--slot-matcher"
+      ],
+      "arg": "class",
+      "description": "Java class that decides whether a node fits a session."
+     },
+     {
+      "flags": [
+       "--slot-selector"
+      ],
+      "arg": "class",
+      "description": "Java class that chooses the node."
+     },
+     {
+      "flags": [
+       "--healthcheck-interval"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "Time between health checks of the nodes."
+     },
+     {
+      "flags": [
+       "--reject-unsupported-caps"
+      ],
+      "arg": "true|false",
+      "description": "Refuse a session at once if no node can run it."
+     },
+     {
+      "flags": [
+       "--newsession-threadpool-size"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of threads that create sessions."
+     },
+     {
+      "flags": [
+       "--purge-nodes-interval"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How often nodes that are down are removed."
+     },
+     {
+      "flags": [
+       "-s",
+       "--sessions"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the session map."
+     },
+     {
+      "flags": [
+       "--sessions-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the session map."
+     },
+     {
+      "flags": [
+       "--sessions-host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Host of the session map."
+     },
+     {
+      "flags": [
+       "--sessions-scheme"
+      ],
+      "arg": "scheme",
+      "description": "Kind of address, e.g. `http` or `redis`."
+     },
+     {
+      "flags": [
+       "--sessions-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another session map."
+     },
+     {
+      "flags": [
+       "--sq",
+       "--sessionqueue"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the queue for new sessions."
+     },
+     {
+      "flags": [
+       "--sessionqueue-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the queue."
+     },
+     {
+      "flags": [
+       "--sessionqueue-host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Host of the queue."
+     },
+     {
+      "flags": [
+       "--session-request-timeout"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How long a request for a session waits in the queue."
+     },
+     {
+      "flags": [
+       "--session-request-timeout-period"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How often waiting requests are checked for their time limit."
+     },
+     {
+      "flags": [
+       "--session-retry-interval"
+      ],
+      "arg": "ms",
+      "argType": "number",
+      "description": "Time until a request is tried again when all nodes are busy."
+     },
+     {
+      "flags": [
+       "--sessionqueue-batch-size"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "How many requests are taken from the queue at once."
+     },
+     {
+      "flags": [
+       "--sessionqueue-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another queue."
+     },
+     {
+      "flags": [
+       "--sessionqueue-backend-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the data store for the queue."
+     },
+     {
+      "flags": [
+       "--publish-events"
+      ],
+      "arg": "address",
+      "description": "Address for sending events to the event bus, e.g. `tcp://hub:4442`."
+     },
+     {
+      "flags": [
+       "--subscribe-events"
+      ],
+      "arg": "address",
+      "description": "Address for receiving events, e.g. `tcp://hub:4443`."
+     },
+     {
+      "flags": [
+       "--bind-bus"
+      ],
+      "arg": "true|false",
+      "description": "Open the event bus here, or connect to another one."
+     },
+     {
+      "flags": [
+       "--events-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another event bus."
+     },
+     {
+      "flags": [
+       "--eventbus-heartbeat-period"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "Time between signs of life on the event bus."
+     },
+     {
+      "flags": [
+       "--config"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read settings from this TOML or JSON file. May be given several times."
+     },
+     {
+      "flags": [
+       "--dump-config"
+      ],
+      "description": "Print the settings as JSON.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--config-help"
+      ],
+      "description": "Show details about all settings.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--configure-logging"
+      ],
+      "arg": "true|false",
+      "description": "Let the server set up logging."
+     },
+     {
+      "flags": [
+       "--structured-logs"
+      ],
+      "arg": "true|false",
+      "description": "Write logs as structured data."
+     },
+     {
+      "flags": [
+       "--plain-logs"
+      ],
+      "arg": "true|false",
+      "description": "Write logs as plain lines."
+     },
+     {
+      "flags": [
+       "--tracing"
+      ],
+      "arg": "true|false",
+      "description": "Collect traces. On by default."
+     },
+     {
+      "flags": [
+       "--http-logs"
+      ],
+      "arg": "true|false",
+      "description": "Log HTTP requests. Needs tracing."
+     },
+     {
+      "flags": [
+       "--log"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Write logs to this file.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--log-encoding"
+      ],
+      "arg": "encoding",
+      "description": "Encoding of the logs."
+     },
+     {
+      "flags": [
+       "--log-level"
+      ],
+      "arg": "level",
+      "description": "How much to log, e.g. `INFO` or `FINE`."
+     },
+     {
+      "flags": [
+       "--log-timestamp-format"
+      ],
+      "arg": "format",
+      "description": "Format of times in the logs."
+     },
+     {
+      "flags": [
+       "-h",
+       "-help",
+       "--help",
+       "/?"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--version"
+      ],
+      "description": "Show the version.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://www.selenium.dev/documentation/grid/configuration/cli_options/"
+   },
+   "sessions": {
+    "description": "Runs only the session map, which knows the node of each session.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port to listen on. Standalone, hub and router use 4444."
+     },
+     {
+      "flags": [
+       "--host"
+      ],
+      "arg": "address",
+      "argType": "host",
+      "description": "Address of this server. Usually found automatically."
+     },
+     {
+      "flags": [
+       "--bind-host"
+      ],
+      "arg": "true|false",
+      "description": "Listen on the address of `--host`, or only report it."
+     },
+     {
+      "flags": [
+       "--external-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address under which others can reach this server."
+     },
+     {
+      "flags": [
+       "--max-threads"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Highest number of threads for connections."
+     },
+     {
+      "flags": [
+       "--allow-cors"
+      ],
+      "arg": "true|false",
+      "description": "Allow web pages from any other site to connect.",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--https-private-key"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Private key for HTTPS."
+     },
+     {
+      "flags": [
+       "--https-certificate"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Certificate for HTTPS."
+     },
+     {
+      "flags": [
+       "--registration-secret"
+      ],
+      "arg": "secret",
+      "description": "Secret that nodes need to register. It is visible in the list of processes."
+     },
+     {
+      "flags": [
+       "--self-signed-https"
+      ],
+      "description": "Use HTTPS with a certificate that the server makes itself."
+     },
+     {
+      "flags": [
+       "-s",
+       "--sessions"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the session map."
+     },
+     {
+      "flags": [
+       "--sessions-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the session map."
+     },
+     {
+      "flags": [
+       "--sessions-host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Host of the session map."
+     },
+     {
+      "flags": [
+       "--sessions-scheme"
+      ],
+      "arg": "scheme",
+      "description": "Kind of address, e.g. `http` or `redis`."
+     },
+     {
+      "flags": [
+       "--sessions-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another session map."
+     },
+     {
+      "flags": [
+       "--publish-events"
+      ],
+      "arg": "address",
+      "description": "Address for sending events to the event bus, e.g. `tcp://hub:4442`."
+     },
+     {
+      "flags": [
+       "--subscribe-events"
+      ],
+      "arg": "address",
+      "description": "Address for receiving events, e.g. `tcp://hub:4443`."
+     },
+     {
+      "flags": [
+       "--bind-bus"
+      ],
+      "arg": "true|false",
+      "description": "Open the event bus here, or connect to another one."
+     },
+     {
+      "flags": [
+       "--events-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another event bus."
+     },
+     {
+      "flags": [
+       "--eventbus-heartbeat-period"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "Time between signs of life on the event bus."
+     },
+     {
+      "flags": [
+       "--config"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read settings from this TOML or JSON file. May be given several times."
+     },
+     {
+      "flags": [
+       "--dump-config"
+      ],
+      "description": "Print the settings as JSON.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--config-help"
+      ],
+      "description": "Show details about all settings.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--configure-logging"
+      ],
+      "arg": "true|false",
+      "description": "Let the server set up logging."
+     },
+     {
+      "flags": [
+       "--structured-logs"
+      ],
+      "arg": "true|false",
+      "description": "Write logs as structured data."
+     },
+     {
+      "flags": [
+       "--plain-logs"
+      ],
+      "arg": "true|false",
+      "description": "Write logs as plain lines."
+     },
+     {
+      "flags": [
+       "--tracing"
+      ],
+      "arg": "true|false",
+      "description": "Collect traces. On by default."
+     },
+     {
+      "flags": [
+       "--http-logs"
+      ],
+      "arg": "true|false",
+      "description": "Log HTTP requests. Needs tracing."
+     },
+     {
+      "flags": [
+       "--log"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Write logs to this file.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--log-encoding"
+      ],
+      "arg": "encoding",
+      "description": "Encoding of the logs."
+     },
+     {
+      "flags": [
+       "--log-level"
+      ],
+      "arg": "level",
+      "description": "How much to log, e.g. `INFO` or `FINE`."
+     },
+     {
+      "flags": [
+       "--log-timestamp-format"
+      ],
+      "arg": "format",
+      "description": "Format of times in the logs."
+     },
+     {
+      "flags": [
+       "-h",
+       "-help",
+       "--help",
+       "/?"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--version"
+      ],
+      "description": "Show the version.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://www.selenium.dev/documentation/grid/configuration/cli_options/"
+   },
+   "sessionqueue": {
+    "description": "Runs only the queue for new sessions.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port to listen on. Standalone, hub and router use 4444."
+     },
+     {
+      "flags": [
+       "--host"
+      ],
+      "arg": "address",
+      "argType": "host",
+      "description": "Address of this server. Usually found automatically."
+     },
+     {
+      "flags": [
+       "--bind-host"
+      ],
+      "arg": "true|false",
+      "description": "Listen on the address of `--host`, or only report it."
+     },
+     {
+      "flags": [
+       "--external-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address under which others can reach this server."
+     },
+     {
+      "flags": [
+       "--max-threads"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Highest number of threads for connections."
+     },
+     {
+      "flags": [
+       "--allow-cors"
+      ],
+      "arg": "true|false",
+      "description": "Allow web pages from any other site to connect.",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--https-private-key"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Private key for HTTPS."
+     },
+     {
+      "flags": [
+       "--https-certificate"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Certificate for HTTPS."
+     },
+     {
+      "flags": [
+       "--registration-secret"
+      ],
+      "arg": "secret",
+      "description": "Secret that nodes need to register. It is visible in the list of processes."
+     },
+     {
+      "flags": [
+       "--self-signed-https"
+      ],
+      "description": "Use HTTPS with a certificate that the server makes itself."
+     },
+     {
+      "flags": [
+       "--sq",
+       "--sessionqueue"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the queue for new sessions."
+     },
+     {
+      "flags": [
+       "--sessionqueue-port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port of the queue."
+     },
+     {
+      "flags": [
+       "--sessionqueue-host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Host of the queue."
+     },
+     {
+      "flags": [
+       "--session-request-timeout"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How long a request for a session waits in the queue."
+     },
+     {
+      "flags": [
+       "--session-request-timeout-period"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "How often waiting requests are checked for their time limit."
+     },
+     {
+      "flags": [
+       "--session-retry-interval"
+      ],
+      "arg": "ms",
+      "argType": "number",
+      "description": "Time until a request is tried again when all nodes are busy."
+     },
+     {
+      "flags": [
+       "--sessionqueue-batch-size"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "How many requests are taken from the queue at once."
+     },
+     {
+      "flags": [
+       "--sessionqueue-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another queue."
+     },
+     {
+      "flags": [
+       "--sessionqueue-backend-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the data store for the queue."
+     },
+     {
+      "flags": [
+       "--config"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read settings from this TOML or JSON file. May be given several times."
+     },
+     {
+      "flags": [
+       "--dump-config"
+      ],
+      "description": "Print the settings as JSON.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--config-help"
+      ],
+      "description": "Show details about all settings.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--configure-logging"
+      ],
+      "arg": "true|false",
+      "description": "Let the server set up logging."
+     },
+     {
+      "flags": [
+       "--structured-logs"
+      ],
+      "arg": "true|false",
+      "description": "Write logs as structured data."
+     },
+     {
+      "flags": [
+       "--plain-logs"
+      ],
+      "arg": "true|false",
+      "description": "Write logs as plain lines."
+     },
+     {
+      "flags": [
+       "--tracing"
+      ],
+      "arg": "true|false",
+      "description": "Collect traces. On by default."
+     },
+     {
+      "flags": [
+       "--http-logs"
+      ],
+      "arg": "true|false",
+      "description": "Log HTTP requests. Needs tracing."
+     },
+     {
+      "flags": [
+       "--log"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Write logs to this file.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--log-encoding"
+      ],
+      "arg": "encoding",
+      "description": "Encoding of the logs."
+     },
+     {
+      "flags": [
+       "--log-level"
+      ],
+      "arg": "level",
+      "description": "How much to log, e.g. `INFO` or `FINE`."
+     },
+     {
+      "flags": [
+       "--log-timestamp-format"
+      ],
+      "arg": "format",
+      "description": "Format of times in the logs."
+     },
+     {
+      "flags": [
+       "-h",
+       "-help",
+       "--help",
+       "/?"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--version"
+      ],
+      "description": "Show the version.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://www.selenium.dev/documentation/grid/configuration/cli_options/"
+   },
+   "event-bus": {
+    "description": "Runs only the event bus, over which the parts talk.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port to listen on. Standalone, hub and router use 4444."
+     },
+     {
+      "flags": [
+       "--host"
+      ],
+      "arg": "address",
+      "argType": "host",
+      "description": "Address of this server. Usually found automatically."
+     },
+     {
+      "flags": [
+       "--bind-host"
+      ],
+      "arg": "true|false",
+      "description": "Listen on the address of `--host`, or only report it."
+     },
+     {
+      "flags": [
+       "--external-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address under which others can reach this server."
+     },
+     {
+      "flags": [
+       "--max-threads"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Highest number of threads for connections."
+     },
+     {
+      "flags": [
+       "--allow-cors"
+      ],
+      "arg": "true|false",
+      "description": "Allow web pages from any other site to connect.",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--https-private-key"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Private key for HTTPS."
+     },
+     {
+      "flags": [
+       "--https-certificate"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Certificate for HTTPS."
+     },
+     {
+      "flags": [
+       "--registration-secret"
+      ],
+      "arg": "secret",
+      "description": "Secret that nodes need to register. It is visible in the list of processes."
+     },
+     {
+      "flags": [
+       "--self-signed-https"
+      ],
+      "description": "Use HTTPS with a certificate that the server makes itself."
+     },
+     {
+      "flags": [
+       "--publish-events"
+      ],
+      "arg": "address",
+      "description": "Address for sending events to the event bus, e.g. `tcp://hub:4442`."
+     },
+     {
+      "flags": [
+       "--subscribe-events"
+      ],
+      "arg": "address",
+      "description": "Address for receiving events, e.g. `tcp://hub:4443`."
+     },
+     {
+      "flags": [
+       "--bind-bus"
+      ],
+      "arg": "true|false",
+      "description": "Open the event bus here, or connect to another one."
+     },
+     {
+      "flags": [
+       "--events-implementation"
+      ],
+      "arg": "class",
+      "description": "Java class for another event bus."
+     },
+     {
+      "flags": [
+       "--eventbus-heartbeat-period"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "Time between signs of life on the event bus."
+     },
+     {
+      "flags": [
+       "--config"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read settings from this TOML or JSON file. May be given several times."
+     },
+     {
+      "flags": [
+       "--dump-config"
+      ],
+      "description": "Print the settings as JSON.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--config-help"
+      ],
+      "description": "Show details about all settings.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--configure-logging"
+      ],
+      "arg": "true|false",
+      "description": "Let the server set up logging."
+     },
+     {
+      "flags": [
+       "--structured-logs"
+      ],
+      "arg": "true|false",
+      "description": "Write logs as structured data."
+     },
+     {
+      "flags": [
+       "--plain-logs"
+      ],
+      "arg": "true|false",
+      "description": "Write logs as plain lines."
+     },
+     {
+      "flags": [
+       "--tracing"
+      ],
+      "arg": "true|false",
+      "description": "Collect traces. On by default."
+     },
+     {
+      "flags": [
+       "--http-logs"
+      ],
+      "arg": "true|false",
+      "description": "Log HTTP requests. Needs tracing."
+     },
+     {
+      "flags": [
+       "--log"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Write logs to this file.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--log-encoding"
+      ],
+      "arg": "encoding",
+      "description": "Encoding of the logs."
+     },
+     {
+      "flags": [
+       "--log-level"
+      ],
+      "arg": "level",
+      "description": "How much to log, e.g. `INFO` or `FINE`."
+     },
+     {
+      "flags": [
+       "--log-timestamp-format"
+      ],
+      "arg": "format",
+      "description": "Format of times in the logs."
+     },
+     {
+      "flags": [
+       "-h",
+       "-help",
+       "--help",
+       "/?"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--version"
+      ],
+      "description": "Show the version.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://www.selenium.dev/documentation/grid/configuration/cli_options/"
+   },
+   "info": {
+    "description": "Prints help for a topic.",
+    "options": [],
+    "args": [
+     {
+      "name": "topic",
+      "type": "name",
+      "description": "Topic, e.g. `config`, `security`, `tracing` or `sessionmap`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "completion": {
+    "description": "Prints completions for a shell.",
+    "options": [],
+    "args": [
+     {
+      "name": "shell",
+      "type": "name",
+      "description": "Shell, e.g. `zsh`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   }
+  },
+  "combinable": false,
+  "examples": [
+   {
+    "command": "java -jar selenium-server.jar standalone",
+    "description": "Run a Grid on port 4444"
+   }
+  ],
+  "mistakes": [
+   "Making port 4444 public. Anyone who reaches it can control browsers in your network. Use a firewall, or `--username` and `--password` with HTTPS."
+  ],
+  "docs": "https://www.selenium.dev/documentation/grid/",
+  "verification": {
+   "status": "curated",
+   "source": "Selenium source: org.openqa.selenium.grid flags",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "selenium-manager",
+  "title": "Selenium Manager",
+  "description": "Finds or downloads drivers and browsers. Selenium calls it by itself, so you seldom need it.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "selenium",
+  "options": [
+   {
+    "flags": [
+     "--browser"
+    ],
+    "arg": "name",
+    "description": "Browser, e.g. `chrome`, `firefox` or `edge`."
+   },
+   {
+    "flags": [
+     "--driver"
+    ],
+    "arg": "name",
+    "description": "Driver, e.g. `chromedriver` or `geckodriver`."
+   },
+   {
+    "flags": [
+     "--grid"
+    ],
+    "arg": "version",
+    "description": "Get the JAR file of Selenium Grid, by default the newest version.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--driver-version"
+    ],
+    "arg": "version",
+    "description": "Version of the driver."
+   },
+   {
+    "flags": [
+     "--browser-version"
+    ],
+    "arg": "version",
+    "description": "Main version of the browser, or `beta`, `dev`, `canary` or `esr`."
+   },
+   {
+    "flags": [
+     "--browser-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Path of the browser, for finding its version."
+   },
+   {
+    "flags": [
+     "--driver-mirror-url"
+    ],
+    "arg": "url",
+    "argType": "url",
+    "description": "Other source for drivers."
+   },
+   {
+    "flags": [
+     "--browser-mirror-url"
+    ],
+    "arg": "url",
+    "argType": "url",
+    "description": "Other source for browsers."
+   },
+   {
+    "flags": [
+     "--output"
+    ],
+    "arg": "type",
+    "description": "Kind of output.",
+    "values": {
+     "LOGGER": "Lines with INFO, WARN and so on.",
+     "JSON": "JSON.",
+     "SHELL": "Lines for a Unix shell.",
+     "MIXED": "Logs on the error output and short JSON on the normal output."
+    }
+   },
+   {
+    "flags": [
+     "--os"
+    ],
+    "arg": "name",
+    "description": "Operating system: `windows`, `linux` or `macos`."
+   },
+   {
+    "flags": [
+     "--arch"
+    ],
+    "arg": "name",
+    "description": "Processor: `x32`, `x64` or `arm64`."
+   },
+   {
+    "flags": [
+     "--proxy"
+    ],
+    "arg": "url",
+    "argType": "url",
+    "description": "Proxy for the network."
+   },
+   {
+    "flags": [
+     "--insecure"
+    ],
+    "description": "Do not check TLS certificates. Someone in the network could then replace the download.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "--timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Time limit for network requests."
+   },
+   {
+    "flags": [
+     "--ttl"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long found versions stay valid."
+   },
+   {
+    "flags": [
+     "--cache-path"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for downloads. Default: `~/.cache/selenium`."
+   },
+   {
+    "flags": [
+     "--clear-cache"
+    ],
+    "description": "Delete the downloaded drivers and browsers.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--clear-metadata"
+    ],
+    "description": "Delete the notes about found versions.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--debug"
+    ],
+    "description": "Show more messages."
+   },
+   {
+    "flags": [
+     "--trace"
+    ],
+    "description": "Show the most messages."
+   },
+   {
+    "flags": [
+     "--log-level"
+    ],
+    "arg": "level",
+    "description": "`info`, `debug`, `trace`, `warn` or `error`."
+   },
+   {
+    "flags": [
+     "--offline"
+    ],
+    "description": "Use no network."
+   },
+   {
+    "flags": [
+     "--force-browser-download"
+    ],
+    "description": "Download the browser even if it is installed.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "--avoid-browser-download"
+    ],
+    "description": "Never download a browser."
+   },
+   {
+    "flags": [
+     "--language-binding"
+    ],
+    "arg": "name",
+    "description": "Language that calls the manager, e.g. `Java`."
+   },
+   {
+    "flags": [
+     "--avoid-stats"
+    ],
+    "description": "Do not send usage statistics to plausible.io."
+   },
+   {
+    "flags": [
+     "--skip-driver-in-path"
+    ],
+    "description": "Ignore drivers in PATH."
+   },
+   {
+    "flags": [
+     "--skip-browser-in-path"
+    ],
+    "description": "Ignore browsers in PATH."
+   },
+   {
+    "flags": [
+     "--license"
+    ],
+    "description": "Show the license.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--init-skills"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write a skills file about Selenium into the project.",
+    "risks": [
+     "file-modification"
+    ],
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--init-rules"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write a rules file about Selenium for coding assistants into the project.",
+    "risks": [
+     "file-modification"
+    ],
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [],
+  "risks": [
+   "network",
+   "file-modification"
+  ],
+  "related": [
+   "selenium-server",
+   "chromedriver"
+  ],
+  "combinable": false,
+  "docs": "https://www.selenium.dev/documentation/selenium_manager/",
+  "verification": {
+   "status": "curated",
+   "source": "Selenium source: rust/src/main.rs",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "chromedriver",
+  "title": "Driver for Chrome",
+  "description": "Passes WebDriver commands on to Chrome. Selenium starts it by itself.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "selenium",
+  "options": [
+   {
+    "flags": [
+     "--port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port to listen on.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--adb-port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the Android debug server.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--log-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the log to this file.",
+    "risks": [
+     "file-modification"
+    ],
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--log-level"
+    ],
+    "arg": "level",
+    "description": "How much to log: `ALL`, `DEBUG`, `INFO`, `WARNING`, `SEVERE` or `OFF`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--allowed-ips"
+    ],
+    "arg": "addresses",
+    "description": "Other computers that may connect, separated by commas. An empty value allows all.",
+    "risks": [
+     "network"
+    ],
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--allowed-origins"
+    ],
+    "arg": "origins",
+    "description": "Web origins that may connect, separated by commas. `*` allows every web page, which is dangerous.",
+    "risks": [
+     "network"
+    ],
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--url-base"
+    ],
+    "arg": "path",
+    "description": "Path before all addresses, e.g. `wd/url`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--bidi-mapper-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Path of another BiDi mapper.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--verbose"
+    ],
+    "description": "Log everything."
+   },
+   {
+    "flags": [
+     "--silent"
+    ],
+    "description": "Log nothing."
+   },
+   {
+    "flags": [
+     "--append-log"
+    ],
+    "description": "Add to the log file instead of replacing it."
+   },
+   {
+    "flags": [
+     "--replayable"
+    ],
+    "description": "Log everything in full, so it can be replayed. Experimental."
+   },
+   {
+    "flags": [
+     "--readable-timestamp"
+    ],
+    "description": "Write readable times into the log."
+   },
+   {
+    "flags": [
+     "--enable-chrome-logs"
+    ],
+    "description": "Show the logs of the browser."
+   },
+   {
+    "flags": [
+     "--disable-dev-shm-usage"
+    ],
+    "description": "Do not use `/dev/shm`. Helps in small containers. Linux only."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "selenium-server",
+   "geckodriver"
+  ],
+  "combinable": false,
+  "mistakes": [
+   "A driver whose main version differs from the version of Chrome. Selenium 4.6 and later get the right one by themselves."
+  ],
+  "docs": "https://developer.chrome.com/docs/chromedriver",
+  "verification": {
+   "status": "curated",
+   "source": "ChromeDriver source: chrome/test/chromedriver/server/chromedriver_server.cc",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "msedgedriver",
+  "title": "Driver for Edge",
+  "description": "Passes WebDriver commands on to Microsoft Edge. Selenium starts it by itself.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "selenium",
+  "options": [
+   {
+    "flags": [
+     "--port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port to listen on.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--adb-port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the Android debug server.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--log-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the log to this file.",
+    "risks": [
+     "file-modification"
+    ],
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--log-level"
+    ],
+    "arg": "level",
+    "description": "How much to log: `ALL`, `DEBUG`, `INFO`, `WARNING`, `SEVERE` or `OFF`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--allowed-ips"
+    ],
+    "arg": "addresses",
+    "description": "Other computers that may connect, separated by commas. An empty value allows all.",
+    "risks": [
+     "network"
+    ],
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--allowed-origins"
+    ],
+    "arg": "origins",
+    "description": "Web origins that may connect, separated by commas. `*` allows every web page, which is dangerous.",
+    "risks": [
+     "network"
+    ],
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--url-base"
+    ],
+    "arg": "path",
+    "description": "Path before all addresses, e.g. `wd/url`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--bidi-mapper-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Path of another BiDi mapper.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--verbose"
+    ],
+    "description": "Log everything."
+   },
+   {
+    "flags": [
+     "--silent"
+    ],
+    "description": "Log nothing."
+   },
+   {
+    "flags": [
+     "--append-log"
+    ],
+    "description": "Add to the log file instead of replacing it."
+   },
+   {
+    "flags": [
+     "--replayable"
+    ],
+    "description": "Log everything in full, so it can be replayed. Experimental."
+   },
+   {
+    "flags": [
+     "--readable-timestamp"
+    ],
+    "description": "Write readable times into the log."
+   },
+   {
+    "flags": [
+     "--enable-chrome-logs"
+    ],
+    "description": "Show the logs of the browser."
+   },
+   {
+    "flags": [
+     "--disable-dev-shm-usage"
+    ],
+    "description": "Do not use `/dev/shm`. Helps in small containers. Linux only."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "selenium-server",
+   "geckodriver"
+  ],
+  "combinable": false,
+  "mistakes": [
+   "A driver whose main version differs from the version of Microsoft Edge. Selenium 4.6 and later get the right one by themselves."
+  ],
+  "docs": "https://learn.microsoft.com/en-us/microsoft-edge/webdriver-chromium/",
+  "verification": {
+   "status": "curated",
+   "source": "ChromeDriver source: chrome/test/chromedriver/server/chromedriver_server.cc",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "geckodriver",
+  "title": "Driver for Firefox",
+  "description": "Passes WebDriver commands on to Firefox. Selenium starts it by itself.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "selenium",
+  "options": [
+   {
+    "flags": [
+     "-p",
+     "--port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port to listen on. Default: 4444."
+   },
+   {
+    "flags": [
+     "--host"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Address to listen on. Default: 127.0.0.1."
+   },
+   {
+    "flags": [
+     "-b",
+     "--binary"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Path of Firefox."
+   },
+   {
+    "flags": [
+     "--log"
+    ],
+    "arg": "level",
+    "description": "How much to log: `fatal`, `error`, `warn`, `info`, `config`, `debug` or `trace`."
+   },
+   {
+    "flags": [
+     "--log-no-truncate"
+    ],
+    "description": "Do not shorten long log lines."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "More messages. `-vv` shows the most."
+   },
+   {
+    "flags": [
+     "--allow-hosts"
+    ],
+    "arg": "host",
+    "argType": "host",
+    "description": "Allow requests for only these host names."
+   },
+   {
+    "flags": [
+     "--allow-origins"
+    ],
+    "arg": "origin",
+    "description": "Allow requests from only these origins, e.g. `http://localhost:8080`."
+   },
+   {
+    "flags": [
+     "--allow-system-access"
+    ],
+    "description": "Allow access to the inner parts of Firefox."
+   },
+   {
+    "flags": [
+     "--connect-existing"
+    ],
+    "description": "Connect to a Firefox that already runs."
+   },
+   {
+    "flags": [
+     "--marionette-host"
+    ],
+    "arg": "host",
+    "argType": "host",
+    "description": "Host for the connection to Firefox."
+   },
+   {
+    "flags": [
+     "--marionette-port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port for the connection to Firefox."
+   },
+   {
+    "flags": [
+     "--websocket-port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port for WebDriver BiDi. Default: 9222."
+   },
+   {
+    "flags": [
+     "--profile-root"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for the temporary profiles."
+   },
+   {
+    "flags": [
+     "--jsdebugger"
+    ],
+    "description": "Open the debugger for Firefox itself."
+   },
+   {
+    "flags": [
+     "--android-storage"
+    ],
+    "arg": "place",
+    "description": "Place for test data on Android. Deprecated."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "more",
+    "type": "text",
+    "description": "Another value for `--allow-hosts` or `--allow-origins`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "selenium-server",
+   "chromedriver"
+  ],
+  "docs": "https://firefox-source-docs.mozilla.org/testing/geckodriver/Flags.html",
+  "verification": {
+   "status": "curated",
+   "source": "geckodriver source: src/main.rs",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "selenium-side-runner",
+  "title": "Selenium IDE runner",
+  "description": "Runs tests that were recorded with Selenium IDE.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "selenium",
+  "options": [
+   {
+    "flags": [
+     "--base-url"
+    ],
+    "arg": "url",
+    "argType": "url",
+    "description": "Use this address instead of the one in the project.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-c",
+     "--capabilities"
+    ],
+    "arg": "list",
+    "description": "Browser and its settings, e.g. `browserName=firefox`.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-j",
+     "--jest-options"
+    ],
+    "arg": "list",
+    "description": "Options for Jest, in extra quotes.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-s",
+     "--server"
+    ],
+    "arg": "url",
+    "argType": "url",
+    "description": "Use the browsers of this Selenium server.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-r",
+     "--retries"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Repeat a failed test up to this many times.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-f",
+     "--filter"
+    ],
+    "arg": "pattern",
+    "description": "Run only suites whose name fits this regular expression.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-w",
+     "--max-workers"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Highest number of tests at the same time.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-t",
+     "--timeout"
+    ],
+    "arg": "ms",
+    "argType": "number",
+    "description": "How long to look for an element.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-T",
+     "--jest-timeout"
+    ],
+    "arg": "ms",
+    "argType": "number",
+    "description": "Time limit for a test.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-x",
+     "--proxy-type"
+    ],
+    "arg": "type",
+    "description": "Kind of proxy: `direct`, `manual`, `pac`, `socks` or `system`.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-y",
+     "--proxy-options"
+    ],
+    "arg": "list",
+    "description": "Settings of the proxy.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-n",
+     "--config-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Settings file. Default: `.side.yml`.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-o",
+     "--output-directory"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Write the results as JSON into this directory.",
+    "risks": [
+     "file-modification"
+    ],
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-z",
+     "--screenshot-failure-directory"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Write pictures of failed tests into this directory.",
+    "risks": [
+     "file-modification"
+    ],
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--force"
+    ],
+    "description": "Run the project even if its version does not fit."
+   },
+   {
+    "flags": [
+     "-i",
+     "--interactive"
+    ],
+    "description": "Choose the test from a list."
+   },
+   {
+    "flags": [
+     "--steps"
+    ],
+    "description": "Print each finished step."
+   },
+   {
+    "flags": [
+     "-d",
+     "--debug"
+    ],
+    "description": "Show more messages."
+   },
+   {
+    "flags": [
+     "-D",
+     "--debug-startup"
+    ],
+    "description": "Show more messages about the start."
+   },
+   {
+    "flags": [
+     "-X",
+     "--debug-connection-mode"
+    ],
+    "description": "Look into problems with the connection to the driver."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "projects",
+    "type": "file",
+    "description": "Project files (`.side`).",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "selenium-server"
+  ],
+  "docs": "https://www.selenium.dev/selenium-ide/docs/en/introduction/command-line-runner",
+  "verification": {
+   "status": "curated",
+   "source": "Selenium IDE source: packages/side-runner/src/bin.ts and config.ts",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
   "name": "jar",
   "title": "Java archive tool",
   "description": "Creates, lists, extracts and updates JAR files, which are ZIP archives.",

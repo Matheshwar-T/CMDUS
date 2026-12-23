@@ -410,7 +410,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
       i++;
       continue;
     }
-    const optionLike = !ended && !w.quoted && (raw.startsWith('-') && raw.length > 1 || (ctx.env === 'cmd' && /^\/[^/]/.test(raw)) || (spec.name === 'ps' && raw === 'aux'));
+    const optionLike = !ended && (!w.quoted || w.raw.startsWith('-')) && (raw.startsWith('-') && raw.length > 1 || (ctx.env === 'cmd' && /^\/[^/]/.test(raw)) || (spec.name === 'ps' && raw === 'aux'));
     if (raw === '--' && !ended && !(level.programArgs && positionals.length) && (ctx.env === 'bash' || level.args.some(a => a.afterDashes)) && !((positionals.length || handedOver) && levels.length === 1 && INTERPRETERS.has(spec.name))) {
       out.push(node(ctx, 'operator', w.start, w.end, raw, 'End of options: every following word is treated as an argument, even if it starts with -.', 'verified', { parent, command: name }));
       ended = true; dashes = positionals.length; i++; continue;
@@ -429,6 +429,12 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
       const consumed = explainOption(ctx, words, i, levels, name, parent, risks, out);
       i += consumed;
       if (levels.length === 1 && INTERPRETERS.get(spec.name)?.includes(raw.split('=')[0])) handedOver = true;
+      // `java -jar selenium-server-4.27.0.jar hub`: explain the server and its options.
+      if (raw === '-jar' && handedOver && consumed === 2 && lookup(words[i - 1].value, ctx.env)?.name === 'selenium-server') {
+        out.pop();
+        out.push(...explainWords(ctx, words.slice(i - 1), parent));
+        break;
+      }
       continue;
     }
     // `php vendor/bin/phpunit --filter x`: explain the tool, not only the script name.

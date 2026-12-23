@@ -5,6 +5,7 @@ import { Builder, code, type Out } from './builder';
 import { ELEMENTS } from './html';
 import { API, DIRECTIVES, EVENTS, FROM_REACT, HOOKS, SPECIAL, isComponent, isHook, jsxName } from './react';
 import { MAX_DEPTH } from './script';
+import { EXPORTS, FROM_SELENIUM, KEYS, METHODS as SELENIUM, mentionsSelenium } from './selenium';
 import type { Confidence, SyntaxKind, SyntaxNode } from './types';
 
 const table = (s: string) => new Map(s.trim().split('\n').map(l => { const i = l.indexOf('|'); return [l.slice(0, i), l.slice(i + 1)] as const; }));
@@ -265,6 +266,7 @@ export function looksLikeJs(src: string): boolean {
     || /^\s*((export\s+(default\s+)?|async\s+)+function\b|function\s*\*?\s*[\w$]*\s*\(\s*[\w${[][^)]*\)\s*\{)/.test(src)
     || /^\s*(export\s+(default\s+)?)?class\s+[A-Z][\w$]*(\s+extends\s+[\w$.]+)?\s*\{/.test(src)
     || /^\s*import\s+([\w${},*\s]+\s+from\s+)?['"][^'"]+['"]/.test(src)
+    || /^\s*await\s+[\w$]+(\.[\w$]+)*\(/.test(src)
     || /^\s*export\s+(\{|\*|default\s)/.test(src);
 }
 
@@ -338,13 +340,19 @@ class Walker {
   private react = new Map<string, string>();
   /** State variables from useState and useReducer, and the functions that change them. */
   private state = new Map<string, string>();
+  /** Whether the code uses Selenium, the names from its package, and the values of all variables. */
+  private selenium = false;
+  private fromSelenium = new Map<string, string>();
+  private values = new Map<string, N>();
   constructor(private src: string, private b: Builder, private tokens: Token[], private notes: Note[]) {}
 
   program(t: N) {
+    this.selenium = mentionsSelenium(this.src);
     this.collect(t);
     if (this.src.startsWith('#!')) this.note(0, this.b.lineEnd(0), 'comment', 'Shebang: tells the system which program runs this file.');
     this.all(t.body);
     this.rules(t);
+    if (this.selenium) this.seleniumRules(t);
   }
 
   private note(s: number, e: number, kind: SyntaxKind, text: string, conf: Confidence = 'verified') { this.notes.push({ s, e, kind, text, conf }); }
@@ -383,6 +391,15 @@ class Walker {
       if (n.type === 'VariableDeclarator' && n.id.type === 'ArrayPattern' && /^(React\.)?use(State|Reducer)$/.test(n.init?.callee ? this.raw(n.init.callee) : '')) {
         const [value, change] = n.id.elements;
         if (value?.type === 'Identifier') this.state.set(value.name, change?.type === 'Identifier' ? change.name : '');
+      }
+      if (this.selenium) {
+        if (n.type === 'ImportDeclaration' && FROM_SELENIUM.test(n.source.value)) for (const s of n.specifiers) this.fromSelenium.set(s.local.name, s.type === 'ImportSpecifier' ? s.imported.name ?? s.imported.value : '*');
+        if (n.type === 'VariableDeclarator' && n.init?.type === 'CallExpression' && n.init.callee.name === 'require' && FROM_SELENIUM.test(n.init.arguments[0]?.value)) {
+          if (n.id.type === 'Identifier') this.fromSelenium.set(n.id.name, '*');
+          else for (const p of n.id.properties ?? []) if (p.value?.type === 'Identifier') this.fromSelenium.set(p.value.name, p.key.name);
+        } else if (n.type === 'VariableDeclarator' && n.id.type === 'Identifier' && n.init) this.values.set(n.id.name, n.init);
+        if (n.type === 'AssignmentExpression' && n.operator === '=' && n.left.type === 'Identifier' && !this.values.has(n.left.name)) this.values.set(n.left.name, n.right);
+        if (n.type === 'ForOfStatement' && n.left.declarations?.[0]?.id.type === 'Identifier') this.values.set(n.left.declarations[0].id.name, { type: 'ItemOf', list: n.right });
       }
       if (n.type === 'VariableDeclaration') n.declarations.forEach((d: N) => declare(d.id, n.kind));
       else if (n.type === 'FunctionDeclaration') declare(n.id, 'function');
@@ -479,7 +496,7 @@ class Walker {
 
   private callee(n: N, call: boolean) {
     if (n.type === 'Identifier') {
-      const react = this.fromReact(n.name);
+      const react = this.fromReact(n.name) ?? this.seleniumName(n.name);
       if (react) this.note(n.start, n.end, 'program', react);
       else if (isHook(n.name) && n.name !== 'use') this.note(n.start, n.end, 'program', `Own hook ${code(n.name)}: a function that uses other hooks${this.names.has(n.name) ? '' : ', defined outside this code'}.`, 'structural');
       else if (!this.names.has(n.name) && GLOBALS.has(n.name)) this.visit(n);
@@ -560,7 +577,7 @@ class Walker {
         for (const s of n.specifiers) {
           if (s.type === 'ImportDefaultSpecifier') this.note(s.start, s.end, 'identifier', 'Name for the default export of the module.');
           else if (s.type === 'ImportNamespaceSpecifier') { this.note(s.start, s.start + 1, 'operator', 'Everything that the module exports, as one object.'); this.note(s.local.start, s.local.end, 'identifier', 'Name of that object.'); }
-          else if (s.imported.start === s.local.start) this.note(s.start, s.end, 'identifier', `Takes the export ${code(this.raw(s))}.${this.fromReact(s.local.name) ? ` ${this.fromReact(s.local.name)}` : ''}`);
+          else if (s.imported.start === s.local.start) this.note(s.start, s.end, 'identifier', `Takes the export ${code(this.raw(s))}.${this.fromReact(s.local.name) ? ` ${this.fromReact(s.local.name)}` : this.seleniumName(s.local.name) ? ` ${this.seleniumName(s.local.name)}` : ''}`);
           else { this.note(s.imported.start, s.imported.end, 'identifier', `Takes the export ${code(this.raw(s.imported))}.`); this.mark(s.imported.end, 'as', 'keyword', 'Gives it another name here.'); this.note(s.local.start, s.local.end, 'identifier', 'Name in this file.'); }
         }
         if (n.specifiers.length) this.mark(n.specifiers.at(-1).end, 'from', 'keyword', 'Names the module.');
@@ -582,7 +599,7 @@ class Walker {
       // Expressions
       case 'Identifier': {
         const how = this.names.get(n.name);
-        const react = this.fromReact(n.name);
+        const react = this.fromReact(n.name) ?? this.seleniumName(n.name);
         if (react) this.note(n.start, n.end, 'variable', react);
         else if (!this.names.has(n.name) && GLOBALS.has(n.name)) {
           this.note(n.start, n.end, 'variable', GLOBALS.get(n.name)!);
@@ -805,6 +822,73 @@ class Walker {
     }
   }
 
+  private seleniumName(name: string): string | undefined {
+    const own = this.fromSelenium.get(name) ?? (this.selenium && !this.names.has(name) && /^(By|until|Key|Builder)$/.test(name) ? name : undefined);
+    return own === undefined ? undefined : own === '*' ? 'Selenium: a part of the package `selenium-webdriver`.' : EXPORTS.get(own);
+  }
+
+  /** Which Selenium object an expression gives, e.g. `driver` or `element`. `p` is a promise of something else. */
+  private kindOf(n: N, depth = 0): string | undefined {
+    if (!n || depth > 60) return undefined;
+    switch (n.type) {
+      case 'Identifier': {
+        const own = this.fromSelenium.get(n.name) ?? n.name;
+        if (/^(By|until|Key)$/.test(own) && (this.fromSelenium.has(n.name) || !this.names.has(n.name))) return own;
+        const v = this.values.get(n.name);
+        return (v && this.kindOf(v, depth + 1)) ?? (n.name === 'driver' ? 'driver' : undefined);
+      }
+      case 'ItemOf': return this.kindOf(n.list, depth + 1) === 'elements' ? 'element' : undefined;
+      case 'AwaitExpression': { const k = this.kindOf(n.argument, depth + 1); return k === 'p' ? undefined : k; }
+      case 'NewExpression': {
+        const name = n.callee.type === 'MemberExpression' ? n.callee.property.name : n.callee.name;
+        return name === 'Builder' ? 'builder' : name === 'Options' ? 'options' : undefined;
+      }
+      case 'MemberExpression': return n.computed && this.kindOf(n.object, depth + 1) === 'elements' ? 'element' : n.object.type === 'ThisExpression' && n.property.name === 'driver' ? 'driver' : undefined;
+      case 'CallExpression': {
+        if (n.callee.type !== 'MemberExpression' || n.callee.computed) return undefined;
+        const from = this.kindOf(n.callee.object, depth + 1), gives = from && SELENIUM.get(`${from}.${n.callee.property.name}`)?.gives;
+        if (gives === 'wait') {
+          const c = n.arguments[0]?.callee?.property?.name ?? '';
+          return /^elementsLocated$/.test(c) ? 'elements' : /^element/.test(c) ? 'element' : c === 'alertIsPresent' ? 'alert' : 'p';
+        }
+        return gives === '=' ? from : gives || undefined;
+      }
+    }
+    return undefined;
+  }
+
+  private seleniumRules(root: N) {
+    const { b } = this, stack: N[] = [root];
+    const call = (n: N) => n?.type === 'CallExpression' && n.callee.type === 'MemberExpression';
+    /** Calls that send something to the browser and so give a promise. */
+    const sends = (n: N) => call(n) && (() => { const g = SELENIUM.get(`${this.kindOf(n.callee.object)}.${n.callee.property.name}`)?.gives; return g === 'p' || g === 'wait'; })();
+    let started: N, ended = false;
+    while (stack.length) {
+      const n = stack.pop();
+      if (n.type === 'ExpressionStatement' && sends(n.expression)) b.warn(`Without ${code('await')}, the code goes on before ${code(`${n.expression.callee.property.name}`)} is done.`, n.start, n.end);
+      if (n.type === 'ExpressionStatement') {
+        const x = n.expression.type === 'AwaitExpression' ? n.expression.argument : n.expression;
+        if (call(x) && this.kindOf(x) === 'actions') b.warn('These actions never run. Add `.perform()` at the end.', x.start, x.end);
+      }
+      if (n.type === 'VariableDeclarator' && n.id.type === 'Identifier' && sends(n.init) && this.kindOf(n.init) === 'p') b.warn(`This is a promise, not the value. Write ${code(`await ${this.src.slice(n.init.start, Math.min(n.init.end, n.init.start + 60))}`)}.`, n.init.start, n.init.end);
+      if (call(n)) {
+        const kind = this.kindOf(n.callee.object), name = n.callee.property.name, first = n.arguments[0];
+        if (kind === 'driver' && name === 'quit') ended = true;
+        if (kind === 'builder' && name === 'build') started = n;
+        if (kind === 'driver' && name === 'sleep') b.warn('A fixed waiting time is either too short or too long. Wait for a condition with `driver.wait(until...)`.', n.start, n.end);
+        if (kind === 'By' && typeof first?.value === 'string') {
+          if (name === 'className' && /\S\s+\S/.test(first.value)) b.error(`\`By.className\` takes only one class. Write ${code(`By.css('.${first.value.trim().split(/\s+/).join('.')}')`)}.`, first.start, first.end);
+          if (name === 'id' && first.value.startsWith('#')) b.warn('`By.id` takes the id without `#`.', first.start, first.end);
+          if (name === 'xpath' && /^\/html\b/.test(first.value)) b.warn('A full path from `/html` breaks with every small change of the page. Start with `//` and an id or attribute.', first.start, first.end);
+        }
+        if (kind === 'until' && /^elementI|^elementText/.test(name) && this.kindOf(first) === 'locator') b.error(`${code(`until.${name}`)} needs an element, not a locator. Wait for \`until.elementLocated\` first.`, first.start, first.end);
+        if (/^(driver|element)$/.test(kind ?? '') && /^findElements?$/.test(name) && first?.type === 'Literal') b.error('`findElement` needs a locator such as `By.css("...")`, not text.', first.start, first.end);
+      }
+      for (const v of Object.values(n)) for (const x of Array.isArray(v) ? v : [v]) if (x && typeof (x as N).type === 'string') stack.push(x as N);
+    }
+    if (started && !ended) b.warn('Nothing calls `driver.quit()`. The browser stays open. Call it in `finally`.', started.start, started.end);
+  }
+
   private member(n: N, called: boolean) {
     const p = n.property;
     const full = n.object.type === 'Identifier' && !this.names.has(n.object.name) && !n.computed ? STATICS.get(`${n.object.name}.${p.name}`) : undefined;
@@ -814,6 +898,10 @@ class Walker {
     if (p.type === 'PrivateIdentifier') { this.visit(p); return; }
     const react = n.object.type === 'Identifier' && /^React(DOM)?$/.test(this.react.get(n.object.name) ?? (this.names.has(n.object.name) ? '' : n.object.name)) ? HOOKS.get(p.name) ?? API.get(p.name) : undefined;
     if (react) { this.note(p.start, p.end, called ? 'subcommand' : 'identifier', react); return; }
+    if (this.selenium) {
+      const kind = this.kindOf(n.object), method = called ? SELENIUM.get(`${kind}.${p.name}`) : undefined, text = kind === 'Key' ? KEYS.get(p.name) : method?.text;
+      if (text) { this.note(p.start, p.end, called ? 'subcommand' : 'identifier', text); return; }
+    }
     const known = full ?? (n.object.type === 'Super' ? undefined : METHODS.get(p.name));
     const isValue = p.name === 'length' || p.name === 'size';
     if (known && (full || called || isValue)) this.note(p.start, p.end, called ? 'subcommand' : 'identifier', known);

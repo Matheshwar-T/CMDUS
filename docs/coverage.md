@@ -9,12 +9,12 @@ All numbers are computed from the data files. Source: `public/packs/tldr/manifes
 | Examples | 33,731 |
 | Pages assigned to a category | 2,068 |
 | Ingest failures | 0 |
-| Categories | 67 (30 Linux Command Library + 37 more) |
-| Curated command specs | 195 |
-| Curated options | 10,574 |
-| Curated subcommands | 1,456 |
-| Cheat sheets | 37 |
-| Tips | 39 |
+| Categories | 68 (30 Linux Command Library + 38 more) |
+| Curated command specs | 201 |
+| Curated options | 11,112 |
+| Curated subcommands | 1,466 |
+| Cheat sheets | 38 |
+| Tips | 40 |
 
 By platform: common 4,809 · linux 2,141 · macos 376 · windows 306 · dos 26 · android 23 · bsd 20 · cisco-ios 17 · sunos 11.
 

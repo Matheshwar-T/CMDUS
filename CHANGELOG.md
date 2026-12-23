@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.27.0 — 2026-12-23
+
+- Selenium everywhere: new specs for `selenium-server` with all its commands, `selenium-manager`, `chromedriver`, `msedgedriver`, `geckodriver` and `selenium-side-runner`. Option names of the server, Selenium Manager and geckodriver are checked against the official sources.
+- `java -jar selenium-server.jar hub` explains the server and its options.
+- Selenium code in JavaScript: locators, conditions, keys and methods of the driver, elements and actions are explained. Warnings for a missing `await`, `quit()` or `perform()`, fixed pauses and wrong locators.
+- Toolbox: locators from an HTML element for Python, Java, JavaScript, C# and Ruby.
+- Selenium category, cheat sheet and a tip about waiting.
+- Fixed: options with a quoted value, such as `docker run --name="web" nginx` or `git commit -m"text"`, were read as plain arguments.
+- Code that starts with `await name.method(` is detected as JavaScript.
+
 ## 0.26.0 — 2026-12-23
 
 - Ruby everywhere: new specs for `ruby`, `irb`, `erb`, `gem`, `bundle`, `rake`, `rails`, `rspec`, `rubocop` and `rbenv`. Most option names are checked against the official sources.

@@ -20,7 +20,7 @@ function renderInline(ns: Inline[]): ReactNode {
   });
 }
 
-const BLOCK_LANGS: Record<string, string> = { dockerfile: 'dockerfile', docker: 'dockerfile', yaml: 'yaml', yml: 'yaml', toml: 'toml', html: 'html', css: 'css' };
+const BLOCK_LANGS: Record<string, string> = { dockerfile: 'dockerfile', docker: 'dockerfile', json: 'json', yaml: 'yaml', yml: 'yaml', toml: 'toml', html: 'html', css: 'css' };
 
 function CodeFence({ lang, code }: { lang: string; code: string }) {
   const block = BLOCK_LANGS[lang.toLowerCase()];

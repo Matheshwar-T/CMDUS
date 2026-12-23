@@ -8,13 +8,14 @@ import { InlineMarkdown } from '../components/Markdown';
 import { jsonToPhp, jsonToPhpCode, phpToJson } from '../toolbox/php';
 import { jsonToProperties, propertiesToJson, propertiesToYaml } from '../toolbox/properties';
 import { escapeAscii, escapeHtml, unescapeHtml } from '../toolbox/html';
+import { csvToJson, jsonProblems, jsonToCsv } from '../toolbox/csv';
 import { cppToText, textToCpp, textToRaw } from '../toolbox/cppstring';
 import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../toolbox/tools';
 
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'Regex tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['html', 'HTML escape / unescape'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -180,13 +181,32 @@ function TwoWay({ label, enc, dec }: { label: string; enc: (s: string) => string
 function Json() {
   const [t, setT] = useState('{"name":"cmdus","tags":["cli","docs"]}');
   const [indent, setIndent] = useState(2);
-  const [r, err] = attempt(() => JSON.stringify(JSON.parse(t), null, indent));
+  const problems = useMemo(() => jsonProblems(t), [t]);
+  const [r, bad] = attempt(() => JSON.stringify(JSON.parse(t), null, indent));
+  const err = bad && (problems.error ?? bad);
   return (
     <div className="stack">
       <textarea rows={6} aria-label="JSON input" value={t} onChange={e => setT(e.target.value)} />
       <div className="row"><label htmlFor="ind">Indent</label><select id="ind" value={indent} onChange={e => setIndent(+e.target.value)}><option value={0}>minify</option><option value={2}>2 spaces</option><option value={4}>4 spaces</option></select>{r && <span className="chip ok">valid JSON</span>}</div>
       <Err msg={err} />
+      {r && problems.warnings.slice(0, 5).map(w => <p key={w} className="note"><InlineMarkdown source={w} /></p>)}
       {r && <pre className="code out">{r}</pre>}
+    </div>
+  );
+}
+
+function Csv() {
+  const [t, setT] = useState('[\n  {"name": "Ann", "zip": "01234", "tags": ["a", "b"]},\n  {"name": "Smith, Bob", "zip": "99999"}\n]');
+  const [to, setTo] = useState<'csv' | 'json'>('csv');
+  const [sep, setSep] = useState(',');
+  const [r, err] = attempt(() => (to === 'csv' ? jsonToCsv(t, sep) : csvToJson(t, sep)));
+  return (
+    <div className="stack">
+      <textarea rows={6} aria-label={to === 'csv' ? 'JSON input' : 'CSV input'} value={t} spellCheck={false} onChange={e => setT(e.target.value)} />
+      <div className="row"><label htmlFor="csv-dir">Convert</label><select id="csv-dir" value={to} onChange={e => setTo(e.target.value as 'csv' | 'json')}><option value="csv">JSON → CSV</option><option value="json">CSV → JSON</option></select><label htmlFor="csv-sep">Separator</label><select id="csv-sep" value={sep} onChange={e => setSep(e.target.value)}><option value=",">comma</option><option value=";">semicolon</option><option value={'\t'}>tab</option></select>{r !== null && <button onClick={() => navigator.clipboard?.writeText(r)}>Copy</button>}</div>
+      <p className="muted">CSV has no types: every cell becomes text in JSON, and nested values become JSON text in a cell. A spreadsheet may run a cell that starts with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> as a formula; check data from others first.</p>
+      <Err msg={err} />
+      {r !== null && <pre className="code out">{r}</pre>}
     </div>
   );
 }
@@ -362,7 +382,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, html: Html, css: Css, yaml: Yaml, toml: Toml, compose: Compose, php: Php, properties: Properties, cpp: Cpp, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, css: Css, yaml: Yaml, toml: Toml, compose: Compose, php: Php, properties: Properties, cpp: Cpp, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

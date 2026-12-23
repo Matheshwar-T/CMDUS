@@ -1,5 +1,6 @@
 import { looksLikeDockerfile } from './dockerfile';
 import { looksLikeHtml } from './html';
+import { looksLikeJson } from './json';
 import type { EnvironmentGuess } from './types';
 
 const PS_VERBS = 'Get|Set|New|Remove|Start|Stop|Invoke|Test|Add|Clear|Copy|Move|Out|Select|Where|ForEach|Sort|Measure|Import|Export|ConvertTo|ConvertFrom|Write|Enable|Disable|Restart|Update|Install|Uninstall|Format|Compare|Group|Rename|Join|Split|Wait|Expand|Compress|Find|Resolve|Read|Enter|Exit';
@@ -8,12 +9,13 @@ const CMD_ONLY = /^\s*(ipconfig|dir|cls|xcopy|robocopy|tasklist|taskkill|systemi
 const SQL = /^\s*(SELECT|INSERT\s+INTO|UPDATE\s+\w+\s+SET|DELETE\s+FROM|CREATE\s+(TABLE|INDEX|VIEW|DATABASE)|ALTER\s+TABLE|DROP\s+(TABLE|INDEX|VIEW|DATABASE)|WITH\s+\w+\s+AS|TRUNCATE\s+TABLE)\b/i;
 
 export function detect(src: string): EnvironmentGuess[] {
-  const s: Record<'bash' | 'powershell' | 'cmd' | 'sql' | 'dockerfile' | 'html', { score: number; why: string[] }> = {
-    bash: { score: 1, why: ['default POSIX shell'] }, powershell: { score: 0, why: [] }, cmd: { score: 0, why: [] }, sql: { score: 0, why: [] }, dockerfile: { score: 0, why: [] }, html: { score: 0, why: [] },
+  const s: Record<'bash' | 'powershell' | 'cmd' | 'sql' | 'dockerfile' | 'html' | 'json', { score: number; why: string[] }> = {
+    bash: { score: 1, why: ['default POSIX shell'] }, powershell: { score: 0, why: [] }, cmd: { score: 0, why: [] }, sql: { score: 0, why: [] }, dockerfile: { score: 0, why: [] }, html: { score: 0, why: [] }, json: { score: 0, why: [] },
   };
   const add = (e: keyof typeof s, n: number, why: string) => { s[e].score += n; s[e].why.push(why); };
   if (looksLikeDockerfile(src)) add('dockerfile', 20, 'starts with a FROM instruction');
   if (looksLikeHtml(src)) add('html', 20, 'starts with an HTML tag');
+  if (looksLikeJson(src)) add('json', 20, 'starts with a JSON object or array');
   if (SQL.test(src)) add('sql', 8, 'starts with an SQL statement keyword');
   if (PS_CMDLET.test(src)) add('powershell', 6, 'Verb-Noun cmdlet name');
   if (/\$_\b|\$PSItem|\$true|\$false|\$null/i.test(src)) add('powershell', 3, 'PowerShell automatic variable');

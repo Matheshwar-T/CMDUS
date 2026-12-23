@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.16.0 — 2026-12-23
+
+- JSON everywhere: a new explainer that shows the path of every key, explains escapes, and says exactly what is wrong and where. It knows the keys of `package.json`, `tsconfig.json` and JSON Schema, and reads JSON Lines.
+- JSON is detected automatically in Explain.
+- JSON cheat sheet, a tip about the strict syntax, and more tools in the JSON category.
+- New specs for `Get-Content`, `ConvertFrom-Json` and `ConvertTo-Json`.
+- Toolbox: JSON ⇄ CSV. The JSON formatter now shows the line and column of an error, and warns about repeated keys and rounded numbers.
+
 ## 0.15.0 — 2026-12-23
 
 - HTML everywhere: a new explainer for every element and attribute of the HTML standard, character references, and CSS in `<style>` and `style`. It warns about unclosed tags, repeated ids, missing `alt` text, obsolete elements and similar mistakes.

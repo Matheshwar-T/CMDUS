@@ -759,6 +759,317 @@
   }
  },
  {
+  "name": "Get-Content",
+  "aliases": [
+   "gc",
+   "cat",
+   "type"
+  ],
+  "title": "Read a file",
+  "description": "Reads a file. Each line becomes one object, unless you use -Raw.",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows",
+   "linux",
+   "macos"
+  ],
+  "implementation": "PowerShell",
+  "category": "powershell",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-Path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Files to read. Wildcards work."
+   },
+   {
+    "flags": [
+     "-LiteralPath"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "File to read, without wildcards."
+   },
+   {
+    "flags": [
+     "-Raw"
+    ],
+    "description": "Return the whole file as one text."
+   },
+   {
+    "flags": [
+     "-TotalCount"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Read only the first n lines."
+   },
+   {
+    "flags": [
+     "-Tail"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Read only the last n lines."
+   },
+   {
+    "flags": [
+     "-Wait"
+    ],
+    "description": "Keep the file open and print new lines."
+   },
+   {
+    "flags": [
+     "-Encoding"
+    ],
+    "arg": "encoding",
+    "argType": "text",
+    "description": "Character encoding, e.g. utf8."
+   },
+   {
+    "flags": [
+     "-Delimiter"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text that separates the objects, instead of line breaks."
+   },
+   {
+    "flags": [
+     "-ReadCount"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Number of lines to send on at once."
+   },
+   {
+    "flags": [
+     "-Filter"
+    ],
+    "arg": "pattern",
+    "argType": "pattern",
+    "description": "Read only files that match."
+   },
+   {
+    "flags": [
+     "-Include"
+    ],
+    "arg": "patterns",
+    "argType": "pattern",
+    "description": "Read only these names."
+   },
+   {
+    "flags": [
+     "-Exclude"
+    ],
+    "arg": "patterns",
+    "argType": "pattern",
+    "description": "Leave out these names."
+   },
+   {
+    "flags": [
+     "-Force"
+    ],
+    "description": "Also read files that are normally protected."
+   },
+   {
+    "flags": [
+     "-Stream"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Alternate data stream to read (Windows)."
+   }
+  ],
+  "args": [
+   {
+    "name": "Path",
+    "type": "path",
+    "description": "File to read.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "ConvertFrom-Json",
+   "Select-String"
+  ],
+  "docs": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-content",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: Get-Content",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "ConvertFrom-Json",
+  "aliases": [],
+  "title": "Read JSON",
+  "description": "Turns JSON text into PowerShell objects.",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows",
+   "linux",
+   "macos"
+  ],
+  "implementation": "PowerShell",
+  "category": "powershell",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-InputObject"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "JSON text to read."
+   },
+   {
+    "flags": [
+     "-AsHashtable"
+    ],
+    "description": "Return a hashtable. Needed when keys differ only in case (PowerShell 6 or later)."
+   },
+   {
+    "flags": [
+     "-Depth"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Deepest level that is accepted (PowerShell 6 or later)."
+   },
+   {
+    "flags": [
+     "-NoEnumerate"
+    ],
+    "description": "Keep an array as one object (PowerShell 7 or later)."
+   },
+   {
+    "flags": [
+     "-DateKind"
+    ],
+    "arg": "kind",
+    "argType": "text",
+    "description": "How dates are read (PowerShell 7.5 or later)."
+   }
+  ],
+  "args": [
+   {
+    "name": "InputObject",
+    "type": "text",
+    "description": "JSON text.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "ConvertTo-Json",
+   "Get-Content"
+  ],
+  "docs": "https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/convertfrom-json",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: ConvertFrom-Json",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "ConvertTo-Json",
+  "aliases": [],
+  "title": "Write JSON",
+  "description": "Turns PowerShell objects into JSON text.",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows",
+   "linux",
+   "macos"
+  ],
+  "implementation": "PowerShell",
+  "category": "powershell",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-Depth"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Number of levels to include. The default is 2; deeper data becomes text."
+   },
+   {
+    "flags": [
+     "-Compress"
+    ],
+    "description": "Leave out spaces and line breaks."
+   },
+   {
+    "flags": [
+     "-InputObject"
+    ],
+    "arg": "object",
+    "argType": "any",
+    "description": "Object to convert."
+   },
+   {
+    "flags": [
+     "-AsArray"
+    ],
+    "description": "Always write an array (PowerShell 7 or later)."
+   },
+   {
+    "flags": [
+     "-EnumsAsStrings"
+    ],
+    "description": "Write names instead of numbers for enums (PowerShell 6 or later)."
+   },
+   {
+    "flags": [
+     "-EscapeHandling"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "Which characters are written as escapes (PowerShell 6 or later)."
+   }
+  ],
+  "args": [
+   {
+    "name": "InputObject",
+    "type": "any",
+    "description": "Object to convert.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "ConvertFrom-Json",
+   "Get-Content"
+  ],
+  "docs": "https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/convertto-json",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: ConvertTo-Json",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
   "name": "Select-Object",
   "aliases": [
    "select"
@@ -821,8 +1132,9 @@
    {
     "name": "Property",
     "type": "name",
-    "description": "Positional value for -Property.",
-    "optional": true
+    "description": "Properties to keep, separated by commas.",
+    "optional": true,
+    "variadic": true
    }
   ],
   "risks": [

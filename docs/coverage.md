@@ -13,8 +13,8 @@ All numbers are computed from the data files. Source: `public/packs/tldr/manifes
 | Curated command specs | 162 |
 | Curated options | 5,528 |
 | Curated subcommands | 815 |
-| Cheat sheets | 30 |
-| Tips | 33 |
+| Cheat sheets | 31 |
+| Tips | 34 |
 
 By platform: common 4,809 · linux 2,141 · macos 376 · windows 306 · dos 26 · android 23 · bsd 20 · cisco-ios 17 · sunos 11.
 

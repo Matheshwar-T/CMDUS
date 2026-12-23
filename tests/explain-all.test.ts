@@ -102,7 +102,7 @@ describe('engine additions', () => {
   });
   it('finishes on malformed and hostile input', () => {
     const inputs = ['['.repeat(4000) + ']'.repeat(4000), 'a = ' + '['.repeat(4000) + ']'.repeat(4000), 'a: ' + '""'.repeat(4000), '| '.repeat(5000), 'a: ' + '['.repeat(4000), '[\n'.repeat(5000), '['.repeat(5000), '{'.repeat(5000), '"'.repeat(4999), '*a '.repeat(4000), '<Ctrl '.repeat(3000), '(('.repeat(5000), '`'.repeat(5000), '&a '.repeat(4000), '- '.repeat(8000), '"""', "'''x", ': : :', '/*', '@media (', '<a>'.repeat(5000), '<a>'.repeat(2500) + '</b>'.repeat(2500), '<a '.repeat(5000), '<a b="'.repeat(3000), '{"a":'.repeat(3000), '\\u0041'.repeat(3000), '"\\q'.repeat(3000), '<!--'.repeat(4000), '<style>'.repeat(2500), '<svg><'.repeat(2500), '&amp;'.repeat(3000), '<p style="' + '{'.repeat(4000)];
-    for (const env of ['json', 'yaml', 'toml', 'html', 'css', 'markdown', 'regex', 'keys', 'bash'] as Environment[]) for (const s of inputs) {
+    for (const env of ['json', 'yaml', 'toml', 'html', 'css', 'javascript', 'markdown', 'regex', 'keys', 'bash'] as Environment[]) for (const s of inputs) {
       const t = performance.now();
       const wrong = flat(explain(s, env).nodes).filter(n => n.raw !== s.slice(n.start, n.end)).length;
       expect(wrong, `${env}: ${s.slice(0, 12)}`).toBe(0);

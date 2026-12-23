@@ -1,0 +1,668 @@
+/** Explains JavaScript, mostly the syntax that ES6 (2015) and later versions added. The code is parsed, never run. */
+import { parse, tokenizer, type Options, type Token } from 'acorn';
+import { Builder, code, type Out } from './builder';
+import { MAX_DEPTH } from './script';
+import type { Confidence, SyntaxKind, SyntaxNode } from './types';
+
+const table = (s: string) => new Map(s.trim().split('\n').map(l => { const i = l.indexOf('|'); return [l.slice(0, i), l.slice(i + 1)] as const; }));
+
+const GLOBALS = table(`
+Array|Built-in object for lists.
+Object|Built-in object with tools for all objects.
+String|Converts to text.
+Number|Converts to a number.
+Boolean|Converts to true or false.
+BigInt|Converts to a whole number of any size (ES2020).
+Symbol|Creates a value that is always unique (ES6).
+Map|Collection of keys and values; a key can be any value (ES6).
+Set|Collection in which every value is there only once (ES6).
+WeakMap|Like Map, but it does not keep its keys in memory (ES6).
+WeakSet|Like Set, but it does not keep its values in memory (ES6).
+WeakRef|Reference that does not keep an object in memory (ES2021).
+Promise|Result that arrives later: it is pending, fulfilled or rejected (ES6).
+Proxy|Wraps an object and controls access to it (ES6).
+Reflect|Functions for basic work with objects, often used in a Proxy (ES6).
+Date|Date and time.
+RegExp|Regular expression.
+Math|Mathematical functions and constants.
+JSON|Converts between JSON text and values.
+Intl|Formats numbers, dates and text for a language.
+Error|Object that describes an error.
+TypeError|Error: a value has the wrong type.
+RangeError|Error: a value is outside the allowed range.
+console|Prints messages for developers.
+globalThis|The global object in every environment (ES2020).
+window|The browser window and its global names.
+document|The web page in a browser.
+process|The running program in Node.js.
+require|Loads a CommonJS module in Node.js. ES6 modules use \`import\`.
+module|The current CommonJS module in Node.js.
+exports|What a CommonJS module gives to others. ES6 modules use \`export\`.
+fetch|Requests data from an address and returns a promise.
+setTimeout|Runs a function once after a delay in milliseconds.
+setInterval|Runs a function again and again.
+clearTimeout|Cancels a \`setTimeout\`.
+clearInterval|Stops a \`setInterval\`.
+parseInt|Reads a whole number from text. Give the base as the second argument.
+parseFloat|Reads a decimal number from text.
+isNaN|Converts to a number and checks for NaN. \`Number.isNaN\` (ES6) does not convert.
+structuredClone|Makes a deep copy.
+undefined|No value was set.
+NaN|Not a number. It is not equal to itself; use \`Number.isNaN\`.
+Infinity|Infinity.
+arguments|All arguments of a normal function. ES6 code uses \`...args\`.
+eval|Runs text as code. Dangerous with text from others.
+`);
+
+const STATICS = table(`
+Array.from|Makes an array from something that can be looped over (ES6).
+Array.of|Makes an array from the arguments (ES6).
+Array.isArray|Checks whether the value is an array.
+Object.assign|Copies properties into the first object and changes it (ES6).
+Object.keys|The names of the properties as an array.
+Object.values|The values of the properties as an array (ES2017).
+Object.entries|Pairs of name and value as an array (ES2017).
+Object.fromEntries|Makes an object from pairs of name and value (ES2019).
+Object.freeze|Prevents changes to the object, but not to objects inside it.
+Object.is|Compares exactly; NaN equals NaN here (ES6).
+Object.hasOwn|Checks whether the object itself has the property (ES2022).
+Object.groupBy|Sorts items into groups (ES2024).
+Number.isInteger|Checks for a whole number (ES6).
+Number.isNaN|Checks for NaN without converting (ES6).
+Number.isFinite|Checks for a normal number without converting (ES6).
+Number.isSafeInteger|Checks for a whole number that is stored exactly (ES6).
+Number.EPSILON|Smallest step above 1, for comparing decimals (ES6).
+Number.MAX_SAFE_INTEGER|Largest whole number that is safe: 9007199254740991 (ES6).
+Math.trunc|Removes the part after the point (ES6).
+Math.sign|Gives 1, -1 or 0 (ES6).
+Math.max|The largest argument.
+Math.min|The smallest argument.
+Math.round|Rounds to the nearest whole number.
+Math.floor|Rounds down.
+Math.ceil|Rounds up.
+Math.random|Random number from 0 up to, but not including, 1. Not safe for passwords.
+Promise.all|Waits for all promises. It fails as soon as one fails (ES6).
+Promise.race|Takes the result of the first promise that ends, also when it fails (ES6).
+Promise.allSettled|Waits for all promises and reports each result, also failures (ES2020).
+Promise.any|Takes the first promise that succeeds (ES2021).
+Promise.resolve|Makes a promise that already has this value (ES6).
+Promise.reject|Makes a promise that has already failed (ES6).
+JSON.parse|Reads JSON text. It throws an error when the text is not valid.
+JSON.stringify|Writes a value as JSON text.
+Symbol.iterator|Name of the method that makes an object work with \`for...of\` (ES6).
+Symbol.asyncIterator|Name of the method that makes an object work with \`for await\` (ES2018).
+Symbol.for|Gets a shared symbol by its name (ES6).
+String.raw|Template text in which backslashes stay as they are (ES6).
+Date.now|Milliseconds since 1970.
+console.log|Prints values.
+console.error|Prints an error message.
+console.table|Prints a list as a table.
+module.exports|What a CommonJS module gives to others. ES6 modules use \`export\`.
+import.meta|Information about this module, e.g. \`import.meta.url\` (ES2020).
+new.target|The class or function that was called with \`new\` (ES6).
+`);
+
+const METHODS = table(`
+map|On an array: makes a new array from the result for each item.
+filter|On an array: makes a new array with the items for which the function returns true.
+reduce|On an array: combines all items into one value.
+forEach|Calls the function for each item. It returns nothing and does not wait for \`await\`.
+find|On an array: the first item for which the function returns true, or undefined (ES6).
+findIndex|On an array: the position of the first match, or -1 (ES6).
+findLast|On an array: the last item that matches, or undefined (ES2023).
+some|On an array: true if at least one item matches.
+every|On an array: true if all items match.
+includes|Checks whether the value or text is in it (ES6 for text, ES2016 for arrays).
+flat|On an array: puts the items of inner arrays into one array (ES2019).
+flatMap|Like \`map\`, then flattens one level (ES2019).
+fill|On an array: sets items to one value (ES6).
+at|Item at this position; a negative number counts from the end (ES2022).
+push|Adds items at the end and changes the array.
+pop|Removes the last item and changes the array.
+shift|Removes the first item and changes the array.
+unshift|Adds items at the start and changes the array.
+slice|Copies a part.
+splice|Removes or inserts items and changes the array.
+sort|Sorts and changes the array. Without a function it compares as text.
+toSorted|Makes a sorted copy (ES2023).
+reverse|Reverses the order and changes the array.
+join|Joins the items into one text.
+concat|Joins arrays or texts into a new one.
+split|Splits text into an array.
+startsWith|Checks how the text starts (ES6).
+endsWith|Checks how the text ends (ES6).
+repeat|Repeats the text (ES6).
+padStart|Fills the text at the start up to a length (ES2017).
+padEnd|Fills the text at the end up to a length (ES2017).
+trim|Removes spaces at both ends.
+replace|Replaces the first match, or all with the flag \`g\`.
+replaceAll|Replaces every match (ES2021).
+toUpperCase|Changes to capital letters.
+toLowerCase|Changes to small letters.
+matchAll|All matches of a regular expression, with groups (ES2020).
+then|Runs the function when the promise has its result. It returns a new promise.
+catch|Runs the function when the promise fails.
+finally|Runs the function when the promise ends, in both cases (ES2018).
+set|On a Map: stores a value under a key.
+has|On a Map or Set: checks whether it is there.
+add|On a Set: adds a value.
+entries|Pairs of key and value, for \`for...of\`.
+next|On an iterator or generator: continues to the next value.
+length|Number of items or characters.
+size|On a Map or Set: number of entries.
+bind|Makes a function with a fixed \`this\`.
+json|On a response of \`fetch\`: reads the body as JSON and returns a promise.
+`);
+
+const BINARY = table(`
+===|Equal in value and type.
+!==|Not equal in value or type.
+==|Equal after converting types.
+!=|Not equal after converting types.
+<|Less than.
+>|Greater than.
+<=|Less than or equal.
+>=|Greater than or equal.
++|Adds numbers, or joins text when one side is text.
+-|Subtracts.
+*|Multiplies.
+/|Divides.
+%|Remainder of a division.
+**|Power: \`2 ** 3\` is 8 (ES2016).
+&&|And: the right side is used only when the left side is truthy.
+??|The right side is used only when the left side is null or undefined (ES2020).
+in|Checks whether the object has this property.
+instanceof|Checks whether the object was made by this class.
+&|Bitwise and.
+^|Bitwise exclusive or.
+<<|Shifts bits to the left.
+>>|Shifts bits to the right and keeps the sign.
+>>>|Shifts bits to the right and fills with zeros.
+`);
+BINARY.set('||', 'Or: the right side is used when the left side is falsy, also for 0 and empty text.');
+BINARY.set('|', 'Bitwise or.');
+
+const ASSIGN = table(`
+=|Assigns the value.
++=|Adds to the variable, or appends text.
+-=|Subtracts from the variable.
+*=|Multiplies the variable.
+/=|Divides the variable.
+%=|Stores the remainder.
+**=|Raises the variable to a power (ES2016).
+??=|Assigns only when the variable is null or undefined (ES2021).
+&&=|Assigns only when the variable is truthy (ES2021).
+`);
+ASSIGN.set('||=', 'Assigns only when the variable is falsy (ES2021).');
+
+const UNARY = table(`
+!|Not: turns true into false and the other way round.
+-|Negative number.
++|Converts to a number.
+~|Inverts all bits.
+typeof|Gives the type as text, e.g. \`"string"\`.
+void|Evaluates the value and gives undefined.
+delete|Removes a property from an object.
+`);
+
+/** Used only when the code cannot be parsed, so the context is not known. */
+const WORDS = table(`
+const|Declares a constant (ES6).
+let|Declares a variable for this block (ES6).
+var|Declares a variable the old way.
+function|Function.
+class|Class (ES6).
+extends|Names the parent class (ES6).
+import|Loads from a module (ES6).
+export|Gives something to other modules (ES6).
+async|Marks an asynchronous function (ES2017).
+await|Waits for a promise (ES2017).
+yield|Gives out a value of a generator (ES6).
+return|Ends the function and gives back a value.
+if|Condition.
+else|Runs when the condition is false.
+for|Loop.
+while|Loop.
+do|Loop.
+switch|Chooses between cases.
+case|One case.
+default|Default.
+break|Leaves the loop or switch.
+continue|Goes to the next round of the loop.
+new|Creates an object.
+this|The current object.
+super|The parent class (ES6).
+try|Runs code that may fail.
+catch|Handles an error.
+finally|Runs in every case.
+throw|Reports an error.
+typeof|Gives the type as text.
+instanceof|Checks the class.
+in|Checks for a property.
+of|Values of a \`for...of\` loop (ES6).
+true|Boolean true.
+false|Boolean false.
+null|No value, on purpose.
+=>|Arrow function (ES6).
+...|Spread or rest (ES6).
+`);
+
+// Acorn nodes differ in every type, so they are read dynamically.
+type N = any;
+interface Note { s: number; e: number; kind: SyntaxKind; text: string; conf: Confidence }
+
+const OPTIONS: Options = { ecmaVersion: 'latest', allowAwaitOutsideFunction: true, allowReturnOutsideFunction: true, allowHashBang: true };
+const DECLARES: Record<string, string> = { const: 'Constant', let: 'Variable', var: 'Variable', function: 'Function', class: 'Class', import: 'Imported name', parameter: 'Parameter', error: 'Error' };
+
+export function looksLikeJs(src: string): boolean {
+  return /^\s*(\/\/|\/\*)/.test(src) && /\b(const|let|function|import|class)\b/.test(src)
+    || /^\s*(export\s+)?(const|let|var)\s+([\w$]+|\{[^}]*\}|\[[^\]]*\])\s+=\s/.test(src)
+    // Bash has `function name() {` too, so an empty list of parameters is not enough.
+    || /^\s*((export\s+(default\s+)?|async\s+)+function\b|function\s*\*?\s*[\w$]*\s*\(\s*[\w${[][^)]*\)\s*\{)/.test(src)
+    || /^\s*(export\s+(default\s+)?)?class\s+[A-Z][\w$]*(\s+extends\s+[\w$.]+)?\s*\{/.test(src)
+    || /^\s*import\s+([\w${},*\s]+\s+from\s+)?['"][^'"]+['"]/.test(src)
+    || /^\s*export\s+(\{|\*|default\s)/.test(src);
+}
+
+export function javascript(src: string): Out {
+  const b = new Builder(src);
+  const notes: Note[] = [];
+  let tokens: Token[] = [];
+  const comment = (_block: boolean, _text: string, s: number, e: number) => { notes.push({ s, e, kind: 'comment', text: 'Comment: ignored.', conf: 'verified' }); };
+  let tree: N;
+  let failure: { message: string; pos: number } | undefined;
+  for (const sourceType of ['module', 'script'] as const) {
+    tokens = []; notes.length = 0;
+    try { tree = parse(src, { ...OPTIONS, sourceType, onToken: tokens, onComment: comment }); break; } catch (e) {
+      const at = (e as { pos?: number }).pos;
+      failure ??= at === undefined ? { message: 'The code is nested too deeply.', pos: 0 } : { message: `${(e as Error).message.replace(/ \(\d+:\d+\)$/, '')}.`, pos: at };
+    }
+  }
+  if (tree) {
+    try { new Walker(src, b, tokens, notes).program(tree); } catch (e) {
+      if (!(e instanceof RangeError)) throw e;
+      b.error('The code is nested too deeply.', 0, src.length);
+      notes.length = 0;
+    }
+  } else {
+    notes.length = 0;
+    b.error(failure!.message, Math.min(failure!.pos, Math.max(src.length - 1, 0)), Math.min(failure!.pos + 1, src.length));
+    lexical(src, notes, comment);
+  }
+  build(b, notes);
+  return b;
+}
+
+/** Explains single words when the code has an error. */
+function lexical(src: string, notes: Note[], onComment: (b: boolean, t: string, s: number, e: number) => void) {
+  let last = 0;
+  try {
+    for (const t of tokenizer(src, { ...OPTIONS, sourceType: 'module', onComment })) {
+      const raw = src.slice(t.start, t.end);
+      last = t.end;
+      const word = WORDS.get(raw);
+      if (word) notes.push({ s: t.start, e: t.end, kind: raw === '=>' || raw === '...' ? 'operator' : 'keyword', text: word, conf: 'structural' });
+      else if (/^["']/.test(raw)) notes.push({ s: t.start, e: t.end, kind: 'string', text: 'Text.', conf: 'structural' });
+      else if (/^\d/.test(raw)) notes.push({ s: t.start, e: t.end, kind: 'number', text: 'Number.', conf: 'structural' });
+      else if (/^[\p{L}$_#]/u.test(raw)) notes.push({ s: t.start, e: t.end, kind: 'identifier', text: 'Name.', conf: 'structural' });
+    }
+  } catch {
+    notes.push({ s: last, e: src.length, kind: 'unknown', text: 'Not valid JavaScript from here on.', conf: 'structural' });
+  }
+}
+
+/** Turns ranges into a tree: a range inside another one becomes its child. */
+function build(b: Builder, notes: Note[]) {
+  notes.sort((x, y) => x.s - y.s || y.e - x.e);
+  const open: { node: SyntaxNode; e: number }[] = [];
+  let last = -1, lastEnd = -1;
+  for (const n of notes) {
+    if (n.s === last && n.e === lastEnd) continue;
+    last = n.s; lastEnd = n.e;
+    while (open.length && open[open.length - 1].e <= n.s) open.pop();
+    if (open.length >= MAX_DEPTH) continue;
+    const node = b.add(n.kind, n.s, n.e, n.text, open[open.length - 1]?.node, n.conf);
+    if (node) open.push({ node, e: n.e });
+  }
+}
+
+class Walker {
+  /** How each name was declared; undefined when it was declared more than once. */
+  private names = new Map<string, string | undefined>();
+  constructor(private src: string, private b: Builder, private tokens: Token[], private notes: Note[]) {}
+
+  program(t: N) {
+    this.collect(t);
+    if (this.src.startsWith('#!')) this.note(0, this.b.lineEnd(0), 'comment', 'Shebang: tells the system which program runs this file.');
+    this.all(t.body);
+  }
+
+  private note(s: number, e: number, kind: SyntaxKind, text: string, conf: Confidence = 'verified') { this.notes.push({ s, e, kind, text, conf }); }
+  private raw(n: N) { return this.src.slice(n.start, n.end); }
+  /** Marks the first token with this text at or after a position. */
+  private mark(from: number, word: string, kind: SyntaxKind, text: string) {
+    let lo = 0, hi = this.tokens.length;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (this.tokens[m].start < from) lo = m + 1; else hi = m; }
+    for (let i = lo; i < this.tokens.length; i++) {
+      const t = this.tokens[i];
+      if (t.end - t.start === word.length && this.src.startsWith(word, t.start)) { this.note(t.start, t.end, kind, text); return t.end; }
+    }
+    return from;
+  }
+  private keyword(n: N, word: string, text: string) { this.note(n.start, n.start + word.length, 'keyword', text); }
+  private all(list: N[]) { for (const n of list) if (n) this.visit(n); }
+
+  /** Finds declared names first, because functions can be used before their declaration. */
+  private collect(root: N) {
+    const declare = (p: N, how: string): void => {
+      if (!p) return;
+      switch (p.type) {
+        case 'Identifier': this.names.set(p.name, this.names.has(p.name) ? undefined : how); break;
+        case 'ObjectPattern': p.properties.forEach((x: N) => declare(x.type === 'RestElement' ? x : x.value, how)); break;
+        case 'ArrayPattern': p.elements.forEach((x: N) => declare(x, how)); break;
+        case 'AssignmentPattern': declare(p.left, how); break;
+        case 'RestElement': declare(p.argument, how); break;
+      }
+    };
+    const stack: N[] = [root];
+    while (stack.length) {
+      const n = stack.pop();
+      if (n.type === 'VariableDeclaration') n.declarations.forEach((d: N) => declare(d.id, n.kind));
+      else if (n.type === 'FunctionDeclaration') declare(n.id, 'function');
+      else if (n.type === 'ClassDeclaration') declare(n.id, 'class');
+      else if (/^Import.*Specifier$/.test(n.type)) declare(n.local, 'import');
+      else if (n.type === 'CatchClause') declare(n.param, 'error');
+      if (n.params) n.params.forEach((p: N) => declare(p, 'parameter'));
+      for (const v of Object.values(n)) {
+        if (Array.isArray(v)) { for (const x of v) if (x && typeof (x as N).type === 'string') stack.push(x); }
+        else if (v && typeof (v as N).type === 'string') stack.push(v);
+      }
+    }
+  }
+
+  /** Names that get a value: declarations, parameters and destructuring. */
+  private pattern(p: N, text: string) {
+    if (!p) return;
+    switch (p.type) {
+      case 'Identifier': this.note(p.start, p.end, 'identifier', text); break;
+      case 'ObjectPattern':
+        this.note(p.start, p.end, 'argument', 'Destructuring: takes properties out of an object (ES6).');
+        for (const x of p.properties) {
+          if (x.type === 'RestElement') { this.rest(x, 'an object with the remaining properties (ES2018)', text); continue; }
+          const target = x.value.type === 'AssignmentPattern' ? x.value.left : x.value;
+          if (x.shorthand) { this.note(target.start, target.end, 'identifier', `Takes the property ${code(target.name)} into a variable with the same name.`); if (x.value !== target) this.fallback(x.value); continue; }
+          if (x.computed) this.visit(x.key); else this.note(x.key.start, x.key.end, 'identifier', target.type === 'Identifier' ? `Takes the property ${code(this.raw(x.key))} and calls it ${code(target.name)}.` : `Takes from the property ${code(this.raw(x.key))}.`);
+          this.pattern(x.value, target.type === 'Identifier' && !x.computed ? `New name for ${code(this.raw(x.key))}.` : text);
+        }
+        break;
+      case 'ArrayPattern':
+        this.note(p.start, p.end, 'argument', 'Destructuring: takes items out of an array by position (ES6).');
+        p.elements.forEach((x: N, i: number) => { if (x?.type === 'RestElement') this.rest(x, 'an array with the remaining items', text); else this.pattern(x, `Item ${i + 1} of the array.`); });
+        break;
+      case 'AssignmentPattern': this.pattern(p.left, text); this.fallback(p); break;
+      case 'RestElement': this.rest(p, 'an array with all remaining arguments', text); break;
+      default: this.visit(p);
+    }
+  }
+  private fallback(p: N) { this.mark(p.left.end, '=', 'operator', 'Default value: used when the value is missing or undefined (ES6).'); this.visit(p.right); }
+  private rest(p: N, what: string, text: string) { this.note(p.start, p.start + 3, 'operator', `Rest: makes ${what}${what.includes('(ES') ? '' : ' (ES6)'}.`); this.pattern(p.argument, text); }
+
+  private fn(n: N, start: number, name?: string) {
+    if (n.async) this.mark(start, 'async', 'keyword', 'Asynchronous: the function returns a promise, and `await` works inside (ES2017).');
+    for (const p of n.params) this.pattern(p, name === 'set' ? 'New value.' : 'Parameter.');
+    this.visit(n.body);
+  }
+
+  private property(x: N) {
+    if (x.type === 'SpreadElement') { this.note(x.start, x.start + 3, 'operator', 'Spread: copies all properties of the object into this one (ES2018).'); this.visit(x.argument); return; }
+    const key = code(this.raw(x.key));
+    if (x.shorthand) { this.note(x.start, x.end, 'identifier', `Shorthand for ${code(`${this.raw(x.key)}: ${this.raw(x.key)}`)} (ES6).`); return; }
+    if (x.kind !== 'init') this.keyword(x, x.kind, x.kind === 'get' ? 'Getter: runs when the property is read.' : 'Setter: runs when the property is assigned.');
+    if (x.method && x.value.generator) this.mark(x.start, '*', 'operator', 'Generator method: gives out values one by one with `yield` (ES6).');
+    if (x.computed) { this.mark(x.start, '[', 'operator', 'Computed name: the value in brackets becomes the name of the property (ES6).'); this.visit(x.key); }
+    else this.note(x.key.start, x.key.end, 'identifier', x.method ? `Method ${key}, in the short form (ES6).` : `Property ${key}.`);
+    if (x.method || x.kind !== 'init') this.fn(x.value, x.start, x.kind); else this.visit(x.value);
+    if (x.value.type === 'ArrowFunctionExpression' && this.usesThis(x.value.body)) this.b.warn(`\`this\` in an arrow function is not this object. Write ${code(`${this.raw(x.key)}() { ... }`)} instead.`, x.value.start, x.value.end);
+  }
+
+  /** Whether `this` is used, not counting inner functions with their own `this`. */
+  private usesThis(root: N): boolean {
+    const stack: N[] = [root];
+    while (stack.length) {
+      const n = stack.pop();
+      if (n.type === 'ThisExpression') return true;
+      if (/^(Function|Class)/.test(n.type)) continue;
+      for (const v of Object.values(n)) {
+        if (Array.isArray(v)) { for (const x of v) if (x && typeof (x as N).type === 'string') stack.push(x); }
+        else if (v && typeof (v as N).type === 'string') stack.push(v);
+      }
+    }
+    return false;
+  }
+
+  private klass(n: N) {
+    this.keyword(n, 'class', 'Class: a plan for objects with the same methods (ES6).');
+    if (n.id) this.note(n.id.start, n.id.end, 'identifier', 'Name of the class.');
+    if (n.superClass) { this.mark(n.id?.end ?? n.start, 'extends', 'keyword', 'The class gets everything from this parent class (ES6).'); this.visit(n.superClass); }
+    for (const m of n.body.body) {
+      if (m.type === 'StaticBlock') { this.keyword(m, 'static', 'Static block: runs once when the class is created (ES2022).'); this.all(m.body); continue; }
+      if (m.static) this.keyword(m, 'static', 'Belongs to the class itself, not to its objects.');
+      const priv = m.key.type === 'PrivateIdentifier';
+      if (m.kind === 'get' || m.kind === 'set') this.mark(m.start, m.kind, 'keyword', m.kind === 'get' ? 'Getter: runs when the property is read.' : 'Setter: runs when the property is assigned.');
+      if (m.value?.generator && m.type === 'MethodDefinition') this.mark(m.start, '*', 'operator', 'Generator method: gives out values one by one with `yield` (ES6).');
+      if (m.computed) { this.mark(m.start, '[', 'operator', 'Computed name: the value in brackets becomes the name (ES6).'); this.visit(m.key); }
+      else if (m.kind === 'constructor') {
+        this.note(m.key.start, m.key.end, 'keyword', 'Runs when an object is created with `new`.');
+        if (n.superClass && !/\bsuper\s*\(/.test(this.raw(m.value))) this.b.error('A class with `extends` must call `super()` in its constructor before it uses `this`.', m.key.start, m.key.end);
+      } else this.note(m.key.start, m.key.end, 'identifier', `${priv ? 'Private ' : ''}${m.type === 'MethodDefinition' ? 'method' : 'field'}${priv ? ': only code inside the class can use it (ES2022)' : m.type === 'MethodDefinition' ? ' of the class' : ': every object gets it (ES2022)'}.`.replace(/^./, c => c.toUpperCase()));
+      if (m.type === 'MethodDefinition') this.fn(m.value, m.start, m.kind);
+      else if (m.value) { this.mark(m.key.end, '=', 'operator', 'Start value.'); this.visit(m.value); }
+    }
+  }
+
+  private callee(n: N, call: boolean) {
+    if (n.type === 'Identifier') {
+      if (!this.names.has(n.name) && GLOBALS.has(n.name)) this.visit(n);
+      else this.note(n.start, n.end, 'program', `${call ? 'Calls' : 'Creates an object of'} ${code(n.name)}${this.names.has(n.name) ? '' : ', which is defined outside this code'}.`, this.names.has(n.name) ? 'verified' : 'structural');
+    } else this.visit(n, call);
+  }
+
+  private test(t: N) {
+    if (t.type === 'AssignmentExpression' && t.operator === '=' && !this.src.slice(0, t.start).endsWith('((')) this.b.warn('This assigns a value. Use `===` to compare.', t.start, t.end);
+    this.visit(t);
+  }
+
+  private visit(n: N, called = false): void {
+    if (!n) return;
+    const { b } = this;
+    switch (n.type) {
+      // Statements
+      case 'ExpressionStatement':
+        if (n.directive) { this.note(n.expression.start, n.expression.end, 'keyword', n.directive === 'use strict' ? 'Strict mode: more mistakes become errors. Modules and classes are always strict (ES6).' : 'Directive for the tool that reads this file.', n.directive === 'use strict' ? 'verified' : 'structural'); return; }
+        this.visit(n.expression); return;
+      case 'VariableDeclaration':
+        this.keyword(n, n.kind, n.kind === 'const' ? 'Constant: the name cannot be assigned again, but the content of an object or array can still change. It is valid in this block (ES6).'
+          : n.kind === 'let' ? 'Variable that can be assigned again. It is valid only in this block (ES6).' : 'Old way to declare a variable. It is valid in the whole function; prefer `let` or `const`.');
+        for (const d of n.declarations) {
+          this.pattern(d.id, n.kind === 'const' ? 'Name of the constant.' : 'Name of the variable.');
+          if (d.init) { this.mark(d.id.end, '=', 'operator', 'Assigns the value.'); this.visit(d.init); }
+        }
+        return;
+      case 'FunctionDeclaration': case 'FunctionExpression':
+        this.mark(n.start, 'function', 'keyword', `Function${n.type === 'FunctionDeclaration' ? '. It can be called before this line' : ' as a value. It has its own `this`'}.`);
+        if (n.generator) this.mark(n.start, '*', 'operator', 'Generator: gives out values one by one with `yield` (ES6).');
+        if (n.id) this.note(n.id.start, n.id.end, 'identifier', 'Name of the function.');
+        this.fn(n, n.start); return;
+      case 'ClassDeclaration': case 'ClassExpression': this.klass(n); return;
+      case 'ReturnStatement': this.keyword(n, 'return', n.argument ? 'Ends the function and gives back this value.' : 'Ends the function.'); this.visit(n.argument); return;
+      case 'IfStatement':
+        this.keyword(n, 'if', 'Runs the next part only when the condition is truthy.'); this.test(n.test); this.visit(n.consequent);
+        if (n.alternate) { this.mark(n.consequent.end, 'else', 'keyword', 'Runs when the condition is falsy.'); this.visit(n.alternate); }
+        return;
+      case 'ForStatement': this.keyword(n, 'for', 'Loop with start, condition and step.'); this.visit(n.init); this.visit(n.test); this.visit(n.update); this.visit(n.body); return;
+      case 'ForOfStatement': case 'ForInStatement': {
+        const of = n.type === 'ForOfStatement';
+        this.keyword(n, 'for', of ? 'Loop over the values of an array, text, Map, Set or other iterable (ES6).' : 'Loop over the property names of an object.');
+        if (n.await) this.mark(n.start, 'await', 'keyword', 'Waits for each value (ES2018).');
+        this.visit(n.left);
+        this.mark(n.left.end, of ? 'of' : 'in', 'keyword', of ? 'Takes each value (ES6).' : 'Takes each name, as text. For the values of an array use `of`.');
+        if (!of && n.right.type === 'ArrayExpression') b.warn('`for...in` gives the positions of an array as text, not its values. Use `for...of`.', n.left.start, n.right.end);
+        this.visit(n.right); this.visit(n.body); return;
+      }
+      case 'WhileStatement': this.keyword(n, 'while', 'Repeats while the condition is truthy.'); this.test(n.test); this.visit(n.body); return;
+      case 'DoWhileStatement': this.keyword(n, 'do', 'Runs once, then repeats while the condition is truthy.'); this.visit(n.body); this.mark(n.body.end, 'while', 'keyword', 'Condition for the next round.'); this.test(n.test); return;
+      case 'SwitchStatement':
+        this.keyword(n, 'switch', 'Compares the value with each case (like `===`).'); this.visit(n.discriminant);
+        for (const c of n.cases) { this.keyword(c, c.test ? 'case' : 'default', c.test ? 'Runs from here when the value is equal.' : 'Runs when no case fits.'); this.visit(c.test); this.all(c.consequent); }
+        return;
+      case 'BreakStatement': this.keyword(n, 'break', 'Leaves the loop or switch.'); return;
+      case 'ContinueStatement': this.keyword(n, 'continue', 'Goes to the next round of the loop.'); return;
+      case 'ThrowStatement': this.keyword(n, 'throw', 'Reports an error. The code stops here unless a `catch` handles it.'); this.visit(n.argument); return;
+      case 'TryStatement':
+        this.keyword(n, 'try', 'Runs code that may fail.'); this.visit(n.block);
+        if (n.handler) { this.keyword(n.handler, 'catch', `Runs when an error happens${n.handler.param ? '' : '. The name of the error can be left out (ES2019)'}.`); this.pattern(n.handler.param, 'The error.'); this.visit(n.handler.body); }
+        if (n.finalizer) { this.mark((n.handler ?? n.block).end, 'finally', 'keyword', 'Runs in every case, with or without an error.'); this.visit(n.finalizer); }
+        return;
+      case 'BlockStatement': this.all(n.body); return;
+      case 'LabeledStatement': this.note(n.label.start, n.label.end, 'identifier', 'Label for `break` or `continue`.'); this.visit(n.body); return;
+      case 'DebuggerStatement': this.keyword(n, 'debugger', 'Stops here when developer tools are open.'); return;
+      case 'WithStatement': this.keyword(n, 'with', 'Old and not allowed in strict mode. Do not use it.'); this.visit(n.object); this.visit(n.body); return;
+      case 'EmptyStatement': return;
+
+      // Modules
+      case 'ImportDeclaration': {
+        this.keyword(n, 'import', n.specifiers.length ? 'Loads names from another module (ES6).' : 'Runs another module without taking names from it (ES6).');
+        for (const s of n.specifiers) {
+          if (s.type === 'ImportDefaultSpecifier') this.note(s.start, s.end, 'identifier', 'Name for the default export of the module.');
+          else if (s.type === 'ImportNamespaceSpecifier') { this.note(s.start, s.start + 1, 'operator', 'Everything that the module exports, as one object.'); this.note(s.local.start, s.local.end, 'identifier', 'Name of that object.'); }
+          else if (s.imported.start === s.local.start) this.note(s.start, s.end, 'identifier', `Takes the export ${code(this.raw(s))}.`);
+          else { this.note(s.imported.start, s.imported.end, 'identifier', `Takes the export ${code(this.raw(s.imported))}.`); this.mark(s.imported.end, 'as', 'keyword', 'Gives it another name here.'); this.note(s.local.start, s.local.end, 'identifier', 'Name in this file.'); }
+        }
+        if (n.specifiers.length) this.mark(n.specifiers.at(-1).end, 'from', 'keyword', 'Names the module.');
+        this.source(n.source); this.attributes(n); return;
+      }
+      case 'ExportNamedDeclaration':
+        this.keyword(n, 'export', n.source ? 'Passes on exports of another module (ES6).' : 'Makes these names available to other modules (ES6).');
+        this.visit(n.declaration);
+        for (const s of n.specifiers) {
+          this.note(s.local.start, s.local.end, 'identifier', 'Exported name.');
+          if (s.exported.start !== s.local.start) { this.mark(s.local.end, 'as', 'keyword', 'Exports it under another name.'); this.note(s.exported.start, s.exported.end, 'identifier', 'Name for other modules.'); }
+        }
+        if (n.source) { this.mark(n.specifiers.at(-1)?.end ?? n.start, 'from', 'keyword', 'Names the module.'); this.source(n.source); }
+        return;
+      case 'ExportDefaultDeclaration': this.keyword(n, 'export', 'Makes this available to other modules (ES6).'); this.mark(n.start, 'default', 'keyword', 'Main export of the module. Others choose the name when they import it.'); this.visit(n.declaration); return;
+      case 'ExportAllDeclaration': this.keyword(n, 'export', 'Passes on exports of another module (ES6).'); this.mark(n.start, '*', 'operator', 'All names, but not the default export.'); if (n.exported) this.note(n.exported.start, n.exported.end, 'identifier', 'Puts them into one object with this name (ES2020).'); this.source(n.source); return;
+      case 'ImportExpression': this.keyword(n, 'import', 'Loads a module while the code runs and returns a promise (ES2020).'); this.visit(n.source); return;
+
+      // Expressions
+      case 'Identifier': {
+        const how = this.names.get(n.name);
+        if (!this.names.has(n.name) && GLOBALS.has(n.name)) {
+          this.note(n.start, n.end, 'variable', GLOBALS.get(n.name)!);
+          if (n.name === 'eval') b.warn('`eval` runs text as code. Never use it with text from others.', n.start, n.end);
+        } else this.note(n.start, n.end, 'variable', how ? `${DECLARES[how]} ${code(n.name)}.` : `Name ${code(n.name)}${this.names.has(n.name) ? '' : ', defined outside this code'}.`, this.names.has(n.name) ? 'verified' : 'structural');
+        return;
+      }
+      case 'PrivateIdentifier': this.note(n.start, n.end, 'identifier', 'Private name of the class (ES2022).'); return;
+      case 'Literal':
+        if (n.regex) this.note(n.start, n.end, 'string', `Regular expression${n.regex.flags ? ` with the flags ${code(n.regex.flags)}` : ''}.`);
+        else if (n.bigint !== undefined) this.note(n.start, n.end, 'number', 'BigInt: whole number of any size (ES2020).');
+        else if (typeof n.value === 'string') this.note(n.start, n.end, 'string', 'Text.');
+        else if (typeof n.value === 'number') {
+          const r = this.raw(n);
+          this.note(n.start, n.end, 'number', `${/^0b/i.test(r) ? 'Binary number (ES6)' : /^0o/i.test(r) ? 'Octal number (ES6)' : /^0x/i.test(r) ? 'Hexadecimal number' : 'Number'}${r.includes('_') ? '. The underscores only make it easier to read (ES2021)' : ''}.`);
+          if (Number.isInteger(n.value) && Math.abs(n.value) > Number.MAX_SAFE_INTEGER && /^\d+$/.test(r)) b.warn('This number is too large to be stored exactly. Add `n` for a BigInt, or use text.', n.start, n.end);
+        } else this.note(n.start, n.end, 'keyword', n.value === null ? 'Null: no value, on purpose.' : `Boolean ${n.value}.`);
+        return;
+      case 'TemplateLiteral': this.template(n); return;
+      case 'TaggedTemplateExpression': this.callee(n.tag, true); this.template(n.quasi, 'Tagged template: the function before it gets the text parts and the values (ES6).'); return;
+      case 'ArrowFunctionExpression': {
+        const body = n.body, block = body.type === 'BlockStatement';
+        const at = n.params.length ? n.params.at(-1).end : n.start;
+        this.mark(at, '=>', 'operator', `Arrow function: ${block ? 'runs the block; it needs `return` to give back a value' : 'gives back the value on the right'}. It uses \`this\` from the code around it (ES6).`);
+        if (block && body.body.length && body.body.every((x: N) => x.type === 'LabeledStatement')) b.warn('These braces are a block, not an object, so nothing is returned. Write `=> ({ ... })`.', body.start, body.end);
+        this.fn(n, n.start); return;
+      }
+      case 'CallExpression': {
+        if (n.callee.type === 'Super') this.note(n.callee.start, n.callee.end, 'keyword', 'Calls the constructor of the parent class (ES6).'); else this.callee(n.callee, true);
+        if (n.optional) this.mark(n.callee.end, '?.', 'operator', 'Calls it only if it exists (ES2020).');
+        const m = n.callee.type === 'MemberExpression' && !n.callee.computed ? n.callee.property.name : '';
+        if (m === 'forEach' && n.arguments[0]?.async) b.warn('`forEach` does not wait for an async function. Use `for...of` with `await`, or `Promise.all` with `map`.', n.arguments[0].start, n.arguments[0].end);
+        if (m === 'sort' && !n.arguments.length) b.warn('Without a function, `sort` compares as text, so 10 comes before 9. For numbers write `sort((a, b) => a - b)`.', n.callee.property.start, n.end);
+        this.args(n.arguments); return;
+      }
+      case 'NewExpression':
+        this.keyword(n, 'new', 'Creates an object.'); this.callee(n.callee, false);
+        if (n.callee.name === 'Promise' && n.arguments[0]?.async) b.warn('An error in an async function inside `new Promise` is lost. Use the async function directly.', n.arguments[0].start, n.arguments[0].end);
+        this.args(n.arguments); return;
+      case 'ChainExpression': this.visit(n.expression, called); return;
+      case 'MemberExpression': this.member(n, called); return;
+      case 'MetaProperty': this.note(n.start, n.end, 'variable', STATICS.get(`${n.meta.name}.${n.property.name}`)!); return;
+      case 'ThisExpression': this.note(n.start, n.end, 'keyword', 'The object that the function was called on.'); return;
+      case 'Super': this.note(n.start, n.end, 'keyword', 'The parent class (ES6).'); return;
+      case 'SpreadElement': this.args([n]); return;
+      case 'ArrayExpression':
+        for (const x of n.elements) {
+          if (x?.type === 'SpreadElement') { this.note(x.start, x.start + 3, 'operator', 'Spread: puts all items into this array (ES6).'); this.visit(x.argument); } else this.visit(x);
+        }
+        return;
+      case 'ObjectExpression': for (const x of n.properties) this.property(x); return;
+      case 'AssignmentExpression':
+        if (/Pattern$/.test(n.left.type)) this.pattern(n.left, 'Gets a new value.'); else this.visit(n.left);
+        if (n.left.type === 'Identifier' && this.names.get(n.left.name) === 'const') b.error(`${code(n.left.name)} is a constant and cannot be assigned again. Declare it with \`let\`.`, n.left.start, n.left.end);
+        this.mark(n.left.end, n.operator, 'operator', ASSIGN.get(n.operator) ?? 'Calculates with bits and assigns the result.'); this.visit(n.right); return;
+      case 'BinaryExpression': case 'LogicalExpression': {
+        this.visit(n.left);
+        const loose = (n.operator === '==' || n.operator === '!=') && ![n.left, n.right].some((x: N) => x.type === 'Literal' && x.value === null && !x.regex);
+        this.mark(n.left.end, n.operator, 'operator', BINARY.get(n.operator)!);
+        if (loose) b.warn(`${code(n.operator)} converts types first: \`0 == ""\` is true. Use ${code(`${n.operator}=`)}.`, n.start, n.end);
+        if (/^[!=]==?$/.test(n.operator) && [n.left, n.right].some((x: N) => x.type === 'Identifier' && x.name === 'NaN')) b.warn('NaN is not equal to anything, not even to itself. Use `Number.isNaN(value)`.', n.start, n.end);
+        this.visit(n.right); return;
+      }
+      case 'UnaryExpression': this.note(n.start, n.start + n.operator.length, 'operator', UNARY.get(n.operator)!); this.visit(n.argument); return;
+      case 'UpdateExpression': {
+        const s = n.prefix ? n.start : n.end - 2;
+        this.note(s, s + 2, 'operator', n.operator === '++' ? 'Adds 1.' : 'Subtracts 1.');
+        if (this.names.get(n.argument.name) === 'const') b.error(`${code(n.argument.name)} is a constant and cannot change. Declare it with \`let\`.`, n.argument.start, n.argument.end);
+        this.visit(n.argument); return;
+      }
+      case 'ConditionalExpression':
+        this.visit(n.test); this.mark(n.test.end, '?', 'operator', 'Short if: the first value when the condition is truthy, otherwise the second.');
+        this.visit(n.consequent); this.mark(n.consequent.end, ':', 'operator', 'Otherwise this value.'); this.visit(n.alternate); return;
+      case 'AwaitExpression': this.keyword(n, 'await', 'Waits for the promise and gives its result; other code can run meanwhile. If the promise fails, it throws the error (ES2017).'); this.visit(n.argument); return;
+      case 'YieldExpression': this.keyword(n, 'yield', n.delegate ? 'Gives out all values of another iterable, one by one (ES6).' : 'Gives out this value and pauses until the next one is needed (ES6).'); this.visit(n.argument); return;
+      case 'SequenceExpression': this.all(n.expressions); return;
+      default: if (/Pattern$|^RestElement$/.test(n.type)) this.pattern(n, 'Gets a value.');
+    }
+  }
+
+  private member(n: N, called: boolean) {
+    const p = n.property;
+    const full = n.object.type === 'Identifier' && !this.names.has(n.object.name) && !n.computed ? STATICS.get(`${n.object.name}.${p.name}`) : undefined;
+    this.visit(n.object);
+    if (n.optional) this.mark(n.object.end, '?.', 'operator', 'Optional chaining: gives undefined instead of an error when the left side is null or undefined (ES2020).');
+    if (n.computed) { this.visit(p); return; }
+    if (p.type === 'PrivateIdentifier') { this.visit(p); return; }
+    const known = full ?? (n.object.type === 'Super' ? undefined : METHODS.get(p.name));
+    const isValue = p.name === 'length' || p.name === 'size';
+    if (known && (full || called || isValue)) this.note(p.start, p.end, called ? 'subcommand' : 'identifier', known);
+    else this.note(p.start, p.end, called ? 'subcommand' : 'identifier', `${called ? 'Calls the method' : 'Property'} ${code(p.name)}.`, 'structural');
+  }
+
+  private args(list: N[]) {
+    for (const x of list) {
+      if (x.type === 'SpreadElement') { this.note(x.start, x.start + 3, 'operator', 'Spread: passes the items as single arguments (ES6).'); this.visit(x.argument); } else this.visit(x);
+    }
+  }
+  private source(s: N) { this.note(s.start, s.end, 'path', /^\.{0,2}\//.test(s.value) ? 'File of the module, from the place of this file.' : /^node:/.test(s.value) ? 'Module that is part of Node.js.' : /^https?:/.test(s.value) ? 'Module from this address.' : 'Installed package, or a name that is set up elsewhere.'); }
+  private attributes(n: N) { for (const a of n.attributes ?? []) { this.note(a.key.start, a.key.end, 'identifier', 'Tells how to load the file (ES2025).'); this.note(a.value.start, a.value.end, 'string', 'Kind of the file.'); } }
+  private template(n: N, text = 'Template literal: text that can contain values in `${...}` and several lines (ES6).') {
+    this.note(n.start, n.end, 'string', text);
+    n.expressions.forEach((x: N, i: number) => {
+      // From ${ to }: the text parts are next to them.
+      const s = n.quasis[i].end, e = n.quasis[i + 1].start;
+      this.note(s, e, 'substitution', 'Puts this value into the text.');
+      this.visit(x);
+    });
+  }
+}

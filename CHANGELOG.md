@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.21.0 — 2026-12-23
+
+- ES6 everywhere: the Explain page has a new environment, JavaScript (ES6+). It explains arrow functions, destructuring, spread, template literals, classes, modules, promises, generators and newer syntax part by part, and names the version that added them.
+- It shows the place of syntax errors and warns about common mistakes, such as assigning to a constant or `==`.
+- ES6 cheat sheet and a tip about `const`. JavaScript code blocks in Markdown get Explain buttons.
+- New dependency: `acorn` (MIT), a JavaScript parser. It only reads code and never runs it.
+
 ## 0.20.0 — 2026-12-23
 
 - C everywhere: new specs for `cc`, `ar`, `nm`, `objdump`, `readelf`, `objcopy`, `strip`, `size`, `ldd`, `gcov` and `pkg-config`, checked against the official manuals.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.23.0 — 2026-12-23
+
+- Kotlin everywhere: new specs for `kotlinc`, `kotlinc-js`, `kotlin`, `ktlint` and `detekt`. The option names are checked against the compiler of Kotlin 2.2.20 and the official sources.
+- `gradle`: the tasks `compileKotlin`, `ktlintCheck`, `ktlintFormat` and `detekt`.
+- Kotlin category, cheat sheet and a tip about `MainKt` and `-include-runtime`.
+- Toolbox: JSON to Kotlin data classes for `kotlinx.serialization`.
+
 ## 0.22.0 — 2026-12-23
 
 - Kubernetes everywhere: full specs for `kubectl` (all subcommands), `helm` and `minikube`, and a spec for `kind`. The option names are checked against the official references.

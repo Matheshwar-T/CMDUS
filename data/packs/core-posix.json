@@ -67180,6 +67180,1436 @@
   }
  },
  {
+  "name": "kotlinc",
+  "title": "Kotlin compiler",
+  "description": "Compiles Kotlin files to class files or a JAR file for the Java Virtual Machine. It does not download libraries: projects with dependencies use Gradle or Maven.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "kotlin",
+  "options": [
+   {
+    "flags": [
+     "-d"
+    ],
+    "arg": "directory-or-jar",
+    "argType": "path",
+    "description": "Where to write the class files: a directory or a JAR file."
+   },
+   {
+    "flags": [
+     "-classpath",
+     "-cp"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for classes and JAR files. Separate entries with `:` on Linux and macOS, `;` on Windows."
+   },
+   {
+    "flags": [
+     "-include-runtime"
+    ],
+    "description": "Put the Kotlin runtime into the JAR file, so that `java -jar` can run it."
+   },
+   {
+    "flags": [
+     "-jdk-home"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "JDK to compile against, instead of the one in JAVA_HOME."
+   },
+   {
+    "flags": [
+     "-no-jdk"
+    ],
+    "description": "Do not add the Java library to the class path."
+   },
+   {
+    "flags": [
+     "-no-stdlib"
+    ],
+    "description": "Do not add the Kotlin standard library and reflection library to the class path."
+   },
+   {
+    "flags": [
+     "-no-reflect"
+    ],
+    "description": "Do not add the Kotlin reflection library to the class path."
+   },
+   {
+    "flags": [
+     "-expression",
+     "-e"
+    ],
+    "arg": "code",
+    "description": "Run this text as a Kotlin script.",
+    "risks": [
+     "unknown"
+    ]
+   },
+   {
+    "flags": [
+     "-script"
+    ],
+    "description": "Run the given `.kts` script instead of compiling a program.",
+    "risks": [
+     "unknown"
+    ]
+   },
+   {
+    "flags": [
+     "-script-templates"
+    ],
+    "arg": "classes",
+    "description": "Classes that define script types, separated by commas."
+   },
+   {
+    "flags": [
+     "-module-name"
+    ],
+    "arg": "name",
+    "description": "Name of the generated `.kotlin_module` file."
+   },
+   {
+    "flags": [
+     "-jvm-target"
+    ],
+    "arg": "version",
+    "description": "Oldest Java version that can run the result, e.g. `17`. The default is `1.8`."
+   },
+   {
+    "flags": [
+     "-java-parameters"
+    ],
+    "description": "Keep parameter names, so that Java reflection can read them."
+   },
+   {
+    "flags": [
+     "-jvm-default"
+    ],
+    "arg": "mode",
+    "description": "How functions with a body in interfaces are compiled: `enable`, `no-compatibility` or `disable`."
+   },
+   {
+    "flags": [
+     "-language-version"
+    ],
+    "arg": "version",
+    "description": "Accept only the language of this Kotlin version, e.g. `2.1`."
+   },
+   {
+    "flags": [
+     "-api-version"
+    ],
+    "arg": "version",
+    "description": "Allow only library functions that exist in this Kotlin version."
+   },
+   {
+    "flags": [
+     "-kotlin-home"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory of the Kotlin compiler, where the runtime libraries are."
+   },
+   {
+    "flags": [
+     "-progressive"
+    ],
+    "description": "Apply deprecations and bug fixes for unstable code at once, without a transition period."
+   },
+   {
+    "flags": [
+     "-opt-in"
+    ],
+    "arg": "annotation",
+    "description": "Allow APIs that are marked with this annotation, given by its full name."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "plugin-option",
+    "description": "Option for a compiler plugin, as `plugin:id:name=value`."
+   },
+   {
+    "flags": [
+     "-help",
+     "-h"
+    ],
+    "description": "Show the standard options.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "description": "Show the advanced options.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-version"
+    ],
+    "description": "Show the compiler version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-verbose"
+    ],
+    "description": "Print detailed messages."
+   },
+   {
+    "flags": [
+     "-nowarn"
+    ],
+    "description": "Print no warnings."
+   },
+   {
+    "flags": [
+     "-Werror"
+    ],
+    "description": "Treat warnings as errors."
+   },
+   {
+    "flags": [
+     "-Wextra"
+    ],
+    "description": "Turn on additional checks."
+   },
+   {
+    "flags": [
+     "-J"
+    ],
+    "arg": "option",
+    "description": "Pass this option to the Java machine that runs the compiler, e.g. `-J-Xmx2g`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Xjdk-release"
+    ],
+    "arg": "version",
+    "description": "Allow only the Java library of this version, like `--release` of `javac`. It also sets `-jvm-target`."
+   },
+   {
+    "flags": [
+     "-Xexplicit-api"
+    ],
+    "arg": "mode",
+    "description": "Require a visibility and a return type on everything public: `strict` (errors), `warning` or `disable`."
+   },
+   {
+    "flags": [
+     "-Xjsr305"
+    ],
+    "arg": "mode",
+    "description": "How strictly to use nullability annotations of Java libraries: `ignore`, `warn` or `strict`."
+   },
+   {
+    "flags": [
+     "-Xjspecify-annotations"
+    ],
+    "arg": "mode",
+    "description": "How strictly to use JSpecify annotations: `ignore`, `warn` or `strict`."
+   },
+   {
+    "flags": [
+     "-Xnullability-annotations"
+    ],
+    "arg": "rule",
+    "description": "How strictly to use the nullability annotations of one Java package, as `@package:mode`."
+   },
+   {
+    "flags": [
+     "-Xplugin"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Load compiler plugins from this class path."
+   },
+   {
+    "flags": [
+     "-Xcompiler-plugin"
+    ],
+    "arg": "plugin",
+    "description": "Load a compiler plugin, with its options after `=`."
+   },
+   {
+    "flags": [
+     "-Xfriend-paths"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Compiled modules whose `internal` declarations may be used."
+   },
+   {
+    "flags": [
+     "-Xmodule-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for Java modules."
+   },
+   {
+    "flags": [
+     "-Xadd-modules"
+    ],
+    "arg": "modules",
+    "description": "Java modules to add, separated by commas."
+   },
+   {
+    "flags": [
+     "-Xjava-source-roots"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Directories with Java source files."
+   },
+   {
+    "flags": [
+     "-Xbackend-threads"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Threads that generate code. `0` uses one thread for each processor core."
+   },
+   {
+    "flags": [
+     "-Xassertions"
+    ],
+    "arg": "mode",
+    "description": "When `assert` is checked: `always-enable`, `always-disable`, `jvm` or `legacy`."
+   },
+   {
+    "flags": [
+     "-Xno-call-assertions"
+    ],
+    "description": "Do not check for `null` in arguments that come from Java."
+   },
+   {
+    "flags": [
+     "-Xno-param-assertions"
+    ],
+    "description": "Do not check for `null` in parameters of functions that Java can call."
+   },
+   {
+    "flags": [
+     "-Xno-receiver-assertions"
+    ],
+    "description": "Do not check for `null` in receivers that come from Java."
+   },
+   {
+    "flags": [
+     "-Xno-optimize"
+    ],
+    "description": "Turn off optimizations."
+   },
+   {
+    "flags": [
+     "-Xno-inline"
+    ],
+    "description": "Do not inline functions."
+   },
+   {
+    "flags": [
+     "-Xlambdas"
+    ],
+    "arg": "mode",
+    "description": "How lambdas are compiled: `indy` (invokedynamic) or `class`."
+   },
+   {
+    "flags": [
+     "-Xsam-conversions"
+    ],
+    "arg": "mode",
+    "description": "How lambdas for Java interfaces are compiled: `indy` or `class`."
+   },
+   {
+    "flags": [
+     "-Xstring-concat"
+    ],
+    "arg": "mode",
+    "description": "How joined strings are compiled: `indy-with-constants`, `indy` or `inline`."
+   },
+   {
+    "flags": [
+     "-Xemit-jvm-type-annotations"
+    ],
+    "description": "Write type annotations into the class files."
+   },
+   {
+    "flags": [
+     "-Xjvm-enable-preview"
+    ],
+    "description": "Allow Java preview features. The result is not meant for production."
+   },
+   {
+    "flags": [
+     "-Xdebug"
+    ],
+    "description": "Keep all variables of `suspend` functions for the debugger."
+   },
+   {
+    "flags": [
+     "-Xskip-metadata-version-check"
+    ],
+    "description": "Allow libraries that were compiled with a newer Kotlin version. The result may be wrong."
+   },
+   {
+    "flags": [
+     "-Xskip-prerelease-check"
+    ],
+    "description": "Allow classes that were compiled with a pre-release Kotlin version."
+   },
+   {
+    "flags": [
+     "-Xallow-no-source-files"
+    ],
+    "description": "Do not report an error when no source file is given."
+   },
+   {
+    "flags": [
+     "-Xcontext-parameters"
+    ],
+    "description": "Turn on context parameters."
+   },
+   {
+    "flags": [
+     "-Xreturn-value-checker"
+    ],
+    "arg": "mode",
+    "description": "Report results that are not used: `check`, `full` or `disable`."
+   },
+   {
+    "flags": [
+     "-Xwhen-guards"
+    ],
+    "description": "Turn on conditions in `when` branches. Kotlin 2.2 has them already."
+   },
+   {
+    "flags": [
+     "-Xmulti-dollar-interpolation"
+    ],
+    "description": "Turn on strings such as `$$\"...\"`. Kotlin 2.2 has them already."
+   },
+   {
+    "flags": [
+     "-Xnon-local-break-continue"
+    ],
+    "description": "Turn on `break` and `continue` inside inline lambdas. Kotlin 2.2 has them already."
+   },
+   {
+    "flags": [
+     "-Xnested-type-aliases"
+    ],
+    "description": "Turn on type aliases inside classes."
+   },
+   {
+    "flags": [
+     "-Xexpect-actual-classes"
+    ],
+    "description": "Hide the warning about `expect` and `actual` classes."
+   },
+   {
+    "flags": [
+     "-Xconsistent-data-class-copy-visibility"
+    ],
+    "description": "Give `copy` of a data class the same visibility as its constructor."
+   },
+   {
+    "flags": [
+     "-Xannotation-default-target"
+    ],
+    "arg": "mode",
+    "description": "What an annotation on a constructor property applies to: `first-only`, `first-only-warn` or `param-property`."
+   },
+   {
+    "flags": [
+     "-Xwarning-level"
+    ],
+    "arg": "rule",
+    "description": "Set the level of one warning, as `NAME:error`, `NAME:warning` or `NAME:disabled`."
+   },
+   {
+    "flags": [
+     "-Xsuppress-warning"
+    ],
+    "arg": "name",
+    "description": "Hide this warning everywhere. Deprecated: use `-Xwarning-level`."
+   },
+   {
+    "flags": [
+     "-Xreport-all-warnings"
+    ],
+    "description": "Print warnings even when there are errors."
+   },
+   {
+    "flags": [
+     "-Xreport-perf"
+    ],
+    "description": "Print detailed times."
+   },
+   {
+    "flags": [
+     "-Xdump-perf"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write detailed times to this file."
+   },
+   {
+    "flags": [
+     "-Xverify-ir"
+    ],
+    "arg": "mode",
+    "description": "Check the internal form of the code: `none`, `warning` or `error`."
+   },
+   {
+    "flags": [
+     "-Xrepl"
+    ],
+    "description": "Start the interactive shell. Deprecated."
+   },
+   {
+    "flags": [
+     "-Xdefault-script-extension"
+    ],
+    "arg": "extension",
+    "description": "Treat scripts without a known ending as this type."
+   },
+   {
+    "flags": [
+     "-Xjvm-default"
+    ],
+    "arg": "mode",
+    "description": "Older form of `-jvm-default`, e.g. `all`."
+   }
+  ],
+  "args": [
+   {
+    "name": "sources",
+    "type": "file",
+    "description": "Kotlin files (`.kt`), scripts (`.kts`), or directories that contain them. Without any, an interactive shell starts.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "kotlin",
+   "kotlinc-js",
+   "java",
+   "gradle",
+   "javac"
+  ],
+  "aliases": [
+   "kotlinc-jvm"
+  ],
+  "combinable": false,
+  "mistakes": [
+   "Leaving out `-include-runtime` for a JAR file. `java -jar` then stops with `NoClassDefFoundError: kotlin/jvm/internal/Intrinsics`.",
+   "Writing long options with two hyphens. The compiler uses one, as in `-jvm-target 17`."
+  ],
+  "docs": "https://kotlinlang.org/docs/compiler-reference.html",
+  "verification": {
+   "status": "curated",
+   "source": "Kotlin 2.2.20 compiler help",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "kotlin",
+  "title": "Kotlin launcher",
+  "description": "Runs a compiled Kotlin program, a JAR file or a Kotlin script. It cannot run a `.kt` file: compile that with `kotlinc` first.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "kotlin",
+  "options": [
+   {
+    "flags": [
+     "-classpath",
+     "-cp"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where to look for classes and JAR files. Separate entries with `:` on Linux and macOS, `;` on Windows."
+   },
+   {
+    "flags": [
+     "-expression",
+     "-e"
+    ],
+    "arg": "code",
+    "description": "Run this text as a Kotlin script.",
+    "risks": [
+     "unknown"
+    ]
+   },
+   {
+    "flags": [
+     "-howtorun"
+    ],
+    "arg": "type",
+    "description": "How to treat the program: `guess`, `classfile`, `jar`, `script`, or a script ending such as `.main.kts`."
+   },
+   {
+    "flags": [
+     "-compiler-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Class path of the compiler that runs scripts."
+   },
+   {
+    "flags": [
+     "-no-stdlib"
+    ],
+    "description": "Do not add the Kotlin standard library and reflection library to the class path."
+   },
+   {
+    "flags": [
+     "-no-reflect"
+    ],
+    "description": "Do not add the Kotlin reflection library to the class path."
+   },
+   {
+    "flags": [
+     "-language-version"
+    ],
+    "arg": "version",
+    "description": "Kotlin version for a script."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "plugin-option",
+    "description": "Option for a compiler plugin."
+   },
+   {
+    "flags": [
+     "-version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-help",
+     "-h"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "arg": "property",
+    "description": "Set a system property, as `-Dname=value`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-J"
+    ],
+    "arg": "option",
+    "description": "Pass this option to the Java machine that runs the compiler, e.g. `-J-Xmx2g`.",
+    "attached": "only"
+   }
+  ],
+  "args": [
+   {
+    "name": "program",
+    "type": "path",
+    "description": "JAR file, script (`.kts`) or name of the main class, e.g. `MainKt`. After `-e`, this is the first argument for the script.",
+    "optional": true
+   },
+   {
+    "name": "args",
+    "type": "text",
+    "description": "Arguments for the program.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "kotlinc",
+   "java",
+   "gradle"
+  ],
+  "combinable": false,
+  "programArgs": true,
+  "mistakes": [
+   "Running the file name instead of the class name. `Main.kt` compiles to the class `MainKt`, so the command is `kotlin MainKt`."
+  ],
+  "docs": "https://kotlinlang.org/docs/command-line.html",
+  "verification": {
+   "status": "curated",
+   "source": "Kotlin launcher source",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "kotlinc-js",
+  "title": "Kotlin to JavaScript compiler",
+  "description": "Compiles Kotlin files for JavaScript. Most projects use the Kotlin Multiplatform plugin of Gradle instead.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "kotlin",
+  "options": [
+   {
+    "flags": [
+     "-ir-output-dir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Where to write the result."
+   },
+   {
+    "flags": [
+     "-ir-output-name"
+    ],
+    "arg": "name",
+    "description": "Name of the result without its ending."
+   },
+   {
+    "flags": [
+     "-libraries"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Kotlin libraries to use. Separate them with `:` on Linux and macOS, `;` on Windows."
+   },
+   {
+    "flags": [
+     "-source-map"
+    ],
+    "description": "Write a source map, so that a debugger can show the Kotlin code."
+   },
+   {
+    "flags": [
+     "-source-map-prefix"
+    ],
+    "arg": "prefix",
+    "description": "Put this text before the paths in the source map."
+   },
+   {
+    "flags": [
+     "-source-map-base-dirs"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Directories that the paths in the source map are relative to."
+   },
+   {
+    "flags": [
+     "-source-map-embed-sources"
+    ],
+    "arg": "mode",
+    "description": "Put the Kotlin code into the source map: `always`, `never` or `inlining`."
+   },
+   {
+    "flags": [
+     "-source-map-names-policy"
+    ],
+    "arg": "mode",
+    "description": "Which names the source map has: `no`, `simple-names` or `fully-qualified-names`."
+   },
+   {
+    "flags": [
+     "-target"
+    ],
+    "arg": "version",
+    "description": "JavaScript version to write: `es5` or `es2015`."
+   },
+   {
+    "flags": [
+     "-module-kind"
+    ],
+    "arg": "kind",
+    "description": "Type of JavaScript module: `plain`, `amd`, `commonjs`, `umd` or `es`."
+   },
+   {
+    "flags": [
+     "-main"
+    ],
+    "arg": "mode",
+    "description": "Whether to run `main` when the file loads: `call` or `noCall`."
+   },
+   {
+    "flags": [
+     "-language-version"
+    ],
+    "arg": "version",
+    "description": "Accept only the language of this Kotlin version, e.g. `2.1`."
+   },
+   {
+    "flags": [
+     "-api-version"
+    ],
+    "arg": "version",
+    "description": "Allow only library functions that exist in this Kotlin version."
+   },
+   {
+    "flags": [
+     "-kotlin-home"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory of the Kotlin compiler, where the runtime libraries are."
+   },
+   {
+    "flags": [
+     "-progressive"
+    ],
+    "description": "Apply deprecations and bug fixes for unstable code at once, without a transition period."
+   },
+   {
+    "flags": [
+     "-opt-in"
+    ],
+    "arg": "annotation",
+    "description": "Allow APIs that are marked with this annotation, given by its full name."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "plugin-option",
+    "description": "Option for a compiler plugin, as `plugin:id:name=value`."
+   },
+   {
+    "flags": [
+     "-help",
+     "-h"
+    ],
+    "description": "Show the standard options.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "description": "Show the advanced options.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-version"
+    ],
+    "description": "Show the compiler version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-verbose"
+    ],
+    "description": "Print detailed messages."
+   },
+   {
+    "flags": [
+     "-nowarn"
+    ],
+    "description": "Print no warnings."
+   },
+   {
+    "flags": [
+     "-Werror"
+    ],
+    "description": "Treat warnings as errors."
+   },
+   {
+    "flags": [
+     "-Wextra"
+    ],
+    "description": "Turn on additional checks."
+   },
+   {
+    "flags": [
+     "-J"
+    ],
+    "arg": "option",
+    "description": "Pass this option to the Java machine that runs the compiler, e.g. `-J-Xmx2g`.",
+    "attached": "only"
+   }
+  ],
+  "args": [
+   {
+    "name": "sources",
+    "type": "file",
+    "description": "Kotlin files, or directories that contain them.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "kotlinc",
+   "node",
+   "gradle"
+  ],
+  "combinable": false,
+  "docs": "https://kotlinlang.org/docs/compiler-reference.html",
+  "verification": {
+   "status": "curated",
+   "source": "Kotlin 2.2.20 compiler help",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "ktlint",
+  "title": "Kotlin style checker",
+  "description": "Checks the style of Kotlin files, and corrects it with `-F`. Without file patterns it checks all `.kt` and `.kts` files below the current directory.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "kotlin",
+  "options": [
+   {
+    "flags": [
+     "-F",
+     "--format"
+    ],
+    "description": "Correct the files where possible. This changes them in place.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--reporter"
+    ],
+    "arg": "reporter",
+    "description": "Form of the report: `plain`, `plain-summary`, `json`, `sarif`, `checkstyle` or `html`. Add `,output=file` to write it to a file."
+   },
+   {
+    "flags": [
+     "-R",
+     "--ruleset"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "JAR file with additional rules."
+   },
+   {
+    "flags": [
+     "--editorconfig"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with default settings, used where the project has no `.editorconfig` value."
+   },
+   {
+    "flags": [
+     "--baseline"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Ignore problems that are listed in this file. It is created if it does not exist."
+   },
+   {
+    "flags": [
+     "--limit"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Show at most this many problems."
+   },
+   {
+    "flags": [
+     "--relative"
+    ],
+    "description": "Print paths relative to the current directory."
+   },
+   {
+    "flags": [
+     "--stdin"
+    ],
+    "description": "Read the code from standard input."
+   },
+   {
+    "flags": [
+     "--stdin-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File name to assume for standard input. The file itself is not changed."
+   },
+   {
+    "flags": [
+     "--patterns-from-stdin"
+    ],
+    "arg": "separator",
+    "description": "Read file patterns from standard input, one per line or with this separator.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "--ignore-autocorrect-failures"
+    ],
+    "description": "Ignore problems that cannot be corrected automatically."
+   },
+   {
+    "flags": [
+     "--color"
+    ],
+    "description": "Use colors."
+   },
+   {
+    "flags": [
+     "--color-name"
+    ],
+    "arg": "name",
+    "description": "Color to use."
+   },
+   {
+    "flags": [
+     "-l",
+     "--log-level"
+    ],
+    "arg": "level",
+    "description": "Smallest level of messages: `trace`, `debug`, `info`, `warn`, `error` or `none`."
+   },
+   {
+    "flags": [
+     "--log-stderr"
+    ],
+    "description": "Write messages to standard error."
+   },
+   {
+    "flags": [
+     "--force-lint-after-format"
+    ],
+    "description": "Check the files again after they are formatted."
+   },
+   {
+    "flags": [
+     "--no-rerun-format-after-autocorrect"
+    ],
+    "description": "Format only once."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "patterns",
+    "type": "pattern",
+    "description": "Files to check, e.g. `src/**/*.kt`. `!` at the start leaves files out.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "detekt",
+   "kotlinc",
+   "gradle"
+  ],
+  "subcommands": {
+   "generateEditorConfig": {
+    "description": "Prints settings for `.editorconfig` that match the rules in use.",
+    "options": [
+     {
+      "flags": [
+       "--code-style"
+      ],
+      "arg": "style",
+      "description": "`ktlint_official`, `intellij_idea` or `android_studio`."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://pinterest.github.io/ktlint/latest/install/cli/"
+   },
+   "installGitPreCommitHook": {
+    "description": "Installs a Git hook that checks the Kotlin files before every commit. An existing hook of that type is backed up.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://pinterest.github.io/ktlint/latest/install/cli/"
+   },
+   "installGitPrePushHook": {
+    "description": "Installs a Git hook that checks the Kotlin files before every push. An existing hook of that type is backed up.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://pinterest.github.io/ktlint/latest/install/cli/"
+   }
+  },
+  "mistakes": [
+   "Leaving out the quotes around a pattern. The shell then expands `**` itself, and `!` can start a history search in Bash."
+  ],
+  "docs": "https://pinterest.github.io/ktlint/latest/install/cli/",
+  "verification": {
+   "status": "curated",
+   "source": "ktlint documentation and source",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "detekt",
+  "title": "Kotlin code analyzer",
+  "description": "Searches Kotlin code for likely mistakes, complicated code and bad style. It does not run the code.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "kotlin",
+  "options": [
+   {
+    "flags": [
+     "-i",
+     "--input"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Files or directories to check. Separate them with `:` on Linux and macOS, `;` on Windows."
+   },
+   {
+    "flags": [
+     "-c",
+     "--config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Configuration file."
+   },
+   {
+    "flags": [
+     "--build-upon-default-config"
+    ],
+    "description": "Use the default settings for everything that your configuration does not set."
+   },
+   {
+    "flags": [
+     "-gc",
+     "--generate-config"
+    ],
+    "description": "Write the default configuration to a file. detekt 2 expects the path as a value.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-cr",
+     "--config-resource"
+    ],
+    "arg": "name",
+    "description": "Configuration file on the class path of detekt."
+   },
+   {
+    "flags": [
+     "-in",
+     "--includes"
+    ],
+    "arg": "patterns",
+    "description": "Check only files that match these patterns, separated by commas."
+   },
+   {
+    "flags": [
+     "-ex",
+     "--excludes"
+    ],
+    "arg": "patterns",
+    "description": "Leave out files that match these patterns, separated by commas."
+   },
+   {
+    "flags": [
+     "-r",
+     "--report"
+    ],
+    "arg": "report",
+    "description": "Write a report, as `type:file`, e.g. `html:detekt.html`. detekt 2 has `checkstyle`, `html`, `md` and `sarif`; detekt 1 calls the first one `xml`.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-bp",
+     "--base-path"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Write paths in reports relative to this directory."
+   },
+   {
+    "flags": [
+     "-b",
+     "--baseline"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with known problems, which are not reported."
+   },
+   {
+    "flags": [
+     "-cb",
+     "--create-baseline"
+    ],
+    "description": "Write all current problems to the baseline file. Needs `--baseline`.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-p",
+     "--plugins"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "JAR files with additional rules."
+   },
+   {
+    "flags": [
+     "-dd",
+     "--disable-default-rulesets"
+    ],
+    "description": "Turn off the built-in rules."
+   },
+   {
+    "flags": [
+     "--all-rules"
+    ],
+    "description": "Turn on all rules, also unstable ones."
+   },
+   {
+    "flags": [
+     "-ac",
+     "--auto-correct"
+    ],
+    "description": "Let rules change the code. The built-in rules never do; the additional ktlint rules can.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--fail-on-severity"
+    ],
+    "arg": "level",
+    "description": "Smallest level that makes the command fail: `Error`, `Warning`, `Info` or `Never`. New in detekt 2."
+   },
+   {
+    "flags": [
+     "--max-issues"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Fail only when there are more problems than this. detekt 1 only."
+   },
+   {
+    "flags": [
+     "--analysis-mode"
+    ],
+    "arg": "mode",
+    "description": "`light` checks files on their own; `full` also uses type information and needs `--classpath`. New in detekt 2."
+   },
+   {
+    "flags": [
+     "-cp",
+     "--classpath"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Classes and JAR files that the code uses, for rules that need types."
+   },
+   {
+    "flags": [
+     "--language-version"
+    ],
+    "arg": "version",
+    "description": "Kotlin version of the code."
+   },
+   {
+    "flags": [
+     "--api-version"
+    ],
+    "arg": "version",
+    "description": "Kotlin library version of the code. New in detekt 2."
+   },
+   {
+    "flags": [
+     "--jvm-target"
+    ],
+    "arg": "version",
+    "description": "Java version that the code is compiled for."
+   },
+   {
+    "flags": [
+     "--jdk-home"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "JDK to use."
+   },
+   {
+    "flags": [
+     "--run-rule"
+    ],
+    "arg": "rule",
+    "description": "Run only this rule, as `RuleSet:RuleId`. New in detekt 2."
+   },
+   {
+    "flags": [
+     "--parallel"
+    ],
+    "description": "Use several threads. Useful for larger projects."
+   },
+   {
+    "flags": [
+     "--debug"
+    ],
+    "description": "Print more details."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "compiler-options",
+    "type": "text",
+    "description": "detekt 2: options for the Kotlin compiler. After `--generate-config`: the file to write.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "ktlint",
+   "kotlinc",
+   "gradle"
+  ],
+  "aliases": [
+   "detekt-cli"
+  ],
+  "combinable": false,
+  "mistakes": [
+   "Passing `--config` without `--build-upon-default-config`. Rules that your file does not mention are then off."
+  ],
+  "docs": "https://detekt.dev/docs/gettingstarted/cli/",
+  "verification": {
+   "status": "curated",
+   "source": "detekt documentation and source",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
   "name": "jar",
   "title": "Java archive tool",
   "description": "Creates, lists, extracts and updates JAR files, which are ZIP archives.",
@@ -70370,7 +71800,16 @@
       "risks": [
        "system-modification"
       ]
-     }
+     },
+     "compileKotlin": "Compile the Kotlin code. Needs the Kotlin plugin.",
+     "ktlintCheck": "Check the style of the Kotlin code. Needs a ktlint plugin.",
+     "ktlintFormat": {
+      "description": "Correct the style of the Kotlin code. This changes the files. Needs a ktlint plugin.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "detekt": "Search the Kotlin code for problems. Needs the detekt plugin."
     }
    }
   ],

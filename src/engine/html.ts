@@ -156,12 +156,12 @@ tt|\`<code>\`, \`<kbd>\` or \`<samp>\`
 xmp|\`<pre>\` and \`<code>\`
 `);
 
-const VOID = new Set('area base br col embed hr img input link meta source track wbr'.split(' '));
+export const VOID = new Set('area base br col embed hr img input link meta source track wbr'.split(' '));
 /** The end tag of these may be left out. */
 const OPTIONAL_END = new Set('html head body li dt dd p rt rp optgroup option colgroup caption thead tbody tfoot tr td th'.split(' '));
-const CLOSES_P = new Set('address article aside blockquote details dialog div dl fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hgroup hr main menu nav ol p pre search section table ul'.split(' '));
+export const CLOSES_P = new Set('address article aside blockquote details dialog div dl fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hgroup hr main menu nav ol p pre search section table ul'.split(' '));
 /** A start tag ends these open elements when they are innermost. */
-const ENDS: Record<string, string[]> = {
+export const ENDS: Record<string, string[]> = {
   li: ['li'], dt: ['dt', 'dd'], dd: ['dt', 'dd'], tr: ['td', 'th', 'tr', 'colgroup', 'caption'], td: ['td', 'th'], th: ['td', 'th'], option: ['option'], optgroup: ['option', 'optgroup'],
   thead: ['colgroup', 'caption'], tbody: ['td', 'th', 'tr', 'tbody', 'thead', 'colgroup', 'caption'], tfoot: ['td', 'th', 'tr', 'tbody', 'thead', 'colgroup', 'caption'], body: ['head'], rt: ['rt', 'rp'], rp: ['rt', 'rp'],
 };
@@ -364,7 +364,7 @@ const VALUES: Record<string, Record<string, string>> = {
 };
 const URLS = new Set(['href', 'src', 'action', 'formaction', 'poster', 'data', 'cite']);
 /** Attributes that are either present or not. */
-const BOOLEAN = new Set('allowfullscreen alpha async autofocus autoplay checked controls default defer disabled formnovalidate headingreset inert ismap itemscope loop multiple muted nomodule novalidate open playsinline readonly required reversed selected switch'.split(' '));
+export const BOOLEAN = new Set('allowfullscreen alpha async autofocus autoplay checked controls default defer disabled formnovalidate headingreset inert ismap itemscope loop multiple muted nomodule novalidate open playsinline readonly required reversed selected switch'.split(' '));
 
 const EVENTS: Record<string, string> = {
   click: 'the user clicks', dblclick: 'the user double-clicks', input: 'the value changes while typing', change: 'the value is changed', submit: 'the form is sent', load: 'loading is done', error: 'loading fails', focus: 'the element gets the focus', blur: 'the element loses the focus',

@@ -1,6 +1,9 @@
-/** Explains JavaScript, mostly the syntax that ES6 (2015) and later versions added. The code is parsed, never run. */
-import { parse, tokenizer, type Options, type Token } from 'acorn';
+/** Explains JavaScript, mostly the syntax that ES6 (2015) and later versions added, and React with JSX. The code is parsed, never run. */
+import { Parser, type Options, type Token } from 'acorn';
+import jsx from 'acorn-jsx';
 import { Builder, code, type Out } from './builder';
+import { ELEMENTS } from './html';
+import { API, DIRECTIVES, EVENTS, FROM_REACT, HOOKS, SPECIAL, isComponent, isHook, jsxName } from './react';
 import { MAX_DEPTH } from './script';
 import type { Confidence, SyntaxKind, SyntaxNode } from './types';
 
@@ -252,6 +255,7 @@ type N = any;
 interface Note { s: number; e: number; kind: SyntaxKind; text: string; conf: Confidence }
 
 const OPTIONS: Options = { ecmaVersion: 'latest', allowAwaitOutsideFunction: true, allowReturnOutsideFunction: true, allowHashBang: true };
+const JsxParser = Parser.extend(jsx());
 const DECLARES: Record<string, string> = { const: 'Constant', let: 'Variable', var: 'Variable', function: 'Function', class: 'Class', import: 'Imported name', parameter: 'Parameter', error: 'Error' };
 
 export function looksLikeJs(src: string): boolean {
@@ -273,7 +277,7 @@ export function javascript(src: string): Out {
   let failure: { message: string; pos: number } | undefined;
   for (const sourceType of ['module', 'script'] as const) {
     tokens = []; notes.length = 0;
-    try { tree = parse(src, { ...OPTIONS, sourceType, onToken: tokens, onComment: comment }); break; } catch (e) {
+    try { tree = JsxParser.parse(src, { ...OPTIONS, sourceType, onToken: tokens, onComment: comment }); break; } catch (e) {
       const at = (e as { pos?: number }).pos;
       failure ??= at === undefined ? { message: 'The code is nested too deeply.', pos: 0 } : { message: `${(e as Error).message.replace(/ \(\d+:\d+\)$/, '')}.`, pos: at };
     }
@@ -286,6 +290,7 @@ export function javascript(src: string): Out {
     }
   } else {
     notes.length = 0;
+    if (/\binterface\s+\w+\s*\{|\btype\s+\w+\s*=|[)\w\]?]\s*:\s*(string|number|boolean|void|React\.\w+)\b|\}\s*:\s*[A-Z{][^()]*\)\s*(\{|=>)|\buse\w+<\w/.test(src)) b.warn('This looks like TypeScript. Types are not supported yet; remove them to get an explanation.', 0, src.length);
     b.error(failure!.message, Math.min(failure!.pos, Math.max(src.length - 1, 0)), Math.min(failure!.pos + 1, src.length));
     lexical(src, notes, comment);
   }
@@ -297,7 +302,7 @@ export function javascript(src: string): Out {
 function lexical(src: string, notes: Note[], onComment: (b: boolean, t: string, s: number, e: number) => void) {
   let last = 0;
   try {
-    for (const t of tokenizer(src, { ...OPTIONS, sourceType: 'module', onComment })) {
+    for (const t of JsxParser.tokenizer(src, { ...OPTIONS, sourceType: 'module', onComment })) {
       const raw = src.slice(t.start, t.end);
       last = t.end;
       const word = WORDS.get(raw);
@@ -329,12 +334,17 @@ function build(b: Builder, notes: Note[]) {
 class Walker {
   /** How each name was declared; undefined when it was declared more than once. */
   private names = new Map<string, string | undefined>();
+  /** Names imported from React: local name → name in React. */
+  private react = new Map<string, string>();
+  /** State variables from useState and useReducer, and the functions that change them. */
+  private state = new Map<string, string>();
   constructor(private src: string, private b: Builder, private tokens: Token[], private notes: Note[]) {}
 
   program(t: N) {
     this.collect(t);
     if (this.src.startsWith('#!')) this.note(0, this.b.lineEnd(0), 'comment', 'Shebang: tells the system which program runs this file.');
     this.all(t.body);
+    this.rules(t);
   }
 
   private note(s: number, e: number, kind: SyntaxKind, text: string, conf: Confidence = 'verified') { this.notes.push({ s, e, kind, text, conf }); }
@@ -367,6 +377,13 @@ class Walker {
     const stack: N[] = [root];
     while (stack.length) {
       const n = stack.pop();
+      if (n.type === 'ImportDeclaration' && FROM_REACT.test(n.source.value)) {
+        for (const s of n.specifiers) this.react.set(s.local.name, s.type === 'ImportSpecifier' ? s.imported.name ?? s.imported.value : n.source.value.startsWith('react-dom') ? 'ReactDOM' : 'React');
+      }
+      if (n.type === 'VariableDeclarator' && n.id.type === 'ArrayPattern' && /^(React\.)?use(State|Reducer)$/.test(n.init?.callee ? this.raw(n.init.callee) : '')) {
+        const [value, change] = n.id.elements;
+        if (value?.type === 'Identifier') this.state.set(value.name, change?.type === 'Identifier' ? change.name : '');
+      }
       if (n.type === 'VariableDeclaration') n.declarations.forEach((d: N) => declare(d.id, n.kind));
       else if (n.type === 'FunctionDeclaration') declare(n.id, 'function');
       else if (n.type === 'ClassDeclaration') declare(n.id, 'class');
@@ -462,7 +479,10 @@ class Walker {
 
   private callee(n: N, call: boolean) {
     if (n.type === 'Identifier') {
-      if (!this.names.has(n.name) && GLOBALS.has(n.name)) this.visit(n);
+      const react = this.fromReact(n.name);
+      if (react) this.note(n.start, n.end, 'program', react);
+      else if (isHook(n.name) && n.name !== 'use') this.note(n.start, n.end, 'program', `Own hook ${code(n.name)}: a function that uses other hooks${this.names.has(n.name) ? '' : ', defined outside this code'}.`, 'structural');
+      else if (!this.names.has(n.name) && GLOBALS.has(n.name)) this.visit(n);
       else this.note(n.start, n.end, 'program', `${call ? 'Calls' : 'Creates an object of'} ${code(n.name)}${this.names.has(n.name) ? '' : ', which is defined outside this code'}.`, this.names.has(n.name) ? 'verified' : 'structural');
     } else this.visit(n, call);
   }
@@ -478,13 +498,18 @@ class Walker {
     switch (n.type) {
       // Statements
       case 'ExpressionStatement':
-        if (n.directive) { this.note(n.expression.start, n.expression.end, 'keyword', n.directive === 'use strict' ? 'Strict mode: more mistakes become errors. Modules and classes are always strict (ES6).' : 'Directive for the tool that reads this file.', n.directive === 'use strict' ? 'verified' : 'structural'); return; }
+        if (n.directive) { this.note(n.expression.start, n.expression.end, 'keyword', n.directive === 'use strict' ? 'Strict mode: more mistakes become errors. Modules and classes are always strict (ES6).' : DIRECTIVES.get(n.directive) ?? 'Directive for the tool that reads this file.', n.directive === 'use strict' || DIRECTIVES.has(n.directive) ? 'verified' : 'structural'); return; }
         this.visit(n.expression); return;
       case 'VariableDeclaration':
         this.keyword(n, n.kind, n.kind === 'const' ? 'Constant: the name cannot be assigned again, but the content of an object or array can still change. It is valid in this block (ES6).'
           : n.kind === 'let' ? 'Variable that can be assigned again. It is valid only in this block (ES6).' : 'Old way to declare a variable. It is valid in the whole function; prefer `let` or `const`.');
         for (const d of n.declarations) {
-          this.pattern(d.id, n.kind === 'const' ? 'Name of the constant.' : 'Name of the variable.');
+          if (d.id.type === 'ArrayPattern' && d.id.elements[0]?.type === 'Identifier' && this.state.has(d.id.elements[0].name)) {
+            const [value, change] = d.id.elements;
+            this.note(d.id.start, d.id.end, 'argument', 'Destructuring: takes both results of the hook (ES6).');
+            this.note(value.start, value.end, 'identifier', 'The current state. It stays the same during one render.');
+            if (change?.type === 'Identifier') this.note(change.start, change.end, 'identifier', d.init && /Reducer$/.test(this.raw(d.init.callee)) ? 'Function that sends an action to the reducer. React then renders again.' : 'Function that sets the state. React then renders again.');
+          } else this.pattern(d.id, n.kind === 'const' ? 'Name of the constant.' : 'Name of the variable.');
           if (d.init) { this.mark(d.id.end, '=', 'operator', 'Assigns the value.'); this.visit(d.init); }
         }
         return;
@@ -535,7 +560,7 @@ class Walker {
         for (const s of n.specifiers) {
           if (s.type === 'ImportDefaultSpecifier') this.note(s.start, s.end, 'identifier', 'Name for the default export of the module.');
           else if (s.type === 'ImportNamespaceSpecifier') { this.note(s.start, s.start + 1, 'operator', 'Everything that the module exports, as one object.'); this.note(s.local.start, s.local.end, 'identifier', 'Name of that object.'); }
-          else if (s.imported.start === s.local.start) this.note(s.start, s.end, 'identifier', `Takes the export ${code(this.raw(s))}.`);
+          else if (s.imported.start === s.local.start) this.note(s.start, s.end, 'identifier', `Takes the export ${code(this.raw(s))}.${this.fromReact(s.local.name) ? ` ${this.fromReact(s.local.name)}` : ''}`);
           else { this.note(s.imported.start, s.imported.end, 'identifier', `Takes the export ${code(this.raw(s.imported))}.`); this.mark(s.imported.end, 'as', 'keyword', 'Gives it another name here.'); this.note(s.local.start, s.local.end, 'identifier', 'Name in this file.'); }
         }
         if (n.specifiers.length) this.mark(n.specifiers.at(-1).end, 'from', 'keyword', 'Names the module.');
@@ -557,7 +582,9 @@ class Walker {
       // Expressions
       case 'Identifier': {
         const how = this.names.get(n.name);
-        if (!this.names.has(n.name) && GLOBALS.has(n.name)) {
+        const react = this.fromReact(n.name);
+        if (react) this.note(n.start, n.end, 'variable', react);
+        else if (!this.names.has(n.name) && GLOBALS.has(n.name)) {
           this.note(n.start, n.end, 'variable', GLOBALS.get(n.name)!);
           if (n.name === 'eval') b.warn('`eval` runs text as code. Never use it with text from others.', n.start, n.end);
         } else this.note(n.start, n.end, 'variable', how ? `${DECLARES[how]} ${code(n.name)}.` : `Name ${code(n.name)}${this.names.has(n.name) ? '' : ', defined outside this code'}.`, this.names.has(n.name) ? 'verified' : 'structural');
@@ -589,8 +616,12 @@ class Walker {
         const m = n.callee.type === 'MemberExpression' && !n.callee.computed ? n.callee.property.name : '';
         if (m === 'forEach' && n.arguments[0]?.async) b.warn('`forEach` does not wait for an async function. Use `for...of` with `await`, or `Promise.all` with `map`.', n.arguments[0].start, n.arguments[0].end);
         if (m === 'sort' && !n.arguments.length) b.warn('Without a function, `sort` compares as text, so 10 comes before 9. For numbers write `sort((a, b) => a - b)`.', n.callee.property.start, n.end);
+        this.reactCall(n, m);
         this.args(n.arguments); return;
       }
+      case 'JSXElement': case 'JSXFragment': this.element(n); return;
+      case 'JSXText': if (n.value.trim()) this.note(n.start, n.end, 'string', 'Text on the page.'); return;
+      case 'JSXExpressionContainer': case 'JSXSpreadChild': this.braces(n); return;
       case 'NewExpression':
         this.keyword(n, 'new', 'Creates an object.'); this.callee(n.callee, false);
         if (n.callee.name === 'Promise' && n.arguments[0]?.async) b.warn('An error in an async function inside `new Promise` is lost. Use the async function directly.', n.arguments[0].start, n.arguments[0].end);
@@ -609,6 +640,7 @@ class Walker {
       case 'ObjectExpression': for (const x of n.properties) this.property(x); return;
       case 'AssignmentExpression':
         if (/Pattern$/.test(n.left.type)) this.pattern(n.left, 'Gets a new value.'); else this.visit(n.left);
+        if (n.left.type === 'MemberExpression' && n.left.object.type === 'Identifier' && this.isState(n.left.object.name)) b.warn(`This changes the state directly, so React does not render again. Make a copy and pass it to ${code(this.state.get(n.left.object.name) || 'the set function')}.`, n.start, n.end);
         if (n.left.type === 'Identifier' && this.names.get(n.left.name) === 'const') b.error(`${code(n.left.name)} is a constant and cannot be assigned again. Declare it with \`let\`.`, n.left.start, n.left.end);
         this.mark(n.left.end, n.operator, 'operator', ASSIGN.get(n.operator) ?? 'Calculates with bits and assigns the result.'); this.visit(n.right); return;
       case 'BinaryExpression': case 'LogicalExpression': {
@@ -636,6 +668,143 @@ class Walker {
     }
   }
 
+  /** Explanation for a name from React. Names that nothing declares count too, because examples often leave out the import. */
+  private fromReact(name: string): string | undefined {
+    const own = this.react.get(name) ?? (this.names.has(name) || !(HOOKS.has(name) && name !== 'use' || /^(React|ReactDOM|createRoot|Suspense|StrictMode|Fragment)$/.test(name)) ? undefined : name);
+    return own === undefined ? undefined : HOOKS.get(own) ?? API.get(own);
+  }
+
+  private reactCall(n: N, method: string) {
+    const { b } = this, f = n.callee;
+    const name = f.type === 'Identifier' ? this.react.get(f.name) ?? f.name : f.object?.type === 'Identifier' && /^React(DOM)?$/.test(f.object.name) ? method : '';
+    const [first, second] = n.arguments;
+    if (/^use(Layout|Insertion)?Effect$/.test(name) && this.fromReactCall(f)) {
+      if (first?.async) b.error('An effect cannot be an async function, because React expects a cleanup function or nothing. Write an async function inside the effect and call it.', first.start, first.end);
+      if (n.arguments.length === 1) b.warn('Without a list as second argument, this effect runs after every render. Add `[]` to run it once, or list the values it uses.', n.start, n.end);
+      if (n.arguments.length === 2 && second.type === 'ArrayExpression') this.note(second.start, second.end, 'argument', second.elements.length ? 'Dependencies: the effect runs again when one of these values changes.' : 'No dependencies: the effect runs once when the component appears. In development, StrictMode runs it twice.');
+    }
+    if (/^use(Memo|Callback)$/.test(name) && this.fromReactCall(f)) {
+      if (n.arguments.length === 1) b.warn(`Without a list as second argument, ${code(name)} keeps nothing.`, n.start, n.end);
+      if (second?.type === 'ArrayExpression') this.note(second.start, second.end, 'argument', 'Dependencies: a new result is made when one of these values changes.');
+    }
+    if (f.type === 'MemberExpression' && f.object.name === 'ReactDOM' && /^(render|hydrate)$/.test(method)) b.warn(`React 19 has no ${code(`ReactDOM.${method}`)} any more. Use ${method === 'render' ? '`createRoot(element).render(...)`' : '`hydrateRoot(element, ...)`'}.`, f.start, f.end);
+    if (f.type === 'MemberExpression' && f.object.type === 'Identifier' && this.isState(f.object.name) && /^(push|pop|shift|unshift|splice|sort|reverse|fill)$/.test(method)) b.warn(`${code(method)} changes the state directly, so React does not render again. Make a copy and pass it to ${code(this.state.get(f.object.name) || 'the set function')}.`, n.start, n.end);
+    if (/^(map|flatMap)$/.test(method) && first?.type === 'ArrowFunctionExpression') this.list(first);
+  }
+  private fromReactCall(f: N) { return f.type !== 'Identifier' || this.fromReact(f.name) !== undefined; }
+  private isState(name: string) { return this.state.has(name) && this.names.get(name) !== undefined; }
+
+  /** Items of a list need a key. */
+  private list(f: N) {
+    const made: N[] = f.body.type === 'BlockStatement' ? f.body.body.filter((x: N) => x.type === 'ReturnStatement').map((x: N) => x.argument) : [f.body];
+    for (const x of made.flatMap(e => (e?.type === 'ConditionalExpression' ? [e.consequent, e.alternate] : e?.type === 'LogicalExpression' ? [e.right] : [e]))) {
+      if (x?.type === 'JSXFragment') { this.b.warn('Every item of a list needs a `key`. The short form `<>` cannot have one: write `<Fragment key={...}>`.', x.start, x.openingFragment.end); continue; }
+      if (x?.type !== 'JSXElement') continue;
+      const attrs = x.openingElement.attributes, key = attrs.find((a: N) => a.name?.name === 'key');
+      if (!key && !attrs.some((a: N) => a.type === 'JSXSpreadAttribute')) this.b.warn('Every item of a list needs a `key`, for example `key={item.id}`.', x.openingElement.start, x.openingElement.end);
+      else if (key?.value?.expression?.type === 'Identifier' && key.value.expression.name === f.params[1]?.name) this.b.warn('The position is a poor key: when items move, React mixes up their state. Use an id from the data.', key.start, key.end);
+    }
+  }
+
+  private element(n: N) {
+    const open = n.openingElement ?? n.openingFragment, close = n.closingElement ?? n.closingFragment;
+    if (n.type === 'JSXFragment') this.note(open.start, open.end, 'keyword', 'Fragment: groups elements without adding one to the page.');
+    else {
+      const name = this.raw(open.name), html = /^[a-z][^.]*$/.test(name);
+      const text = html ? (ELEMENTS.has(name) ? `HTML element. ${ELEMENTS.get(name)}` : `Element ${code(name)} of the page.`)
+        : this.fromReact(name) ?? (name.startsWith('React.') ? API.get(name.slice(6)) : undefined) ?? (/\.Provider$/.test(name) ? 'Gives the value to all components inside that read this context.' : `Shows the component ${code(name)}${this.names.has(name.split('.')[0]) ? '' : ', which is defined outside this code'}. The attributes are its props.`);
+      this.note(open.start, open.end, html ? 'keyword' : 'program', text, html && !ELEMENTS.has(name) || !html && !this.names.has(name.split('.')[0]) && !this.fromReact(name) && !name.startsWith('React.') ? 'structural' : 'verified');
+      if (html && this.names.has(name) && !ELEMENTS.has(name)) this.b.warn(`React reads ${code(`<${name}>`)} as an HTML element. The name of a component must start with a capital letter.`, open.name.start, open.name.end);
+      this.props(open, name, html);
+    }
+    this.all(n.children);
+    if (close) this.note(close.start, close.end, 'keyword', 'Closing tag.');
+  }
+
+  private props(open: N, element: string, html: boolean) {
+    const { b } = this, seen = new Set<string>(open.attributes.map((a: N) => a.name && this.raw(a.name)));
+    for (const a of open.attributes) {
+      if (a.type === 'JSXSpreadAttribute') { this.note(a.start, a.end, 'operator', 'Spread: passes all properties of the object as attributes.'); this.visit(a.argument); continue; }
+      const name = this.raw(a.name), v = a.value, x = v?.type === 'JSXExpressionContainer' ? v.expression : undefined;
+      const event = /^on[A-Z]/.test(name), right = html && !element.includes('-') ? jsxName(name) : undefined;
+      const text = name === 'key' || name === 'ref' || html ? SPECIAL.get(name) : undefined;
+      this.note(a.name.start, a.name.end, 'option', text ?? (html ? EVENTS.get(name) : undefined) ?? (event ? (html ? 'Runs when this event happens.' : 'Prop with a function. The component decides when it runs.') : html ? /^data-/.test(name) ? 'Own data on the element.' : /^aria-/.test(name) ? 'Information for screen readers.' : `Attribute ${code(name)}.${v ? '' : ' Without a value it means `true`.'}` : `Prop ${code(name)} for the component.${v ? '' : ' Without a value it means `true`.'}`), text || EVENTS.has(name) || !html ? 'verified' : 'structural');
+      if (right) b.warn(`In JSX, ${code(name)} is written ${code(right)}.`, a.name.start, a.name.end);
+      if (html && (name === 'style') && v?.type === 'Literal') b.error('In JSX, `style` needs an object: `style={{ color: "red" }}`.', a.start, a.end);
+      if (html && name === 'style' && x?.type === 'ObjectExpression') for (const p of x.properties) if (p.key?.type === 'Literal' && /^[a-z]+(-[a-z]+)+$/.test(p.key.value)) b.warn(`In JSX, CSS names have no hyphens: ${code(p.key.value.replace(/-(.)/g, (_: string, c: string) => c.toUpperCase()))}.`, p.key.start, p.key.end);
+      if (name === 'dangerouslySetInnerHTML') b.warn('React does not check this HTML. Text from users can then run scripts in the page (XSS). Clean it first, or show it as normal text.', a.start, a.end);
+      if (event && html && x?.type === 'CallExpression' && x.callee.type === 'Identifier' && !/^(handle|make|create|use)\w*For$|^debounce$|^throttle$/.test(x.callee.name)) b.warn(`This calls the function while rendering, not at the event. Write ${code(`${name}={() => ${this.raw(x)}}`)}, unless the call returns a function.`, x.start, x.end);
+      if (event && html && v?.type === 'Literal') b.error(`${code(name)} needs a function in braces, not text.`, v.start, v.end);
+      if (!v) continue;
+      if (v.type === 'Literal') this.note(v.start, v.end, 'string', 'Text.'); else this.visit(v);
+    }
+    if (html && /^(input|textarea|select)$/.test(element) && !open.attributes.some((a: N) => a.type === 'JSXSpreadAttribute')) {
+      const type = open.attributes.find((a: N) => a.name?.name === 'type')?.value?.value;
+      const fixed = seen.has('value') && !/^(submit|button|reset|hidden|radio|checkbox|image)$/.test(type ?? '') ? 'value' : seen.has('checked') ? 'checked' : '';
+      if (fixed && !['onChange', 'onInput', 'readOnly', 'disabled'].some(k => seen.has(k))) b.warn(`With ${code(fixed)} but no \`onChange\`, nobody can change this field. Add \`onChange\`, or use ${fixed === 'value' ? '`defaultValue`' : '`defaultChecked`'}.`, open.start, open.end);
+    }
+  }
+
+  private braces(n: N) {
+    const x = n.expression;
+    if (x.type === 'JSXEmptyExpression') return;
+    this.note(n.start, n.end, 'substitution', x.type === 'ObjectExpression' ? 'Braces: JavaScript in JSX. The inner braces are an object.' : 'Braces: puts the value of this JavaScript here.');
+    if (x.type === 'LogicalExpression' && x.operator === '&&' && x.right.type.startsWith('JSX')) {
+      if (x.left.type === 'MemberExpression' && x.left.property.name === 'length') this.b.warn('For an empty list this shows a `0` on the page. Write `list.length > 0 && ...`.', x.left.start, x.left.end);
+    }
+    this.visit(x);
+  }
+
+  /** Hooks must run in the same order in every render, so they stand at the top of a component or another hook. */
+  private rules(root: N) {
+    interface At { fn?: 'component' | 'other' | 'inner'; name?: string; cond?: string }
+    const stack: { n: N; at: At; as?: string }[] = [{ n: root, at: {} }];
+    const has = (n: N, type: string): boolean => {
+      const todo = [n];
+      while (todo.length) {
+        const x = todo.pop();
+        if (x.type === type) return true;
+        if (/Function|Class/.test(x.type)) continue;
+        for (const v of Object.values(x)) for (const y of Array.isArray(v) ? v : [v]) if (y && typeof (y as N).type === 'string') todo.push(y as N);
+      }
+      return false;
+    };
+    while (stack.length) {
+      const { n, at, as } = stack.pop()!;
+      if (!n || typeof n.type !== 'string') continue;
+      if (/^Class(Decl|Expr)/.test(n.type)) { stack.push({ n: n.body, at: { fn: 'other', name: 'class' } }); continue; }
+      if (/Function/.test(n.type)) {
+        const name: string | undefined = n.id?.name ?? as;
+        const fn = at.name === 'class' ? 'other' : name ? (isComponent(name) || isHook(name) ? 'component' : at.fn === 'component' || at.fn === 'inner' ? 'inner' : 'other') : at.fn === 'component' || at.fn === 'inner' ? 'inner' : undefined;
+        if (n.body.type !== 'BlockStatement') { stack.push({ n: n.body, at: { fn, name: at.name === 'class' ? 'class' : name } }); continue; }
+        let cond: string | undefined;
+        for (const s of n.body.body) { stack.push({ n: s, at: { fn, name: at.name === 'class' ? 'class' : name, cond } }); if (s.type === 'IfStatement' && has(s, 'ReturnStatement')) cond = 'after a `return` that may end the component early'; }
+        continue;
+      }
+      if (n.type === 'CallExpression') {
+        const f = n.callee, hook = f.type === 'Identifier' ? f.name : f.type === 'MemberExpression' && f.object.name === 'React' ? f.property.name : '';
+        if (hook !== 'use' && isHook(hook) && (HOOKS.has(hook) || this.react.has(hook) || at.fn === 'component')) {
+          if (at.cond && (at.fn === 'component' || at.fn === undefined)) this.b.error(`Hooks must run in the same order in every render. ${code(hook)} stands ${at.cond}. Move it to the top of the component.`, f.start, f.end);
+          else if (at.fn === 'inner') this.b.error(`${code(hook)} stands inside another function. Call hooks only at the top of a component or of your own hook.`, f.start, f.end);
+          else if (at.fn === 'other') this.b.warn(at.name === 'class' ? 'Hooks do not work in class components.' : `${code(at.name!)} uses a hook, so its name must start with a capital letter (component) or with \`use\` (hook).`, f.start, f.end);
+        }
+        // memo(function () { ... }) and forwardRef keep the name of the component.
+        const wraps = /^(memo|forwardRef|observer)$/.test(f.type === 'Identifier' ? f.name : f.property?.name ?? '');
+        stack.push({ n: f, at });
+        for (const x of n.arguments) stack.push({ n: x, at, as: wraps ? as ?? 'Component' : undefined });
+        continue;
+      }
+      if (n.type === 'VariableDeclarator') { stack.push({ n: n.init, at, as: n.id.name }); continue; }
+      const under = (cond: string) => ({ ...at, cond: at.cond ?? cond });
+      if (n.type === 'IfStatement') { stack.push({ n: n.test, at }, { n: n.consequent, at: under('in a condition') }, { n: n.alternate, at: under('in a condition') }); continue; }
+      if (n.type === 'ConditionalExpression') { stack.push({ n: n.test, at }, { n: n.consequent, at: under('in a condition') }, { n: n.alternate, at: under('in a condition') }); continue; }
+      if (n.type === 'LogicalExpression') { stack.push({ n: n.left, at }, { n: n.right, at: under('in a condition') }); continue; }
+      if (n.type === 'SwitchStatement') { stack.push({ n: n.discriminant, at }); for (const c of n.cases) for (const s of c.consequent) stack.push({ n: s, at: under('in a condition') }); continue; }
+      if (/^(For|While|DoWhile)/.test(n.type)) { stack.push({ n: n.body, at: under('in a loop') }); continue; }
+      for (const v of Object.values(n)) for (const x of Array.isArray(v) ? v : [v]) if (x && typeof (x as N).type === 'string') stack.push({ n: x as N, at });
+    }
+  }
+
   private member(n: N, called: boolean) {
     const p = n.property;
     const full = n.object.type === 'Identifier' && !this.names.has(n.object.name) && !n.computed ? STATICS.get(`${n.object.name}.${p.name}`) : undefined;
@@ -643,6 +812,8 @@ class Walker {
     if (n.optional) this.mark(n.object.end, '?.', 'operator', 'Optional chaining: gives undefined instead of an error when the left side is null or undefined (ES2020).');
     if (n.computed) { this.visit(p); return; }
     if (p.type === 'PrivateIdentifier') { this.visit(p); return; }
+    const react = n.object.type === 'Identifier' && /^React(DOM)?$/.test(this.react.get(n.object.name) ?? (this.names.has(n.object.name) ? '' : n.object.name)) ? HOOKS.get(p.name) ?? API.get(p.name) : undefined;
+    if (react) { this.note(p.start, p.end, called ? 'subcommand' : 'identifier', react); return; }
     const known = full ?? (n.object.type === 'Super' ? undefined : METHODS.get(p.name));
     const isValue = p.name === 'length' || p.name === 'size';
     if (known && (full || called || isValue)) this.note(p.start, p.end, called ? 'subcommand' : 'identifier', known);

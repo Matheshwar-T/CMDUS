@@ -19,6 +19,8 @@ export interface OptionSpec {
   attached?: 'only' | 'also';
   /** The value may be left out; the next word is the value only if it is a number (make -j 8). */
   optionalNumber?: boolean;
+  /** The value may be left out; the next word is the value unless it is an option (vite --host --port 80). */
+  optionalValue?: boolean;
 }
 
 export interface ArgSpec {

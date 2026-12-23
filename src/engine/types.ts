@@ -3,7 +3,7 @@
 export type Environment = 'bash' | 'powershell' | 'cmd' | 'sql' | 'dockerfile' | 'json' | 'yaml' | 'toml' | 'html' | 'css' | 'javascript' | 'markdown' | 'regex' | 'keys';
 /** Every environment, for menus and for validating stored settings. */
 export const ENV_LABELS: Record<Environment, string> = {
-  bash: 'Bash / POSIX / Zsh', powershell: 'PowerShell', cmd: 'Windows CMD', sql: 'SQL', dockerfile: 'Dockerfile', json: 'JSON', yaml: 'YAML', toml: 'TOML', html: 'HTML', css: 'CSS', javascript: 'JavaScript (ES6+)', markdown: 'Markdown', regex: 'Regular expression', keys: 'Key sequence',
+  bash: 'Bash / POSIX / Zsh', powershell: 'PowerShell', cmd: 'Windows CMD', sql: 'SQL', dockerfile: 'Dockerfile', json: 'JSON', yaml: 'YAML', toml: 'TOML', html: 'HTML', css: 'CSS', javascript: 'JavaScript (ES6+, React)', markdown: 'Markdown', regex: 'Regular expression', keys: 'Key sequence',
 };
 
 export type SyntaxKind =

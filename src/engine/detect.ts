@@ -2,6 +2,7 @@ import { looksLikeDockerfile } from './dockerfile';
 import { looksLikeHtml } from './html';
 import { looksLikeJs } from './js';
 import { looksLikeJson } from './json';
+import { looksLikeJsx } from './react';
 import { looksLikeManifest } from './k8s';
 import type { EnvironmentGuess } from './types';
 
@@ -16,9 +17,11 @@ export function detect(src: string): EnvironmentGuess[] {
   };
   const add = (e: keyof typeof s, n: number, why: string) => { s[e].score += n; s[e].why.push(why); };
   if (looksLikeDockerfile(src)) add('dockerfile', 20, 'starts with a FROM instruction');
-  if (looksLikeHtml(src)) add('html', 20, 'starts with an HTML tag');
+  const jsx = looksLikeJsx(src);
+  if (!jsx && looksLikeHtml(src)) add('html', 20, 'starts with an HTML tag');
   if (looksLikeJson(src)) add('json', 20, 'starts with a JSON object or array');
-  if (looksLikeJs(src)) add('javascript', 20, 'starts with a JavaScript declaration');
+  if (jsx) add('javascript', 20, 'has React code (JSX)');
+  else if (looksLikeJs(src)) add('javascript', 20, 'starts with a JavaScript declaration');
   if (looksLikeManifest(src)) add('yaml', 20, 'has apiVersion and kind, like a Kubernetes manifest');
   if (SQL.test(src)) add('sql', 8, 'starts with an SQL statement keyword');
   if (PS_CMDLET.test(src)) add('powershell', 6, 'Verb-Noun cmdlet name');

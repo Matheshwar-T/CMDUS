@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.25.0 — 2026-12-23
+
+- React everywhere: the JavaScript explainer reads JSX and describes elements, components, props, events, keys, hooks and the exports of `react` and `react-dom`. Code with JSX is detected automatically, and `jsx` blocks in Markdown have an Explain button.
+- It finds common React mistakes: HTML attribute names, missing or poor keys, hooks in conditions, loops or events, async effects, changed state, functions that are called too early, and fields that nobody can change.
+- New specs for `vite`, `next`, `create-next-app`, `react-router`, `vitest`, `shadcn`, `create-react-app` and `react-scripts`, and a complete one for `create-vite`. Most option names are checked against the official sources.
+- `npm create vite@latest app -- --template react` is explained up to the options of the starter, with a warning when `--` is missing.
+- Options whose value may be left out, such as `vite --host --port 3000`, are read correctly.
+- React category, cheat sheet and a tip about `npm create`.
+- Toolbox: HTML to JSX.
+- New dependency: `acorn-jsx` (MIT), used only to parse.
+
 ## 0.24.0 — 2026-12-23
 
 - Swift everywhere: new specs for `swift` (with `build`, `run`, `test`, `package`, `sdk`, `format` and registries), `swiftc`, `swiftly`, `swift-format`, `swiftformat` and `swiftlint`. The option names are checked against the official sources.

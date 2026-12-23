@@ -281,6 +281,26 @@ function explainInner(ctx: Ctx, outer: string, words: Word[], parent: string | u
   try { return explainWords(ctx, words, parent); } finally { ctx.env = env; }
 }
 
+/** `npm create vite@latest app -- --template react` runs create-vite. Other starters are not known. */
+function explainStarter(ctx: Ctx, manager: string, words: Word[], levels: Level[], parent: string | undefined): SyntaxNode[] | undefined {
+  const k = words.findIndex(w => !w.raw.startsWith('-'));
+  if (k < 0) return undefined;
+  const value = `create-${words[k].value}`;
+  if (!lookup(value.replace(/@[^/@]*$/, ''), ctx.env)) return undefined;
+  const cut = words.findIndex(w => w.raw === '--');
+  const own: SyntaxNode[] = [], rest: Word[] = [{ ...words[k], value }];
+  words.forEach((w, i) => {
+    if (i === k) return;
+    if (i === cut) own.push(node(ctx, 'operator', w.start, w.end, w.raw, `Options after this go to the starter, not to ${manager}.`, 'verified', { parent, command: manager }));
+    else if (w.raw.startsWith('-') && (i < k || manager === 'npm' && (cut < 0 || i < cut))) {
+      const o = findOption(levels, w.raw, false);
+      own.push(node(ctx, 'option', w.start, w.end, w.raw, o ? o.description : `npm keeps this option for itself. Write \`--\` before it to pass it to ${code(value)}.`, o ? 'verified' : 'structural', { parent, command: manager }));
+      if (!o) ctx.diagnostics.push({ severity: 'warning', message: `${w.raw} does not reach the starter. Write \`--\` before it.`, start: w.start, end: w.end });
+    } else rest.push(w);
+  });
+  return [...explainWords(ctx, rest, parent), ...own].sort((x, y) => x.start - y.start);
+}
+
 function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): SyntaxNode[] {
   const out: SyntaxNode[] = [];
   const first = words[0];
@@ -341,6 +361,8 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
         level = { ...asLevel(sub, spec), options: sub.options ?? [] };
         levels.push(level);
         i++;
+        const starter = /^(npm|pnpm|yarn|bun)$/.test(spec.name) && /^(create|init)$/.test(raw) ? explainStarter(ctx, spec.name, words.slice(i), levels, parent) : undefined;
+        if (starter) { out.push(...starter); break; }
         continue;
       }
     }
@@ -569,6 +591,7 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
     if (o.arg) {
       const vw = words[i + 1];
       if (o.optionalNumber && !/^\d+(\.\d+)?$/.test(vw?.value ?? '') && !vw?.parts.some(p => p.kind !== 'literal')) return 1;
+      if (o.optionalValue && (!vw || vw.raw.startsWith('-'))) return 1;
       if (!vw) { ctx.diagnostics.push({ severity: 'warning', message: `${raw} expects a value (${o.arg}) but none follows.`, start: w.start, end: w.end }); return 1; }
       out.push(valueNode(o, vw, n.id));
       let used = 2;

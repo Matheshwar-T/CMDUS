@@ -92340,7 +92340,11 @@
     "risks": [
      "file-modification"
     ],
-    "docs": "https://docs.npmjs.com/cli/commands/npm-init"
+    "docs": "https://docs.npmjs.com/cli/commands/npm-init",
+    "aliases": [
+     "create",
+     "innit"
+    ]
    },
    "install": {
     "description": "Installs packages. With no arguments, installs everything in package.json.",
@@ -100480,7 +100484,7 @@
    "bsd",
    "windows"
   ],
-  "category": "javascript",
+  "category": "react",
   "options": [
    {
     "flags": [
@@ -100490,6 +100494,58 @@
     "description": "Template, e.g. `react-ts` or `vue`.",
     "arg": "name",
     "argType": "name"
+   },
+   {
+    "flags": [
+     "-i",
+     "--immediate"
+    ],
+    "description": "Install the packages and start the development server at once.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "--no-immediate"
+    ],
+    "description": "Only create the files."
+   },
+   {
+    "flags": [
+     "--eslint"
+    ],
+    "description": "Use ESLint instead of Oxlint. Only for React."
+   },
+   {
+    "flags": [
+     "--no-eslint"
+    ],
+    "description": "Do not use ESLint."
+   },
+   {
+    "flags": [
+     "--devtools"
+    ],
+    "description": "Add Vite DevTools."
+   },
+   {
+    "flags": [
+     "--no-devtools"
+    ],
+    "description": "Do not add Vite DevTools."
+   },
+   {
+    "flags": [
+     "--interactive"
+    ],
+    "description": "Ask questions."
+   },
+   {
+    "flags": [
+     "--no-interactive"
+    ],
+    "description": "Ask no questions."
    },
    {
     "flags": [
@@ -100524,6 +100580,2886 @@
   "verification": {
    "status": "curated",
    "source": "Vite documentation: guide",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "vite",
+  "title": "Vite development server and build tool",
+  "description": "Starts a development server for web apps, e.g. with React. `vite build` makes the files for production.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "react",
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-c",
+     "--config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Configuration file to use."
+   },
+   {
+    "flags": [
+     "--base"
+    ],
+    "arg": "path",
+    "description": "Path under which the app will be served, e.g. `/docs/`."
+   },
+   {
+    "flags": [
+     "-l",
+     "--logLevel"
+    ],
+    "arg": "level",
+    "description": "How much to print: `info`, `warn`, `error` or `silent`."
+   },
+   {
+    "flags": [
+     "--clearScreen"
+    ],
+    "description": "Allow clearing the screen. `--clearScreen false` keeps older messages."
+   },
+   {
+    "flags": [
+     "--configLoader"
+    ],
+    "arg": "loader",
+    "description": "How to load the configuration file: `bundle` (default) or `native`."
+   },
+   {
+    "flags": [
+     "--profile"
+    ],
+    "arg": "name",
+    "description": "Start the inspector of Node.js to find slow parts.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-d",
+     "--debug"
+    ],
+    "arg": "feature",
+    "description": "Show debug messages.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-f",
+     "--filter"
+    ],
+    "arg": "text",
+    "description": "Show only debug messages with this text."
+   },
+   {
+    "flags": [
+     "-m",
+     "--mode"
+    ],
+    "arg": "mode",
+    "description": "Set the mode. It decides which `.env` files are read, e.g. `.env.staging`."
+   },
+   {
+    "flags": [
+     "--bypass-lock"
+    ],
+    "description": "Do not check whether another process uses the project."
+   },
+   {
+    "flags": [
+     "--host"
+    ],
+    "arg": "address",
+    "description": "Address to listen on. Without a value, or with `0.0.0.0`, other devices in the network can open the page.",
+    "risks": [
+     "network"
+    ],
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--port"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Port to listen on."
+   },
+   {
+    "flags": [
+     "--open"
+    ],
+    "arg": "path",
+    "description": "Open the browser at the start.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--strictPort"
+    ],
+    "description": "Stop if the port is in use, instead of taking the next one."
+   },
+   {
+    "flags": [
+     "--cors"
+    ],
+    "description": "Allow requests from other websites."
+   },
+   {
+    "flags": [
+     "--force"
+    ],
+    "description": "Prepare the dependencies again and ignore the cache."
+   },
+   {
+    "flags": [
+     "--experimentalBundle"
+    ],
+    "description": "Bundle the code in development too. Experimental."
+   }
+  ],
+  "args": [
+   {
+    "name": "root",
+    "type": "directory",
+    "description": "Directory of the project. The default is the current one.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "create-vite",
+   "vitest",
+   "npm",
+   "next"
+  ],
+  "subcommands": {
+   "dev": {
+    "description": "Starts the development server. The same as `vite` alone.",
+    "options": [
+     {
+      "flags": [
+       "--host"
+      ],
+      "arg": "address",
+      "description": "Address to listen on. Without a value, or with `0.0.0.0`, other devices in the network can open the page.",
+      "risks": [
+       "network"
+      ],
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--port"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Port to listen on."
+     },
+     {
+      "flags": [
+       "--open"
+      ],
+      "arg": "path",
+      "description": "Open the browser at the start.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--strictPort"
+      ],
+      "description": "Stop if the port is in use, instead of taking the next one."
+     },
+     {
+      "flags": [
+       "--cors"
+      ],
+      "description": "Allow requests from other websites."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Prepare the dependencies again and ignore the cache."
+     },
+     {
+      "flags": [
+       "--experimentalBundle"
+      ],
+      "description": "Bundle the code in development too. Experimental."
+     }
+    ],
+    "args": [
+     {
+      "name": "root",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": [],
+    "aliases": [
+     "serve"
+    ]
+   },
+   "build": {
+    "description": "Builds the app for production. The old content of the result directory is deleted.",
+    "options": [
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "Oldest browsers or JavaScript version to support, e.g. `es2020`."
+     },
+     {
+      "flags": [
+       "--outDir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the result (default: `dist`)."
+     },
+     {
+      "flags": [
+       "--assetsDir"
+      ],
+      "arg": "directory",
+      "description": "Directory for assets inside the result (default: `assets`)."
+     },
+     {
+      "flags": [
+       "--assetsInlineLimit"
+      ],
+      "arg": "bytes",
+      "argType": "number",
+      "description": "Smaller files are put into the code as text (default: 4096)."
+     },
+     {
+      "flags": [
+       "--ssr"
+      ],
+      "arg": "entry",
+      "description": "Build for rendering on a server.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--sourcemap"
+      ],
+      "arg": "mode",
+      "description": "Write source maps: `inline` or `hidden`, or files without a value.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--minify"
+      ],
+      "arg": "tool",
+      "description": "Tool that makes the code smaller: `oxc` (default), `terser` or `esbuild`. `false` turns it off.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--manifest"
+      ],
+      "arg": "name",
+      "description": "Write a list of the created files as JSON.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--ssrManifest"
+      ],
+      "arg": "name",
+      "description": "Write a list for rendering on a server.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--emptyOutDir"
+      ],
+      "description": "Empty the result directory first, even if it is outside the project.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "-w",
+       "--watch"
+      ],
+      "description": "Build again when files change."
+     },
+     {
+      "flags": [
+       "--app"
+      ],
+      "description": "Build all environments of the app."
+     }
+    ],
+    "args": [
+     {
+      "name": "root",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "preview": {
+    "description": "Serves the finished build on your computer, for a check. Not meant for production.",
+    "options": [
+     {
+      "flags": [
+       "--host"
+      ],
+      "arg": "address",
+      "description": "Address to listen on. Without a value, or with `0.0.0.0`, other devices in the network can open the page.",
+      "risks": [
+       "network"
+      ],
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--port"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Port to listen on."
+     },
+     {
+      "flags": [
+       "--open"
+      ],
+      "arg": "path",
+      "description": "Open the browser at the start.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--strictPort"
+      ],
+      "description": "Stop if the port is in use, instead of taking the next one."
+     },
+     {
+      "flags": [
+       "--outDir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory with the build (default: `dist`)."
+     }
+    ],
+    "args": [
+     {
+      "name": "root",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": []
+   },
+   "optimize": {
+    "description": "Prepares the dependencies. Deprecated: Vite does it by itself.",
+    "options": [
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Ignore the cache."
+     }
+    ],
+    "args": [
+     {
+      "name": "root",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   }
+  },
+  "combinable": false,
+  "mistakes": [
+   "Putting secrets into variables that start with `VITE_`. They become part of the public code.",
+   "Using `vite` or `vite preview` as a server for production."
+  ],
+  "docs": "https://vite.dev/guide/cli.html",
+  "verification": {
+   "status": "curated",
+   "source": "Vite source: cli.ts",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "next",
+  "title": "Next.js command line",
+  "description": "Develops, builds and runs apps with Next.js, a framework for React. Without a subcommand it does the same as `next dev`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "react",
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-p",
+     "--port"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Port to listen on (default: 3000)."
+   },
+   {
+    "flags": [
+     "-H",
+     "--hostname"
+    ],
+    "arg": "address",
+    "description": "Address to listen on. The default `0.0.0.0` lets other devices in the network connect."
+   },
+   {
+    "flags": [
+     "--inspect"
+    ],
+    "arg": "[host",
+    "argType": "]port",
+    "description": "Start the inspector of Node.js for debugging.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--turbopack",
+     "--turbo"
+    ],
+    "description": "Use Turbopack."
+   },
+   {
+    "flags": [
+     "--webpack"
+    ],
+    "description": "Use webpack instead of Turbopack."
+   },
+   {
+    "flags": [
+     "--custom-webpack"
+    ],
+    "description": "Use the webpack that is installed in the project."
+   },
+   {
+    "flags": [
+     "--disable-source-maps"
+    ],
+    "description": "Do not create source maps."
+   },
+   {
+    "flags": [
+     "--experimental-https"
+    ],
+    "description": "Use HTTPS with a certificate that is made for this computer."
+   },
+   {
+    "flags": [
+     "--experimental-https-key"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Key file for HTTPS."
+   },
+   {
+    "flags": [
+     "--experimental-https-cert"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Certificate for HTTPS."
+   },
+   {
+    "flags": [
+     "--experimental-https-ca"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Certificate of the authority for HTTPS."
+   },
+   {
+    "flags": [
+     "--no-server-fast-refresh"
+    ],
+    "description": "Turn off Fast Refresh for server code."
+   },
+   {
+    "flags": [
+     "--experimental-upload-trace"
+    ],
+    "arg": "url",
+    "argType": "url",
+    "description": "Send part of the debug trace to this address. It contains sensitive data.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--experimental-next-config-strip-types"
+    ],
+    "description": "Let Node.js itself read a configuration file in TypeScript."
+   },
+   {
+    "flags": [
+     "--experimental-cpu-prof"
+    ],
+    "description": "Record where time is spent, in `.next-profiles/`."
+   }
+  ],
+  "args": [
+   {
+    "name": "directory",
+    "type": "directory",
+    "description": "Directory of the app. The default is the current one.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "create-next-app",
+   "vite",
+   "npm"
+  ],
+  "subcommands": {
+   "dev": {
+    "description": "Starts the development server.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Port to listen on (default: 3000)."
+     },
+     {
+      "flags": [
+       "-H",
+       "--hostname"
+      ],
+      "arg": "address",
+      "description": "Address to listen on. The default `0.0.0.0` lets other devices in the network connect."
+     },
+     {
+      "flags": [
+       "--inspect"
+      ],
+      "arg": "[host",
+      "argType": "]port",
+      "description": "Start the inspector of Node.js for debugging.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--turbopack",
+       "--turbo"
+      ],
+      "description": "Use Turbopack."
+     },
+     {
+      "flags": [
+       "--webpack"
+      ],
+      "description": "Use webpack instead of Turbopack."
+     },
+     {
+      "flags": [
+       "--custom-webpack"
+      ],
+      "description": "Use the webpack that is installed in the project."
+     },
+     {
+      "flags": [
+       "--disable-source-maps"
+      ],
+      "description": "Do not create source maps."
+     },
+     {
+      "flags": [
+       "--experimental-https"
+      ],
+      "description": "Use HTTPS with a certificate that is made for this computer."
+     },
+     {
+      "flags": [
+       "--experimental-https-key"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Key file for HTTPS."
+     },
+     {
+      "flags": [
+       "--experimental-https-cert"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Certificate for HTTPS."
+     },
+     {
+      "flags": [
+       "--experimental-https-ca"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Certificate of the authority for HTTPS."
+     },
+     {
+      "flags": [
+       "--no-server-fast-refresh"
+      ],
+      "description": "Turn off Fast Refresh for server code."
+     },
+     {
+      "flags": [
+       "--experimental-upload-trace"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Send part of the debug trace to this address. It contains sensitive data.",
+      "risks": [
+       "privacy"
+      ]
+     },
+     {
+      "flags": [
+       "--experimental-next-config-strip-types"
+      ],
+      "description": "Let Node.js itself read a configuration file in TypeScript."
+     },
+     {
+      "flags": [
+       "--experimental-cpu-prof"
+      ],
+      "description": "Record where time is spent, in `.next-profiles/`."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the app. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": []
+   },
+   "build": {
+    "description": "Builds the app for production, in the directory `.next`.",
+    "options": [
+     {
+      "flags": [
+       "--analyze"
+      ],
+      "description": "Show how large the parts of the bundle are. Only with Turbopack."
+     },
+     {
+      "flags": [
+       "-d",
+       "--debug"
+      ],
+      "description": "Show more details."
+     },
+     {
+      "flags": [
+       "--debug-prerender"
+      ],
+      "description": "Help to find errors in prerendering. Not for production."
+     },
+     {
+      "flags": [
+       "--no-mangling"
+      ],
+      "description": "Keep long names, for finding errors."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "description": "Let React measure rendering times in production too."
+     },
+     {
+      "flags": [
+       "--experimental-app-only"
+      ],
+      "description": "Build only the App Router."
+     },
+     {
+      "flags": [
+       "--turbopack",
+       "--turbo"
+      ],
+      "description": "Use Turbopack."
+     },
+     {
+      "flags": [
+       "--webpack"
+      ],
+      "description": "Use webpack instead of Turbopack."
+     },
+     {
+      "flags": [
+       "--custom-webpack"
+      ],
+      "description": "Use the webpack that is installed in the project."
+     },
+     {
+      "flags": [
+       "--experimental-build-mode"
+      ],
+      "arg": "mode",
+      "description": "Build only a part: `compile` or `generate`.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--experimental-debug-memory-usage"
+      ],
+      "description": "Show how much memory the build uses."
+     },
+     {
+      "flags": [
+       "--debug-build-paths"
+      ],
+      "arg": "patterns",
+      "description": "Build only these routes, separated by commas."
+     },
+     {
+      "flags": [
+       "--experimental-upload-trace"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Send part of the debug trace to this address. It contains sensitive data.",
+      "risks": [
+       "privacy"
+      ]
+     },
+     {
+      "flags": [
+       "--experimental-next-config-strip-types"
+      ],
+      "description": "Let Node.js itself read a configuration file in TypeScript."
+     },
+     {
+      "flags": [
+       "--experimental-cpu-prof"
+      ],
+      "description": "Record where time is spent, in `.next-profiles/`."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the app. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "start": {
+    "description": "Runs the finished build. Run `next build` first.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Port to listen on (default: 3000)."
+     },
+     {
+      "flags": [
+       "-H",
+       "--hostname"
+      ],
+      "arg": "address",
+      "description": "Address to listen on. The default `0.0.0.0` lets other devices in the network connect."
+     },
+     {
+      "flags": [
+       "--inspect"
+      ],
+      "arg": "[host",
+      "argType": "]port",
+      "description": "Start the inspector of Node.js for debugging.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--keepAliveTimeout"
+      ],
+      "arg": "ms",
+      "argType": "number",
+      "description": "How long unused connections stay open, in milliseconds."
+     },
+     {
+      "flags": [
+       "--experimental-next-config-strip-types"
+      ],
+      "description": "Let Node.js itself read a configuration file in TypeScript."
+     },
+     {
+      "flags": [
+       "--experimental-cpu-prof"
+      ],
+      "description": "Record where time is spent, in `.next-profiles/`."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the app. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": []
+   },
+   "analyze": {
+    "description": "Shows how large the parts of the bundle are. Only with Turbopack.",
+    "options": [
+     {
+      "flags": [
+       "-o",
+       "--output"
+      ],
+      "description": "Only write files; start no server."
+     },
+     {
+      "flags": [
+       "--port"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Port of the report."
+     },
+     {
+      "flags": [
+       "--no-mangling"
+      ],
+      "description": "Keep long names."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "description": "Let React measure rendering times."
+     },
+     {
+      "flags": [
+       "--experimental-app-only"
+      ],
+      "description": "Look only at the App Router."
+     },
+     {
+      "flags": [
+       "--snapshot"
+      ],
+      "arg": "name",
+      "description": "Save the result under this name."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the app. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": []
+   },
+   "info": {
+    "description": "Prints details about the system, for bug reports.",
+    "options": [
+     {
+      "flags": [
+       "--verbose"
+      ],
+      "description": "More details."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [],
+    "risks": []
+   },
+   "telemetry": {
+    "description": "Shows, turns on or turns off the anonymous usage data that Next.js sends.",
+    "options": [
+     {
+      "flags": [
+       "--enable"
+      ],
+      "description": "Turn it on."
+     },
+     {
+      "flags": [
+       "--disable"
+      ],
+      "description": "Turn it off."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "state",
+      "type": "word",
+      "description": "`status`, `enable` or `disable`.",
+      "optional": true
+     }
+    ],
+    "risks": []
+   },
+   "typegen": {
+    "description": "Writes TypeScript types for the routes, without a build.",
+    "options": [
+     {
+      "flags": [
+       "--webpack"
+      ],
+      "description": "Read the configuration for webpack."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the app. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "upgrade": {
+    "description": "Changes the project to a newer Next.js version.",
+    "options": [
+     {
+      "flags": [
+       "--revision"
+      ],
+      "arg": "version",
+      "description": "Version or tag, e.g. `latest` or `canary`."
+     },
+     {
+      "flags": [
+       "--verbose"
+      ],
+      "description": "More output."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the app. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "network"
+    ]
+   },
+   "export": {
+    "description": "Removed as a way to write static pages. Set `output: \"export\"` in next.config.js and run `next build`.",
+    "options": [
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the app. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": []
+   }
+  },
+  "combinable": false,
+  "mistakes": [
+   "Running `next start` without `next build` before it.",
+   "Putting secrets into variables that start with `NEXT_PUBLIC_`. They become part of the public code."
+  ],
+  "docs": "https://nextjs.org/docs/app/api-reference/cli/next",
+  "verification": {
+   "status": "curated",
+   "source": "Next.js source: next.ts",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "create-next-app",
+  "title": "Create a Next.js project",
+  "description": "Creates a new Next.js app. It asks questions unless the options answer them.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "react",
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--ts",
+     "--typescript"
+    ],
+    "description": "Use TypeScript (default)."
+   },
+   {
+    "flags": [
+     "--js",
+     "--javascript"
+    ],
+    "description": "Use JavaScript."
+   },
+   {
+    "flags": [
+     "--tailwind"
+    ],
+    "description": "Add Tailwind CSS (default)."
+   },
+   {
+    "flags": [
+     "--no-tailwind"
+    ],
+    "description": "Do not add Tailwind CSS."
+   },
+   {
+    "flags": [
+     "--react-compiler"
+    ],
+    "description": "Turn on the React Compiler."
+   },
+   {
+    "flags": [
+     "--no-react-compiler"
+    ],
+    "description": "Leave the React Compiler off."
+   },
+   {
+    "flags": [
+     "--cache-components"
+    ],
+    "description": "Turn on Cache Components."
+   },
+   {
+    "flags": [
+     "--eslint"
+    ],
+    "description": "Add ESLint."
+   },
+   {
+    "flags": [
+     "--no-eslint"
+    ],
+    "description": "Do not add ESLint."
+   },
+   {
+    "flags": [
+     "--biome"
+    ],
+    "description": "Add Biome instead of ESLint."
+   },
+   {
+    "flags": [
+     "--app"
+    ],
+    "description": "Use the App Router."
+   },
+   {
+    "flags": [
+     "--no-app"
+    ],
+    "description": "Use the older Pages Router."
+   },
+   {
+    "flags": [
+     "--src-dir"
+    ],
+    "description": "Put the code into the directory `src`."
+   },
+   {
+    "flags": [
+     "--no-src-dir"
+    ],
+    "description": "Do not use a directory `src`."
+   },
+   {
+    "flags": [
+     "--rspack"
+    ],
+    "description": "Build with Rspack."
+   },
+   {
+    "flags": [
+     "--import-alias"
+    ],
+    "arg": "alias",
+    "description": "Short form for imports (default: `@/*`)."
+   },
+   {
+    "flags": [
+     "--api"
+    ],
+    "description": "Create only an API, without pages."
+   },
+   {
+    "flags": [
+     "--empty"
+    ],
+    "description": "Create an empty project."
+   },
+   {
+    "flags": [
+     "--use-npm"
+    ],
+    "description": "Install with npm."
+   },
+   {
+    "flags": [
+     "--use-pnpm"
+    ],
+    "description": "Install with pnpm."
+   },
+   {
+    "flags": [
+     "--use-yarn"
+    ],
+    "description": "Install with Yarn."
+   },
+   {
+    "flags": [
+     "--use-bun"
+    ],
+    "description": "Install with Bun."
+   },
+   {
+    "flags": [
+     "--reset",
+     "--reset-preferences"
+    ],
+    "description": "Forget the saved answers."
+   },
+   {
+    "flags": [
+     "--skip-install"
+    ],
+    "description": "Do not install packages."
+   },
+   {
+    "flags": [
+     "--yes"
+    ],
+    "description": "Use saved answers or defaults for everything else."
+   },
+   {
+    "flags": [
+     "-e",
+     "--example"
+    ],
+    "arg": "name",
+    "description": "Start from an official example or a public GitHub address. Its code runs on your computer later.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "--example-path"
+    ],
+    "arg": "path",
+    "description": "Path of the example inside the repository."
+   },
+   {
+    "flags": [
+     "--agents-md"
+    ],
+    "description": "Add AGENTS.md with notes for AI tools."
+   },
+   {
+    "flags": [
+     "--no-agents-md"
+    ],
+    "description": "Do not add AGENTS.md."
+   },
+   {
+    "flags": [
+     "--disable-git"
+    ],
+    "description": "Do not create a Git repository."
+   }
+  ],
+  "args": [
+   {
+    "name": "directory",
+    "type": "directory",
+    "description": "Directory for the project.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification",
+   "network"
+  ],
+  "related": [
+   "next",
+   "create-vite",
+   "npx"
+  ],
+  "combinable": false,
+  "docs": "https://nextjs.org/docs/app/api-reference/cli/create-next-app",
+  "verification": {
+   "status": "curated",
+   "source": "Next.js source: create-next-app/index.ts",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "react-router",
+  "title": "React Router framework tools",
+  "description": "Develops and builds apps with React Router as a framework. Without a subcommand it does the same as `react-router dev`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "react",
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--no-color"
+    ],
+    "description": "Use no colors."
+   }
+  ],
+  "args": [
+   {
+    "name": "directory",
+    "type": "directory",
+    "description": "Directory of the project.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "create-react-router",
+   "vite"
+  ],
+  "combinable": false,
+  "docs": "https://reactrouter.com/api/other-api/dev",
+  "verification": {
+   "status": "curated",
+   "source": "React Router source: react-router-dev/cli/run.ts",
+   "lastVerified": "2026-12-23"
+  },
+  "subcommands": {
+   "dev": {
+    "description": "Starts the development server.",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--config"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Vite configuration file to use."
+     },
+     {
+      "flags": [
+       "--clearScreen"
+      ],
+      "description": "Allow clearing the screen."
+     },
+     {
+      "flags": [
+       "-l",
+       "--logLevel"
+      ],
+      "arg": "level",
+      "description": "How much to print: `info`, `warn`, `error` or `silent`."
+     },
+     {
+      "flags": [
+       "-m",
+       "--mode"
+      ],
+      "arg": "mode",
+      "description": "Set the mode for `.env` files."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "description": "Start the inspector of Node.js."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--host"
+      ],
+      "arg": "address",
+      "description": "Address to listen on. Without a value, or with `0.0.0.0`, other devices in the network can open the page.",
+      "risks": [
+       "network"
+      ],
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--port"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Port to listen on."
+     },
+     {
+      "flags": [
+       "--open"
+      ],
+      "arg": "path",
+      "description": "Open the browser at the start.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--strictPort"
+      ],
+      "description": "Stop if the port is in use, instead of taking the next one."
+     },
+     {
+      "flags": [
+       "--cors"
+      ],
+      "description": "Allow requests from other websites."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Prepare the dependencies again."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project.",
+      "optional": true
+     }
+    ],
+    "risks": []
+   },
+   "build": {
+    "description": "Builds the app for production.",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--config"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Vite configuration file to use."
+     },
+     {
+      "flags": [
+       "--clearScreen"
+      ],
+      "description": "Allow clearing the screen."
+     },
+     {
+      "flags": [
+       "-l",
+       "--logLevel"
+      ],
+      "arg": "level",
+      "description": "How much to print: `info`, `warn`, `error` or `silent`."
+     },
+     {
+      "flags": [
+       "-m",
+       "--mode"
+      ],
+      "arg": "mode",
+      "description": "Set the mode for `.env` files."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "description": "Start the inspector of Node.js."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--assetsInlineLimit"
+      ],
+      "arg": "bytes",
+      "argType": "number",
+      "description": "Smaller files are put into the code as text."
+     },
+     {
+      "flags": [
+       "--emptyOutDir"
+      ],
+      "description": "Empty the result directory, even outside the project.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--minify"
+      ],
+      "arg": "tool",
+      "description": "Tool that makes the code smaller."
+     },
+     {
+      "flags": [
+       "--sourcemapClient"
+      ],
+      "arg": "mode",
+      "description": "Write source maps for the browser. Visitors can then read the source.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--sourcemapServer"
+      ],
+      "arg": "mode",
+      "description": "Write source maps for the server.",
+      "optionalValue": true
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "routes": {
+    "description": "Lists all routes of the app.",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--config"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Vite configuration file to use."
+     },
+     {
+      "flags": [
+       "--json"
+      ],
+      "description": "Print JSON."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "reveal": {
+    "description": "Writes the entry file, which is hidden by default, into the project.",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--config"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Vite configuration file to use."
+     },
+     {
+      "flags": [
+       "--no-typescript"
+      ],
+      "description": "Write JavaScript. Deprecated."
+     }
+    ],
+    "args": [
+     {
+      "name": "entry",
+      "type": "name",
+      "description": "`entry.client` or `entry.server`.",
+      "optional": true
+     },
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "typegen": {
+    "description": "Writes TypeScript types for the routes.",
+    "options": [
+     {
+      "flags": [
+       "--watch"
+      ],
+      "description": "Write them again when routes change."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   }
+  }
+ },
+ {
+  "name": "vitest",
+  "title": "Vitest test runner",
+  "description": "Runs tests of JavaScript and TypeScript projects. In a terminal it stays open and runs tests again when files change.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "react",
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-r",
+     "--root"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory of the project."
+   },
+   {
+    "flags": [
+     "-c",
+     "--config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Configuration file to use."
+   },
+   {
+    "flags": [
+     "-u",
+     "--update"
+    ],
+    "arg": "which",
+    "description": "Write new snapshots: `new`, `all` or `none`. Look at the changes afterwards.",
+    "risks": [
+     "file-modification"
+    ],
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-w",
+     "--watch"
+    ],
+    "description": "Run tests again when files change."
+   },
+   {
+    "flags": [
+     "--run"
+    ],
+    "description": "Run once, without watching."
+   },
+   {
+    "flags": [
+     "-t",
+     "--testNamePattern",
+     "--test-name-pattern"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Run only tests whose full name matches."
+   },
+   {
+    "flags": [
+     "--dir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for tests only here."
+   },
+   {
+    "flags": [
+     "--ui"
+    ],
+    "description": "Show the results in the browser."
+   },
+   {
+    "flags": [
+     "--open"
+    ],
+    "description": "Open the browser for the results."
+   },
+   {
+    "flags": [
+     "--silent"
+    ],
+    "arg": "mode",
+    "description": "Hide what tests print. `passed-only` hides it only for tests that pass.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--reporter",
+     "--reporters"
+    ],
+    "arg": "name",
+    "description": "Format of the results, e.g. `verbose`, `dot`, `json`, `junit` or `github-actions`. May be given several times."
+   },
+   {
+    "flags": [
+     "--outputFile",
+     "--output-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the results to a file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--hideSkippedTests",
+     "--hide-skipped-tests"
+    ],
+    "description": "Do not list skipped tests."
+   },
+   {
+    "flags": [
+     "--coverage"
+    ],
+    "description": "Measure which code the tests run."
+   },
+   {
+    "flags": [
+     "--coverage.enabled"
+    ],
+    "description": "Measure which code the tests run."
+   },
+   {
+    "flags": [
+     "--coverage.provider"
+    ],
+    "arg": "name",
+    "description": "Tool for measuring: `v8` or `istanbul`."
+   },
+   {
+    "flags": [
+     "--coverage.reporter"
+    ],
+    "arg": "name",
+    "description": "Format of the report, e.g. `text`, `html` or `lcov`."
+   },
+   {
+    "flags": [
+     "--coverage.include"
+    ],
+    "arg": "pattern",
+    "argType": "glob",
+    "description": "Files to measure."
+   },
+   {
+    "flags": [
+     "--coverage.exclude"
+    ],
+    "arg": "pattern",
+    "argType": "glob",
+    "description": "Files to leave out."
+   },
+   {
+    "flags": [
+     "--coverage.reportsDirectory",
+     "--coverage.reports-directory"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for the report."
+   },
+   {
+    "flags": [
+     "--mode"
+    ],
+    "arg": "mode",
+    "description": "Mode of Vite (default: `test`)."
+   },
+   {
+    "flags": [
+     "--no-isolate"
+    ],
+    "description": "Run test files without separating them. Faster, but they can affect each other."
+   },
+   {
+    "flags": [
+     "--globals"
+    ],
+    "description": "Make `test` and `expect` available without an import."
+   },
+   {
+    "flags": [
+     "--dom"
+    ],
+    "description": "Imitate a browser with happy-dom."
+   },
+   {
+    "flags": [
+     "--environment"
+    ],
+    "arg": "name",
+    "description": "Where tests run: `node` (default), `jsdom`, `happy-dom` or `edge-runtime`. React components need a DOM."
+   },
+   {
+    "flags": [
+     "--browser"
+    ],
+    "arg": "name",
+    "description": "Run the tests in a real browser.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--browser.headless"
+    ],
+    "description": "Run the browser without a window."
+   },
+   {
+    "flags": [
+     "--browser.name"
+    ],
+    "arg": "name",
+    "description": "Browser to use."
+   },
+   {
+    "flags": [
+     "--pool"
+    ],
+    "arg": "pool",
+    "description": "How to run files: `forks` (default), `threads`, `vmThreads` or `vmForks`."
+   },
+   {
+    "flags": [
+     "--no-file-parallelism"
+    ],
+    "description": "Run one test file after the other."
+   },
+   {
+    "flags": [
+     "--maxWorkers",
+     "--max-workers"
+    ],
+    "arg": "n",
+    "description": "Highest number or percentage of parallel processes."
+   },
+   {
+    "flags": [
+     "--maxConcurrency",
+     "--max-concurrency"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Highest number of tests at the same time in one file."
+   },
+   {
+    "flags": [
+     "--passWithNoTests",
+     "--pass-with-no-tests"
+    ],
+    "description": "Report success when there are no tests."
+   },
+   {
+    "flags": [
+     "--allowOnly",
+     "--allow-only"
+    ],
+    "description": "Allow `test.only`."
+   },
+   {
+    "flags": [
+     "--shard"
+    ],
+    "arg": "index/count",
+    "description": "Run one part of the tests, e.g. `1/3`. For several machines in CI."
+   },
+   {
+    "flags": [
+     "--changed"
+    ],
+    "arg": "since",
+    "description": "Run only tests that belong to changed files.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--lastFailed",
+     "--last-failed"
+    ],
+    "description": "Run only tests that failed the last time."
+   },
+   {
+    "flags": [
+     "--sequence.shuffle"
+    ],
+    "description": "Run in random order."
+   },
+   {
+    "flags": [
+     "--seed"
+    ],
+    "arg": "seed",
+    "description": "Start value of the random order."
+   },
+   {
+    "flags": [
+     "--inspect"
+    ],
+    "arg": "[host",
+    "argType": "]port",
+    "description": "Start the inspector of Node.js.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--inspectBrk",
+     "--inspect-brk"
+    ],
+    "arg": "[host",
+    "argType": "]port",
+    "description": "Start the inspector and stop before the first test.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--testTimeout",
+     "--test-timeout"
+    ],
+    "arg": "ms",
+    "argType": "number",
+    "description": "Time limit for one test in milliseconds (default: 5000)."
+   },
+   {
+    "flags": [
+     "--hookTimeout",
+     "--hook-timeout"
+    ],
+    "arg": "ms",
+    "argType": "number",
+    "description": "Time limit for `beforeEach` and the like (default: 10000)."
+   },
+   {
+    "flags": [
+     "--bail"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Stop after this many failed tests.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--retry"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Try a failed test again this many times."
+   },
+   {
+    "flags": [
+     "--exclude"
+    ],
+    "arg": "pattern",
+    "argType": "glob",
+    "description": "Leave out these files."
+   },
+   {
+    "flags": [
+     "--typecheck"
+    ],
+    "description": "Check types too."
+   },
+   {
+    "flags": [
+     "--typecheck.only"
+    ],
+    "description": "Check only types."
+   },
+   {
+    "flags": [
+     "-p",
+     "--project"
+    ],
+    "arg": "name",
+    "description": "Run only this project. May be given several times."
+   },
+   {
+    "flags": [
+     "--logHeapUsage",
+     "--log-heap-usage"
+    ],
+    "description": "Show the memory use of each test."
+   },
+   {
+    "flags": [
+     "--standalone"
+    ],
+    "description": "Start without running tests and wait for changes."
+   },
+   {
+    "flags": [
+     "--mergeReports",
+     "--merge-reports"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Combine reports of several `--shard` runs.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--clearCache",
+     "--clear-cache"
+    ],
+    "description": "Delete the cache of Vitest and stop.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--color"
+    ],
+    "description": "Use colors."
+   },
+   {
+    "flags": [
+     "--no-color"
+    ],
+    "description": "Use no colors."
+   }
+  ],
+  "args": [
+   {
+    "name": "filter",
+    "type": "pattern",
+    "description": "Run only test files whose path contains this text.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "vite",
+   "npm",
+   "npx"
+  ],
+  "subcommands": {
+   "run": {
+    "description": "Runs the tests once.",
+    "options": [],
+    "args": [
+     {
+      "name": "filter",
+      "type": "pattern",
+      "description": "Run only test files whose path contains this text.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": []
+   },
+   "watch": {
+    "description": "Runs the tests again when files change.",
+    "options": [],
+    "args": [
+     {
+      "name": "filter",
+      "type": "pattern",
+      "description": "Run only test files whose path contains this text.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [],
+    "aliases": [
+     "dev"
+    ]
+   },
+   "related": {
+    "description": "Runs only tests that import these files.",
+    "options": [],
+    "args": [
+     {
+      "name": "file",
+      "type": "file",
+      "description": "Source file.",
+      "variadic": true
+     }
+    ],
+    "risks": []
+   },
+   "bench": {
+    "description": "Runs speed measurements.",
+    "options": [],
+    "args": [
+     {
+      "name": "filter",
+      "type": "pattern",
+      "description": "Run only test files whose path contains this text.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": []
+   },
+   "list": {
+    "description": "Lists the tests without running them.",
+    "options": [
+     {
+      "flags": [
+       "--json"
+      ],
+      "arg": "file",
+      "description": "Print JSON, or write it to a file.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--filesOnly",
+       "--files-only"
+      ],
+      "description": "List only files."
+     }
+    ],
+    "args": [
+     {
+      "name": "filter",
+      "type": "pattern",
+      "description": "Run only test files whose path contains this text.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "init": {
+    "description": "Sets up a part of Vitest in the project.",
+    "options": [],
+    "args": [
+     {
+      "name": "project",
+      "type": "name",
+      "description": "`browser`."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   }
+  },
+  "combinable": false,
+  "mistakes": [
+   "Forgetting `run` in a script. Outside CI, `vitest` then waits for changes and never ends."
+  ],
+  "docs": "https://vitest.dev/guide/cli.html",
+  "verification": {
+   "status": "curated",
+   "source": "Vitest source: cli-config.ts and cac.ts",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "create-react-app",
+  "title": "Create React App (deprecated)",
+  "description": "Creates a React project. Deprecated since 2025: use `npm create vite@latest` or `create-next-app`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "react",
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--verbose"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "--info"
+    ],
+    "description": "Print details about the system.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--scripts-version"
+    ],
+    "arg": "package",
+    "description": "Use another version of react-scripts."
+   },
+   {
+    "flags": [
+     "--template"
+    ],
+    "arg": "name",
+    "description": "Template, e.g. `typescript`."
+   },
+   {
+    "flags": [
+     "--use-pnp"
+    ],
+    "description": "Use Plug’n’Play of Yarn."
+   }
+  ],
+  "args": [
+   {
+    "name": "directory",
+    "type": "directory",
+    "description": "Directory for the project."
+   }
+  ],
+  "risks": [
+   "file-modification",
+   "network"
+  ],
+  "related": [
+   "create-vite",
+   "create-next-app",
+   "react-scripts"
+  ],
+  "combinable": false,
+  "docs": "https://react.dev/blog/2025/02/14/sunsetting-create-react-app",
+  "verification": {
+   "status": "curated",
+   "source": "React blog and Create React App source",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "react-scripts",
+  "title": "Scripts of Create React App (deprecated)",
+  "description": "Runs, tests and builds projects that were made with Create React App.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "react",
+  "options": [],
+  "args": [],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "create-react-app",
+   "vite"
+  ],
+  "subcommands": {
+   "start": {
+    "description": "Starts the development server.",
+    "options": [],
+    "args": [],
+    "risks": []
+   },
+   "build": {
+    "description": "Builds the app for production, in the directory `build`.",
+    "options": [
+     {
+      "flags": [
+       "--stats"
+      ],
+      "description": "Write details of webpack to a file."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "description": "Let React measure rendering times in production too."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "test": {
+    "description": "Runs the tests with Jest and watches for changes.",
+    "options": [
+     {
+      "flags": [
+       "--watchAll"
+      ],
+      "description": "Watch all files. `--watchAll=false` runs once."
+     },
+     {
+      "flags": [
+       "--coverage"
+      ],
+      "description": "Measure which code the tests run."
+     }
+    ],
+    "args": [
+     {
+      "name": "filter",
+      "type": "pattern",
+      "description": "Run only test files whose path contains this text.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": []
+   },
+   "eject": {
+    "description": "Copies the whole configuration into the project. This cannot be undone.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   }
+  },
+  "combinable": false,
+  "docs": "https://create-react-app.dev/docs/available-scripts",
+  "verification": {
+   "status": "curated",
+   "source": "Create React App documentation: Available Scripts",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "shadcn",
+  "title": "shadcn/ui command line",
+  "description": "Copies React components from shadcn/ui or another registry into your project. The code is then yours.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "react",
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "create-next-app",
+   "create-vite",
+   "npx"
+  ],
+  "subcommands": {
+   "init": {
+    "description": "Prepares the project and installs packages.",
+    "options": [
+     {
+      "flags": [
+       "-y",
+       "--yes"
+      ],
+      "description": "Do not ask."
+     },
+     {
+      "flags": [
+       "-c",
+       "--cwd"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory of the project."
+     },
+     {
+      "flags": [
+       "-s",
+       "--silent"
+      ],
+      "description": "No output."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "-t",
+       "--template"
+      ],
+      "arg": "name",
+      "description": "Template: `next`, `start`, `vite`, `react-router`, `laravel` or `astro`."
+     },
+     {
+      "flags": [
+       "-b",
+       "--base"
+      ],
+      "arg": "name",
+      "description": "Basic library: `base`, `radix`, `aria` or `ui-sdk`."
+     },
+     {
+      "flags": [
+       "--monorepo"
+      ],
+      "description": "Create a monorepo."
+     },
+     {
+      "flags": [
+       "-p",
+       "--preset"
+      ],
+      "arg": "name",
+      "description": "Use this preset.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "-d",
+       "--defaults"
+      ],
+      "description": "Use the default settings."
+     },
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Overwrite the configuration.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "-n",
+       "--name"
+      ],
+      "arg": "name",
+      "description": "Name of the new project."
+     },
+     {
+      "flags": [
+       "--css-variables"
+      ],
+      "description": "Use CSS variables for colors."
+     },
+     {
+      "flags": [
+       "--no-css-variables"
+      ],
+      "description": "Use no CSS variables."
+     },
+     {
+      "flags": [
+       "--rtl"
+      ],
+      "description": "Support right-to-left writing."
+     },
+     {
+      "flags": [
+       "--reinstall"
+      ],
+      "description": "Install existing components again."
+     }
+    ],
+    "args": [
+     {
+      "name": "component",
+      "type": "name",
+      "description": "Component to add.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "network"
+    ],
+    "aliases": [
+     "create"
+    ]
+   },
+   "add": {
+    "description": "Adds components to the project.",
+    "options": [
+     {
+      "flags": [
+       "-y",
+       "--yes"
+      ],
+      "description": "Do not ask."
+     },
+     {
+      "flags": [
+       "-c",
+       "--cwd"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory of the project."
+     },
+     {
+      "flags": [
+       "-s",
+       "--silent"
+      ],
+      "description": "No output."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "-o",
+       "--overwrite"
+      ],
+      "description": "Overwrite existing files, also your changes.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "-a",
+       "--all"
+      ],
+      "description": "Add all components."
+     },
+     {
+      "flags": [
+       "-p",
+       "--path"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the components."
+     },
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Show what would change, write nothing.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--diff"
+      ],
+      "arg": "file",
+      "description": "Show the differences.",
+      "risks": [
+       "read-only"
+      ],
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--view"
+      ],
+      "arg": "file",
+      "description": "Show the content of the files.",
+      "risks": [
+       "read-only"
+      ],
+      "optionalValue": true
+     }
+    ],
+    "args": [
+     {
+      "name": "component",
+      "type": "name",
+      "description": "Name or address of the component, e.g. `button`. Code from an unknown address can be harmful.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "network"
+    ]
+   }
+  },
+  "combinable": false,
+  "docs": "https://ui.shadcn.com/docs/cli",
+  "verification": {
+   "status": "curated",
+   "source": "shadcn/ui source: commands",
    "lastVerified": "2026-12-23"
   }
  },

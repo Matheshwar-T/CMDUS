@@ -1,9 +1,12 @@
-/** Types for classes, taken from an example in JSON. Used by the Dart, C#, Rust, Kotlin, Swift, Ruby and C converters. */
+/** Types for classes, taken from an example in JSON. Used by the Dart, C#, Rust, Kotlin, Swift, Ruby, Django and C converters. */
 export const MAX_JSON = 200_000;
 const MAX_DEPTH = 32;
 
+export type Like = 'datetime' | 'date' | 'uuid' | 'email' | 'url';
 export type T = { nullable: boolean } & (
-  | { k: 'null' | 'any' | 'bool' | 'int' | 'long' | 'double' | 'string' }
+  | { k: 'null' | 'any' | 'bool' | 'int' | 'long' | 'double' }
+  /** `like` is set when all examples look like it, `max` is the length of the longest one. */
+  | { k: 'string'; like?: Like; max?: number }
   | { k: 'list'; of?: T }
   | { k: 'object'; fields: Map<string, T>; name: string });
 export type Obj = Extract<T, { k: 'object' }>;
@@ -12,6 +15,14 @@ export const words = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, '$1 $2').rep
 export const pascal = (s: string) => words(s).map(w => w[0].toUpperCase() + w.slice(1).toLowerCase()).join('');
 /** Class for the items of a list: tags → Tag. */
 const singular = (s: string) => (/ies$/i.test(s) ? s.replace(/ies$/i, 'y') : /(ss|us|is)$/i.test(s) ? s : s.replace(/s$/i, ''));
+
+function looksLike(s: string): Like | undefined {
+  if (/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s)) return 'date';
+  if (/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])[T ]([01]\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d{1,9})?)?(Z|[+-]\d{2}:?\d{2})?$/.test(s)) return 'datetime';
+  if (/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(s)) return 'uuid';
+  if (s.length <= 254 && /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(s)) return 'email';
+  return /^https?:\/\/[^\s/]+\S*$/i.test(s) ? 'url' : undefined;
+}
 
 function infer(v: unknown, name: string, depth: number): T {
   if (depth > MAX_DEPTH) throw new Error(`The data is nested deeper than ${MAX_DEPTH} levels.`);
@@ -23,7 +34,7 @@ function infer(v: unknown, name: string, depth: number): T {
   }
   if (typeof v === 'object') return { k: 'object', nullable: false, name, fields: new Map(Object.entries(v).map(([k, x]) => [k, infer(x, k, depth + 1)])) };
   if (typeof v === 'number') return { k: !Number.isInteger(v) || Math.abs(v) >= 2 ** 63 ? 'double' : Math.abs(v) < 2 ** 31 ? 'int' : 'long', nullable: false };
-  return { k: typeof v === 'string' ? 'string' : 'bool', nullable: false };
+  return typeof v === 'string' ? { k: 'string', nullable: false, like: looksLike(v), max: v.length } : { k: 'bool', nullable: false };
 }
 
 /** The narrowest type that holds both. */
@@ -41,6 +52,7 @@ function merge(a: T, b: T): T {
     }
     return { k: 'object', nullable, name: a.name, fields };
   }
+  if (a.k === 'string' && b.k === 'string') return { k: 'string', nullable, like: a.like === b.like ? a.like : undefined, max: Math.max(a.max ?? 0, b.max ?? 0) };
   if (a.k === b.k) return { ...a, nullable };
   const wide = ['int', 'long', 'double'] as const;
   const x = wide.findIndex(k => k === a.k), y = wide.findIndex(k => k === b.k);

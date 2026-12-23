@@ -442,6 +442,11 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
       out.push(...explainWords(ctx, words.slice(i), parent));
       break;
     }
+    // `python manage.py migrate`: explain the command of Django.
+    if (/^py(thon)?$/.test(spec.name) && levels.length === 1 && !handedOver && !positionals.length && lookup(w.value, ctx.env)?.name === 'django-admin') {
+      out.push(...explainWords(ctx, words.slice(i), parent));
+      break;
+    }
     const pending = level.args.length ? level.args : levels.flatMap(l => l.args);
     const nextSpec = pending[positionals.length] ?? pending.find(a => a.variadic && pending.indexOf(a) <= positionals.length);
     if (nextSpec?.type === 'command') {

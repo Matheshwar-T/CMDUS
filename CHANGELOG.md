@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.28.0 — 2026-12-23
+
+- Django everywhere: a new spec for `django-admin` with all built-in commands. It also explains `python manage.py ...`, `./manage.py ...` and `python -m django ...`. All option names are checked against the Django source.
+- `flush`, `migrate <app> zero` and `collectstatic --clear` are marked as possible data loss.
+- Toolbox: JSON to Django models, with field types for dates, email addresses, URLs and UUIDs, and `ForeignKey` for nested data.
+- Django category, cheat sheet and a tip about checking migrations.
+- `python -Wa` is explained in all shells.
+
 ## 0.27.0 — 2026-12-23
 
 - Selenium everywhere: new specs for `selenium-server` with all its commands, `selenium-manager`, `chromedriver`, `msedgedriver`, `geckodriver` and `selenium-side-runner`. Option names of the server, Selenium Manager and geckodriver are checked against the official sources.

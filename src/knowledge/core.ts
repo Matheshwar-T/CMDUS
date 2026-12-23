@@ -6,6 +6,10 @@ import type { CommandSpec } from './schema';
 
 export const CORE: CommandSpec[] = [...(posix as CommandSpec[]), ...(windows as CommandSpec[])];
 
+// `python -m django` is the same program as django-admin.
+const django = CORE.find(c => c.name === 'django-admin');
+if (django) for (const c of CORE) if (c.modules && /^py(thon)?$/.test(c.name)) c.modules = { ...c.modules, django };
+
 const byEnv = new Map<Environment, Map<string, CommandSpec>>();
 for (const spec of CORE) {
   for (const env of spec.envs) {
@@ -26,6 +30,7 @@ export function lookup(name: string, env: Environment): CommandSpec | undefined 
   // Tools installed in a project keep their name: vendor/bin/phpunit, node_modules/.bin/eslint, composer.phar.
   const base = name.replace(/^(?:.*[\\/])?(?:vendor[\\/]bin|node_modules[\\/]\.bin)[\\/](?=[^\\/]+$)/, '').replace(/^\.{1,2}[\\/](?=(?:[^\\/]+\.phar|gradlew|gradlew\.bat|mvnw|mvnw\.cmd)$)/, '').replace(/^(gradlew\.bat|mvnw\.cmd)$/i, s => s.slice(0, -4)).replace(/\.(exe|phar)$/i, '').replace(/^(gcc|g\+\+|clang(?:\+\+|-format|-tidy)?)-\d{1,2}$/, '$1');
   if (/(^|[\\/])selenium-server(-standalone)?(-\d[\w.-]*)?\.jar$/.test(base)) return m.get('selenium-server');
+  if (/(^|[\\/])manage\.py$/.test(base)) return m.get('django-admin');
   // bin/rails and the other start files of a Ruby project.
   const ruby = /^(?:\.[\\/])?bin[\\/](rails|rake|bundle|rspec|rubocop)$/.exec(base);
   if (ruby) return m.get(ruby[1]);

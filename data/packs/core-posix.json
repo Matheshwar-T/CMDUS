@@ -2217,7 +2217,8 @@
     ],
     "arg": "arg",
     "argType": "text",
-    "description": "Warning control."
+    "description": "Warning control.",
+    "attached": "also"
    },
    {
     "flags": [
@@ -42043,6 +42044,1753 @@
    "status": "curated",
    "lastVerified": "2026-12-11",
    "source": "uv documentation"
+  }
+ },
+ {
+  "name": "django-admin",
+  "title": "Django",
+  "description": "Command line of Django. In a project, `manage.py` does the same with the settings of the project.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "django",
+  "options": [
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version of Django.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbosity"
+    ],
+    "arg": "level",
+    "argType": "number",
+    "description": "How much to print.",
+    "values": {
+     "0": "Nothing.",
+     "1": "Normal.",
+     "2": "More.",
+     "3": "Everything."
+    }
+   },
+   {
+    "flags": [
+     "--settings"
+    ],
+    "arg": "module",
+    "description": "Settings module, e.g. `mysite.settings.production`. Otherwise `DJANGO_SETTINGS_MODULE` counts."
+   },
+   {
+    "flags": [
+     "--pythonpath"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Also look for Python modules here."
+   },
+   {
+    "flags": [
+     "--traceback"
+    ],
+    "description": "Show the full trace of errors."
+   },
+   {
+    "flags": [
+     "--no-color"
+    ],
+    "description": "Use no colors."
+   },
+   {
+    "flags": [
+     "--force-color"
+    ],
+    "description": "Use colors even when the output goes to a file."
+   },
+   {
+    "flags": [
+     "--skip-checks"
+    ],
+    "description": "Skip the checks before the command."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "command",
+    "type": "name",
+    "description": "Command of your own project or of an installed package, with its arguments. It is not part of Django.",
+    "variadic": true,
+    "optional": true,
+    "topLevel": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "python",
+   "pip"
+  ],
+  "subcommands": {
+   "startproject": {
+    "description": "Creates a new project.",
+    "options": [
+     {
+      "flags": [
+       "--template"
+      ],
+      "arg": "path",
+      "argType": "path",
+      "description": "Use this directory, archive or URL as the template."
+     },
+     {
+      "flags": [
+       "-e",
+       "--extension"
+      ],
+      "arg": "ending",
+      "description": "File endings to fill in as templates. Default: `py`."
+     },
+     {
+      "flags": [
+       "-n",
+       "--name"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "More files to fill in as templates, by name."
+     },
+     {
+      "flags": [
+       "-x",
+       "--exclude"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory to leave out."
+     }
+    ],
+    "args": [
+     {
+      "name": "name",
+      "type": "name",
+      "description": "Name of the project. It must be a valid Python name."
+     },
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Where to create it. `.` means here.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#startproject"
+   },
+   "startapp": {
+    "description": "Creates a new app in the project.",
+    "options": [
+     {
+      "flags": [
+       "--template"
+      ],
+      "arg": "path",
+      "argType": "path",
+      "description": "Use this directory, archive or URL as the template."
+     },
+     {
+      "flags": [
+       "-e",
+       "--extension"
+      ],
+      "arg": "ending",
+      "description": "File endings to fill in as templates. Default: `py`."
+     },
+     {
+      "flags": [
+       "-n",
+       "--name"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "More files to fill in as templates, by name."
+     },
+     {
+      "flags": [
+       "-x",
+       "--exclude"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory to leave out."
+     }
+    ],
+    "args": [
+     {
+      "name": "name",
+      "type": "name",
+      "description": "Name of the app."
+     },
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Where to create it.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#startapp"
+   },
+   "runserver": {
+    "description": "Starts the development server, by default at http://127.0.0.1:8000. Not for production.",
+    "options": [
+     {
+      "flags": [
+       "-6",
+       "--ipv6"
+      ],
+      "description": "Use IPv6."
+     },
+     {
+      "flags": [
+       "--nothreading"
+      ],
+      "description": "Use only one thread."
+     },
+     {
+      "flags": [
+       "--noreload"
+      ],
+      "description": "Do not restart when code changes."
+     },
+     {
+      "flags": [
+       "--nostatic"
+      ],
+      "description": "Do not serve static files."
+     },
+     {
+      "flags": [
+       "--insecure"
+      ],
+      "description": "Serve static files even when `DEBUG` is off. Slow and possibly unsafe."
+     }
+    ],
+    "args": [
+     {
+      "name": "addrport",
+      "type": "any",
+      "description": "Port, or address and port. `0.0.0.0:8000` lets other machines connect.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#runserver"
+   },
+   "makemigrations": {
+    "description": "Writes migration files for changes in the models. It does not change the database.",
+    "options": [
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Only show what would be written."
+     },
+     {
+      "flags": [
+       "--merge"
+      ],
+      "description": "Solve conflicts between migrations."
+     },
+     {
+      "flags": [
+       "--empty"
+      ],
+      "description": "Write an empty migration, e.g. for changing data."
+     },
+     {
+      "flags": [
+       "--noinput",
+       "--no-input"
+      ],
+      "description": "Ask no questions."
+     },
+     {
+      "flags": [
+       "-n",
+       "--name"
+      ],
+      "arg": "name",
+      "description": "Name for the migration."
+     },
+     {
+      "flags": [
+       "--no-header"
+      ],
+      "description": "Write no comment at the top."
+     },
+     {
+      "flags": [
+       "--check"
+      ],
+      "description": "Write nothing, and fail if a migration is missing. Good for automatic checks."
+     },
+     {
+      "flags": [
+       "--scriptable"
+      ],
+      "description": "Print only the paths of new files on the normal output."
+     },
+     {
+      "flags": [
+       "--update"
+      ],
+      "description": "Add the changes to the newest migration."
+     }
+    ],
+    "args": [
+     {
+      "name": "app_label",
+      "type": "name",
+      "description": "Only these apps.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#makemigrations"
+   },
+   "migrate": {
+    "description": "Applies the migrations to the database, or takes them back to an earlier one.",
+    "options": [
+     {
+      "flags": [
+       "--noinput",
+       "--no-input"
+      ],
+      "description": "Ask no questions."
+     },
+     {
+      "flags": [
+       "--database"
+      ],
+      "arg": "name",
+      "description": "Database to use, by its name in `DATABASES`. Default: `default`."
+     },
+     {
+      "flags": [
+       "--fake"
+      ],
+      "description": "Mark migrations as applied without running them. The database can then differ from the models."
+     },
+     {
+      "flags": [
+       "--fake-initial"
+      ],
+      "description": "Skip the first migration of an app if its tables exist."
+     },
+     {
+      "flags": [
+       "--plan"
+      ],
+      "description": "Only show what would be done.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--run-syncdb"
+      ],
+      "description": "Create tables for apps without migrations."
+     },
+     {
+      "flags": [
+       "--check"
+      ],
+      "description": "Change nothing, and fail if a migration is not applied.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--prune"
+      ],
+      "description": "Forget migrations whose files are gone."
+     }
+    ],
+    "args": [
+     {
+      "name": "app_label",
+      "type": "name",
+      "description": "Only this app.",
+      "optional": true
+     },
+     {
+      "name": "migration",
+      "type": "name",
+      "description": "Go to this migration, also backwards. `zero` takes all back, which deletes the tables of the app.",
+      "optional": true,
+      "values": {
+       "zero": {
+        "description": "Take back all migrations of the app. Its tables and their data are deleted.",
+        "risks": [
+         "data-loss"
+        ]
+       }
+      }
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#migrate"
+   },
+   "showmigrations": {
+    "description": "Lists migrations. `[X]` means applied.",
+    "options": [
+     {
+      "flags": [
+       "--database"
+      ],
+      "arg": "name",
+      "description": "Database to use, by its name in `DATABASES`. Default: `default`."
+     },
+     {
+      "flags": [
+       "-l",
+       "--list"
+      ],
+      "description": "Group by app."
+     },
+     {
+      "flags": [
+       "-p",
+       "--plan"
+      ],
+      "description": "Show them in the order they run."
+     }
+    ],
+    "args": [
+     {
+      "name": "app_label",
+      "type": "name",
+      "description": "Only these apps.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#showmigrations"
+   },
+   "sqlmigrate": {
+    "description": "Prints the SQL of a migration without running it.",
+    "options": [
+     {
+      "flags": [
+       "--database"
+      ],
+      "arg": "name",
+      "description": "Database to use, by its name in `DATABASES`. Default: `default`."
+     },
+     {
+      "flags": [
+       "--backwards"
+      ],
+      "description": "Print the SQL for taking it back."
+     }
+    ],
+    "args": [
+     {
+      "name": "app_label",
+      "type": "name",
+      "description": "App, by its label, e.g. `blog`."
+     },
+     {
+      "name": "migration",
+      "type": "name",
+      "description": "Name of the migration, or its start, e.g. `0002`."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#sqlmigrate"
+   },
+   "squashmigrations": {
+    "description": "Joins several migrations into one.",
+    "options": [
+     {
+      "flags": [
+       "--no-optimize"
+      ],
+      "description": "Keep all steps as they are."
+     },
+     {
+      "flags": [
+       "--noinput",
+       "--no-input"
+      ],
+      "description": "Ask no questions."
+     },
+     {
+      "flags": [
+       "--squashed-name"
+      ],
+      "arg": "name",
+      "description": "Name of the new migration."
+     },
+     {
+      "flags": [
+       "--no-header"
+      ],
+      "description": "Write no comment at the top."
+     }
+    ],
+    "args": [
+     {
+      "name": "app_label",
+      "type": "name",
+      "description": "App, by its label, e.g. `blog`."
+     },
+     {
+      "name": "names",
+      "type": "name",
+      "description": "Last migration to join, or the first and the last.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#squashmigrations"
+   },
+   "optimizemigration": {
+    "description": "Makes the steps of a migration shorter.",
+    "options": [
+     {
+      "flags": [
+       "--check"
+      ],
+      "description": "Write nothing, and fail if it could be shorter."
+     }
+    ],
+    "args": [
+     {
+      "name": "app_label",
+      "type": "name",
+      "description": "App, by its label, e.g. `blog`."
+     },
+     {
+      "name": "migration",
+      "type": "name",
+      "description": "Name of the migration."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#optimizemigration"
+   },
+   "createsuperuser": {
+    "description": "Creates a user with all rights.",
+    "options": [
+     {
+      "flags": [
+       "--username"
+      ],
+      "arg": "name",
+      "description": "Name for signing in."
+     },
+     {
+      "flags": [
+       "--email"
+      ],
+      "arg": "address",
+      "description": "Email address."
+     },
+     {
+      "flags": [
+       "--noinput",
+       "--no-input"
+      ],
+      "description": "Ask no questions. The password comes from the variable `DJANGO_SUPERUSER_PASSWORD`."
+     },
+     {
+      "flags": [
+       "--database"
+      ],
+      "arg": "name",
+      "description": "Database to use, by its name in `DATABASES`. Default: `default`."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#createsuperuser"
+   },
+   "changepassword": {
+    "description": "Changes the password of a user.",
+    "options": [
+     {
+      "flags": [
+       "--database"
+      ],
+      "arg": "name",
+      "description": "Database to use, by its name in `DATABASES`. Default: `default`."
+     }
+    ],
+    "args": [
+     {
+      "name": "username",
+      "type": "name",
+      "description": "User. Default: your name on this computer.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#changepassword"
+   },
+   "shell": {
+    "description": "Opens a Python shell with the project loaded. Code there changes real data.",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--command"
+      ],
+      "arg": "code",
+      "description": "Run this Python code and exit."
+     },
+     {
+      "flags": [
+       "-i",
+       "--interface"
+      ],
+      "arg": "name",
+      "description": "Shell to use: `ipython`, `bpython` or `python`."
+     },
+     {
+      "flags": [
+       "--no-startup"
+      ],
+      "description": "Do not run the start files of Python."
+     },
+     {
+      "flags": [
+       "--no-imports"
+      ],
+      "description": "Do not import the models by itself."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#shell"
+   },
+   "dbshell": {
+    "description": "Opens the command line client of the database, e.g. `psql`. Commands there change real data.",
+    "options": [
+     {
+      "flags": [
+       "--database"
+      ],
+      "arg": "name",
+      "description": "Database to use, by its name in `DATABASES`. Default: `default`."
+     }
+    ],
+    "args": [
+     {
+      "name": "parameters",
+      "type": "any",
+      "description": "Words after `--` go to the client.",
+      "variadic": true,
+      "optional": true,
+      "afterDashes": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#dbshell"
+   },
+   "dumpdata": {
+    "description": "Prints the data of the database, for a backup or for tests. It can contain personal data and password hashes.",
+    "options": [
+     {
+      "flags": [
+       "--format"
+      ],
+      "arg": "format",
+      "description": "`json`, `jsonl`, `xml` or `yaml`. Default: `json`."
+     },
+     {
+      "flags": [
+       "--indent"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Spaces for each level."
+     },
+     {
+      "flags": [
+       "--database"
+      ],
+      "arg": "name",
+      "description": "Database to use, by its name in `DATABASES`. Default: `default`."
+     },
+     {
+      "flags": [
+       "-e",
+       "--exclude"
+      ],
+      "arg": "label",
+      "description": "App or model to leave out. May be given several times."
+     },
+     {
+      "flags": [
+       "--natural-foreign"
+      ],
+      "description": "Write names instead of ids for references, where models support it."
+     },
+     {
+      "flags": [
+       "--natural-primary"
+      ],
+      "description": "Leave out ids, where models support it."
+     },
+     {
+      "flags": [
+       "-a",
+       "--all"
+      ],
+      "description": "Include rows that a custom manager hides."
+     },
+     {
+      "flags": [
+       "--pks"
+      ],
+      "arg": "ids",
+      "description": "Only rows with these ids, separated by commas. For one model only."
+     },
+     {
+      "flags": [
+       "-o",
+       "--output"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Write to this file.",
+      "risks": [
+       "file-modification"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "label",
+      "type": "name",
+      "description": "App or model, e.g. `blog` or `blog.Post`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only",
+     "privacy"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#dumpdata"
+   },
+   "loaddata": {
+    "description": "Loads data from fixture files. Rows with the same id are replaced.",
+    "options": [
+     {
+      "flags": [
+       "--database"
+      ],
+      "arg": "name",
+      "description": "Database to use, by its name in `DATABASES`. Default: `default`."
+     },
+     {
+      "flags": [
+       "--app"
+      ],
+      "arg": "label",
+      "description": "Look only in this app."
+     },
+     {
+      "flags": [
+       "-i",
+       "--ignorenonexistent"
+      ],
+      "description": "Skip fields and models that no longer exist."
+     },
+     {
+      "flags": [
+       "-e",
+       "--exclude"
+      ],
+      "arg": "label",
+      "description": "App or model to leave out."
+     },
+     {
+      "flags": [
+       "--format"
+      ],
+      "arg": "format",
+      "description": "Format of data from standard input."
+     }
+    ],
+    "args": [
+     {
+      "name": "fixtures",
+      "type": "any",
+      "description": "Names or paths of fixtures. `-` reads standard input.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#loaddata"
+   },
+   "flush": {
+    "description": "Deletes ALL data of the database. The empty tables stay.",
+    "options": [
+     {
+      "flags": [
+       "--noinput",
+       "--no-input"
+      ],
+      "description": "Delete without asking first."
+     },
+     {
+      "flags": [
+       "--database"
+      ],
+      "arg": "name",
+      "description": "Database to use, by its name in `DATABASES`. Default: `default`."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "data-loss"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#flush"
+   },
+   "inspectdb": {
+    "description": "Prints models for the tables of an existing database.",
+    "options": [
+     {
+      "flags": [
+       "--database"
+      ],
+      "arg": "name",
+      "description": "Database to use, by its name in `DATABASES`. Default: `default`."
+     },
+     {
+      "flags": [
+       "--include-partitions"
+      ],
+      "description": "Include partitions (PostgreSQL)."
+     },
+     {
+      "flags": [
+       "--include-views"
+      ],
+      "description": "Include views."
+     }
+    ],
+    "args": [
+     {
+      "name": "tables",
+      "type": "name",
+      "description": "Only these tables.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#inspectdb"
+   },
+   "sqlflush": {
+    "description": "Prints the SQL that `flush` would run.",
+    "options": [
+     {
+      "flags": [
+       "--database"
+      ],
+      "arg": "name",
+      "description": "Database to use, by its name in `DATABASES`. Default: `default`."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#sqlflush"
+   },
+   "sqlsequencereset": {
+    "description": "Prints SQL that repairs the counters for new ids.",
+    "options": [
+     {
+      "flags": [
+       "--database"
+      ],
+      "arg": "name",
+      "description": "Database to use, by its name in `DATABASES`. Default: `default`."
+     }
+    ],
+    "args": [
+     {
+      "name": "app_label",
+      "type": "name",
+      "description": "Apps.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#sqlsequencereset"
+   },
+   "createcachetable": {
+    "description": "Creates the tables for the database cache.",
+    "options": [
+     {
+      "flags": [
+       "--database"
+      ],
+      "arg": "name",
+      "description": "Database to use, by its name in `DATABASES`. Default: `default`."
+     },
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Only print the SQL."
+     }
+    ],
+    "args": [
+     {
+      "name": "tables",
+      "type": "name",
+      "description": "Names of the tables. Deprecated.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#createcachetable"
+   },
+   "check": {
+    "description": "Looks for problems in the project without changing anything.",
+    "options": [
+     {
+      "flags": [
+       "-t",
+       "--tag"
+      ],
+      "arg": "tag",
+      "description": "Only checks with this tag, e.g. `security`."
+     },
+     {
+      "flags": [
+       "--list-tags"
+      ],
+      "description": "List all tags."
+     },
+     {
+      "flags": [
+       "--deploy"
+      ],
+      "description": "Also check the settings for production."
+     },
+     {
+      "flags": [
+       "--fail-level"
+      ],
+      "arg": "level",
+      "description": "Fail from this level on: `CRITICAL`, `ERROR`, `WARNING`, `INFO` or `DEBUG`. Default: `ERROR`."
+     },
+     {
+      "flags": [
+       "--database"
+      ],
+      "arg": "name",
+      "description": "Also run the checks for this database."
+     }
+    ],
+    "args": [
+     {
+      "name": "app_label",
+      "type": "name",
+      "description": "Only these apps.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#check"
+   },
+   "diffsettings": {
+    "description": "Shows how the settings differ from the defaults. The output can contain passwords and the `SECRET_KEY`.",
+    "options": [
+     {
+      "flags": [
+       "--all"
+      ],
+      "description": "Show all settings."
+     },
+     {
+      "flags": [
+       "--default"
+      ],
+      "arg": "module",
+      "description": "Compare with this settings module."
+     },
+     {
+      "flags": [
+       "--output"
+      ],
+      "arg": "format",
+      "description": "`hash` or `unified`."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only",
+     "privacy"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#diffsettings"
+   },
+   "test": {
+    "description": "Runs the tests with a separate test database.",
+    "options": [
+     {
+      "flags": [
+       "--noinput",
+       "--no-input"
+      ],
+      "description": "Ask no questions."
+     },
+     {
+      "flags": [
+       "--testrunner"
+      ],
+      "arg": "class",
+      "description": "Class that runs the tests."
+     },
+     {
+      "flags": [
+       "--failfast"
+      ],
+      "description": "Stop at the first failure."
+     },
+     {
+      "flags": [
+       "-t",
+       "--top-level-directory"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Top directory of the project."
+     },
+     {
+      "flags": [
+       "-p",
+       "--pattern"
+      ],
+      "arg": "pattern",
+      "argType": "pattern",
+      "description": "Names of test files. Default: `test*.py`."
+     },
+     {
+      "flags": [
+       "--keepdb"
+      ],
+      "description": "Keep the test database for the next run, which starts faster."
+     },
+     {
+      "flags": [
+       "--shuffle"
+      ],
+      "arg": "seed",
+      "argType": "number",
+      "description": "Run in random order. A number repeats an order.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "-r",
+       "--reverse"
+      ],
+      "description": "Run in the opposite order."
+     },
+     {
+      "flags": [
+       "--debug-mode"
+      ],
+      "description": "Set `DEBUG` to `True`."
+     },
+     {
+      "flags": [
+       "-d",
+       "--debug-sql"
+      ],
+      "description": "Print the SQL of failed tests."
+     },
+     {
+      "flags": [
+       "--parallel"
+      ],
+      "arg": "n",
+      "description": "Run in several processes. Without a number: one per processor.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--tag"
+      ],
+      "arg": "tag",
+      "description": "Only tests with this tag."
+     },
+     {
+      "flags": [
+       "--exclude-tag"
+      ],
+      "arg": "tag",
+      "description": "Leave out tests with this tag."
+     },
+     {
+      "flags": [
+       "--pdb"
+      ],
+      "description": "Open the debugger after a failure."
+     },
+     {
+      "flags": [
+       "-b",
+       "--buffer"
+      ],
+      "description": "Hide the output of tests that pass."
+     },
+     {
+      "flags": [
+       "--no-faulthandler"
+      ],
+      "description": "Turn off the traces for crashes."
+     },
+     {
+      "flags": [
+       "--timing"
+      ],
+      "description": "Show how long each step took."
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "arg": "pattern",
+      "argType": "pattern",
+      "description": "Only tests whose names fit."
+     },
+     {
+      "flags": [
+       "--durations"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Show the slowest tests."
+     }
+    ],
+    "args": [
+     {
+      "name": "labels",
+      "type": "any",
+      "description": "Module, class or method, e.g. `blog.tests.PostTests.test_new`, or a directory.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#test"
+   },
+   "testserver": {
+    "description": "Starts the development server with data from fixtures in a test database.",
+    "options": [
+     {
+      "flags": [
+       "--noinput",
+       "--no-input"
+      ],
+      "description": "Ask no questions."
+     },
+     {
+      "flags": [
+       "--addrport"
+      ],
+      "arg": "address",
+      "description": "Port, or address and port."
+     },
+     {
+      "flags": [
+       "-6",
+       "--ipv6"
+      ],
+      "description": "Use IPv6."
+     }
+    ],
+    "args": [
+     {
+      "name": "fixtures",
+      "type": "any",
+      "description": "Fixtures to load.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#testserver"
+   },
+   "collectstatic": {
+    "description": "Copies all static files into `STATIC_ROOT`, for the web server.",
+    "options": [
+     {
+      "flags": [
+       "--noinput",
+       "--no-input"
+      ],
+      "description": "Ask no questions."
+     },
+     {
+      "flags": [
+       "--no-post-process"
+      ],
+      "description": "Do not add hashes to names or change the files."
+     },
+     {
+      "flags": [
+       "-i",
+       "--ignore"
+      ],
+      "arg": "pattern",
+      "argType": "pattern",
+      "description": "Skip files or directories that fit this pattern. May be given several times."
+     },
+     {
+      "flags": [
+       "-n",
+       "--dry-run"
+      ],
+      "description": "Only show what would be copied."
+     },
+     {
+      "flags": [
+       "-c",
+       "--clear"
+      ],
+      "description": "Delete the files in `STATIC_ROOT` first.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "-l",
+       "--link"
+      ],
+      "description": "Make symbolic links instead of copies."
+     },
+     {
+      "flags": [
+       "--no-default-ignore"
+      ],
+      "description": "Also copy hidden and backup files."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/contrib/staticfiles/#collectstatic"
+   },
+   "findstatic": {
+    "description": "Shows where static files come from.",
+    "options": [
+     {
+      "flags": [
+       "--first"
+      ],
+      "description": "Show only the first match."
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "path",
+      "description": "Path, e.g. `css/base.css`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/contrib/staticfiles/#findstatic"
+   },
+   "makemessages": {
+    "description": "Collects the texts for translation into `.po` files.",
+    "options": [
+     {
+      "flags": [
+       "-l",
+       "--locale"
+      ],
+      "arg": "locale",
+      "description": "Language, e.g. `de` or `pt_BR`. May be given several times."
+     },
+     {
+      "flags": [
+       "-x",
+       "--exclude"
+      ],
+      "arg": "locale",
+      "description": "Language to leave out."
+     },
+     {
+      "flags": [
+       "-d",
+       "--domain"
+      ],
+      "arg": "name",
+      "description": "`django` or `djangojs`."
+     },
+     {
+      "flags": [
+       "-a",
+       "--all"
+      ],
+      "description": "Update all languages that exist."
+     },
+     {
+      "flags": [
+       "-e",
+       "--extension"
+      ],
+      "arg": "ending",
+      "description": "File endings to read, e.g. `html,txt`."
+     },
+     {
+      "flags": [
+       "-s",
+       "--symlinks"
+      ],
+      "description": "Follow symbolic links."
+     },
+     {
+      "flags": [
+       "-i",
+       "--ignore"
+      ],
+      "arg": "pattern",
+      "argType": "pattern",
+      "description": "Skip files or directories that fit this pattern. May be given several times."
+     },
+     {
+      "flags": [
+       "--no-default-ignore"
+      ],
+      "description": "Also read hidden and backup files."
+     },
+     {
+      "flags": [
+       "--no-wrap"
+      ],
+      "description": "Do not break long lines."
+     },
+     {
+      "flags": [
+       "--no-location"
+      ],
+      "description": "Do not write where a text stands."
+     },
+     {
+      "flags": [
+       "--add-location"
+      ],
+      "arg": "how",
+      "description": "How to write where a text stands: `full`, `file` or `never`.",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "--no-obsolete"
+      ],
+      "description": "Remove texts that are no longer used."
+     },
+     {
+      "flags": [
+       "--keep-pot"
+      ],
+      "description": "Keep the `.pot` file."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#makemessages"
+   },
+   "compilemessages": {
+    "description": "Turns `.po` files into `.mo` files, which Django reads.",
+    "options": [
+     {
+      "flags": [
+       "-l",
+       "--locale"
+      ],
+      "arg": "locale",
+      "description": "Language, e.g. `de` or `pt_BR`. May be given several times."
+     },
+     {
+      "flags": [
+       "-x",
+       "--exclude"
+      ],
+      "arg": "locale",
+      "description": "Language to leave out."
+     },
+     {
+      "flags": [
+       "-f",
+       "--use-fuzzy"
+      ],
+      "description": "Include translations marked as unsure."
+     },
+     {
+      "flags": [
+       "-i",
+       "--ignore"
+      ],
+      "arg": "pattern",
+      "argType": "pattern",
+      "description": "Skip files or directories that fit this pattern. May be given several times."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#compilemessages"
+   },
+   "sendtestemail": {
+    "description": "Sends a test email.",
+    "options": [
+     {
+      "flags": [
+       "--managers"
+      ],
+      "description": "Send to `MANAGERS` in the settings."
+     },
+     {
+      "flags": [
+       "--admins"
+      ],
+      "description": "Send to `ADMINS` in the settings."
+     },
+     {
+      "flags": [
+       "--using"
+      ],
+      "arg": "name",
+      "description": "Mail settings to use."
+     }
+    ],
+    "args": [
+     {
+      "name": "email",
+      "type": "any",
+      "description": "Addresses.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#sendtestemail"
+   },
+   "listurls": {
+    "description": "Lists the URL patterns of the project. Only in new versions of Django.",
+    "options": [
+     {
+      "flags": [
+       "-u",
+       "--unsorted"
+      ],
+      "description": "Do not sort."
+     },
+     {
+      "flags": [
+       "-p",
+       "--prefix"
+      ],
+      "arg": "prefix",
+      "description": "Only URLs that start like this."
+     },
+     {
+      "flags": [
+       "-f",
+       "--format"
+      ],
+      "arg": "format",
+      "description": "Format of the list."
+     }
+    ],
+    "args": [
+     {
+      "name": "more",
+      "type": "text",
+      "description": "More prefixes for `--prefix`.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#listurls"
+   },
+   "clearsessions": {
+    "description": "Deletes sessions that have expired.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#clearsessions"
+   },
+   "remove_stale_contenttypes": {
+    "description": "Deletes content types of models that no longer exist, and rows that belong to them.",
+    "options": [
+     {
+      "flags": [
+       "--noinput",
+       "--no-input"
+      ],
+      "description": "Delete without asking first."
+     },
+     {
+      "flags": [
+       "--database"
+      ],
+      "arg": "name",
+      "description": "Database to use, by its name in `DATABASES`. Default: `default`."
+     },
+     {
+      "flags": [
+       "--include-stale-apps"
+      ],
+      "description": "Also for apps that are no longer installed."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "data-loss"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/#remove-stale-contenttypes"
+   },
+   "ogrinspect": {
+    "description": "Prints a GeoDjango model for a file with map data.",
+    "options": [
+     {
+      "flags": [
+       "--blank"
+      ],
+      "arg": "fields",
+      "description": "Fields that may be empty, or `true` for all."
+     },
+     {
+      "flags": [
+       "--decimal"
+      ],
+      "arg": "fields",
+      "description": "Fields to write as `DecimalField`."
+     },
+     {
+      "flags": [
+       "--geom-name"
+      ],
+      "arg": "name",
+      "description": "Name of the geometry field."
+     },
+     {
+      "flags": [
+       "--layer"
+      ],
+      "arg": "key",
+      "description": "Layer to read."
+     },
+     {
+      "flags": [
+       "--multi-geom"
+      ],
+      "description": "Treat the geometry as a collection."
+     },
+     {
+      "flags": [
+       "--name-field"
+      ],
+      "arg": "name",
+      "description": "Field that `__str__` returns."
+     },
+     {
+      "flags": [
+       "--no-imports"
+      ],
+      "description": "Leave out the import line."
+     },
+     {
+      "flags": [
+       "--null"
+      ],
+      "arg": "fields",
+      "description": "Fields that may be `NULL`, or `true` for all."
+     },
+     {
+      "flags": [
+       "--srid"
+      ],
+      "arg": "number",
+      "description": "Coordinate system."
+     },
+     {
+      "flags": [
+       "--mapping"
+      ],
+      "description": "Also print a mapping for `LayerMapping`."
+     }
+    ],
+    "args": [
+     {
+      "name": "data_source",
+      "type": "file",
+      "description": "File, e.g. a shapefile."
+     },
+     {
+      "name": "model_name",
+      "type": "name",
+      "description": "Name of the model."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/contrib/gis/ogrinspect/"
+   },
+   "version": {
+    "description": "Shows the version of Django.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/"
+   },
+   "help": {
+    "description": "Shows help. Without a name, lists all commands.",
+    "options": [
+     {
+      "flags": [
+       "--commands"
+      ],
+      "description": "Only the names of the commands."
+     }
+    ],
+    "args": [
+     {
+      "name": "command",
+      "type": "name",
+      "description": "Command.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/"
+   }
+  },
+  "aliases": [
+   "manage.py"
+  ],
+  "combinable": false,
+  "examples": [
+   {
+    "command": "django-admin startproject mysite",
+    "description": "Create a project"
+   },
+   {
+    "command": "python manage.py runserver",
+    "description": "Start the development server"
+   }
+  ],
+  "mistakes": [
+   "Using `runserver` for a public site. It is not made for that; use a server such as Gunicorn, and set `DEBUG = False`.",
+   "Running `migrate` without `makemigrations` after a change of the models. The change then does not reach the database."
+  ],
+  "docs": "https://docs.djangoproject.com/en/stable/ref/django-admin/",
+  "verification": {
+   "status": "curated",
+   "source": "Django source: management commands",
+   "lastVerified": "2026-12-23"
   }
  },
  {

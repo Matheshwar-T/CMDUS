@@ -5,6 +5,7 @@ import { Builder, code, type Out } from './builder';
 import { html } from './html';
 import { javascript } from './js';
 import { json } from './json';
+import { looksLikeHelm, manifestKey, manifestOf, manifestValue, templateText, type Manifest } from './k8s';
 import type { Confidence, Environment, SyntaxKind, SyntaxNode } from './types';
 
 export type Lang = Extract<Environment, 'json' | 'yaml' | 'toml' | 'html' | 'css' | 'javascript' | 'markdown' | 'regex' | 'keys'>;
@@ -168,8 +169,18 @@ function composeKey(path: string[]): string | undefined {
   return table && Object.hasOwn(COMPOSE[table], key) ? COMPOSE[table][key] : undefined;
 }
 
+/** A Deployment, StatefulSet and so on must select the labels of its own pods. */
+function checkSelector(b: Builder, m: Manifest | undefined, wanted: [string, string, SyntaxNode][], labels: Map<string, string>, helm: boolean) {
+  if (!m || helm || !/^(Deployment|ReplicaSet|StatefulSet|DaemonSet)$/.test(m.kind)) return;
+  for (const [k, v, n] of wanted) if (labels.get(k) !== v) b.error(`The pod template has no label ${code(`${k}: ${v}`)}, so the cluster refuses this ${m.kind}.`, n.start, n.end);
+}
+
 function yaml(src: string): Out {
   const b = new Builder(src);
+  const helm = looksLikeHelm(src);
+  const docOf = (from: number) => { const e = /^---(\s|$)/m.exec(src.slice(from)); return manifestOf(src.slice(from, e ? from + e.index : undefined)); };
+  let manifest = docOf(0);
+  let wanted: [string, string, SyntaxNode][] = [], labels = new Map<string, string>();
   const compose = /^services:\s*(#.*)?$/m.test(src);
   const path: { indent: number; key: string }[] = [];
   let p = 0;
@@ -180,6 +191,12 @@ function yaml(src: string): Out {
     const indent = i - p;
     if (!line.trim()) { p = end + 1; continue; }
     if (line.slice(0, indent).includes('\t')) b.error('YAML does not allow tabs for indentation.', p, i);
+    if (helm && src.startsWith('{{', i)) {
+      const close = src.indexOf('}}', i), stop = close < 0 ? end : Math.max(b.lineEnd(close), end);
+      b.add('substitution', i, stop, templateText(src.slice(i, stop).trim()));
+      p = stop + 1; continue;
+    }
+    if (/^---(\s|$)/.test(line)) { checkSelector(b, manifest, wanted, labels, helm); wanted = []; labels = new Map(); path.length = 0; manifest = docOf(end + 1); }
     if (/^(---|\.\.\.)(\s|$)/.test(line)) { b.add('operator', p, p + 3, line.startsWith('---') ? 'Starts a new document.' : 'Ends the document.'); i = p + 3; }
     else if (line.startsWith('%')) { b.add('keyword', p, end, 'Directive for the YAML parser.'); p = end + 1; continue; }
     while (src[i] === '-' && (i + 1 >= end || /\s/.test(src[i + 1]))) {
@@ -195,9 +212,34 @@ function yaml(src: string): Out {
         const deeper = !!next && (next.search(/\S/) > indent || (next.search(/\S/) === indent && /^\s*-(\s|$)/.test(next)));
         while (path.length && path[path.length - 1].indent >= i - p) path.pop();
         path.push({ indent: i - p, key });
-        const known = compose ? composeKey(path.map(x => x.key)) : undefined;
+        const keys = path.map(x => x.key.replace(/^(["'])(.*)\1$/, '$2'));
+        const field = manifest ? manifestKey(manifest, keys) : undefined;
+        if (field?.warn) b.warn(field.warn, i, colon);
+        const known = compose ? composeKey(keys) : field?.text;
         b.add(key === '<<' ? 'operator' : 'identifier', i, colon + 1, key === '<<' ? 'Merge key: copies the keys of the referenced map into this one (YAML 1.1 extension).' : `Key ${code(key)}.${known ? ` ${known}` : ''}${rest ? '' : deeper ? ' Its value is the indented block below.' : ' No value, so it is null.'}`);
         i = colon + 1;
+        if (helm && rest.includes('{{')) {
+          b.add('substitution', i, end, templateText(/\{\{.*?\}\}/.exec(rest)?.[0] ?? rest));
+          p = end + 1; continue;
+        }
+        if (manifest && rest) {
+          const at = b.nodes.length;
+          const stop = yamlValue(b, i, end, indent);
+          const n = b.nodes.slice(at).find(x => x.raw === rest);
+          if (n && /^(string|number|keyword)$/.test(n.kind)) {
+            const v = manifestValue(manifest, keys, rest), plain = rest.replace(/^(["'])(.*)\1$/, '$2'), where = keys.slice(0, -1).join('.');
+            if (v.text) n.explanation = v.text;
+            if (v.warn) b.warn(v.warn, n.start, n.end);
+            if (v.error) b.error(v.error, n.start, n.end);
+            if (where === 'spec.selector.matchLabels') wanted.push([keys[keys.length - 1], plain, n]);
+            if (where === 'spec.template.metadata.labels') labels.set(keys[keys.length - 1], plain);
+          }
+          p = (stop > end ? b.lineEnd(stop) : end) + 1;
+          continue;
+        }
+      } else if (helm && src.slice(i, end).includes('{{')) {
+        b.add('substitution', i, end, templateText(/\{\{.*?\}\}/.exec(src.slice(i, end))?.[0] ?? ''));
+        p = end + 1; continue;
       }
       const stop = yamlValue(b, i, end, indent);
       p = (stop > end ? b.lineEnd(stop) : end) + 1;
@@ -205,6 +247,7 @@ function yaml(src: string): Out {
     }
     p = end + 1;
   }
+  checkSelector(b, manifest, wanted, labels, helm);
   return b;
 }
 

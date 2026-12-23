@@ -14,6 +14,7 @@ import { explainPath, explainSpecial } from './values';
 import { parsePowerShell } from './powershell';
 import { explainSql } from './sql';
 import { findSecrets } from './secrets';
+import { code } from './builder';
 import { MAX_INPUT, isCommand, type Part, type Script, type SimpleCommand, type Word } from './script';
 import type { CommandSummary, Confidence, Diagnostic, Environment, Explanation, RiskTag, SyntaxKind, SyntaxNode } from './types';
 
@@ -263,6 +264,15 @@ function asLevel(s: CommandSpec | SubSpec, root?: CommandSpec): Level {
 /** Programs that stop reading their own options at the script name, or after one of these options. */
 const INTERPRETERS = new Map<string, string[]>([['php', []], ['node', []], ['python', ['-c', '-m']], ['java', ['-jar', '-m', '--module']]]);
 
+/** Programs that run a command in a Linux container or node, whatever shell started them. */
+const IN_LINUX = new Set(['kubectl', 'minikube', 'docker', 'podman']);
+function explainInner(ctx: Ctx, outer: string, words: Word[], parent: string | undefined): SyntaxNode[] {
+  if (ctx.env === 'bash' || !IN_LINUX.has(outer) || !lookup(words[0].value, 'bash')) return explainWords(ctx, words, parent);
+  const env = ctx.env;
+  ctx.env = 'bash';
+  try { return explainWords(ctx, words, parent); } finally { ctx.env = env; }
+}
+
 function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): SyntaxNode[] {
   const out: SyntaxNode[] = [];
   const first = words[0];
@@ -311,7 +321,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
     const raw = w.raw;
     // A positional of type "command" swallows the rest: it is a nested command line.
     if (!ended && positionals.length === 0 && level.subcommands) {
-      const subName = Object.keys(level.subcommands).find(k => (ci ? k.toLowerCase() === raw.toLowerCase() : k === raw));
+      const subName = Object.keys(level.subcommands).find(k => (ci ? k.toLowerCase() === raw.toLowerCase() : k === raw)) ?? Object.keys(level.subcommands).find(k => level.subcommands![k].aliases?.includes(raw));
       if (subName) {
         const sub = level.subcommands[subName];
         const n = node(ctx, 'subcommand', w.start, w.end, raw, sub.description, 'verified', { parent, command: name, role: `${name} ${subName}`, docUrl: sub.docs });
@@ -399,7 +409,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
     const pending = level.args.length ? level.args : levels.flatMap(l => l.args);
     const nextSpec = pending[positionals.length] ?? pending.find(a => a.variadic && pending.indexOf(a) <= positionals.length);
     if (nextSpec?.type === 'command') {
-      out.push(...explainWords(ctx, words.slice(i), parent));
+      out.push(...explainInner(ctx, spec.name, words.slice(i), parent));
       break;
     }
     positionals.push(w);
@@ -411,12 +421,14 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   const argSpecs = level.args.length ? level.args : levels.slice(0, -1).flatMap(l => l.args).filter(a => !a.topLevel);
   const after = argSpecs.find(a => a.afterDashes);
   const cut = after ? Math.min(dashes, positionals.length) : positionals.length;
-  const assigned = [...assignPositionals(positionals.slice(0, cut), argSpecs.filter(a => !a.afterDashes)), ...positionals.slice(cut).map(() => after)];
+  const plain = argSpecs.filter(a => !a.afterDashes), before = positionals.slice(0, cut);
+  const isKubectl = spec.name === 'kubectl' && plain.some(a => a.name === 'resource' || a.name === 'target') && plain[0].name !== 'verb';
+  const assigned = [...(isKubectl ? assignKubectl(before, plain, plain[0].name === 'resource' && out.some(n => n.kind === 'option' && /^(-f|--filename|-k|--kustomize)/.test(n.raw))) : assignPositionals(before, plain)), ...positionals.slice(cut).map(() => after)];
   for (let k = 0; k < positionals.length; k++) {
     const w = positionals[k];
     const a = assigned[k];
     if (a?.type === 'command') {
-      out.push(...explainWords(ctx, positionals.slice(k), parent));
+      out.push(...explainInner(ctx, spec.name, positionals.slice(k), parent));
       break;
     }
     if (!a) {
@@ -425,7 +437,11 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
     }
     // Gradle tasks can carry a project path: :app:test.
     const key = w.value.startsWith(':') ? w.value.replace(/^.*:/, '') : w.value;
-    const known = a.values && Object.hasOwn(a.values, key) ? a.values[key] : undefined;
+    const slash = spec.name === 'kubectl' && a.values && a.name !== 'verb' ? key.indexOf('/') : -1;
+    const kinds = (slash > 0 ? [key.slice(0, slash)] : a.name === 'resource' && spec.name === 'kubectl' ? key.split(',') : []).map(x => x.replace(/\..*$/, ''));
+    const meanings = kinds.map(x => (a.values && Object.hasOwn(a.values, x) ? a.values[x] : undefined));
+    const known = meanings.length && meanings.every(x => typeof x === 'string') ? (slash > 0 ? `${code(key.slice(slash + 1))} of type ${kinds[0]}. ${meanings[0]}` : meanings.join(' '))
+      : a.values && a.name !== 'target' && Object.hasOwn(a.values, key) ? a.values[key] : undefined;
     const text = known === undefined ? a.description : typeof known === 'string' ? known : known.description;
     if (typeof known === 'object') known.risks?.forEach(r => risks.add(r));
     const tv = typedValue(ctx, w, a.type, text, parent, name);
@@ -454,6 +470,19 @@ function finishRisks(ctx: Ctx, summary: CommandSummary, risks: Set<RiskTag>) {
   list.forEach(r => ctx.risks.add(r));
 }
 
+
+/** kubectl arguments are known by their form: `deploy/web`, `web`, `app=web` or `8080:80`. */
+function assignKubectl(words: Word[], specs: ArgSpec[], fromFile: boolean): (ArgSpec | undefined)[] {
+  const by = (n: string) => specs.find(s => s.name === n);
+  const type = by('resource') ?? by('target'), name = by('name'), setting = by('setting');
+  let typed = fromFile || !type;
+  return words.map((w, k) => {
+    const v = w.value;
+    if (typed && setting && ((setting.type === 'name' && k === words.length - 1) || /^[^/]*=|=|-$|:NoSchedule|:NoExecute|:PreferNoSchedule/.test(v) || setting.type === 'port' || !name)) return setting;
+    if (!typed || (type && /^[a-z][a-z0-9.-]*\/./i.test(v))) { typed = true; return type; }
+    return name ?? setting;
+  });
+}
 
 function assignPositionals(words: Word[], specs: ArgSpec[]): (ArgSpec | undefined)[] {
   const vIdx = specs.findIndex(s => s.variadic);
@@ -556,7 +585,8 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
       return 1;
     }
   }
-  const combinable = levels[0].combinable && ctx.env === 'bash' && /^-[A-Za-z0-9]{2,}$/.test(raw);
+  // Tools such as docker and kubectl read -it in every shell.
+  const combinable = levels[0].combinable && /^-[A-Za-z0-9]{2,}$/.test(raw) && (ctx.env === 'bash' || [...raw.slice(1)].every(c => findOption(levels, `-${c}`, false)));
   if (combinable) {
     const n = expandBundle(ctx, w, 1, levels, program, parent, risks, false);
     out.push(n);

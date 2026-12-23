@@ -15,7 +15,7 @@ function Options({ options }: { options?: OptionSpec[] }) {
 function Sub({ name, sub, prefix, env }: { name: string; sub: SubSpec; prefix: string; env: string }) {
   return (
     <details>
-      <summary className="mono">{prefix} {name}</summary>
+      <summary className="mono">{prefix} {name}{sub.aliases ? <span className="muted"> (also {sub.aliases.join(', ')})</span> : null}</summary>
       <p><InlineMarkdown source={sub.description ?? ''} /> {sub.docs && <a href={sub.docs} target="_blank" rel="noreferrer noopener">Docs ↗</a>} <Link to={`/explain?c=${encodeURIComponent(`${prefix} ${name}`)}&env=${env}`}>Explain</Link></p>
       {sub.args?.length ? <p>Arguments: {sub.args.map(a => <code key={a.name} style={{ marginRight: 8 }}>{a.optional ? `[${a.name}]` : `<${a.name}>`}{a.variadic ? '…' : ''}</code>)}</p> : null}
       <Options options={sub.options} />

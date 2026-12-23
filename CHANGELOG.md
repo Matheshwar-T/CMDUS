@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.22.0 — 2026-12-23
+
+- Kubernetes everywhere: full specs for `kubectl` (all subcommands), `helm` and `minikube`, and a spec for `kind`. The option names are checked against the official references.
+- `kubectl` arguments are read by their form: resource types with short names (`po`, `svc`), `type/name`, `key=value` and ports.
+- The YAML explainer describes the fields of Kubernetes manifests and kustomizations, checked against the official API schema, and Helm templates. It finds common mistakes, such as labels that do not match, unquoted numbers in `env`, and Secrets that are not base64.
+- Kubernetes manifests are detected automatically.
+- Cheat sheets for manifests and Helm, a much larger `kubectl` sheet, a tip, and 17 more library pages in the Kubernetes category.
+- Commands inside containers (`kubectl exec`, `docker exec`) are read as Linux commands in PowerShell and cmd too, and joined options such as `-it` work there.
+- Subcommands can have aliases. The option and subcommand counts now include every level.
+
 ## 0.21.0 — 2026-12-23
 
 - ES6 everywhere: the Explain page has a new environment, JavaScript (ES6+). It explains arrow functions, destructuring, spread, template literals, classes, modules, promises, generators and newer syntax part by part, and names the version that added them.

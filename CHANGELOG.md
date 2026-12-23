@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0 — 2026-12-23
+
+- TOML everywhere: curated `taplo` and `tombi` specs; TOML cheat sheet (values, strings, tables, traps, tools); "the last header owns the key" tip.
+- The YAML category is now YAML & TOML. tldr-pages has no pages for TOML tools, so a separate category would be empty.
+- Toolbox: TOML ⇄ JSON validator and converter. Dates, `inf` and `nan` become JSON strings; `null` and integers too large for JavaScript are errors instead of silent changes.
+- New dependency: `smol-toml` (BSD-3-Clause), loaded on demand.
+
 ## 0.8.0 — 2026-12-11
 
 - YAML everywhere: curated `yq` (mikefarah v4) and `yamllint` specs; new YAML category (yq moved from JSON); YAML cheat sheet (syntax, strings, YAML 1.1 traps, anchors, yq, yamllint); "quote values that only look like text" tip.

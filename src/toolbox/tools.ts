@@ -244,3 +244,24 @@ export async function convertYaml(src: string, to: 'json' | 'yaml', indent = 2):
   const values = docs.map(d => d.toJS({ maxAliasCount: 100 }));
   return { text: JSON.stringify(values.length === 1 ? values[0] : values, null, indent), documents: values.length };
 }
+
+export const MAX_TOML = 200_000;
+
+function rejectNull(v: unknown, path = '$'): void {
+  if (v === null) throw new Error(`TOML has no null (at ${path}). Remove the key or give it a value.`);
+  if (typeof v === 'object') for (const [k, x] of Object.entries(v as object)) rejectNull(x, `${path}.${k}`);
+}
+
+/** Parses TOML and returns JSON, or turns a JSON object into TOML. Dates, `inf` and `nan` become JSON strings. */
+export async function convertToml(src: string, to: 'json' | 'toml', indent = 2): Promise<string> {
+  if (src.length > MAX_TOML) throw new Error(`Input is longer than ${MAX_TOML.toLocaleString()} characters.`);
+  const TOML = await import('smol-toml');
+  if (to === 'json') {
+    // JSON.stringify would silently turn inf and nan into null.
+    return JSON.stringify(TOML.parse(src), (_k, v) => (typeof v === 'number' && !Number.isFinite(v) ? String(v).replace('Infinity', 'inf').replace('NaN', 'nan') : v), indent);
+  }
+  const value: unknown = JSON.parse(src);
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) throw new Error('A TOML document must be an object at the top level.');
+  rejectNull(value);
+  return TOML.stringify(value);
+}

@@ -15312,5 +15312,1059 @@
    "lastVerified": "2026-12-11",
    "source": "yamllint documentation"
   }
+ },
+ {
+  "name": "taplo",
+  "title": "TOML toolkit: format, lint, query",
+  "description": "Formats, checks and queries TOML documents, and runs a TOML language server. `taplo fmt` rewrites files in place unless it reads stdin or is given `--check`.",
+  "synopsis": [
+   "taplo [options] <command>"
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "yaml",
+  "combinable": true,
+  "implementation": "taplo-cli",
+  "options": [
+   {
+    "flags": [
+     "--colors"
+    ],
+    "description": "When to color output: `auto` (default), `always` or `never`.",
+    "arg": "when",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--verbose"
+    ],
+    "description": "Use a verbose logging format."
+   },
+   {
+    "flags": [
+     "--log-spans"
+    ],
+    "description": "Enable logging spans."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "subcommands": {
+   "format": {
+    "description": "Formats TOML documents in place.",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--config"
+      ],
+      "description": "Use this Taplo configuration file (also set by `TAPLO_CONFIG`).",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "--cache-path"
+      ],
+      "description": "Set a cache path.",
+      "arg": "path",
+      "argType": "path"
+     },
+     {
+      "flags": [
+       "--no-auto-config"
+      ],
+      "description": "Do not search for a configuration file."
+     },
+     {
+      "flags": [
+       "-o",
+       "--option"
+      ],
+      "description": "Set a formatter option, e.g. `-o column_width=100` or `-o reorder_keys=true` (can repeat).",
+      "arg": "key=value",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Ignore syntax errors and format anyway."
+     },
+     {
+      "flags": [
+       "--check"
+      ],
+      "description": "Dry run: report files that are not correctly formatted."
+     },
+     {
+      "flags": [
+       "--diff"
+      ],
+      "description": "Print the differences as a patch."
+     },
+     {
+      "flags": [
+       "--stdin-filepath"
+      ],
+      "description": "Treat stdin as if it came from this path.",
+      "arg": "path",
+      "argType": "path"
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "pattern",
+      "description": "Paths or quoted glob patterns of TOML documents; a single `-` reads stdin.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "fmt": {
+    "description": "Formats TOML documents in place (alias of `format`).",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--config"
+      ],
+      "description": "Use this Taplo configuration file (also set by `TAPLO_CONFIG`).",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "--cache-path"
+      ],
+      "description": "Set a cache path.",
+      "arg": "path",
+      "argType": "path"
+     },
+     {
+      "flags": [
+       "--no-auto-config"
+      ],
+      "description": "Do not search for a configuration file."
+     },
+     {
+      "flags": [
+       "-o",
+       "--option"
+      ],
+      "description": "Set a formatter option, e.g. `-o column_width=100` or `-o reorder_keys=true` (can repeat).",
+      "arg": "key=value",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Ignore syntax errors and format anyway."
+     },
+     {
+      "flags": [
+       "--check"
+      ],
+      "description": "Dry run: report files that are not correctly formatted."
+     },
+     {
+      "flags": [
+       "--diff"
+      ],
+      "description": "Print the differences as a patch."
+     },
+     {
+      "flags": [
+       "--stdin-filepath"
+      ],
+      "description": "Treat stdin as if it came from this path.",
+      "arg": "path",
+      "argType": "path"
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "pattern",
+      "description": "Paths or quoted glob patterns of TOML documents; a single `-` reads stdin.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "lint": {
+    "description": "Checks TOML documents for errors, optionally against a schema.",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--config"
+      ],
+      "description": "Use this Taplo configuration file (also set by `TAPLO_CONFIG`).",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "--cache-path"
+      ],
+      "description": "Set a cache path.",
+      "arg": "path",
+      "argType": "path"
+     },
+     {
+      "flags": [
+       "--no-auto-config"
+      ],
+      "description": "Do not search for a configuration file."
+     },
+     {
+      "flags": [
+       "--schema"
+      ],
+      "description": "Validate against the JSON schema at this URL.",
+      "arg": "url",
+      "argType": "url",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--schema-catalog"
+      ],
+      "description": "Use this Schema Store or Taplo compatible catalog (can repeat).",
+      "arg": "url",
+      "argType": "url",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--default-schema-catalogs"
+      ],
+      "description": "Use the default online schema catalogs.",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--no-schema"
+      ],
+      "description": "Disable all schema validation."
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "pattern",
+      "description": "Paths or quoted glob patterns of TOML documents; a single `-` reads stdin.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "check": {
+    "description": "Checks TOML documents for errors (alias of `lint`).",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--config"
+      ],
+      "description": "Use this Taplo configuration file (also set by `TAPLO_CONFIG`).",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "--cache-path"
+      ],
+      "description": "Set a cache path.",
+      "arg": "path",
+      "argType": "path"
+     },
+     {
+      "flags": [
+       "--no-auto-config"
+      ],
+      "description": "Do not search for a configuration file."
+     },
+     {
+      "flags": [
+       "--schema"
+      ],
+      "description": "Validate against the JSON schema at this URL.",
+      "arg": "url",
+      "argType": "url",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--schema-catalog"
+      ],
+      "description": "Use this Schema Store or Taplo compatible catalog (can repeat).",
+      "arg": "url",
+      "argType": "url",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--default-schema-catalogs"
+      ],
+      "description": "Use the default online schema catalogs.",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--no-schema"
+      ],
+      "description": "Disable all schema validation."
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "pattern",
+      "description": "Paths or quoted glob patterns of TOML documents; a single `-` reads stdin.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "validate": {
+    "description": "Checks TOML documents for errors (alias of `lint`).",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--config"
+      ],
+      "description": "Use this Taplo configuration file (also set by `TAPLO_CONFIG`).",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "--cache-path"
+      ],
+      "description": "Set a cache path.",
+      "arg": "path",
+      "argType": "path"
+     },
+     {
+      "flags": [
+       "--no-auto-config"
+      ],
+      "description": "Do not search for a configuration file."
+     },
+     {
+      "flags": [
+       "--schema"
+      ],
+      "description": "Validate against the JSON schema at this URL.",
+      "arg": "url",
+      "argType": "url",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--schema-catalog"
+      ],
+      "description": "Use this Schema Store or Taplo compatible catalog (can repeat).",
+      "arg": "url",
+      "argType": "url",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--default-schema-catalogs"
+      ],
+      "description": "Use the default online schema catalogs.",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--no-schema"
+      ],
+      "description": "Disable all schema validation."
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "pattern",
+      "description": "Paths or quoted glob patterns of TOML documents; a single `-` reads stdin.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "get": {
+    "description": "Prints a value from a TOML document.",
+    "options": [
+     {
+      "flags": [
+       "-f",
+       "--file-path"
+      ],
+      "description": "TOML document to read (default: stdin).",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "-o",
+       "--output-format"
+      ],
+      "description": "Output format: `value` (default, plain text), `json` or `toml`.",
+      "arg": "format",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-s",
+       "--strip-newline"
+      ],
+      "description": "Leave out the trailing newline."
+     },
+     {
+      "flags": [
+       "--separator"
+      ],
+      "description": "Separate array values with this string (`value` format only).",
+      "arg": "text",
+      "argType": "text"
+     }
+    ],
+    "args": [
+     {
+      "name": "pattern",
+      "type": "text",
+      "description": "Dotted key such as `package.version`, `table.array[1].foo` or `dependencies.tokio-*.version`. Without it, the whole document is printed.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "config": {
+    "description": "Shows information about the Taplo config file.",
+    "subcommands": {
+     "default": {
+      "description": "Prints the default `.taplo.toml`.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "schema": {
+      "description": "Prints the JSON schema of `.taplo.toml`.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     }
+    }
+   },
+   "cfg": {
+    "description": "Alias of `config`.",
+    "subcommands": {
+     "default": {
+      "description": "Prints the default `.taplo.toml`.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "schema": {
+      "description": "Prints the JSON schema of `.taplo.toml`.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     }
+    }
+   },
+   "lsp": {
+    "description": "Runs the TOML language server for editors.",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--config"
+      ],
+      "description": "Use this Taplo configuration file (also set by `TAPLO_CONFIG`).",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "--cache-path"
+      ],
+      "description": "Set a cache path.",
+      "arg": "path",
+      "argType": "path"
+     },
+     {
+      "flags": [
+       "--no-auto-config"
+      ],
+      "description": "Do not search for a configuration file."
+     }
+    ],
+    "subcommands": {
+     "tcp": {
+      "description": "Listens on a TCP address.",
+      "options": [
+       {
+        "flags": [
+         "--address"
+        ],
+        "description": "Address to listen on. The default, `0.0.0.0:9181`, accepts connections from other machines; use `127.0.0.1:9181` to stay local.",
+        "arg": "address",
+        "argType": "host"
+       }
+      ],
+      "args": [],
+      "risks": [
+       "network"
+      ]
+     },
+     "stdio": {
+      "description": "Talks over standard input and output.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     }
+    }
+   },
+   "completions": {
+    "description": "Prints a shell completion script.",
+    "args": [
+     {
+      "name": "shell",
+      "type": "name",
+      "description": "Shell name, e.g. `bash`."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   }
+  },
+  "related": [
+   "tombi",
+   "yq"
+  ],
+  "docs": "https://taplo.tamasfe.dev/cli/introduction.html",
+  "verification": {
+   "status": "curated",
+   "source": "taplo-cli argument definitions (tamasfe/taplo)",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "tombi",
+  "title": "TOML formatter, linter and language server",
+  "description": "Formats and lints TOML files using JSON schemas, which it can download and cache. `tombi format` overwrites files unless given `--check`.",
+  "synopsis": [
+   "tombi <command> [options] [files...]"
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "yaml",
+  "combinable": true,
+  "implementation": "tombi-cli",
+  "options": [
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "subcommands": {
+   "format": {
+    "description": "Formats TOML files in place.",
+    "options": [
+     {
+      "flags": [
+       "--check"
+      ],
+      "description": "Check only; do not overwrite files."
+     },
+     {
+      "flags": [
+       "--diff"
+      ],
+      "description": "Show the format changes."
+     },
+     {
+      "flags": [
+       "--stdin-filename"
+      ],
+      "description": "Filename to assume for stdin, used to pick a schema.",
+      "arg": "name",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "--error-on-warnings"
+      ],
+      "description": "Exit with an error code when there are warnings."
+     },
+     {
+      "flags": [
+       "--diagnostics-format"
+      ],
+      "description": "Format of diagnostics: `pretty` (default), `json`, `json-lines`, `github`, `gitlab`, `junit` or `sarif`. All but `pretty` and `github` need --diagnostics-file.",
+      "arg": "format",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--diagnostics-file"
+      ],
+      "description": "Write diagnostics to this file (default stderr).",
+      "arg": "path",
+      "argType": "file",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--offline"
+      ],
+      "description": "Do not use the network; use locally cached schemas."
+     },
+     {
+      "flags": [
+       "--no-cache"
+      ],
+      "description": "Fetch the latest data instead of using the cache."
+     },
+     {
+      "flags": [
+       "--cache-ttl"
+      ],
+      "description": "Cache expiry time in seconds (default 86400).",
+      "arg": "seconds",
+      "argType": "number"
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "path",
+      "description": "Files or directories; `-` reads stdin. By default, the project directory if `tombi.toml` exists, otherwise the current directory.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "network"
+    ]
+   },
+   "fmt": {
+    "description": "Formats TOML files in place (alias of `format`).",
+    "options": [
+     {
+      "flags": [
+       "--check"
+      ],
+      "description": "Check only; do not overwrite files."
+     },
+     {
+      "flags": [
+       "--diff"
+      ],
+      "description": "Show the format changes."
+     },
+     {
+      "flags": [
+       "--stdin-filename"
+      ],
+      "description": "Filename to assume for stdin, used to pick a schema.",
+      "arg": "name",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "--error-on-warnings"
+      ],
+      "description": "Exit with an error code when there are warnings."
+     },
+     {
+      "flags": [
+       "--diagnostics-format"
+      ],
+      "description": "Format of diagnostics: `pretty` (default), `json`, `json-lines`, `github`, `gitlab`, `junit` or `sarif`. All but `pretty` and `github` need --diagnostics-file.",
+      "arg": "format",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--diagnostics-file"
+      ],
+      "description": "Write diagnostics to this file (default stderr).",
+      "arg": "path",
+      "argType": "file",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--offline"
+      ],
+      "description": "Do not use the network; use locally cached schemas."
+     },
+     {
+      "flags": [
+       "--no-cache"
+      ],
+      "description": "Fetch the latest data instead of using the cache."
+     },
+     {
+      "flags": [
+       "--cache-ttl"
+      ],
+      "description": "Cache expiry time in seconds (default 86400).",
+      "arg": "seconds",
+      "argType": "number"
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "path",
+      "description": "Files or directories; `-` reads stdin. By default, the project directory if `tombi.toml` exists, otherwise the current directory.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "network"
+    ]
+   },
+   "lint": {
+    "description": "Lints TOML files.",
+    "options": [
+     {
+      "flags": [
+       "--stdin-filename"
+      ],
+      "description": "Filename to assume for stdin, used to pick a schema.",
+      "arg": "name",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "--error-on-warnings"
+      ],
+      "description": "Exit with an error code when there are warnings."
+     },
+     {
+      "flags": [
+       "--diagnostics-format"
+      ],
+      "description": "Format of diagnostics: `pretty` (default), `json`, `json-lines`, `github`, `gitlab`, `junit` or `sarif`. All but `pretty` and `github` need --diagnostics-file.",
+      "arg": "format",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--diagnostics-file"
+      ],
+      "description": "Write diagnostics to this file (default stderr).",
+      "arg": "path",
+      "argType": "file",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--offline"
+      ],
+      "description": "Do not use the network; use locally cached schemas."
+     },
+     {
+      "flags": [
+       "--no-cache"
+      ],
+      "description": "Fetch the latest data instead of using the cache."
+     },
+     {
+      "flags": [
+       "--cache-ttl"
+      ],
+      "description": "Cache expiry time in seconds (default 86400).",
+      "arg": "seconds",
+      "argType": "number"
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "path",
+      "description": "Files or directories; `-` reads stdin. By default, the project directory if `tombi.toml` exists, otherwise the current directory.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only",
+     "network"
+    ]
+   },
+   "check": {
+    "description": "Lints TOML files (alias of `lint`).",
+    "options": [
+     {
+      "flags": [
+       "--stdin-filename"
+      ],
+      "description": "Filename to assume for stdin, used to pick a schema.",
+      "arg": "name",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "--error-on-warnings"
+      ],
+      "description": "Exit with an error code when there are warnings."
+     },
+     {
+      "flags": [
+       "--diagnostics-format"
+      ],
+      "description": "Format of diagnostics: `pretty` (default), `json`, `json-lines`, `github`, `gitlab`, `junit` or `sarif`. All but `pretty` and `github` need --diagnostics-file.",
+      "arg": "format",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--diagnostics-file"
+      ],
+      "description": "Write diagnostics to this file (default stderr).",
+      "arg": "path",
+      "argType": "file",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--offline"
+      ],
+      "description": "Do not use the network; use locally cached schemas."
+     },
+     {
+      "flags": [
+       "--no-cache"
+      ],
+      "description": "Fetch the latest data instead of using the cache."
+     },
+     {
+      "flags": [
+       "--cache-ttl"
+      ],
+      "description": "Cache expiry time in seconds (default 86400).",
+      "arg": "seconds",
+      "argType": "number"
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "path",
+      "description": "Files or directories; `-` reads stdin. By default, the project directory if `tombi.toml` exists, otherwise the current directory.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only",
+     "network"
+    ]
+   },
+   "lsp": {
+    "description": "Runs the TOML language server.",
+    "options": [
+     {
+      "flags": [
+       "--offline"
+      ],
+      "description": "Do not use the network; use locally cached schemas."
+     },
+     {
+      "flags": [
+       "--no-cache"
+      ],
+      "description": "Fetch the latest data instead of using the cache."
+     },
+     {
+      "flags": [
+       "--cache-ttl"
+      ],
+      "description": "Cache expiry time in seconds (default 86400).",
+      "arg": "seconds",
+      "argType": "number"
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network"
+    ]
+   },
+   "serve": {
+    "description": "Runs the TOML language server (alias of `lsp`).",
+    "options": [
+     {
+      "flags": [
+       "--offline"
+      ],
+      "description": "Do not use the network; use locally cached schemas."
+     },
+     {
+      "flags": [
+       "--no-cache"
+      ],
+      "description": "Fetch the latest data instead of using the cache."
+     },
+     {
+      "flags": [
+       "--cache-ttl"
+      ],
+      "description": "Cache expiry time in seconds (default 86400).",
+      "arg": "seconds",
+      "argType": "number"
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network"
+    ]
+   },
+   "cache": {
+    "description": "Manages the cache.",
+    "subcommands": {
+     "clean": {
+      "description": "Removes all cached files.",
+      "args": [],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "dir": {
+      "description": "Prints the cache directory path.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     }
+    }
+   },
+   "completion": {
+    "description": "Prints a shell completion script.",
+    "args": [
+     {
+      "name": "shell",
+      "type": "name",
+      "description": "Shell name."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   }
+  },
+  "related": [
+   "taplo"
+  ],
+  "docs": "https://tombi-toml.github.io/tombi/",
+  "verification": {
+   "status": "curated",
+   "source": "tombi-cli argument definitions (tombi-toml/tombi)",
+   "lastVerified": "2026-12-23"
+  }
  }
 ]

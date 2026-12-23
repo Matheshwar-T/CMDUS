@@ -11,6 +11,7 @@
 - jq: the filter program is explained as one string; its operators and functions are not broken down.
 - CSS: the Explain page explains CSS tools, not CSS code. The toolbox formatter keeps a space before `:` (it cannot tell selectors from declarations without a full parser) and does not reorder or shorten values.
 - YAML: `yq` options follow the Go yq v4 by Mike Farah; the Python `yq` (a jq wrapper) is not described. The toolbox parses YAML 1.2, so results can differ from YAML 1.1 tools such as PyYAML.
+- TOML: `taplo` and `tombi` have manuals and explanations but no library pages, because tldr-pages does not cover them. The toolbox converter drops comments.
 - Only 1,537 of the 7,729 imported pages have a category. The rest appear under their platform.
 - Environment detection is heuristic. Short, ambiguous inputs (such as `cd ..`) may need the environment picked by hand.
 - No Playwright end-to-end suite yet. The UI was checked by hand in desktop and mobile viewports.

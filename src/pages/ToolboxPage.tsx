@@ -3,12 +3,12 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ExplainView } from '../components/ExplainView';
 import { explain } from '../engine/explain';
 import { CORE } from '../knowledge/core';
-import { b64decode, b64encode, convertYaml, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../toolbox/tools';
+import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../toolbox/tools';
 
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'Regex tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -221,6 +221,27 @@ function Yaml() {
   );
 }
 
+function Toml() {
+  const [t, setT] = useState('title = "cmdus"\nreleased = 2026-12-23\n\n[server]\nport = 8080\n\n[[users]]\nname = "Ada"\n\n[[users]]\nname = "Lin"');
+  const [to, setTo] = useState<'json' | 'toml'>('json');
+  const [res, setRes] = useState<string | null>(null);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    let live = true;
+    convertToml(t, to).then(r => { if (live) { setRes(r); setErr(''); } }, (e: Error) => { if (live) { setRes(null); setErr(e.message); } });
+    return () => { live = false; };
+  }, [t, to]);
+  return (
+    <div className="stack">
+      <textarea rows={8} aria-label={to === 'json' ? 'TOML input' : 'JSON input'} value={t} onChange={e => setT(e.target.value)} />
+      <div className="row"><label htmlFor="t-dir">Convert</label><select id="t-dir" value={to} onChange={e => setTo(e.target.value as 'json' | 'toml')}><option value="json">TOML → JSON (validate)</option><option value="toml">JSON → TOML</option></select>{res !== null && <span className="chip ok">{to === 'json' ? 'valid TOML' : 'valid JSON'}</span>}{res !== null && <button onClick={() => navigator.clipboard?.writeText(res)}>Copy</button>}</div>
+      <p className="muted">JSON has no dates, <code>inf</code> or <code>nan</code>, so they become strings. Comments are not kept.</p>
+      {err && <pre className="diag error" role="alert">{err}</pre>}
+      {res !== null && <pre className="code out">{res}</pre>}
+    </div>
+  );
+}
+
 function Time() {
   const [t, setT] = useState(String(Math.floor(Date.now() / 1000)));
   const [d, setD] = useState(new Date().toISOString().slice(0, 16));
@@ -237,7 +258,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, css: Css, yaml: Yaml, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, css: Css, yaml: Yaml, toml: Toml, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

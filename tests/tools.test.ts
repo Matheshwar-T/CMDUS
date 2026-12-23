@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { b64decode, b64encode, convertYaml, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../src/toolbox/tools';
+import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../src/toolbox/tools';
 import { redact } from '../src/engine/secrets';
 import { validate } from '../src/store';
 
@@ -72,5 +72,22 @@ describe('yaml tool', () => {
     await expect(convertYaml('a: [1, 2', 'json')).rejects.toThrow();
     const bomb = ['a: &a [x, x, x, x, x, x, x, x, x, x]', ...'bcdefghi'.split('').map((k, i) => `${k}: &${k} [${Array(10).fill('*' + 'abcdefghi'[i]).join(', ')}]`)].join('\n');
     await expect(convertYaml(bomb, 'json')).rejects.toThrow();
+  });
+});
+
+describe('toml tool', () => {
+  it('converts TOML to JSON', async () => {
+    const r = JSON.parse(await convertToml('a = 1\nd = 2026-12-23\nx = -inf\nn = nan\n[s]\nk = "v"\n[[u]]\nn = 1\n[[u]]\nn = 2', 'json'));
+    expect(r).toEqual({ a: 1, d: '2026-12-23', x: '-inf', n: 'nan', s: { k: 'v' }, u: [{ n: 1 }, { n: 2 }] });
+  });
+  it('round-trips JSON through TOML', async () => {
+    const v = { a: 1, s: { list: ['x', 'y'] }, u: [{ n: 1 }] };
+    expect(JSON.parse(await convertToml(await convertToml(JSON.stringify(v), 'toml'), 'json'))).toEqual(v);
+  });
+  it('rejects invalid TOML, lossy integers, nulls, non-objects and long input', async () => {
+    for (const bad of ['a = 1\na = 2', 'a = web', 'a = 0755', 'a = 9007199254740993']) await expect(convertToml(bad, 'json')).rejects.toThrow();
+    await expect(convertToml('{"a":{"b":null}}', 'toml')).rejects.toThrow('$.a.b');
+    await expect(convertToml('[1]', 'toml')).rejects.toThrow('top level');
+    await expect(convertToml('#'.repeat(200_001), 'json')).rejects.toThrow('longer');
   });
 });

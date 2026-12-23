@@ -33211,6 +33211,5147 @@
   }
  },
  {
+  "name": "dotnet",
+  "title": ".NET command line",
+  "description": "Creates, builds, tests, runs and publishes programs in C#, F# and Visual Basic, and manages their packages.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   {
+    "flags": [
+     "--outdated"
+    ],
+    "description": "Show only packages with a newer version."
+   },
+   {
+    "flags": [
+     "--vulnerable"
+    ],
+    "description": "Show only packages with known security problems."
+   },
+   {
+    "flags": [
+     "--deprecated"
+    ],
+    "description": "Show only packages that should no longer be used."
+   },
+   {
+    "flags": [
+     "--include-transitive"
+    ],
+    "description": "Also show packages that are needed indirectly."
+   },
+   {
+    "flags": [
+     "--include-prerelease"
+    ],
+    "description": "Also look at versions that are not final."
+   },
+   {
+    "flags": [
+     "--highest-minor"
+    ],
+    "description": "Look only for newer versions with the same major number."
+   },
+   {
+    "flags": [
+     "--highest-patch"
+    ],
+    "description": "Look only for newer versions with the same major and minor number."
+   },
+   {
+    "flags": [
+     "--format"
+    ],
+    "arg": "format",
+    "description": "`console` or `json`."
+   },
+   {
+    "flags": [
+     "--source"
+    ],
+    "arg": "source",
+    "description": "Package source to use."
+   },
+   {
+    "flags": [
+     "-f",
+     "--framework"
+    ],
+    "arg": "framework",
+    "description": ".NET version to build for, e.g. `net8.0`."
+   },
+   {
+    "flags": [
+     "--project"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Project to use."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbosity"
+    ],
+    "arg": "level",
+    "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+   },
+   {
+    "flags": [
+     "--no-restore"
+    ],
+    "description": "Do not download packages first."
+   }
+  ],
+  "category": "csharp",
+  "options": [
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the SDK version that is used here.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--info"
+    ],
+    "description": "Print details about .NET and this system.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--list-sdks"
+    ],
+    "description": "List the installed SDKs.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--list-runtimes"
+    ],
+    "description": "List the installed runtimes.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-d",
+     "--diagnostics"
+    ],
+    "description": "Print debugging output."
+   },
+   {
+    "flags": [
+     "--roll-forward"
+    ],
+    "arg": "policy",
+    "description": "Which newer runtime may be used, e.g. `Major`."
+   },
+   {
+    "flags": [
+     "--fx-version"
+    ],
+    "arg": "version",
+    "description": "Runtime version for the program."
+   },
+   {
+    "flags": [
+     "--runtimeconfig"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Runtime settings for the program."
+   },
+   {
+    "flags": [
+     "--depsfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the dependencies of the program."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help",
+     "-?"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "program",
+    "type": "file",
+    "description": "Program (.dll) to run, or the name of an installed tool.",
+    "optional": true,
+    "topLevel": true
+   },
+   {
+    "name": "args",
+    "type": "text",
+    "description": "Arguments for the program.",
+    "variadic": true,
+    "optional": true,
+    "topLevel": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "csc",
+   "msbuild"
+  ],
+  "subcommands": {
+   "new": {
+    "description": "Creates a project or file from a template.",
+    "options": [
+     {
+      "flags": [
+       "-n",
+       "--name"
+      ],
+      "arg": "name",
+      "description": "Name of the project."
+     },
+     {
+      "flags": [
+       "-o",
+       "--output"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the files. It is created if missing."
+     },
+     {
+      "flags": [
+       "-lang",
+       "--language"
+      ],
+      "arg": "language",
+      "description": "`\"C#\"`, `\"F#\"` or `VB`."
+     },
+     {
+      "flags": [
+       "-f",
+       "--framework"
+      ],
+      "arg": "framework",
+      "description": ".NET version, e.g. `net8.0`."
+     },
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Show what would be created, but create nothing."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Replace existing files.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--no-restore"
+      ],
+      "description": "Do not download packages."
+     },
+     {
+      "flags": [
+       "--use-program-main"
+      ],
+      "description": "Write a Program class with a Main method."
+     },
+     {
+      "flags": [
+       "--use-controllers"
+      ],
+      "description": "Use controllers in a web API."
+     },
+     {
+      "flags": [
+       "-au",
+       "--auth"
+      ],
+      "arg": "kind",
+      "description": "Kind of sign-in, e.g. `Individual`."
+     },
+     {
+      "flags": [
+       "--no-https"
+      ],
+      "description": "Turn off HTTPS."
+     },
+     {
+      "flags": [
+       "--sdk-version"
+      ],
+      "arg": "version",
+      "description": "SDK version for `global.json`."
+     },
+     {
+      "flags": [
+       "--no-update-check"
+      ],
+      "description": "Do not look for a newer template."
+     },
+     {
+      "flags": [
+       "--project"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Project to use."
+     }
+    ],
+    "args": [
+     {
+      "name": "template",
+      "type": "name",
+      "description": "Template to use. `dotnet new list` shows all.",
+      "optional": true,
+      "values": {
+       "console": "Program for the command line.",
+       "classlib": "Library.",
+       "web": "Empty web app.",
+       "webapi": "Web API.",
+       "webapp": "Web app with Razor Pages.",
+       "razor": "Web app with Razor Pages.",
+       "mvc": "Web app with MVC.",
+       "blazor": "Blazor web app.",
+       "blazorwasm": "Blazor app that runs in the browser.",
+       "worker": "Service that runs in the background.",
+       "grpc": "gRPC service.",
+       "xunit": "Tests with xUnit.",
+       "nunit": "Tests with NUnit.",
+       "mstest": "Tests with MSTest.",
+       "wpf": "Windows app with WPF.",
+       "winforms": "Windows app with Windows Forms.",
+       "sln": "Solution file.",
+       "gitignore": "`.gitignore` file for .NET.",
+       "editorconfig": "`.editorconfig` file with code style rules.",
+       "globaljson": "`global.json`, which fixes the SDK version.",
+       "tool-manifest": "File for tools of this project.",
+       "nugetconfig": "NuGet settings file."
+      }
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-new",
+    "subcommands": {
+     "list": {
+      "description": "Lists the installed templates.",
+      "options": [
+       {
+        "flags": [
+         "-lang",
+         "--language"
+        ],
+        "arg": "language",
+        "description": "Only for this language."
+       },
+       {
+        "flags": [
+         "--tag"
+        ],
+        "arg": "tag",
+        "description": "Only with this tag."
+       },
+       {
+        "flags": [
+         "--type"
+        ],
+        "arg": "type",
+        "description": "Only this type, e.g. `project`."
+       },
+       {
+        "flags": [
+         "--author"
+        ],
+        "arg": "name",
+        "description": "Only from this author."
+       }
+      ],
+      "args": [
+       {
+        "name": "name",
+        "type": "text",
+        "description": "Part of the name.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-new-list"
+     },
+     "search": {
+      "description": "Searches templates on nuget.org.",
+      "options": [
+       {
+        "flags": [
+         "-lang",
+         "--language"
+        ],
+        "arg": "language",
+        "description": "Only for this language."
+       },
+       {
+        "flags": [
+         "--tag"
+        ],
+        "arg": "tag",
+        "description": "Only with this tag."
+       },
+       {
+        "flags": [
+         "--author"
+        ],
+        "arg": "name",
+        "description": "Only from this author."
+       }
+      ],
+      "args": [
+       {
+        "name": "name",
+        "type": "text",
+        "description": "Part of the name.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-new-search"
+     },
+     "install": {
+      "description": "Installs templates.",
+      "options": [
+       {
+        "flags": [
+         "--force"
+        ],
+        "description": "Install even if the templates replace others."
+       },
+       {
+        "flags": [
+         "--add-source",
+         "--nuget-source"
+        ],
+        "arg": "source",
+        "description": "Additional package source."
+       },
+       {
+        "flags": [
+         "--interactive"
+        ],
+        "description": "Allow the command to ask, e.g. for a sign-in."
+       }
+      ],
+      "args": [
+       {
+        "name": "package",
+        "type": "name",
+        "description": "Package or directory.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "network",
+       "system-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-new-install"
+     },
+     "uninstall": {
+      "description": "Removes templates.",
+      "options": [],
+      "args": [
+       {
+        "name": "package",
+        "type": "name",
+        "description": "Package or directory.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "system-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-new-uninstall"
+     },
+     "update": {
+      "description": "Updates installed templates.",
+      "options": [
+       {
+        "flags": [
+         "--check-only",
+         "--dry-run"
+        ],
+        "description": "Only show available updates."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "network",
+       "system-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-new-update"
+     }
+    }
+   },
+   "build": {
+    "description": "Builds the project and its dependencies.",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--configuration"
+      ],
+      "arg": "name",
+      "description": "Build configuration: `Debug` or `Release`."
+     },
+     {
+      "flags": [
+       "-f",
+       "--framework"
+      ],
+      "arg": "framework",
+      "description": ".NET version to build for, e.g. `net8.0`."
+     },
+     {
+      "flags": [
+       "-r",
+       "--runtime"
+      ],
+      "arg": "system",
+      "description": "System to build for, e.g. `win-x64` or `linux-arm64`."
+     },
+     {
+      "flags": [
+       "-o",
+       "--output"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the result."
+     },
+     {
+      "flags": [
+       "-p:",
+       "--property:"
+      ],
+      "description": "Set a build property, e.g. `-p:PublishSingleFile=true`.",
+      "arg": "name=value",
+      "attached": "only"
+     },
+     {
+      "flags": [
+       "-p",
+       "--property"
+      ],
+      "arg": "name=value",
+      "description": "Set a build property."
+     },
+     {
+      "flags": [
+       "--no-restore"
+      ],
+      "description": "Do not download packages first."
+     },
+     {
+      "flags": [
+       "--no-incremental"
+      ],
+      "description": "Build everything again."
+     },
+     {
+      "flags": [
+       "--no-dependencies"
+      ],
+      "description": "Do not build the projects that this one needs."
+     },
+     {
+      "flags": [
+       "--sc",
+       "--self-contained"
+      ],
+      "description": "Include .NET, so that users do not need to install it. The result is larger."
+     },
+     {
+      "flags": [
+       "--no-self-contained"
+      ],
+      "description": "Do not include .NET."
+     },
+     {
+      "flags": [
+       "-a",
+       "--arch"
+      ],
+      "arg": "arch",
+      "description": "Processor, e.g. `x64` or `arm64`."
+     },
+     {
+      "flags": [
+       "--os"
+      ],
+      "arg": "system",
+      "description": "Operating system, e.g. `linux`."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Look up all packages again."
+     },
+     {
+      "flags": [
+       "--nologo"
+      ],
+      "description": "Do not print the banner."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbosity"
+      ],
+      "arg": "level",
+      "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+     },
+     {
+      "flags": [
+       "--version-suffix"
+      ],
+      "arg": "text",
+      "argType": "text",
+      "description": "Value for `$(VersionSuffix)` in the version."
+     },
+     {
+      "flags": [
+       "-t:",
+       "--target:"
+      ],
+      "description": "Build this target, e.g. `-t:Rebuild`.",
+      "arg": "target",
+      "attached": "only"
+     },
+     {
+      "flags": [
+       "-bl:",
+       "--binaryLogger:"
+      ],
+      "description": "Write a detailed log to this file.",
+      "arg": "file",
+      "attached": "only"
+     },
+     {
+      "flags": [
+       "-bl"
+      ],
+      "description": "Write a detailed log to msbuild.binlog."
+     },
+     {
+      "flags": [
+       "--artifacts-path"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for all build results."
+     },
+     {
+      "flags": [
+       "--source"
+      ],
+      "arg": "source",
+      "description": "Package source to use."
+     },
+     {
+      "flags": [
+       "--interactive"
+      ],
+      "description": "Allow the command to ask, e.g. for a sign-in."
+     },
+     {
+      "flags": [
+       "--disable-build-servers"
+      ],
+      "description": "Do not use build servers that keep running."
+     },
+     {
+      "flags": [
+       "--ucr",
+       "--use-current-runtime"
+      ],
+      "description": "Build for the system of this computer."
+     },
+     {
+      "flags": [
+       "-sc"
+      ],
+      "description": "Include .NET, so that users do not need to install it."
+     },
+     {
+      "flags": [
+       "-warnaserror",
+       "-warnAsError"
+      ],
+      "description": "Treat every warning as an error."
+     }
+    ],
+    "args": [
+     {
+      "name": "project",
+      "type": "path",
+      "description": "Project, solution or directory; default is the current directory.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "unknown"
+    ],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-build"
+   },
+   "run": {
+    "description": "Builds the project and starts it. Put arguments for the program after `--`.",
+    "options": [
+     {
+      "flags": [
+       "--project"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Project to use."
+     },
+     {
+      "flags": [
+       "-c",
+       "--configuration"
+      ],
+      "arg": "name",
+      "description": "Build configuration: `Debug` or `Release`."
+     },
+     {
+      "flags": [
+       "-f",
+       "--framework"
+      ],
+      "arg": "framework",
+      "description": ".NET version to build for, e.g. `net8.0`."
+     },
+     {
+      "flags": [
+       "-r",
+       "--runtime"
+      ],
+      "arg": "system",
+      "description": "System to build for, e.g. `win-x64` or `linux-arm64`."
+     },
+     {
+      "flags": [
+       "-p:",
+       "--property:"
+      ],
+      "description": "Set a build property, e.g. `-p:PublishSingleFile=true`.",
+      "arg": "name=value",
+      "attached": "only"
+     },
+     {
+      "flags": [
+       "-p",
+       "--property"
+      ],
+      "arg": "name=value",
+      "description": "Set a build property."
+     },
+     {
+      "flags": [
+       "--no-build"
+      ],
+      "description": "Do not build first."
+     },
+     {
+      "flags": [
+       "--no-restore"
+      ],
+      "description": "Do not download packages first."
+     },
+     {
+      "flags": [
+       "--no-dependencies"
+      ],
+      "description": "Do not build the projects that this one needs."
+     },
+     {
+      "flags": [
+       "--no-cache"
+      ],
+      "description": "Build everything again."
+     },
+     {
+      "flags": [
+       "-lp",
+       "--launch-profile"
+      ],
+      "arg": "name",
+      "description": "Profile from launchSettings.json."
+     },
+     {
+      "flags": [
+       "--no-launch-profile"
+      ],
+      "description": "Ignore launchSettings.json."
+     },
+     {
+      "flags": [
+       "-e",
+       "--environment"
+      ],
+      "arg": "name=value",
+      "description": "Set an environment variable for the program."
+     },
+     {
+      "flags": [
+       "--file"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Run this single C# file (.NET 10 or later)."
+     },
+     {
+      "flags": [
+       "--sc",
+       "--self-contained"
+      ],
+      "description": "Include .NET, so that users do not need to install it. The result is larger."
+     },
+     {
+      "flags": [
+       "--no-self-contained"
+      ],
+      "description": "Do not include .NET."
+     },
+     {
+      "flags": [
+       "-a",
+       "--arch"
+      ],
+      "arg": "arch",
+      "description": "Processor, e.g. `x64` or `arm64`."
+     },
+     {
+      "flags": [
+       "--os"
+      ],
+      "arg": "system",
+      "description": "Operating system, e.g. `linux`."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Look up all packages again."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbosity"
+      ],
+      "arg": "level",
+      "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+     },
+     {
+      "flags": [
+       "--interactive"
+      ],
+      "description": "Allow the command to ask, e.g. for a sign-in."
+     },
+     {
+      "flags": [
+       "--artifacts-path"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for all build results."
+     }
+    ],
+    "args": [
+     {
+      "name": "file-or-args",
+      "type": "text",
+      "description": "A single .cs file (.NET 10 or later), or arguments for the program.",
+      "variadic": true,
+      "optional": true
+     },
+     {
+      "name": "args",
+      "type": "text",
+      "description": "Argument for the program.",
+      "variadic": true,
+      "optional": true,
+      "afterDashes": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-run"
+   },
+   "test": {
+    "description": "Builds the project and runs its tests.",
+    "options": [
+     {
+      "flags": [
+       "--filter"
+      ],
+      "arg": "expression",
+      "description": "Run only matching tests, e.g. `Name~Login` or `Category=Fast`."
+     },
+     {
+      "flags": [
+       "-t",
+       "--list-tests"
+      ],
+      "description": "List the tests, but do not run them."
+     },
+     {
+      "flags": [
+       "-l:",
+       "--logger:"
+      ],
+      "description": "Format for the results, e.g. `trx`.",
+      "arg": "logger",
+      "attached": "only"
+     },
+     {
+      "flags": [
+       "-l",
+       "--logger"
+      ],
+      "arg": "logger",
+      "description": "Format for the results, e.g. `trx` or `\"console;verbosity=detailed\"`."
+     },
+     {
+      "flags": [
+       "--collect"
+      ],
+      "arg": "name",
+      "description": "Collect data, e.g. `\"XPlat Code Coverage\"`."
+     },
+     {
+      "flags": [
+       "--collect:"
+      ],
+      "description": "Collect data, e.g. `\"XPlat Code Coverage\"`.",
+      "arg": "name",
+      "attached": "only"
+     },
+     {
+      "flags": [
+       "--results-directory"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the results."
+     },
+     {
+      "flags": [
+       "-s",
+       "--settings"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Settings file (.runsettings)."
+     },
+     {
+      "flags": [
+       "--blame"
+      ],
+      "description": "Find the test that crashes the run."
+     },
+     {
+      "flags": [
+       "--blame-hang-timeout"
+      ],
+      "arg": "time",
+      "description": "Stop a test that takes longer."
+     },
+     {
+      "flags": [
+       "-e",
+       "--environment"
+      ],
+      "arg": "name=value",
+      "description": "Set an environment variable for the tests."
+     },
+     {
+      "flags": [
+       "-d",
+       "--diag"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Write a log about the test run."
+     },
+     {
+      "flags": [
+       "-c",
+       "--configuration"
+      ],
+      "arg": "name",
+      "description": "Build configuration: `Debug` or `Release`."
+     },
+     {
+      "flags": [
+       "-f",
+       "--framework"
+      ],
+      "arg": "framework",
+      "description": ".NET version to build for, e.g. `net8.0`."
+     },
+     {
+      "flags": [
+       "-r",
+       "--runtime"
+      ],
+      "arg": "system",
+      "description": "System to build for, e.g. `win-x64` or `linux-arm64`."
+     },
+     {
+      "flags": [
+       "-o",
+       "--output"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the result."
+     },
+     {
+      "flags": [
+       "--no-build"
+      ],
+      "description": "Do not build first."
+     },
+     {
+      "flags": [
+       "--no-restore"
+      ],
+      "description": "Do not download packages first."
+     },
+     {
+      "flags": [
+       "--nologo"
+      ],
+      "description": "Do not print the banner."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbosity"
+      ],
+      "arg": "level",
+      "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+     },
+     {
+      "flags": [
+       "-a",
+       "--arch"
+      ],
+      "arg": "arch",
+      "description": "Processor, e.g. `x64` or `arm64`."
+     },
+     {
+      "flags": [
+       "--os"
+      ],
+      "arg": "system",
+      "description": "Operating system, e.g. `linux`."
+     },
+     {
+      "flags": [
+       "--interactive"
+      ],
+      "description": "Allow the command to ask, e.g. for a sign-in."
+     },
+     {
+      "flags": [
+       "--project"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Test project (new test platform, .NET 10 or later)."
+     },
+     {
+      "flags": [
+       "--solution"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Solution (new test platform, .NET 10 or later)."
+     },
+     {
+      "flags": [
+       "-p:",
+       "--property:"
+      ],
+      "description": "Set a build property, e.g. `-p:PublishSingleFile=true`.",
+      "arg": "name=value",
+      "attached": "only"
+     },
+     {
+      "flags": [
+       "-p",
+       "--property"
+      ],
+      "arg": "name=value",
+      "description": "Set a build property."
+     }
+    ],
+    "args": [
+     {
+      "name": "project",
+      "type": "path",
+      "description": "Project, solution or directory; default is the current directory.",
+      "optional": true
+     },
+     {
+      "name": "settings",
+      "type": "text",
+      "description": "Setting for the test runner.",
+      "variadic": true,
+      "optional": true,
+      "afterDashes": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-test"
+   },
+   "publish": {
+    "description": "Creates files that are ready to give to users or put on a server.",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--configuration"
+      ],
+      "arg": "name",
+      "description": "Build configuration: `Debug` or `Release`."
+     },
+     {
+      "flags": [
+       "-f",
+       "--framework"
+      ],
+      "arg": "framework",
+      "description": ".NET version to build for, e.g. `net8.0`."
+     },
+     {
+      "flags": [
+       "-r",
+       "--runtime"
+      ],
+      "arg": "system",
+      "description": "System to build for, e.g. `win-x64` or `linux-arm64`."
+     },
+     {
+      "flags": [
+       "-o",
+       "--output"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the result."
+     },
+     {
+      "flags": [
+       "--sc",
+       "--self-contained"
+      ],
+      "description": "Include .NET, so that users do not need to install it. The result is larger."
+     },
+     {
+      "flags": [
+       "--no-self-contained"
+      ],
+      "description": "Do not include .NET."
+     },
+     {
+      "flags": [
+       "-p:",
+       "--property:"
+      ],
+      "description": "Set a build property, e.g. `-p:PublishSingleFile=true`.",
+      "arg": "name=value",
+      "attached": "only"
+     },
+     {
+      "flags": [
+       "-p",
+       "--property"
+      ],
+      "arg": "name=value",
+      "description": "Set a build property."
+     },
+     {
+      "flags": [
+       "--no-build"
+      ],
+      "description": "Do not build first."
+     },
+     {
+      "flags": [
+       "--no-restore"
+      ],
+      "description": "Do not download packages first."
+     },
+     {
+      "flags": [
+       "--no-dependencies"
+      ],
+      "description": "Do not build the projects that this one needs."
+     },
+     {
+      "flags": [
+       "-a",
+       "--arch"
+      ],
+      "arg": "arch",
+      "description": "Processor, e.g. `x64` or `arm64`."
+     },
+     {
+      "flags": [
+       "--os"
+      ],
+      "arg": "system",
+      "description": "Operating system, e.g. `linux`."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Look up all packages again."
+     },
+     {
+      "flags": [
+       "-s",
+       "--source"
+      ],
+      "arg": "source",
+      "description": "Package source to use."
+     },
+     {
+      "flags": [
+       "--nologo"
+      ],
+      "description": "Do not print the banner."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbosity"
+      ],
+      "arg": "level",
+      "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+     },
+     {
+      "flags": [
+       "--version-suffix"
+      ],
+      "arg": "text",
+      "argType": "text",
+      "description": "Value for `$(VersionSuffix)` in the version."
+     },
+     {
+      "flags": [
+       "--artifacts-path"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for all build results."
+     },
+     {
+      "flags": [
+       "--interactive"
+      ],
+      "description": "Allow the command to ask, e.g. for a sign-in."
+     },
+     {
+      "flags": [
+       "--ucr",
+       "--use-current-runtime"
+      ],
+      "description": "Build for the system of this computer."
+     },
+     {
+      "flags": [
+       "-sc"
+      ],
+      "description": "Include .NET, so that users do not need to install it."
+     }
+    ],
+    "args": [
+     {
+      "name": "project",
+      "type": "path",
+      "description": "Project, solution or directory; default is the current directory.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "unknown"
+    ],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-publish"
+   },
+   "watch": {
+    "description": "Runs the project again, or updates it, whenever a file changes.",
+    "options": [
+     {
+      "flags": [
+       "--project"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Project to use."
+     },
+     {
+      "flags": [
+       "--no-hot-reload"
+      ],
+      "description": "Always restart instead of updating the running program."
+     },
+     {
+      "flags": [
+       "--non-interactive"
+      ],
+      "description": "Do not ask."
+     },
+     {
+      "flags": [
+       "--list"
+      ],
+      "description": "List the watched files."
+     },
+     {
+      "flags": [
+       "-q",
+       "--quiet"
+      ],
+      "description": "Show only warnings and errors."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "More output."
+     }
+    ],
+    "args": [
+     {
+      "name": "args",
+      "type": "text",
+      "description": "Arguments for the program.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-watch",
+    "subcommands": {
+     "run": {
+      "description": "Builds the project and starts it. Put arguments for the program after `--`.",
+      "options": [
+       {
+        "flags": [
+         "--project"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Project to use."
+       },
+       {
+        "flags": [
+         "-c",
+         "--configuration"
+        ],
+        "arg": "name",
+        "description": "Build configuration: `Debug` or `Release`."
+       },
+       {
+        "flags": [
+         "-f",
+         "--framework"
+        ],
+        "arg": "framework",
+        "description": ".NET version to build for, e.g. `net8.0`."
+       },
+       {
+        "flags": [
+         "-r",
+         "--runtime"
+        ],
+        "arg": "system",
+        "description": "System to build for, e.g. `win-x64` or `linux-arm64`."
+       },
+       {
+        "flags": [
+         "-p:",
+         "--property:"
+        ],
+        "description": "Set a build property, e.g. `-p:PublishSingleFile=true`.",
+        "arg": "name=value",
+        "attached": "only"
+       },
+       {
+        "flags": [
+         "-p",
+         "--property"
+        ],
+        "arg": "name=value",
+        "description": "Set a build property."
+       },
+       {
+        "flags": [
+         "--no-build"
+        ],
+        "description": "Do not build first."
+       },
+       {
+        "flags": [
+         "--no-restore"
+        ],
+        "description": "Do not download packages first."
+       },
+       {
+        "flags": [
+         "--no-dependencies"
+        ],
+        "description": "Do not build the projects that this one needs."
+       },
+       {
+        "flags": [
+         "--no-cache"
+        ],
+        "description": "Build everything again."
+       },
+       {
+        "flags": [
+         "-lp",
+         "--launch-profile"
+        ],
+        "arg": "name",
+        "description": "Profile from launchSettings.json."
+       },
+       {
+        "flags": [
+         "--no-launch-profile"
+        ],
+        "description": "Ignore launchSettings.json."
+       },
+       {
+        "flags": [
+         "-e",
+         "--environment"
+        ],
+        "arg": "name=value",
+        "description": "Set an environment variable for the program."
+       },
+       {
+        "flags": [
+         "--file"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Run this single C# file (.NET 10 or later)."
+       },
+       {
+        "flags": [
+         "--sc",
+         "--self-contained"
+        ],
+        "description": "Include .NET, so that users do not need to install it. The result is larger."
+       },
+       {
+        "flags": [
+         "--no-self-contained"
+        ],
+        "description": "Do not include .NET."
+       },
+       {
+        "flags": [
+         "-a",
+         "--arch"
+        ],
+        "arg": "arch",
+        "description": "Processor, e.g. `x64` or `arm64`."
+       },
+       {
+        "flags": [
+         "--os"
+        ],
+        "arg": "system",
+        "description": "Operating system, e.g. `linux`."
+       },
+       {
+        "flags": [
+         "--force"
+        ],
+        "description": "Look up all packages again."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbosity"
+        ],
+        "arg": "level",
+        "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+       },
+       {
+        "flags": [
+         "--interactive"
+        ],
+        "description": "Allow the command to ask, e.g. for a sign-in."
+       },
+       {
+        "flags": [
+         "--artifacts-path"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory for all build results."
+       }
+      ],
+      "args": [
+       {
+        "name": "file-or-args",
+        "type": "text",
+        "description": "A single .cs file (.NET 10 or later), or arguments for the program.",
+        "variadic": true,
+        "optional": true
+       },
+       {
+        "name": "args",
+        "type": "text",
+        "description": "Argument for the program.",
+        "variadic": true,
+        "optional": true,
+        "afterDashes": true
+       }
+      ],
+      "risks": [
+       "unknown"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-run"
+     },
+     "test": {
+      "description": "Builds the project and runs its tests.",
+      "options": [
+       {
+        "flags": [
+         "--filter"
+        ],
+        "arg": "expression",
+        "description": "Run only matching tests, e.g. `Name~Login` or `Category=Fast`."
+       },
+       {
+        "flags": [
+         "-t",
+         "--list-tests"
+        ],
+        "description": "List the tests, but do not run them."
+       },
+       {
+        "flags": [
+         "-l:",
+         "--logger:"
+        ],
+        "description": "Format for the results, e.g. `trx`.",
+        "arg": "logger",
+        "attached": "only"
+       },
+       {
+        "flags": [
+         "-l",
+         "--logger"
+        ],
+        "arg": "logger",
+        "description": "Format for the results, e.g. `trx` or `\"console;verbosity=detailed\"`."
+       },
+       {
+        "flags": [
+         "--collect"
+        ],
+        "arg": "name",
+        "description": "Collect data, e.g. `\"XPlat Code Coverage\"`."
+       },
+       {
+        "flags": [
+         "--collect:"
+        ],
+        "description": "Collect data, e.g. `\"XPlat Code Coverage\"`.",
+        "arg": "name",
+        "attached": "only"
+       },
+       {
+        "flags": [
+         "--results-directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory for the results."
+       },
+       {
+        "flags": [
+         "-s",
+         "--settings"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Settings file (.runsettings)."
+       },
+       {
+        "flags": [
+         "--blame"
+        ],
+        "description": "Find the test that crashes the run."
+       },
+       {
+        "flags": [
+         "--blame-hang-timeout"
+        ],
+        "arg": "time",
+        "description": "Stop a test that takes longer."
+       },
+       {
+        "flags": [
+         "-e",
+         "--environment"
+        ],
+        "arg": "name=value",
+        "description": "Set an environment variable for the tests."
+       },
+       {
+        "flags": [
+         "-d",
+         "--diag"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Write a log about the test run."
+       },
+       {
+        "flags": [
+         "-c",
+         "--configuration"
+        ],
+        "arg": "name",
+        "description": "Build configuration: `Debug` or `Release`."
+       },
+       {
+        "flags": [
+         "-f",
+         "--framework"
+        ],
+        "arg": "framework",
+        "description": ".NET version to build for, e.g. `net8.0`."
+       },
+       {
+        "flags": [
+         "-r",
+         "--runtime"
+        ],
+        "arg": "system",
+        "description": "System to build for, e.g. `win-x64` or `linux-arm64`."
+       },
+       {
+        "flags": [
+         "-o",
+         "--output"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory for the result."
+       },
+       {
+        "flags": [
+         "--no-build"
+        ],
+        "description": "Do not build first."
+       },
+       {
+        "flags": [
+         "--no-restore"
+        ],
+        "description": "Do not download packages first."
+       },
+       {
+        "flags": [
+         "--nologo"
+        ],
+        "description": "Do not print the banner."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbosity"
+        ],
+        "arg": "level",
+        "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+       },
+       {
+        "flags": [
+         "-a",
+         "--arch"
+        ],
+        "arg": "arch",
+        "description": "Processor, e.g. `x64` or `arm64`."
+       },
+       {
+        "flags": [
+         "--os"
+        ],
+        "arg": "system",
+        "description": "Operating system, e.g. `linux`."
+       },
+       {
+        "flags": [
+         "--interactive"
+        ],
+        "description": "Allow the command to ask, e.g. for a sign-in."
+       },
+       {
+        "flags": [
+         "--project"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Test project (new test platform, .NET 10 or later)."
+       },
+       {
+        "flags": [
+         "--solution"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Solution (new test platform, .NET 10 or later)."
+       },
+       {
+        "flags": [
+         "-p:",
+         "--property:"
+        ],
+        "description": "Set a build property, e.g. `-p:PublishSingleFile=true`.",
+        "arg": "name=value",
+        "attached": "only"
+       },
+       {
+        "flags": [
+         "-p",
+         "--property"
+        ],
+        "arg": "name=value",
+        "description": "Set a build property."
+       }
+      ],
+      "args": [
+       {
+        "name": "project",
+        "type": "path",
+        "description": "Project, solution or directory; default is the current directory.",
+        "optional": true
+       },
+       {
+        "name": "settings",
+        "type": "text",
+        "description": "Setting for the test runner.",
+        "variadic": true,
+        "optional": true,
+        "afterDashes": true
+       }
+      ],
+      "risks": [
+       "unknown"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-test"
+     },
+     "build": {
+      "description": "Builds the project and its dependencies.",
+      "options": [
+       {
+        "flags": [
+         "-c",
+         "--configuration"
+        ],
+        "arg": "name",
+        "description": "Build configuration: `Debug` or `Release`."
+       },
+       {
+        "flags": [
+         "-f",
+         "--framework"
+        ],
+        "arg": "framework",
+        "description": ".NET version to build for, e.g. `net8.0`."
+       },
+       {
+        "flags": [
+         "-r",
+         "--runtime"
+        ],
+        "arg": "system",
+        "description": "System to build for, e.g. `win-x64` or `linux-arm64`."
+       },
+       {
+        "flags": [
+         "-o",
+         "--output"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory for the result."
+       },
+       {
+        "flags": [
+         "-p:",
+         "--property:"
+        ],
+        "description": "Set a build property, e.g. `-p:PublishSingleFile=true`.",
+        "arg": "name=value",
+        "attached": "only"
+       },
+       {
+        "flags": [
+         "-p",
+         "--property"
+        ],
+        "arg": "name=value",
+        "description": "Set a build property."
+       },
+       {
+        "flags": [
+         "--no-restore"
+        ],
+        "description": "Do not download packages first."
+       },
+       {
+        "flags": [
+         "--no-incremental"
+        ],
+        "description": "Build everything again."
+       },
+       {
+        "flags": [
+         "--no-dependencies"
+        ],
+        "description": "Do not build the projects that this one needs."
+       },
+       {
+        "flags": [
+         "--sc",
+         "--self-contained"
+        ],
+        "description": "Include .NET, so that users do not need to install it. The result is larger."
+       },
+       {
+        "flags": [
+         "--no-self-contained"
+        ],
+        "description": "Do not include .NET."
+       },
+       {
+        "flags": [
+         "-a",
+         "--arch"
+        ],
+        "arg": "arch",
+        "description": "Processor, e.g. `x64` or `arm64`."
+       },
+       {
+        "flags": [
+         "--os"
+        ],
+        "arg": "system",
+        "description": "Operating system, e.g. `linux`."
+       },
+       {
+        "flags": [
+         "--force"
+        ],
+        "description": "Look up all packages again."
+       },
+       {
+        "flags": [
+         "--nologo"
+        ],
+        "description": "Do not print the banner."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbosity"
+        ],
+        "arg": "level",
+        "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+       },
+       {
+        "flags": [
+         "--version-suffix"
+        ],
+        "arg": "text",
+        "argType": "text",
+        "description": "Value for `$(VersionSuffix)` in the version."
+       },
+       {
+        "flags": [
+         "-t:",
+         "--target:"
+        ],
+        "description": "Build this target, e.g. `-t:Rebuild`.",
+        "arg": "target",
+        "attached": "only"
+       },
+       {
+        "flags": [
+         "-bl:",
+         "--binaryLogger:"
+        ],
+        "description": "Write a detailed log to this file.",
+        "arg": "file",
+        "attached": "only"
+       },
+       {
+        "flags": [
+         "-bl"
+        ],
+        "description": "Write a detailed log to msbuild.binlog."
+       },
+       {
+        "flags": [
+         "--artifacts-path"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory for all build results."
+       },
+       {
+        "flags": [
+         "--source"
+        ],
+        "arg": "source",
+        "description": "Package source to use."
+       },
+       {
+        "flags": [
+         "--interactive"
+        ],
+        "description": "Allow the command to ask, e.g. for a sign-in."
+       },
+       {
+        "flags": [
+         "--disable-build-servers"
+        ],
+        "description": "Do not use build servers that keep running."
+       },
+       {
+        "flags": [
+         "--ucr",
+         "--use-current-runtime"
+        ],
+        "description": "Build for the system of this computer."
+       },
+       {
+        "flags": [
+         "-sc"
+        ],
+        "description": "Include .NET, so that users do not need to install it."
+       },
+       {
+        "flags": [
+         "-warnaserror",
+         "-warnAsError"
+        ],
+        "description": "Treat every warning as an error."
+       }
+      ],
+      "args": [
+       {
+        "name": "project",
+        "type": "path",
+        "description": "Project, solution or directory; default is the current directory.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "file-modification",
+       "unknown"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-build"
+     }
+    }
+   },
+   "clean": {
+    "description": "Deletes the results of earlier builds.",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--configuration"
+      ],
+      "arg": "name",
+      "description": "Build configuration: `Debug` or `Release`."
+     },
+     {
+      "flags": [
+       "-f",
+       "--framework"
+      ],
+      "arg": "framework",
+      "description": ".NET version to build for, e.g. `net8.0`."
+     },
+     {
+      "flags": [
+       "-r",
+       "--runtime"
+      ],
+      "arg": "system",
+      "description": "System to build for, e.g. `win-x64` or `linux-arm64`."
+     },
+     {
+      "flags": [
+       "-o",
+       "--output"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the result."
+     },
+     {
+      "flags": [
+       "--nologo"
+      ],
+      "description": "Do not print the banner."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbosity"
+      ],
+      "arg": "level",
+      "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+     },
+     {
+      "flags": [
+       "--interactive"
+      ],
+      "description": "Allow the command to ask, e.g. for a sign-in."
+     },
+     {
+      "flags": [
+       "--artifacts-path"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for all build results."
+     }
+    ],
+    "args": [
+     {
+      "name": "project",
+      "type": "path",
+      "description": "Project, solution or directory; default is the current directory.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-clean"
+   },
+   "restore": {
+    "description": "Downloads the packages that the project needs. `build` and `run` do this too.",
+    "options": [
+     {
+      "flags": [
+       "-s",
+       "--source"
+      ],
+      "arg": "source",
+      "description": "Package source to use."
+     },
+     {
+      "flags": [
+       "--configfile"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "NuGet settings file to use."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Look up all packages again."
+     },
+     {
+      "flags": [
+       "--no-cache"
+      ],
+      "description": "Do not use the cache for package data."
+     },
+     {
+      "flags": [
+       "--no-http-cache"
+      ],
+      "description": "Do not use cached answers of package servers."
+     },
+     {
+      "flags": [
+       "--ignore-failed-sources"
+      ],
+      "description": "Only warn when a package source fails."
+     },
+     {
+      "flags": [
+       "--disable-parallel"
+      ],
+      "description": "Download one package at a time."
+     },
+     {
+      "flags": [
+       "--locked-mode"
+      ],
+      "description": "Fail when packages.lock.json does not fit. For CI."
+     },
+     {
+      "flags": [
+       "--use-lock-file"
+      ],
+      "description": "Write packages.lock.json."
+     },
+     {
+      "flags": [
+       "-r",
+       "--runtime"
+      ],
+      "arg": "system",
+      "description": "System to build for, e.g. `win-x64` or `linux-arm64`."
+     },
+     {
+      "flags": [
+       "--no-dependencies"
+      ],
+      "description": "Do not build the projects that this one needs."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbosity"
+      ],
+      "arg": "level",
+      "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+     },
+     {
+      "flags": [
+       "--interactive"
+      ],
+      "description": "Allow the command to ask, e.g. for a sign-in."
+     }
+    ],
+    "args": [
+     {
+      "name": "project",
+      "type": "path",
+      "description": "Project, solution or directory; default is the current directory.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-restore"
+   },
+   "pack": {
+    "description": "Creates a NuGet package.",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--configuration"
+      ],
+      "arg": "name",
+      "description": "Build configuration: `Debug` or `Release`."
+     },
+     {
+      "flags": [
+       "-o",
+       "--output"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the result."
+     },
+     {
+      "flags": [
+       "-p:",
+       "--property:"
+      ],
+      "description": "Set a build property, e.g. `-p:PublishSingleFile=true`.",
+      "arg": "name=value",
+      "attached": "only"
+     },
+     {
+      "flags": [
+       "-p",
+       "--property"
+      ],
+      "arg": "name=value",
+      "description": "Set a build property."
+     },
+     {
+      "flags": [
+       "--no-build"
+      ],
+      "description": "Do not build first."
+     },
+     {
+      "flags": [
+       "--no-restore"
+      ],
+      "description": "Do not download packages first."
+     },
+     {
+      "flags": [
+       "--include-symbols"
+      ],
+      "description": "Also create a package with symbols."
+     },
+     {
+      "flags": [
+       "--include-source"
+      ],
+      "description": "Also include the source code."
+     },
+     {
+      "flags": [
+       "--version-suffix"
+      ],
+      "arg": "text",
+      "argType": "text",
+      "description": "Value for `$(VersionSuffix)` in the version."
+     },
+     {
+      "flags": [
+       "--nologo"
+      ],
+      "description": "Do not print the banner."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbosity"
+      ],
+      "arg": "level",
+      "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+     }
+    ],
+    "args": [
+     {
+      "name": "project",
+      "type": "path",
+      "description": "Project, solution or directory; default is the current directory.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "unknown"
+    ],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-pack"
+   },
+   "format": {
+    "description": "Formats the code by the rules in .editorconfig. It changes the files in place.",
+    "options": [
+     {
+      "flags": [
+       "--verify-no-changes"
+      ],
+      "description": "Change nothing; return an error code when something is not formatted. For CI.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--include"
+      ],
+      "arg": "paths",
+      "argType": "path",
+      "description": "Only these files or directories."
+     },
+     {
+      "flags": [
+       "--exclude"
+      ],
+      "arg": "paths",
+      "argType": "path",
+      "description": "Leave out these files or directories."
+     },
+     {
+      "flags": [
+       "--severity"
+      ],
+      "arg": "level",
+      "description": "`info`, `warn` or `error`."
+     },
+     {
+      "flags": [
+       "--diagnostics"
+      ],
+      "arg": "ids",
+      "description": "Only these rules."
+     },
+     {
+      "flags": [
+       "--no-restore"
+      ],
+      "description": "Do not download packages first."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbosity"
+      ],
+      "arg": "level",
+      "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+     }
+    ],
+    "args": [
+     {
+      "name": "project",
+      "type": "path",
+      "description": "Project, solution or directory; default is the current directory.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-format",
+    "subcommands": {
+     "whitespace": {
+      "description": "Formats only spaces and line breaks.",
+      "options": [
+       {
+        "flags": [
+         "--verify-no-changes"
+        ],
+        "description": "Change nothing; return an error code when something is not formatted. For CI.",
+        "risks": [
+         "read-only"
+        ]
+       },
+       {
+        "flags": [
+         "--include"
+        ],
+        "arg": "paths",
+        "argType": "path",
+        "description": "Only these files or directories."
+       },
+       {
+        "flags": [
+         "--exclude"
+        ],
+        "arg": "paths",
+        "argType": "path",
+        "description": "Leave out these files or directories."
+       },
+       {
+        "flags": [
+         "--severity"
+        ],
+        "arg": "level",
+        "description": "`info`, `warn` or `error`."
+       },
+       {
+        "flags": [
+         "--diagnostics"
+        ],
+        "arg": "ids",
+        "description": "Only these rules."
+       },
+       {
+        "flags": [
+         "--no-restore"
+        ],
+        "description": "Do not download packages first."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbosity"
+        ],
+        "arg": "level",
+        "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+       }
+      ],
+      "args": [
+       {
+        "name": "project",
+        "type": "path",
+        "description": "Project, solution or directory; default is the current directory.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-format"
+     },
+     "style": {
+      "description": "Applies only code style rules.",
+      "options": [
+       {
+        "flags": [
+         "--verify-no-changes"
+        ],
+        "description": "Change nothing; return an error code when something is not formatted. For CI.",
+        "risks": [
+         "read-only"
+        ]
+       },
+       {
+        "flags": [
+         "--include"
+        ],
+        "arg": "paths",
+        "argType": "path",
+        "description": "Only these files or directories."
+       },
+       {
+        "flags": [
+         "--exclude"
+        ],
+        "arg": "paths",
+        "argType": "path",
+        "description": "Leave out these files or directories."
+       },
+       {
+        "flags": [
+         "--severity"
+        ],
+        "arg": "level",
+        "description": "`info`, `warn` or `error`."
+       },
+       {
+        "flags": [
+         "--diagnostics"
+        ],
+        "arg": "ids",
+        "description": "Only these rules."
+       },
+       {
+        "flags": [
+         "--no-restore"
+        ],
+        "description": "Do not download packages first."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbosity"
+        ],
+        "arg": "level",
+        "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+       }
+      ],
+      "args": [
+       {
+        "name": "project",
+        "type": "path",
+        "description": "Project, solution or directory; default is the current directory.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-format"
+     },
+     "analyzers": {
+      "description": "Applies only fixes of analyzers.",
+      "options": [
+       {
+        "flags": [
+         "--verify-no-changes"
+        ],
+        "description": "Change nothing; return an error code when something is not formatted. For CI.",
+        "risks": [
+         "read-only"
+        ]
+       },
+       {
+        "flags": [
+         "--include"
+        ],
+        "arg": "paths",
+        "argType": "path",
+        "description": "Only these files or directories."
+       },
+       {
+        "flags": [
+         "--exclude"
+        ],
+        "arg": "paths",
+        "argType": "path",
+        "description": "Leave out these files or directories."
+       },
+       {
+        "flags": [
+         "--severity"
+        ],
+        "arg": "level",
+        "description": "`info`, `warn` or `error`."
+       },
+       {
+        "flags": [
+         "--diagnostics"
+        ],
+        "arg": "ids",
+        "description": "Only these rules."
+       },
+       {
+        "flags": [
+         "--no-restore"
+        ],
+        "description": "Do not download packages first."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbosity"
+        ],
+        "arg": "level",
+        "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+       }
+      ],
+      "args": [
+       {
+        "name": "project",
+        "type": "path",
+        "description": "Project, solution or directory; default is the current directory.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-format"
+     }
+    }
+   },
+   "package": {
+    "description": "Works with NuGet packages (.NET 10 or later).",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-package-add",
+    "subcommands": {
+     "add": {
+      "description": "Adds a NuGet package to the project, or changes its version.",
+      "options": [
+       {
+        "flags": [
+         "-v",
+         "--version"
+        ],
+        "arg": "version",
+        "description": "Version to use."
+       },
+       {
+        "flags": [
+         "-f",
+         "--framework"
+        ],
+        "arg": "framework",
+        "description": ".NET version to build for, e.g. `net8.0`."
+       },
+       {
+        "flags": [
+         "-n",
+         "--no-restore"
+        ],
+        "description": "Do not download or check the package."
+       },
+       {
+        "flags": [
+         "-s",
+         "--source"
+        ],
+        "arg": "source",
+        "description": "Package source to use."
+       },
+       {
+        "flags": [
+         "--prerelease"
+        ],
+        "description": "Allow versions that are not final."
+       },
+       {
+        "flags": [
+         "--package-directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory for the packages."
+       },
+       {
+        "flags": [
+         "--project"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Project to use."
+       },
+       {
+        "flags": [
+         "--interactive"
+        ],
+        "description": "Allow the command to ask, e.g. for a sign-in."
+       }
+      ],
+      "args": [
+       {
+        "name": "package",
+        "type": "name",
+        "description": "Package name. `name@1.2.3` sets the version (.NET 10 or later)."
+       }
+      ],
+      "risks": [
+       "file-modification",
+       "network"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-package-add"
+     },
+     "remove": {
+      "description": "Removes a NuGet package from the project.",
+      "options": [
+       {
+        "flags": [
+         "--project"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Project to use."
+       },
+       {
+        "flags": [
+         "--interactive"
+        ],
+        "description": "Allow the command to ask, e.g. for a sign-in."
+       }
+      ],
+      "args": [
+       {
+        "name": "package",
+        "type": "name",
+        "description": "Package name."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-package-remove"
+     },
+     "list": {
+      "description": "Lists the NuGet packages of the project.",
+      "options": [
+       {
+        "flags": [
+         "--outdated"
+        ],
+        "description": "Show only packages with a newer version."
+       },
+       {
+        "flags": [
+         "--vulnerable"
+        ],
+        "description": "Show only packages with known security problems."
+       },
+       {
+        "flags": [
+         "--deprecated"
+        ],
+        "description": "Show only packages that should no longer be used."
+       },
+       {
+        "flags": [
+         "--include-transitive"
+        ],
+        "description": "Also show packages that are needed indirectly."
+       },
+       {
+        "flags": [
+         "--include-prerelease"
+        ],
+        "description": "Also look at versions that are not final."
+       },
+       {
+        "flags": [
+         "--highest-minor"
+        ],
+        "description": "Look only for newer versions with the same major number."
+       },
+       {
+        "flags": [
+         "--highest-patch"
+        ],
+        "description": "Look only for newer versions with the same major and minor number."
+       },
+       {
+        "flags": [
+         "--format"
+        ],
+        "arg": "format",
+        "description": "`console` or `json`."
+       },
+       {
+        "flags": [
+         "--source"
+        ],
+        "arg": "source",
+        "description": "Package source to use."
+       },
+       {
+        "flags": [
+         "-f",
+         "--framework"
+        ],
+        "arg": "framework",
+        "description": ".NET version to build for, e.g. `net8.0`."
+       },
+       {
+        "flags": [
+         "--project"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Project to use."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbosity"
+        ],
+        "arg": "level",
+        "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+       },
+       {
+        "flags": [
+         "--no-restore"
+        ],
+        "description": "Do not download packages first."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "network"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-package-list"
+     },
+     "search": {
+      "description": "Searches packages.",
+      "options": [
+       {
+        "flags": [
+         "--exact-match"
+        ],
+        "description": "Only the package with exactly this name."
+       },
+       {
+        "flags": [
+         "--prerelease"
+        ],
+        "description": "Also show versions that are not final."
+       },
+       {
+        "flags": [
+         "--take"
+        ],
+        "arg": "n",
+        "argType": "number",
+        "description": "Number of results."
+       },
+       {
+        "flags": [
+         "--format"
+        ],
+        "arg": "format",
+        "description": "`table` or `json`."
+       },
+       {
+        "flags": [
+         "--source"
+        ],
+        "arg": "source",
+        "description": "Package source to use."
+       }
+      ],
+      "args": [
+       {
+        "name": "term",
+        "type": "text",
+        "description": "Text to search for."
+       }
+      ],
+      "risks": [
+       "network"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-package-search"
+     },
+     "update": {
+      "description": "Updates packages of the project.",
+      "options": [
+       {
+        "flags": [
+         "--project"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Project to use."
+       },
+       {
+        "flags": [
+         "--vulnerable"
+        ],
+        "description": "Only packages with known security problems."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "name",
+        "description": "Only these packages.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-package-update"
+     }
+    }
+   },
+   "reference": {
+    "description": "Works with references to other projects (.NET 10 or later).",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-reference-add",
+    "subcommands": {
+     "add": {
+      "description": "Adds a reference to another project.",
+      "options": [
+       {
+        "flags": [
+         "-f",
+         "--framework"
+        ],
+        "arg": "framework",
+        "description": ".NET version to build for, e.g. `net8.0`."
+       },
+       {
+        "flags": [
+         "--project"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Project to use."
+       },
+       {
+        "flags": [
+         "--interactive"
+        ],
+        "description": "Allow the command to ask, e.g. for a sign-in."
+       }
+      ],
+      "args": [
+       {
+        "name": "projects",
+        "type": "file",
+        "description": "Project files to refer to.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-reference-add"
+     },
+     "remove": {
+      "description": "Removes a reference to another project.",
+      "options": [
+       {
+        "flags": [
+         "-f",
+         "--framework"
+        ],
+        "arg": "framework",
+        "description": ".NET version to build for, e.g. `net8.0`."
+       },
+       {
+        "flags": [
+         "--project"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Project to use."
+       }
+      ],
+      "args": [
+       {
+        "name": "projects",
+        "type": "file",
+        "description": "Project files to refer to.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-reference-remove"
+     },
+     "list": {
+      "description": "Lists the references to other projects.",
+      "options": [
+       {
+        "flags": [
+         "--project"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Project to use."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-reference-list"
+     }
+    }
+   },
+   "add": {
+    "description": "Adds a package or a project reference.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-package-add",
+    "leadingArg": {
+     "name": "project",
+     "type": "file",
+     "description": "Project to work with; default is the one in the current directory.",
+     "optional": true
+    },
+    "subcommands": {
+     "package": {
+      "description": "Adds a NuGet package to the project, or changes its version.",
+      "options": [
+       {
+        "flags": [
+         "-v",
+         "--version"
+        ],
+        "arg": "version",
+        "description": "Version to use."
+       },
+       {
+        "flags": [
+         "-f",
+         "--framework"
+        ],
+        "arg": "framework",
+        "description": ".NET version to build for, e.g. `net8.0`."
+       },
+       {
+        "flags": [
+         "-n",
+         "--no-restore"
+        ],
+        "description": "Do not download or check the package."
+       },
+       {
+        "flags": [
+         "-s",
+         "--source"
+        ],
+        "arg": "source",
+        "description": "Package source to use."
+       },
+       {
+        "flags": [
+         "--prerelease"
+        ],
+        "description": "Allow versions that are not final."
+       },
+       {
+        "flags": [
+         "--package-directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory for the packages."
+       },
+       {
+        "flags": [
+         "--project"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Project to use."
+       },
+       {
+        "flags": [
+         "--interactive"
+        ],
+        "description": "Allow the command to ask, e.g. for a sign-in."
+       }
+      ],
+      "args": [
+       {
+        "name": "package",
+        "type": "name",
+        "description": "Package name. `name@1.2.3` sets the version (.NET 10 or later)."
+       }
+      ],
+      "risks": [
+       "file-modification",
+       "network"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-package-add"
+     },
+     "reference": {
+      "description": "Adds a reference to another project.",
+      "options": [
+       {
+        "flags": [
+         "-f",
+         "--framework"
+        ],
+        "arg": "framework",
+        "description": ".NET version to build for, e.g. `net8.0`."
+       },
+       {
+        "flags": [
+         "--project"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Project to use."
+       },
+       {
+        "flags": [
+         "--interactive"
+        ],
+        "description": "Allow the command to ask, e.g. for a sign-in."
+       }
+      ],
+      "args": [
+       {
+        "name": "projects",
+        "type": "file",
+        "description": "Project files to refer to.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-reference-add"
+     }
+    }
+   },
+   "remove": {
+    "description": "Removes a package or a project reference.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-package-remove",
+    "leadingArg": {
+     "name": "project",
+     "type": "file",
+     "description": "Project to work with; default is the one in the current directory.",
+     "optional": true
+    },
+    "subcommands": {
+     "package": {
+      "description": "Removes a NuGet package from the project.",
+      "options": [
+       {
+        "flags": [
+         "--project"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Project to use."
+       },
+       {
+        "flags": [
+         "--interactive"
+        ],
+        "description": "Allow the command to ask, e.g. for a sign-in."
+       }
+      ],
+      "args": [
+       {
+        "name": "package",
+        "type": "name",
+        "description": "Package name."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-package-remove"
+     },
+     "reference": {
+      "description": "Removes a reference to another project.",
+      "options": [
+       {
+        "flags": [
+         "-f",
+         "--framework"
+        ],
+        "arg": "framework",
+        "description": ".NET version to build for, e.g. `net8.0`."
+       },
+       {
+        "flags": [
+         "--project"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Project to use."
+       }
+      ],
+      "args": [
+       {
+        "name": "projects",
+        "type": "file",
+        "description": "Project files to refer to.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-reference-remove"
+     }
+    }
+   },
+   "list": {
+    "description": "Lists packages or project references.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-package-list",
+    "leadingArg": {
+     "name": "project",
+     "type": "file",
+     "description": "Project to work with; default is the one in the current directory.",
+     "optional": true
+    },
+    "subcommands": {
+     "package": {
+      "description": "Lists the NuGet packages of the project.",
+      "options": [
+       {
+        "flags": [
+         "--outdated"
+        ],
+        "description": "Show only packages with a newer version."
+       },
+       {
+        "flags": [
+         "--vulnerable"
+        ],
+        "description": "Show only packages with known security problems."
+       },
+       {
+        "flags": [
+         "--deprecated"
+        ],
+        "description": "Show only packages that should no longer be used."
+       },
+       {
+        "flags": [
+         "--include-transitive"
+        ],
+        "description": "Also show packages that are needed indirectly."
+       },
+       {
+        "flags": [
+         "--include-prerelease"
+        ],
+        "description": "Also look at versions that are not final."
+       },
+       {
+        "flags": [
+         "--highest-minor"
+        ],
+        "description": "Look only for newer versions with the same major number."
+       },
+       {
+        "flags": [
+         "--highest-patch"
+        ],
+        "description": "Look only for newer versions with the same major and minor number."
+       },
+       {
+        "flags": [
+         "--format"
+        ],
+        "arg": "format",
+        "description": "`console` or `json`."
+       },
+       {
+        "flags": [
+         "--source"
+        ],
+        "arg": "source",
+        "description": "Package source to use."
+       },
+       {
+        "flags": [
+         "-f",
+         "--framework"
+        ],
+        "arg": "framework",
+        "description": ".NET version to build for, e.g. `net8.0`."
+       },
+       {
+        "flags": [
+         "--project"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Project to use."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbosity"
+        ],
+        "arg": "level",
+        "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+       },
+       {
+        "flags": [
+         "--no-restore"
+        ],
+        "description": "Do not download packages first."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "network"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-package-list"
+     },
+     "reference": {
+      "description": "Lists the references to other projects.",
+      "options": [
+       {
+        "flags": [
+         "--project"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Project to use."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-reference-list"
+     }
+    }
+   },
+   "sln": {
+    "description": "Works with a solution, which groups projects.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-sln",
+    "leadingArg": {
+     "name": "solution",
+     "type": "file",
+     "description": "Solution file; default is the one in the current directory.",
+     "optional": true
+    },
+    "subcommands": {
+     "add": {
+      "description": "Adds projects to the solution.",
+      "options": [
+       {
+        "flags": [
+         "--in-root"
+        ],
+        "description": "Put them at the top, not in a folder."
+       },
+       {
+        "flags": [
+         "-s",
+         "--solution-folder"
+        ],
+        "arg": "path",
+        "description": "Folder inside the solution."
+       }
+      ],
+      "args": [
+       {
+        "name": "projects",
+        "type": "file",
+        "description": "Project files.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-sln"
+     },
+     "remove": {
+      "description": "Removes projects from the solution. Their files stay.",
+      "options": [],
+      "args": [
+       {
+        "name": "projects",
+        "type": "file",
+        "description": "Project files.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-sln"
+     },
+     "list": {
+      "description": "Lists the projects of the solution.",
+      "options": [],
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-sln"
+     }
+    }
+   },
+   "solution": {
+    "description": "Works with a solution, which groups projects.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-sln",
+    "leadingArg": {
+     "name": "solution",
+     "type": "file",
+     "description": "Solution file; default is the one in the current directory.",
+     "optional": true
+    },
+    "subcommands": {
+     "add": {
+      "description": "Adds projects to the solution.",
+      "options": [
+       {
+        "flags": [
+         "--in-root"
+        ],
+        "description": "Put them at the top, not in a folder."
+       },
+       {
+        "flags": [
+         "-s",
+         "--solution-folder"
+        ],
+        "arg": "path",
+        "description": "Folder inside the solution."
+       }
+      ],
+      "args": [
+       {
+        "name": "projects",
+        "type": "file",
+        "description": "Project files.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-sln"
+     },
+     "remove": {
+      "description": "Removes projects from the solution. Their files stay.",
+      "options": [],
+      "args": [
+       {
+        "name": "projects",
+        "type": "file",
+        "description": "Project files.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-sln"
+     },
+     "list": {
+      "description": "Lists the projects of the solution.",
+      "options": [],
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-sln"
+     }
+    }
+   },
+   "tool": {
+    "description": "Works with .NET tools, which are programs from NuGet.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-tool-install",
+    "subcommands": {
+     "install": {
+      "description": "Installs a tool.",
+      "options": [
+       {
+        "flags": [
+         "-g",
+         "--global"
+        ],
+        "description": "For this user, in every directory."
+       },
+       {
+        "flags": [
+         "--local"
+        ],
+        "description": "For this project, in its tool manifest."
+       },
+       {
+        "flags": [
+         "--tool-path"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "In this directory."
+       },
+       {
+        "flags": [
+         "--version"
+        ],
+        "arg": "version",
+        "description": "Version to install."
+       },
+       {
+        "flags": [
+         "--prerelease"
+        ],
+        "description": "Allow versions that are not final."
+       },
+       {
+        "flags": [
+         "--add-source"
+        ],
+        "arg": "source",
+        "description": "Additional package source."
+       },
+       {
+        "flags": [
+         "--configfile"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "NuGet settings file to use."
+       },
+       {
+        "flags": [
+         "--framework"
+        ],
+        "arg": "framework",
+        "description": ".NET version to use."
+       },
+       {
+        "flags": [
+         "--tool-manifest"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Tool manifest to use."
+       },
+       {
+        "flags": [
+         "--ignore-failed-sources"
+        ],
+        "description": "Only warn when a package source fails."
+       },
+       {
+        "flags": [
+         "--disable-parallel"
+        ],
+        "description": "Download one package at a time."
+       },
+       {
+        "flags": [
+         "--no-cache"
+        ],
+        "description": "Do not use the cache for package data."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbosity"
+        ],
+        "arg": "level",
+        "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+       },
+       {
+        "flags": [
+         "--allow-downgrade"
+        ],
+        "description": "Allow an older version than the installed one."
+       },
+       {
+        "flags": [
+         "--create-manifest-if-needed"
+        ],
+        "description": "Create the tool manifest if it is missing."
+       }
+      ],
+      "args": [
+       {
+        "name": "package",
+        "type": "name",
+        "description": "Package name of the tool."
+       }
+      ],
+      "risks": [
+       "network",
+       "system-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-tool-install"
+     },
+     "update": {
+      "description": "Updates a tool.",
+      "options": [
+       {
+        "flags": [
+         "-g",
+         "--global"
+        ],
+        "description": "For this user, in every directory."
+       },
+       {
+        "flags": [
+         "--local"
+        ],
+        "description": "For this project, in its tool manifest."
+       },
+       {
+        "flags": [
+         "--tool-path"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "In this directory."
+       },
+       {
+        "flags": [
+         "--version"
+        ],
+        "arg": "version",
+        "description": "Version to install."
+       },
+       {
+        "flags": [
+         "--prerelease"
+        ],
+        "description": "Allow versions that are not final."
+       },
+       {
+        "flags": [
+         "--add-source"
+        ],
+        "arg": "source",
+        "description": "Additional package source."
+       },
+       {
+        "flags": [
+         "--configfile"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "NuGet settings file to use."
+       },
+       {
+        "flags": [
+         "--framework"
+        ],
+        "arg": "framework",
+        "description": ".NET version to use."
+       },
+       {
+        "flags": [
+         "--tool-manifest"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Tool manifest to use."
+       },
+       {
+        "flags": [
+         "--ignore-failed-sources"
+        ],
+        "description": "Only warn when a package source fails."
+       },
+       {
+        "flags": [
+         "--disable-parallel"
+        ],
+        "description": "Download one package at a time."
+       },
+       {
+        "flags": [
+         "--no-cache"
+        ],
+        "description": "Do not use the cache for package data."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbosity"
+        ],
+        "arg": "level",
+        "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+       },
+       {
+        "flags": [
+         "--allow-downgrade"
+        ],
+        "description": "Allow an older version than the installed one."
+       },
+       {
+        "flags": [
+         "--all"
+        ],
+        "description": "Update all tools."
+       }
+      ],
+      "args": [
+       {
+        "name": "package",
+        "type": "name",
+        "description": "Package name of the tool.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network",
+       "system-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-tool-update"
+     },
+     "uninstall": {
+      "description": "Removes a tool.",
+      "options": [
+       {
+        "flags": [
+         "-g",
+         "--global"
+        ],
+        "description": "For this user, in every directory."
+       },
+       {
+        "flags": [
+         "--local"
+        ],
+        "description": "For this project, in its tool manifest."
+       },
+       {
+        "flags": [
+         "--tool-path"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "In this directory."
+       }
+      ],
+      "args": [
+       {
+        "name": "package",
+        "type": "name",
+        "description": "Package name of the tool."
+       }
+      ],
+      "risks": [
+       "system-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-tool-uninstall"
+     },
+     "list": {
+      "description": "Lists the installed tools.",
+      "options": [
+       {
+        "flags": [
+         "-g",
+         "--global"
+        ],
+        "description": "For this user, in every directory."
+       },
+       {
+        "flags": [
+         "--local"
+        ],
+        "description": "For this project, in its tool manifest."
+       },
+       {
+        "flags": [
+         "--tool-path"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "In this directory."
+       }
+      ],
+      "args": [
+       {
+        "name": "package",
+        "type": "name",
+        "description": "Show only this tool.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-tool-list"
+     },
+     "restore": {
+      "description": "Installs the tools from the manifest of the project.",
+      "options": [
+       {
+        "flags": [
+         "--configfile"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "NuGet settings file to use."
+       },
+       {
+        "flags": [
+         "--tool-manifest"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Tool manifest to use."
+       },
+       {
+        "flags": [
+         "--ignore-failed-sources"
+        ],
+        "description": "Only warn when a package source fails."
+       },
+       {
+        "flags": [
+         "--disable-parallel"
+        ],
+        "description": "Download one package at a time."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbosity"
+        ],
+        "arg": "level",
+        "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "network",
+       "system-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-tool-restore"
+     },
+     "run": {
+      "description": "Runs a tool of the project.",
+      "options": [],
+      "args": [
+       {
+        "name": "command",
+        "type": "name",
+        "description": "Command of the tool."
+       },
+       {
+        "name": "args",
+        "type": "text",
+        "description": "Arguments for the tool.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "unknown"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-tool-run",
+      "programArgs": true
+     },
+     "exec": {
+      "description": "Downloads a tool if needed and runs it, without installing it (.NET 10 or later).",
+      "options": [
+       {
+        "flags": [
+         "-y",
+         "--yes"
+        ],
+        "description": "Do not ask before the download."
+       },
+       {
+        "flags": [
+         "--prerelease"
+        ],
+        "description": "Allow versions that are not final."
+       },
+       {
+        "flags": [
+         "--source"
+        ],
+        "arg": "source",
+        "description": "Package source to use."
+       }
+      ],
+      "args": [
+       {
+        "name": "package",
+        "type": "name",
+        "description": "Package name, with an optional `@version`."
+       },
+       {
+        "name": "args",
+        "type": "text",
+        "description": "Arguments for the tool.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network",
+       "unknown"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-tool-exec",
+      "programArgs": true
+     },
+     "search": {
+      "description": "Searches tools on nuget.org.",
+      "options": [
+       {
+        "flags": [
+         "--detail"
+        ],
+        "description": "Show more details."
+       },
+       {
+        "flags": [
+         "--prerelease"
+        ],
+        "description": "Also show versions that are not final."
+       },
+       {
+        "flags": [
+         "--take"
+        ],
+        "arg": "n",
+        "argType": "number",
+        "description": "Number of results."
+       },
+       {
+        "flags": [
+         "--skip"
+        ],
+        "arg": "n",
+        "argType": "number",
+        "description": "Leave out the first results."
+       }
+      ],
+      "args": [
+       {
+        "name": "term",
+        "type": "text",
+        "description": "Text to search for."
+       }
+      ],
+      "risks": [
+       "network"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-tool-search"
+     }
+    }
+   },
+   "nuget": {
+    "description": "Works with NuGet packages and sources.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-nuget-push",
+    "subcommands": {
+     "push": {
+      "description": "Publishes a package. On nuget.org a version cannot be deleted, only hidden.",
+      "options": [
+       {
+        "flags": [
+         "-k",
+         "--api-key"
+        ],
+        "arg": "key",
+        "argType": "text",
+        "description": "API key. It stays in the shell history, so read it from a variable.",
+        "risks": [
+         "privacy"
+        ]
+       },
+       {
+        "flags": [
+         "-s",
+         "--source"
+        ],
+        "arg": "source",
+        "description": "Package source to use."
+       },
+       {
+        "flags": [
+         "--skip-duplicate"
+        ],
+        "description": "Continue when this version already exists."
+       },
+       {
+        "flags": [
+         "-n",
+         "--no-symbols"
+        ],
+        "description": "Do not send the symbol package."
+       },
+       {
+        "flags": [
+         "-t",
+         "--timeout"
+        ],
+        "arg": "seconds",
+        "argType": "number",
+        "description": "Longest time for the upload."
+       },
+       {
+        "flags": [
+         "--interactive"
+        ],
+        "description": "Allow the command to ask, e.g. for a sign-in."
+       }
+      ],
+      "args": [
+       {
+        "name": "package",
+        "type": "path",
+        "description": "Package file (.nupkg).",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "network"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-nuget-push"
+     },
+     "delete": {
+      "description": "Deletes a package from a server. On nuget.org it is only hidden.",
+      "options": [
+       {
+        "flags": [
+         "-k",
+         "--api-key"
+        ],
+        "arg": "key",
+        "argType": "text",
+        "description": "API key.",
+        "risks": [
+         "privacy"
+        ]
+       },
+       {
+        "flags": [
+         "-s",
+         "--source"
+        ],
+        "arg": "source",
+        "description": "Package source to use."
+       },
+       {
+        "flags": [
+         "--non-interactive"
+        ],
+        "description": "Do not ask."
+       }
+      ],
+      "args": [
+       {
+        "name": "package",
+        "type": "name",
+        "description": "Package name."
+       },
+       {
+        "name": "version",
+        "type": "text",
+        "description": "Version to delete."
+       }
+      ],
+      "risks": [
+       "network",
+       "data-loss"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-nuget-delete"
+     },
+     "add": {
+      "description": "Adds a setting.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet",
+      "subcommands": {
+       "source": {
+        "description": "Adds a package source.",
+        "options": [
+         {
+          "flags": [
+           "-n",
+           "--name"
+          ],
+          "arg": "name",
+          "description": "Name of the source."
+         },
+         {
+          "flags": [
+           "-u",
+           "--username"
+          ],
+          "arg": "name",
+          "description": "User name."
+         },
+         {
+          "flags": [
+           "-p",
+           "--password"
+          ],
+          "arg": "password",
+          "argType": "text",
+          "description": "Password. It stays in the shell history.",
+          "risks": [
+           "privacy"
+          ]
+         },
+         {
+          "flags": [
+           "--store-password-in-clear-text"
+          ],
+          "description": "Store the password without encryption."
+         },
+         {
+          "flags": [
+           "--configfile"
+          ],
+          "arg": "file",
+          "argType": "file",
+          "description": "NuGet settings file to use."
+         }
+        ],
+        "args": [
+         {
+          "name": "source",
+          "type": "url",
+          "description": "Address or directory."
+         }
+        ],
+        "risks": [
+         "file-modification"
+        ],
+        "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-nuget-add-source"
+       }
+      }
+     },
+     "list": {
+      "description": "Lists settings.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet",
+      "subcommands": {
+       "source": {
+        "description": "Lists the package sources.",
+        "options": [
+         {
+          "flags": [
+           "--format"
+          ],
+          "arg": "format",
+          "description": "`Detailed` or `Short`."
+         },
+         {
+          "flags": [
+           "--configfile"
+          ],
+          "arg": "file",
+          "argType": "file",
+          "description": "NuGet settings file to use."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "read-only"
+        ],
+        "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-nuget-list-source"
+       }
+      }
+     },
+     "remove": {
+      "description": "Removes a setting.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet",
+      "subcommands": {
+       "source": {
+        "description": "Removes a package source.",
+        "options": [
+         {
+          "flags": [
+           "--configfile"
+          ],
+          "arg": "file",
+          "argType": "file",
+          "description": "NuGet settings file to use."
+         }
+        ],
+        "args": [
+         {
+          "name": "name",
+          "type": "name",
+          "description": "Name of the source."
+         }
+        ],
+        "risks": [
+         "file-modification"
+        ],
+        "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-nuget-remove-source"
+       }
+      }
+     },
+     "enable": {
+      "description": "Turns something on.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet",
+      "subcommands": {
+       "source": {
+        "description": "Turns a package source on.",
+        "options": [
+         {
+          "flags": [
+           "--configfile"
+          ],
+          "arg": "file",
+          "argType": "file",
+          "description": "NuGet settings file to use."
+         }
+        ],
+        "args": [
+         {
+          "name": "name",
+          "type": "name",
+          "description": "Name of the source."
+         }
+        ],
+        "risks": [
+         "file-modification"
+        ],
+        "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-nuget-enable-source"
+       }
+      }
+     },
+     "disable": {
+      "description": "Turns something off.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet",
+      "subcommands": {
+       "source": {
+        "description": "Turns a package source off.",
+        "options": [
+         {
+          "flags": [
+           "--configfile"
+          ],
+          "arg": "file",
+          "argType": "file",
+          "description": "NuGet settings file to use."
+         }
+        ],
+        "args": [
+         {
+          "name": "name",
+          "type": "name",
+          "description": "Name of the source."
+         }
+        ],
+        "risks": [
+         "file-modification"
+        ],
+        "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-nuget-disable-source"
+       }
+      }
+     },
+     "locals": {
+      "description": "Lists or empties the package caches of this computer.",
+      "options": [
+       {
+        "flags": [
+         "-c",
+         "--clear"
+        ],
+        "description": "Empty the cache. Packages must be downloaded again.",
+        "risks": [
+         "file-modification"
+        ]
+       },
+       {
+        "flags": [
+         "-l",
+         "--list"
+        ],
+        "description": "Show where the cache is.",
+        "risks": [
+         "read-only"
+        ]
+       }
+      ],
+      "args": [
+       {
+        "name": "cache",
+        "type": "name",
+        "description": "`all`, `http-cache`, `global-packages`, `temp` or `plugins-cache`."
+       }
+      ],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-nuget-locals"
+     },
+     "why": {
+      "description": "Shows why the project needs a package.",
+      "options": [
+       {
+        "flags": [
+         "-f",
+         "--framework"
+        ],
+        "arg": "framework",
+        "description": ".NET version to build for, e.g. `net8.0`."
+       }
+      ],
+      "args": [
+       {
+        "name": "project-or-package",
+        "type": "text",
+        "description": "Project, or the package when it is the only word."
+       },
+       {
+        "name": "package",
+        "type": "name",
+        "description": "Package name.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-nuget-why"
+     }
+    }
+   },
+   "workload": {
+    "description": "Works with optional parts of the SDK, e.g. for phone apps.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-workload",
+    "subcommands": {
+     "install": {
+      "description": "Installs workloads. It may need administrator rights.",
+      "options": [
+       {
+        "flags": [
+         "--source"
+        ],
+        "arg": "source",
+        "description": "Package source to use."
+       },
+       {
+        "flags": [
+         "--configfile"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "NuGet settings file to use."
+       },
+       {
+        "flags": [
+         "--skip-manifest-update"
+        ],
+        "description": "Do not look for newer versions."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbosity"
+        ],
+        "arg": "level",
+        "description": "Amount of output: `quiet`, `minimal`, `normal`, `detailed` or `diagnostic`."
+       }
+      ],
+      "args": [
+       {
+        "name": "workloads",
+        "type": "name",
+        "description": "Workloads, e.g. `maui` or `wasm-tools`.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "network",
+       "system-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-workload-install"
+     },
+     "update": {
+      "description": "Updates the workloads.",
+      "options": [],
+      "args": [],
+      "risks": [
+       "network",
+       "system-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-workload-update"
+     },
+     "uninstall": {
+      "description": "Removes workloads.",
+      "options": [],
+      "args": [
+       {
+        "name": "workloads",
+        "type": "name",
+        "description": "Workloads, e.g. `maui` or `wasm-tools`.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "system-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-workload-uninstall"
+     },
+     "list": {
+      "description": "Lists the installed workloads.",
+      "options": [],
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-workload-list"
+     },
+     "search": {
+      "description": "Lists the available workloads.",
+      "options": [],
+      "args": [
+       {
+        "name": "text",
+        "type": "text",
+        "description": "Text to search for.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-workload-search"
+     },
+     "restore": {
+      "description": "Installs the workloads that the project needs.",
+      "options": [],
+      "args": [
+       {
+        "name": "project",
+        "type": "file",
+        "description": "Project or solution.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network",
+       "system-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-workload-restore"
+     },
+     "repair": {
+      "description": "Installs the workloads again.",
+      "options": [],
+      "args": [],
+      "risks": [
+       "network",
+       "system-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-workload-repair"
+     },
+     "clean": {
+      "description": "Removes leftovers of old workloads.",
+      "options": [],
+      "args": [],
+      "risks": [
+       "system-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-workload-clean"
+     }
+    }
+   },
+   "ef": {
+    "description": "Works with databases through Entity Framework Core. Needs the `dotnet-ef` tool.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--project"
+      ],
+      "arg": "path",
+      "argType": "path",
+      "description": "Project with the DbContext."
+     },
+     {
+      "flags": [
+       "-s",
+       "--startup-project"
+      ],
+      "arg": "path",
+      "argType": "path",
+      "description": "Project that starts, with the settings."
+     },
+     {
+      "flags": [
+       "-c",
+       "--context"
+      ],
+      "arg": "name",
+      "description": "DbContext to use."
+     },
+     {
+      "flags": [
+       "--framework"
+      ],
+      "arg": "framework",
+      "description": ".NET version to use."
+     },
+     {
+      "flags": [
+       "--configuration"
+      ],
+      "arg": "name",
+      "description": "Build configuration."
+     },
+     {
+      "flags": [
+       "--no-build"
+      ],
+      "description": "Do not build first. The result may be old."
+     },
+     {
+      "flags": [
+       "--json"
+      ],
+      "description": "Print JSON."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "More output."
+     }
+    ],
+    "args": [],
+    "risks": [],
+    "docs": "https://learn.microsoft.com/ef/core/cli/dotnet",
+    "subcommands": {
+     "migrations": {
+      "description": "Works with migrations, which are steps that change the database.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "docs": "https://learn.microsoft.com/ef/core/cli/dotnet",
+      "subcommands": {
+       "add": {
+        "description": "Creates a migration from the changes in your classes.",
+        "options": [
+         {
+          "flags": [
+           "-o",
+           "--output-dir"
+          ],
+          "arg": "directory",
+          "argType": "directory",
+          "description": "Directory for the files."
+         },
+         {
+          "flags": [
+           "-n",
+           "--namespace"
+          ],
+          "arg": "name",
+          "description": "Namespace for the classes."
+         }
+        ],
+        "args": [
+         {
+          "name": "name",
+          "type": "name",
+          "description": "Name of the migration."
+         }
+        ],
+        "risks": [
+         "file-modification"
+        ],
+        "docs": "https://learn.microsoft.com/ef/core/cli/dotnet"
+       },
+       "remove": {
+        "description": "Deletes the last migration.",
+        "options": [
+         {
+          "flags": [
+           "-f",
+           "--force"
+          ],
+          "description": "Also undo it in the database. Data can be lost.",
+          "risks": [
+           "data-loss"
+          ]
+         },
+         {
+          "flags": [
+           "--connection"
+          ],
+          "arg": "text",
+          "argType": "text",
+          "description": "Connection string for the database.",
+          "risks": [
+           "privacy"
+          ]
+         }
+        ],
+        "args": [],
+        "risks": [
+         "file-modification"
+        ],
+        "docs": "https://learn.microsoft.com/ef/core/cli/dotnet"
+       },
+       "list": {
+        "description": "Lists the migrations.",
+        "options": [
+         {
+          "flags": [
+           "--connection"
+          ],
+          "arg": "text",
+          "argType": "text",
+          "description": "Connection string for the database.",
+          "risks": [
+           "privacy"
+          ]
+         },
+         {
+          "flags": [
+           "--no-connect"
+          ],
+          "description": "Do not connect to the database."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "read-only"
+        ],
+        "docs": "https://learn.microsoft.com/ef/core/cli/dotnet"
+       },
+       "script": {
+        "description": "Writes the SQL for migrations. Good for checking it before you use it.",
+        "options": [
+         {
+          "flags": [
+           "-o",
+           "--output"
+          ],
+          "arg": "file",
+          "argType": "file",
+          "description": "File for the SQL.",
+          "risks": [
+           "file-modification"
+          ]
+         },
+         {
+          "flags": [
+           "-i",
+           "--idempotent"
+          ],
+          "description": "The script works on a database at any step."
+         },
+         {
+          "flags": [
+           "--no-transactions"
+          ],
+          "description": "Use no transactions."
+         }
+        ],
+        "args": [
+         {
+          "name": "from",
+          "type": "name",
+          "description": "Migration to start after.",
+          "optional": true
+         },
+         {
+          "name": "to",
+          "type": "name",
+          "description": "Last migration.",
+          "optional": true
+         }
+        ],
+        "risks": [
+         "read-only"
+        ],
+        "docs": "https://learn.microsoft.com/ef/core/cli/dotnet"
+       },
+       "bundle": {
+        "description": "Creates a program that applies the migrations.",
+        "options": [],
+        "args": [],
+        "risks": [
+         "file-modification"
+        ],
+        "docs": "https://learn.microsoft.com/ef/core/cli/dotnet"
+       },
+       "has-pending-model-changes": {
+        "description": "Checks whether a migration is missing.",
+        "options": [],
+        "args": [],
+        "risks": [
+         "read-only"
+        ],
+        "docs": "https://learn.microsoft.com/ef/core/cli/dotnet"
+       }
+      }
+     },
+     "database": {
+      "description": "Changes the database.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "docs": "https://learn.microsoft.com/ef/core/cli/dotnet",
+      "subcommands": {
+       "update": {
+        "description": "Applies migrations to the database. Going back to an older one can delete data.",
+        "options": [
+         {
+          "flags": [
+           "--connection"
+          ],
+          "arg": "text",
+          "argType": "text",
+          "description": "Connection string for the database.",
+          "risks": [
+           "privacy"
+          ]
+         }
+        ],
+        "args": [
+         {
+          "name": "migration",
+          "type": "name",
+          "description": "Migration to go to; `0` undoes all. Default is the newest.",
+          "optional": true
+         }
+        ],
+        "risks": [
+         "network",
+         "data-loss"
+        ],
+        "docs": "https://learn.microsoft.com/ef/core/cli/dotnet"
+       },
+       "drop": {
+        "description": "Deletes the whole database.",
+        "options": [
+         {
+          "flags": [
+           "-f",
+           "--force"
+          ],
+          "description": "Do not ask."
+         },
+         {
+          "flags": [
+           "--dry-run"
+          ],
+          "description": "Only show which database would be deleted."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "data-loss",
+         "network"
+        ],
+        "docs": "https://learn.microsoft.com/ef/core/cli/dotnet"
+       }
+      }
+     },
+     "dbcontext": {
+      "description": "Works with DbContext classes.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "docs": "https://learn.microsoft.com/ef/core/cli/dotnet",
+      "subcommands": {
+       "list": {
+        "description": "Lists the DbContext classes.",
+        "options": [],
+        "args": [],
+        "risks": [
+         "read-only"
+        ],
+        "docs": "https://learn.microsoft.com/ef/core/cli/dotnet"
+       },
+       "info": {
+        "description": "Shows information about a DbContext.",
+        "options": [],
+        "args": [],
+        "risks": [
+         "read-only"
+        ],
+        "docs": "https://learn.microsoft.com/ef/core/cli/dotnet"
+       },
+       "script": {
+        "description": "Writes the SQL that creates the database.",
+        "options": [
+         {
+          "flags": [
+           "-o",
+           "--output"
+          ],
+          "arg": "file",
+          "argType": "file",
+          "description": "File for the SQL.",
+          "risks": [
+           "file-modification"
+          ]
+         }
+        ],
+        "args": [],
+        "risks": [
+         "read-only"
+        ],
+        "docs": "https://learn.microsoft.com/ef/core/cli/dotnet"
+       },
+       "optimize": {
+        "description": "Creates a compiled model, which starts faster.",
+        "options": [
+         {
+          "flags": [
+           "-o",
+           "--output-dir"
+          ],
+          "arg": "directory",
+          "argType": "directory",
+          "description": "Directory for the files."
+         },
+         {
+          "flags": [
+           "-n",
+           "--namespace"
+          ],
+          "arg": "name",
+          "description": "Namespace for the classes."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "file-modification"
+        ],
+        "docs": "https://learn.microsoft.com/ef/core/cli/dotnet"
+       },
+       "scaffold": {
+        "description": "Creates classes from an existing database.",
+        "options": [
+         {
+          "flags": [
+           "-o",
+           "--output-dir"
+          ],
+          "arg": "directory",
+          "argType": "directory",
+          "description": "Directory for the files."
+         },
+         {
+          "flags": [
+           "--context-dir"
+          ],
+          "arg": "directory",
+          "argType": "directory",
+          "description": "Directory for the DbContext."
+         },
+         {
+          "flags": [
+           "-t",
+           "--table"
+          ],
+          "arg": "name",
+          "description": "Only this table. Can be repeated."
+         },
+         {
+          "flags": [
+           "--schema"
+          ],
+          "arg": "name",
+          "description": "Only this schema. Can be repeated."
+         },
+         {
+          "flags": [
+           "-d",
+           "--data-annotations"
+          ],
+          "description": "Use attributes where possible."
+         },
+         {
+          "flags": [
+           "-f",
+           "--force"
+          ],
+          "description": "Replace existing files.",
+          "risks": [
+           "file-modification"
+          ]
+         },
+         {
+          "flags": [
+           "--no-onconfiguring"
+          ],
+          "description": "Do not write the connection string into the code."
+         },
+         {
+          "flags": [
+           "--use-database-names"
+          ],
+          "description": "Keep the names of the database."
+         }
+        ],
+        "args": [
+         {
+          "name": "connection",
+          "type": "text",
+          "description": "Connection string."
+         },
+         {
+          "name": "provider",
+          "type": "name",
+          "description": "Provider package, e.g. `Microsoft.EntityFrameworkCore.Sqlite`."
+         }
+        ],
+        "risks": [
+         "file-modification",
+         "network"
+        ],
+        "docs": "https://learn.microsoft.com/ef/core/cli/dotnet"
+       }
+      }
+     }
+    }
+   },
+   "dev-certs": {
+    "description": "Works with certificates for HTTPS during development.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-dev-certs",
+    "subcommands": {
+     "https": {
+      "description": "Creates or checks the development certificate.",
+      "options": [
+       {
+        "flags": [
+         "-t",
+         "--trust"
+        ],
+        "description": "Make this computer trust it.",
+        "risks": [
+         "system-modification"
+        ]
+       },
+       {
+        "flags": [
+         "-c",
+         "--check"
+        ],
+        "description": "Only check whether it exists."
+       },
+       {
+        "flags": [
+         "--clean"
+        ],
+        "description": "Delete the certificates.",
+        "risks": [
+         "system-modification"
+        ]
+       },
+       {
+        "flags": [
+         "-ep",
+         "--export-path"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Save it to this file.",
+        "risks": [
+         "file-modification"
+        ]
+       },
+       {
+        "flags": [
+         "-p",
+         "--password"
+        ],
+        "arg": "password",
+        "argType": "text",
+        "description": "Password for the saved file.",
+        "risks": [
+         "privacy"
+        ]
+       }
+      ],
+      "args": [],
+      "risks": [
+       "system-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-dev-certs"
+     }
+    }
+   },
+   "sdk": {
+    "description": "Works with the SDK.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-sdk-check",
+    "subcommands": {
+     "check": {
+      "description": "Shows installed versions and whether newer ones exist.",
+      "options": [],
+      "args": [],
+      "risks": [
+       "network"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-sdk-check"
+     }
+    }
+   },
+   "build-server": {
+    "description": "Works with build servers that keep running.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-build-server",
+    "subcommands": {
+     "shutdown": {
+      "description": "Stops the build servers.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-build-server"
+     }
+    }
+   },
+   "project": {
+    "description": "Works with project files (.NET 10 or later).",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-project-convert",
+    "subcommands": {
+     "convert": {
+      "description": "Turns a single .cs file into a project.",
+      "options": [
+       {
+        "flags": [
+         "-o",
+         "--output"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory for the result."
+       },
+       {
+        "flags": [
+         "--dry-run"
+        ],
+        "description": "Change nothing."
+       },
+       {
+        "flags": [
+         "--force"
+        ],
+        "description": "Convert despite errors."
+       }
+      ],
+      "args": [
+       {
+        "name": "file",
+        "type": "file",
+        "description": "C# file."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ],
+      "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-project-convert"
+     }
+    }
+   },
+   "msbuild": {
+    "description": "Runs MSBuild directly.",
+    "options": [
+     {
+      "flags": [
+       "-t:",
+       "-target:"
+      ],
+      "description": "Targets to run.",
+      "arg": "targets",
+      "attached": "only"
+     },
+     {
+      "flags": [
+       "-p:",
+       "-property:"
+      ],
+      "description": "Set a build property.",
+      "arg": "name=value",
+      "attached": "only"
+     },
+     {
+      "flags": [
+       "-v:",
+       "-verbosity:"
+      ],
+      "description": "Amount of output.",
+      "arg": "level",
+      "attached": "only"
+     },
+     {
+      "flags": [
+       "-m"
+      ],
+      "description": "Build with several processes."
+     },
+     {
+      "flags": [
+       "-restore"
+      ],
+      "description": "Download packages first."
+     }
+    ],
+    "args": [
+     {
+      "name": "project",
+      "type": "path",
+      "description": "Project, solution or directory; default is the current directory.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "unknown"
+    ],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-msbuild"
+   },
+   "help": {
+    "description": "Opens the documentation of a command.",
+    "options": [],
+    "args": [
+     {
+      "name": "command",
+      "type": "name",
+      "description": "Command.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-help"
+   }
+  },
+  "programArgs": true,
+  "combinable": false,
+  "mistakes": [
+   "Running `dotnet run` or `dotnet build` for the final version. Both use the Debug configuration; use `dotnet publish -c Release`.",
+   "Leaving out `--` in `dotnet run -- --name Ann`: `dotnet run` may then read the option itself."
+  ],
+  "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet",
+  "verification": {
+   "status": "curated",
+   "source": ".NET CLI documentation",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
   "name": "java",
   "title": "Java launcher",
   "description": "Runs a Java program: a class, a JAR file, a module or a single .java source file.",

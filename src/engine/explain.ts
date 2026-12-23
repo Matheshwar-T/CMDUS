@@ -219,7 +219,7 @@ function walkScript(ctx: Ctx, script: Script, parent: string | undefined): Synta
 }
 
 /** Spec at the current level: program, subcommand or module. */
-type Level = { options: OptionSpec[]; args: ArgSpec[]; subcommands?: Record<string, SubSpec>; combinable: boolean; ci: boolean; programArgs?: boolean; docs?: string };
+type Level = { options: OptionSpec[]; args: ArgSpec[]; subcommands?: Record<string, SubSpec>; combinable: boolean; ci: boolean; programArgs?: boolean; leadingArg?: ArgSpec; docs?: string };
 
 function explainCommand(ctx: Ctx, cmd: SimpleCommand, parent: string | undefined): SyntaxNode[] {
   const out: SyntaxNode[] = [];
@@ -256,7 +256,7 @@ function asLevel(s: CommandSpec | SubSpec, root?: CommandSpec): Level {
   return {
     options: s.options ?? [], args: s.args ?? [], subcommands: s.subcommands,
     combinable: root ? root.combinable !== false && !root.caseInsensitive : true,
-    ci: root?.caseInsensitive ?? false, docs: s.docs, programArgs: s.programArgs,
+    ci: root?.caseInsensitive ?? false, docs: s.docs, programArgs: s.programArgs, leadingArg: 'leadingArg' in s ? s.leadingArg : undefined,
   };
 }
 
@@ -326,6 +326,11 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
         continue;
       }
     }
+    if (level.leadingArg && !ended && !positionals.length && !raw.startsWith('-') && Object.hasOwn(level.subcommands ?? {}, words[i + 1]?.raw)) {
+      out.push(typedValue(ctx, w, level.leadingArg.type, level.leadingArg.description, parent, name));
+      i++;
+      continue;
+    }
     if (spec.modules && raw === '-m' && words[i + 1] && spec.modules[words[i + 1].value]) {
       const mod = spec.modules[words[i + 1].value];
       const opt = node(ctx, 'option', w.start, w.end, raw, findOption(levels, '-m', false)?.description ?? 'Run a module.', 'verified', { parent, command: name, role: '-m' });
@@ -365,7 +370,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
       continue;
     }
     const optionLike = !ended && !w.quoted && (raw.startsWith('-') && raw.length > 1 || (ctx.env === 'cmd' && /^\/[^/]/.test(raw)) || (spec.name === 'ps' && raw === 'aux'));
-    if (raw === '--' && !ended && !(level.programArgs && positionals.length) && ctx.env === 'bash' && !((positionals.length || handedOver) && levels.length === 1 && INTERPRETERS.has(spec.name))) {
+    if (raw === '--' && !ended && !(level.programArgs && positionals.length) && (ctx.env === 'bash' || level.args.some(a => a.afterDashes)) && !((positionals.length || handedOver) && levels.length === 1 && INTERPRETERS.has(spec.name))) {
       out.push(node(ctx, 'operator', w.start, w.end, raw, 'End of options: every following word is treated as an argument, even if it starts with -.', 'verified', { parent, command: name }));
       ended = true; dashes = positionals.length; i++; continue;
     }
@@ -460,7 +465,7 @@ function assignPositionals(words: Word[], specs: ArgSpec[]): (ArgSpec | undefine
 /** The longest flag that the word starts with and that takes its value directly: -Xmx2g, -Dname=value. */
 function findAttached(levels: Level[], raw: string): [OptionSpec, string] | undefined {
   let best: [OptionSpec, string] | undefined;
-  for (const l of levels) for (const o of l.options) if (o.attached) for (const f of o.flags) if (!f.startsWith('--') && raw.length > f.length && raw.startsWith(f) && f.length > (best?.[1].length ?? 0)) best = [o, f];
+  for (const l of levels) for (const o of l.options) if (o.attached) for (const f of o.flags) if ((!f.startsWith('--') || f.endsWith(':')) && raw.length > f.length && raw.startsWith(f) && f.length > (best?.[1].length ?? 0)) best = [o, f];
   return best;
 }
 
@@ -493,8 +498,8 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
   // Go tools also accept a single dash: -count=1.
   const eqSep = eq > 0 && (raw.startsWith('--') || (eq > 2 && findOption(levels, raw.slice(0, eq), ci)));
   const near = findAttached(levels, raw);
-  /** A flag that ends in '=' has its own meaning: -Werror=shadow is not -Werror. */
-  const ownEq = !!near?.[1].endsWith('=');
+  /** A flag that ends in '=' or ':' has its own meaning: -Werror=shadow is not -Werror, and -p:A=b sets A. */
+  const ownEq = /[=:]$/.test(near?.[1] ?? '');
   const att = !ownEq && eqSep && findOption(levels, raw.slice(0, eq), ci) ? undefined : near;
   const sep = ownEq ? -1 : eqSep ? eq : ctx.env === 'bash' || att ? -1 : raw.indexOf(':');
   if (sep > 0) {

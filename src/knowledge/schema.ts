@@ -67,6 +67,8 @@ export interface CommandSpec {
 }
 
 export interface SubSpec {
+  /** Optional argument before the subcommand, as in `dotnet sln app.sln add x.csproj`. */
+  leadingArg?: ArgSpec;
   /** Options after the first argument belong to the program that is started, as in `dart run app.dart --name x`. */
   programArgs?: boolean;
   title?: string;

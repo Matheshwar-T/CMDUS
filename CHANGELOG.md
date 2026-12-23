@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.18.0 — 2026-12-23
+
+- C# everywhere: a new spec for `dotnet` with its subcommands, including `ef`, `tool`, `nuget`, `sln` and `workload`, checked against the official documentation.
+- C# & .NET category, cheat sheet (with project file settings) and a tip about `dotnet publish`.
+- Toolbox: JSON to C# classes for System.Text.Json.
+- An argument before a subcommand is explained, as in `dotnet sln app.sln add x.csproj`.
+- `--name:value` options such as `--property:Version=1.2.3` are explained.
+
 ## 0.17.0 — 2026-12-23
 
 - Dart everywhere: new specs for `dart` and `flutter` with all common subcommands, including `pub`, checked against the official sources.

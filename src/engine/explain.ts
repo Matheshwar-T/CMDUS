@@ -219,7 +219,7 @@ function walkScript(ctx: Ctx, script: Script, parent: string | undefined): Synta
 }
 
 /** Spec at the current level: program, subcommand or module. */
-type Level = { options: OptionSpec[]; args: ArgSpec[]; subcommands?: Record<string, SubSpec>; combinable: boolean; ci: boolean; docs?: string };
+type Level = { options: OptionSpec[]; args: ArgSpec[]; subcommands?: Record<string, SubSpec>; combinable: boolean; ci: boolean; programArgs?: boolean; docs?: string };
 
 function explainCommand(ctx: Ctx, cmd: SimpleCommand, parent: string | undefined): SyntaxNode[] {
   const out: SyntaxNode[] = [];
@@ -256,7 +256,7 @@ function asLevel(s: CommandSpec | SubSpec, root?: CommandSpec): Level {
   return {
     options: s.options ?? [], args: s.args ?? [], subcommands: s.subcommands,
     combinable: root ? root.combinable !== false && !root.caseInsensitive : true,
-    ci: root?.caseInsensitive ?? false, docs: s.docs,
+    ci: root?.caseInsensitive ?? false, docs: s.docs, programArgs: s.programArgs,
   };
 }
 
@@ -365,7 +365,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
       continue;
     }
     const optionLike = !ended && !w.quoted && (raw.startsWith('-') && raw.length > 1 || (ctx.env === 'cmd' && /^\/[^/]/.test(raw)) || (spec.name === 'ps' && raw === 'aux'));
-    if (raw === '--' && !ended && ctx.env === 'bash' && !((positionals.length || handedOver) && levels.length === 1 && INTERPRETERS.has(spec.name))) {
+    if (raw === '--' && !ended && !(level.programArgs && positionals.length) && ctx.env === 'bash' && !((positionals.length || handedOver) && levels.length === 1 && INTERPRETERS.has(spec.name))) {
       out.push(node(ctx, 'operator', w.start, w.end, raw, 'End of options: every following word is treated as an argument, even if it starts with -.', 'verified', { parent, command: name }));
       ended = true; dashes = positionals.length; i++; continue;
     }
@@ -373,6 +373,10 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
       const early = spec.name === 'java' && /^-(D|X|javaagent|agentlib)/.test(raw);
       if (early) ctx.diagnostics.push({ severity: 'warning', message: `${raw} comes after the program, so Java ignores it and passes it to the program. Put it before the class or -jar.`, start: w.start, end: w.end });
       out.push(node(ctx, 'argument', w.start, w.end, raw, spec.name === 'java' ? 'Argument for the program, not for Java.' : `Passed to the script. ${spec.name} does not read options after the script name.`, 'verified', { parent, command: name }));
+      i++; continue;
+    }
+    if (level.programArgs && positionals.length && !w.quoted && raw.startsWith('-') && raw.length > 1) {
+      out.push(node(ctx, 'argument', w.start, w.end, raw, `Argument for the program, not for ${name}.`, 'verified', { parent, command: name }));
       i++; continue;
     }
     if (optionLike) {

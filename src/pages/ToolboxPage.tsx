@@ -10,12 +10,13 @@ import { jsonToProperties, propertiesToJson, propertiesToYaml } from '../toolbox
 import { escapeAscii, escapeHtml, unescapeHtml } from '../toolbox/html';
 import { csvToJson, jsonProblems, jsonToCsv } from '../toolbox/csv';
 import { cppToText, textToCpp, textToRaw } from '../toolbox/cppstring';
+import { jsonToDart } from '../toolbox/dart';
 import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../toolbox/tools';
 
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'Regex tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['dart', 'JSON → Dart class'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -366,6 +367,22 @@ function Cpp() {
   );
 }
 
+function Dart() {
+  const [t, setT] = useState('{\n  "id": 7,\n  "first_name": "Ann",\n  "score": 4.5,\n  "address": {"city": "Oslo", "zip": null},\n  "tags": [{"name": "admin"}, {"name": "editor", "level": 2}]\n}');
+  const [name, setName] = useState('User');
+  const problems = useMemo(() => jsonProblems(t), [t]);
+  const [r, bad] = attempt(() => jsonToDart(t, name));
+  return (
+    <div className="stack">
+      <textarea rows={8} aria-label="JSON input" value={t} spellCheck={false} onChange={e => setT(e.target.value)} />
+      <div className="row"><label htmlFor="d-name">Class name</label><input id="d-name" className="mono" value={name} onChange={e => setName(e.target.value)} />{r !== null && <button onClick={() => navigator.clipboard?.writeText(r)}>Copy</button>}</div>
+      <p className="muted">Types come from this example only. A value that is <code>null</code> or missing in some items becomes optional. JSON does not tell <code>1.0</code> from <code>1</code>: change <code>int</code> to <code>double</code> where fractions are possible. Dates stay <code>String</code>.</p>
+      <Err msg={bad && (problems.error ?? bad)} />
+      {r !== null && <pre className="code out">{r}</pre>}
+    </div>
+  );
+}
+
 function Time() {
   const [t, setT] = useState(String(Math.floor(Date.now() / 1000)));
   const [d, setD] = useState(new Date().toISOString().slice(0, 16));
@@ -382,7 +399,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, css: Css, yaml: Yaml, toml: Toml, compose: Compose, php: Php, properties: Properties, cpp: Cpp, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, css: Css, yaml: Yaml, toml: Toml, compose: Compose, php: Php, properties: Properties, cpp: Cpp, dart: Dart, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

@@ -36,6 +36,8 @@ export interface ArgSpec {
 }
 
 export interface CommandSpec {
+  /** Options after the first argument belong to the program that is started, as in `dart run app.dart --name x`. */
+  programArgs?: boolean;
   name: string;
   aliases?: string[];
   title: string;
@@ -65,6 +67,8 @@ export interface CommandSpec {
 }
 
 export interface SubSpec {
+  /** Options after the first argument belong to the program that is started, as in `dart run app.dart --name x`. */
+  programArgs?: boolean;
   title?: string;
   description: string;
   synopsis?: string[];

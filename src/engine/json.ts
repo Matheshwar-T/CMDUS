@@ -221,13 +221,13 @@ export function json(src: string): Out {
     f.want = 'comma';
     return 'value';
   };
-  const place = () => (stack.length && !stack[stack.length - 1].obj ? ` Path: ${show(path())}.` : '');
+  // Building a path costs its length, so very deep parts are shown without it.
+  const place = () => (stack.length && stack.length <= 40 && !stack[stack.length - 1].obj ? ` Path: ${show(path())}.` : '');
   const key = (s: number, e: number, name: string) => {
     const f = stack[stack.length - 1];
     f.path = name;
     if (f.keys.has(name)) warn(`The key ${code(name)} is given twice. Most programs keep only the last one.`, s, e);
     f.keys.add(name);
-    // Building a path costs its length, so very deep keys are shown without it.
     const p = stack.length <= 40 ? path() : [];
     const known = p.length ? meaning(kind, p) : undefined;
     return b.add('identifier', s, e, `Key.${known ? ` ${known}` : ''}${p.length ? ` Path: ${show(p)}.` : ''}`)!;

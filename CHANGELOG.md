@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.0 — 2026-12-23
+
+- Dart everywhere: new specs for `dart` and `flutter` with all common subcommands, including `pub`, checked against the official sources.
+- Dart & Flutter category, cheat sheet (with `pubspec.yaml`) and a tip about package versions.
+- Toolbox: JSON to Dart classes with `fromJson` and `toJson`.
+- Options after a script now belong to the script in `dart run app.dart --name x`.
+- Explaining very deeply nested JSON arrays is much faster.
+
 ## 0.16.0 — 2026-12-23
 
 - JSON everywhere: a new explainer that shows the path of every key, explains escapes, and says exactly what is wrong and where. It knows the keys of `package.json`, `tsconfig.json` and JSON Schema, and reads JSON Lines.

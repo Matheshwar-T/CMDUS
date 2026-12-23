@@ -1,6 +1,6 @@
 # Known limitations
 
-- Option-level explanations written from official documentation exist only for the 144 curated commands. For other programs, a flag is explained by quoting a tldr example that uses it, which shows its use but not its exact meaning. Flags that no example uses are marked *unknown*.
+- Option-level explanations written from official documentation exist only for the 146 curated commands. For other programs, a flag is explained by quoting a tldr example that uses it, which shows its use but not its exact meaning. Flags that no example uses are marked *unknown*.
 - The YAML, TOML, HTML, CSS and Markdown explainers describe syntax. They are not validators; use the Toolbox to validate YAML and TOML. CSS properties outside the built-in list are named but not described.
 - Bash `case … esac` patterns, here-documents and arrays are tokenized but not explained in detail.
 - Zsh and fish-specific syntax is parsed with the POSIX rules. Cisco IOS has library pages but no dedicated parser.
@@ -14,12 +14,13 @@
 - PHP: PHP code is not explained, only commands. PHPUnit options follow its development branch, so some do not exist in older versions; a few new options (such as test impact analysis) stay unknown. Artisan covers the most used commands; `pest`, `psalm`, `rector` and `wp` are explained from tldr-pages only.
 - JavaScript: package.json script names used as bare commands (`yarn dev`, `pnpm build`, `bun dev`) are identified as scripts, but what they do is project-specific. Arguments after `npm run <script> --` are passed through unexplained.
 - jq: the filter program is explained as one string; its operators and functions are not broken down.
+- Dart: Dart code is not explained, only commands. `fvm` and `flutterfire` are explained from tldr-pages only. The JSON to Dart tool guesses types from one example, reads `1.0` as `int`, and keeps dates as `String`. Its output is covered by tests that compare text; it was not compiled with a Dart SDK.
 - JSON: the explainer checks the syntax, but does not validate data against a JSON Schema. Key meanings exist only for `package.json`, `tsconfig.json` and JSON Schema. The formatter reads numbers as JavaScript does, so whole numbers above 9007199254740991 are rounded; it warns when that happens. JSON ⇄ CSV does not split nested values into columns.
 - HTML: the explainer finds common mistakes (unclosed tags, repeated ids, missing `alt`, obsolete elements) but does not check every rule of the standard, such as which element may be inside which. JavaScript in `<script>` and the parts of SVG and MathML are named but not described. Entity names outside HTML 4 are not decoded.
 - CSS: the toolbox formatter keeps a space before `:` (it cannot tell selectors from declarations without a full parser) and does not reorder or shorten values.
 - YAML: `yq` options follow the Go yq v4 by Mike Farah; the Python `yq` (a jq wrapper) is not described. The toolbox parses YAML 1.2, so results can differ from YAML 1.1 tools such as PyYAML.
 - TOML: `taplo` and `tombi` have manuals and explanations but no library pages, because tldr-pages does not cover them. The toolbox converter drops comments.
-- Only 1,938 of the 7,729 imported pages have a category. The rest appear under their platform.
+- Only 1,941 of the 7,729 imported pages have a category. The rest appear under their platform.
 - Environment detection is heuristic. Short, ambiguous inputs (such as `cd ..`) may need the environment picked by hand.
 - No Playwright end-to-end suite yet. The UI was checked by hand in desktop and mobile viewports.
 - The workspace uses `localStorage` (about 5 MB limit), not IndexedDB.

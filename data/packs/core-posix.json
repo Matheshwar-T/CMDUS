@@ -28389,6 +28389,4828 @@
   }
  },
  {
+  "name": "dart",
+  "title": "Dart SDK command line",
+  "description": "Runs, tests, formats and compiles Dart code and manages packages.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "dart",
+  "options": [
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "--enable-analytics"
+    ],
+    "description": "Send usage data to Google."
+   },
+   {
+    "flags": [
+     "--disable-analytics"
+    ],
+    "description": "Send no usage data to Google."
+   },
+   {
+    "flags": [
+     "--enable-asserts"
+    ],
+    "description": "Turn on `assert` checks."
+   },
+   {
+    "flags": [
+     "-D",
+     "--define"
+    ],
+    "arg": "name=value",
+    "description": "Set a value that the program reads with `String.fromEnvironment`.",
+    "attached": "also"
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "Dart file to run.",
+    "optional": true,
+    "topLevel": true
+   },
+   {
+    "name": "args",
+    "type": "text",
+    "description": "Arguments for the program.",
+    "variadic": true,
+    "optional": true,
+    "topLevel": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "flutter"
+  ],
+  "subcommands": {
+   "run": {
+    "description": "Runs a Dart file or a command of a package in the project.",
+    "options": [
+     {
+      "flags": [
+       "--enable-asserts"
+      ],
+      "description": "Turn on `assert` checks."
+     },
+     {
+      "flags": [
+       "-D",
+       "--define"
+      ],
+      "arg": "name=value",
+      "description": "Set a value that the program reads with `String.fromEnvironment`.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--observe"
+      ],
+      "description": "Turn on the debugger service and DevTools."
+     },
+     {
+      "flags": [
+       "--pause-isolates-on-start"
+      ],
+      "description": "Stop at the start, for a debugger."
+     },
+     {
+      "flags": [
+       "--pause-isolates-on-exit"
+      ],
+      "description": "Stop before the end."
+     },
+     {
+      "flags": [
+       "--pause-isolates-on-unhandled-exceptions"
+      ],
+      "description": "Stop when an error is not caught."
+     },
+     {
+      "flags": [
+       "--verbosity"
+      ],
+      "arg": "level",
+      "description": "Amount of compiler messages: `error`, `warning`, `info` or `all`."
+     }
+    ],
+    "args": [
+     {
+      "name": "target",
+      "type": "text",
+      "description": "Dart file, package, or `package:command`. Without it, the program in bin/ runs.",
+      "optional": true
+     },
+     {
+      "name": "args",
+      "type": "text",
+      "description": "Arguments for the program.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "programArgs": true
+   },
+   "create": {
+    "description": "Creates a new project.",
+    "options": [
+     {
+      "flags": [
+       "-t",
+       "--template"
+      ],
+      "arg": "template",
+      "description": "Kind of project: `console`, `package`, `server-shelf`, `web` or `cli`."
+     },
+     {
+      "flags": [
+       "--no-pub"
+      ],
+      "description": "Do not download packages."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Create it even if the directory exists.",
+      "risks": [
+       "file-modification"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory for the project."
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "network"
+    ]
+   },
+   "analyze": {
+    "description": "Finds errors and problems in the code.",
+    "options": [
+     {
+      "flags": [
+       "--fatal-infos"
+      ],
+      "description": "Hints also count as failure."
+     },
+     {
+      "flags": [
+       "--fatal-warnings"
+      ],
+      "description": "Warnings count as failure. This is the default."
+     },
+     {
+      "flags": [
+       "--no-fatal-warnings"
+      ],
+      "description": "Warnings do not count as failure."
+     },
+     {
+      "flags": [
+       "--format"
+      ],
+      "arg": "format",
+      "description": "Output: `default`, `json` or `machine`."
+     }
+    ],
+    "args": [
+     {
+      "name": "paths",
+      "type": "path",
+      "description": "Files or directories.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "format": {
+    "description": "Formats Dart files. It changes the files in place.",
+    "options": [
+     {
+      "flags": [
+       "--output"
+      ],
+      "arg": "target",
+      "description": "What to do with the result: `write`, `show`, `json` or `none`."
+     },
+     {
+      "flags": [
+       "--set-exit-if-changed"
+      ],
+      "description": "Return an error code when a file was not formatted. For CI."
+     },
+     {
+      "flags": [
+       "--page-width"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Longest line, normally 80."
+     },
+     {
+      "flags": [
+       "--show"
+      ],
+      "arg": "files",
+      "description": "Files to list: `all`, `changed` or `none`."
+     },
+     {
+      "flags": [
+       "--summary"
+      ],
+      "arg": "kind",
+      "description": "Summary at the end: `line`, `profile` or `none`."
+     },
+     {
+      "flags": [
+       "--trailing-commas"
+      ],
+      "arg": "mode",
+      "description": "`automate` or `preserve`."
+     },
+     {
+      "flags": [
+       "--language-version"
+      ],
+      "arg": "version",
+      "description": "Dart version of the code."
+     }
+    ],
+    "args": [
+     {
+      "name": "paths",
+      "type": "path",
+      "description": "Files or directories.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "fix": {
+    "description": "Corrects problems in the code automatically.",
+    "options": [
+     {
+      "flags": [
+       "-n",
+       "--dry-run"
+      ],
+      "description": "Show what would change, but change nothing."
+     },
+     {
+      "flags": [
+       "--apply"
+      ],
+      "description": "Make the changes.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--code"
+      ],
+      "arg": "names",
+      "description": "Only these kinds of problems."
+     }
+    ],
+    "args": [
+     {
+      "name": "path",
+      "type": "path",
+      "description": "File or directory.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "test": {
+    "description": "Runs the tests of the project.",
+    "options": [
+     {
+      "flags": [
+       "-n",
+       "--name"
+      ],
+      "arg": "pattern",
+      "argType": "regex",
+      "description": "Run only tests whose name matches this regular expression."
+     },
+     {
+      "flags": [
+       "-N",
+       "--plain-name"
+      ],
+      "arg": "text",
+      "argType": "text",
+      "description": "Run only tests whose name contains this text."
+     },
+     {
+      "flags": [
+       "-t",
+       "--tags"
+      ],
+      "arg": "tags",
+      "description": "Run only tests with these tags."
+     },
+     {
+      "flags": [
+       "-x",
+       "--exclude-tags"
+      ],
+      "arg": "tags",
+      "description": "Leave out tests with these tags."
+     },
+     {
+      "flags": [
+       "-p",
+       "--platform"
+      ],
+      "arg": "platform",
+      "description": "Where to run: `vm`, `chrome`, `firefox` or `node`."
+     },
+     {
+      "flags": [
+       "-c",
+       "--compiler"
+      ],
+      "arg": "compiler",
+      "description": "Compiler, e.g. `kernel`, `exe` or `dart2wasm`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--concurrency"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of test files at the same time."
+     },
+     {
+      "flags": [
+       "-r",
+       "--reporter"
+      ],
+      "arg": "style",
+      "description": "Output: `compact`, `expanded`, `github`, `json` or `silent`."
+     },
+     {
+      "flags": [
+       "--file-reporter"
+      ],
+      "arg": "style",
+      "argType": "file",
+      "description": "Also write the results to a file.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--coverage"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Write coverage data to this directory.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--coverage-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Write an LCOV coverage file.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-P",
+       "--preset"
+      ],
+      "arg": "name",
+      "description": "Use this preset from dart_test.yaml."
+     },
+     {
+      "flags": [
+       "--timeout"
+      ],
+      "arg": "time",
+      "description": "Longest time for a test, e.g. `30s` or `none`."
+     },
+     {
+      "flags": [
+       "--ignore-timeouts"
+      ],
+      "description": "No time limits. For debugging."
+     },
+     {
+      "flags": [
+       "--run-skipped"
+      ],
+      "description": "Also run tests that are marked as skipped."
+     },
+     {
+      "flags": [
+       "--fail-fast"
+      ],
+      "description": "Stop at the first failed test."
+     },
+     {
+      "flags": [
+       "--no-retry"
+      ],
+      "description": "Do not repeat failed tests."
+     },
+     {
+      "flags": [
+       "--total-shards"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parts that the tests are split into."
+     },
+     {
+      "flags": [
+       "--shard-index"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Run only this part."
+     },
+     {
+      "flags": [
+       "--test-randomize-ordering-seed"
+      ],
+      "arg": "seed",
+      "description": "Run in random order."
+     },
+     {
+      "flags": [
+       "--pause-after-load"
+      ],
+      "description": "Stop before the tests, for a debugger."
+     },
+     {
+      "flags": [
+       "--debug"
+      ],
+      "description": "Run in debugging mode."
+     },
+     {
+      "flags": [
+       "--chain-stack-traces"
+      ],
+      "description": "Longer stack traces for asynchronous code."
+     }
+    ],
+    "args": [
+     {
+      "name": "paths",
+      "type": "path",
+      "description": "Test files or directories.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "compile": {
+    "description": "Compiles a Dart program.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "subcommands": {
+     "exe": {
+      "description": "Creates a program that runs without the Dart SDK.",
+      "options": [
+       {
+        "flags": [
+         "-o",
+         "--output"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Name of the output file.",
+        "risks": [
+         "file-modification"
+        ]
+       },
+       {
+        "flags": [
+         "-D",
+         "--define"
+        ],
+        "arg": "name=value",
+        "description": "Set a value that the program reads with `String.fromEnvironment`.",
+        "attached": "also"
+       },
+       {
+        "flags": [
+         "--target-os"
+        ],
+        "arg": "system",
+        "description": "System to build for. The computer that builds must support it."
+       },
+       {
+        "flags": [
+         "--target-arch"
+        ],
+        "arg": "arch",
+        "description": "Processor to build for."
+       }
+      ],
+      "args": [
+       {
+        "name": "file",
+        "type": "file",
+        "description": "File with the main function."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "aot-snapshot": {
+      "description": "Creates machine code that needs `dartaotruntime`.",
+      "options": [
+       {
+        "flags": [
+         "-o",
+         "--output"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Name of the output file.",
+        "risks": [
+         "file-modification"
+        ]
+       },
+       {
+        "flags": [
+         "-D",
+         "--define"
+        ],
+        "arg": "name=value",
+        "description": "Set a value that the program reads with `String.fromEnvironment`.",
+        "attached": "also"
+       }
+      ],
+      "args": [
+       {
+        "name": "file",
+        "type": "file",
+        "description": "File with the main function."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "jit-snapshot": {
+      "description": "Runs the program once and saves the compiled code. It starts faster later.",
+      "options": [
+       {
+        "flags": [
+         "-o",
+         "--output"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Name of the output file.",
+        "risks": [
+         "file-modification"
+        ]
+       },
+       {
+        "flags": [
+         "-D",
+         "--define"
+        ],
+        "arg": "name=value",
+        "description": "Set a value that the program reads with `String.fromEnvironment`.",
+        "attached": "also"
+       }
+      ],
+      "args": [
+       {
+        "name": "file",
+        "type": "file",
+        "description": "File with the main function."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "kernel": {
+      "description": "Creates a portable file that needs the Dart SDK.",
+      "options": [
+       {
+        "flags": [
+         "-o",
+         "--output"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Name of the output file.",
+        "risks": [
+         "file-modification"
+        ]
+       },
+       {
+        "flags": [
+         "-D",
+         "--define"
+        ],
+        "arg": "name=value",
+        "description": "Set a value that the program reads with `String.fromEnvironment`.",
+        "attached": "also"
+       }
+      ],
+      "args": [
+       {
+        "name": "file",
+        "type": "file",
+        "description": "File with the main function."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "js": {
+      "description": "Creates JavaScript.",
+      "options": [
+       {
+        "flags": [
+         "-o",
+         "--output"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Name of the output file.",
+        "risks": [
+         "file-modification"
+        ]
+       },
+       {
+        "flags": [
+         "-D",
+         "--define"
+        ],
+        "arg": "name=value",
+        "description": "Set a value that the program reads with `String.fromEnvironment`.",
+        "attached": "also"
+       },
+       {
+        "flags": [
+         "-O"
+        ],
+        "arg": "level",
+        "description": "Optimization, 0 to 4. Levels 3 and 4 remove checks.",
+        "attached": "also"
+       },
+       {
+        "flags": [
+         "--no-source-maps"
+        ],
+        "description": "Write no source map."
+       }
+      ],
+      "args": [
+       {
+        "name": "file",
+        "type": "file",
+        "description": "File with the main function."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "wasm": {
+      "description": "Creates WebAssembly.",
+      "options": [
+       {
+        "flags": [
+         "-o",
+         "--output"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Name of the output file.",
+        "risks": [
+         "file-modification"
+        ]
+       },
+       {
+        "flags": [
+         "-D",
+         "--define"
+        ],
+        "arg": "name=value",
+        "description": "Set a value that the program reads with `String.fromEnvironment`.",
+        "attached": "also"
+       },
+       {
+        "flags": [
+         "-O"
+        ],
+        "arg": "level",
+        "description": "Optimization, 0 to 4.",
+        "attached": "also"
+       },
+       {
+        "flags": [
+         "--no-source-maps"
+        ],
+        "description": "Write no source map."
+       }
+      ],
+      "args": [
+       {
+        "name": "file",
+        "type": "file",
+        "description": "File with the main function."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     }
+    }
+   },
+   "build": {
+    "description": "Builds a program together with its native code.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "subcommands": {
+     "cli": {
+      "description": "Creates a command-line program and its libraries.",
+      "options": [
+       {
+        "flags": [
+         "-o",
+         "--output"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory for the result."
+       },
+       {
+        "flags": [
+         "-t",
+         "--target"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "File with the main function."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "file-modification"
+      ]
+     }
+    }
+   },
+   "doc": {
+    "description": "Creates HTML documentation.",
+    "options": [
+     {
+      "flags": [
+       "-o",
+       "--output"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the pages."
+     },
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Only check, write nothing."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Project directory.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "pub": {
+    "description": "Works with packages.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "subcommands": {
+     "get": {
+      "description": "Downloads the packages in pubspec.yaml. Versions in pubspec.lock are kept.",
+      "options": [
+       {
+        "flags": [
+         "--offline"
+        ],
+        "description": "Use only packages that are already downloaded."
+       },
+       {
+        "flags": [
+         "--dry-run",
+         "-n"
+        ],
+        "description": "Show what would change, but change nothing."
+       },
+       {
+        "flags": [
+         "--enforce-lockfile"
+        ],
+        "description": "Fail when pubspec.lock does not fit. For CI."
+       },
+       {
+        "flags": [
+         "--no-example"
+        ],
+        "description": "Do not also do this in the example/ directory."
+       },
+       {
+        "flags": [
+         "-C",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use the project in this directory."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "network",
+       "file-modification"
+      ]
+     },
+     "add": {
+      "description": "Adds packages to pubspec.yaml and downloads them.",
+      "options": [
+       {
+        "flags": [
+         "--offline"
+        ],
+        "description": "Use only packages that are already downloaded."
+       },
+       {
+        "flags": [
+         "-n",
+         "--dry-run"
+        ],
+        "description": "Show what would change, but change nothing."
+       },
+       {
+        "flags": [
+         "-C",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use the project in this directory."
+       },
+       {
+        "flags": [
+         "--no-example"
+        ],
+        "description": "Do not also do this in the example/ directory."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "name",
+        "description": "Package, with an optional version, e.g. `http:^1.2.0`. `dev:` before the name adds it for development only.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ]
+     },
+     "remove": {
+      "description": "Removes packages from pubspec.yaml.",
+      "options": [
+       {
+        "flags": [
+         "--offline"
+        ],
+        "description": "Use only packages that are already downloaded."
+       },
+       {
+        "flags": [
+         "-n",
+         "--dry-run"
+        ],
+        "description": "Show what would change, but change nothing."
+       },
+       {
+        "flags": [
+         "-C",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use the project in this directory."
+       },
+       {
+        "flags": [
+         "--no-example"
+        ],
+        "description": "Do not also do this in the example/ directory."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "name",
+        "description": "Packages to remove.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "upgrade": {
+      "description": "Moves packages to the newest versions that pubspec.yaml allows.",
+      "options": [
+       {
+        "flags": [
+         "--major-versions"
+        ],
+        "description": "Also allow new major versions and change pubspec.yaml. Code may need changes."
+       },
+       {
+        "flags": [
+         "--tighten"
+        ],
+        "description": "Raise the lower limits in pubspec.yaml."
+       },
+       {
+        "flags": [
+         "--unlock-transitive"
+        ],
+        "description": "Also upgrade the packages that these need."
+       },
+       {
+        "flags": [
+         "--null-safety"
+        ],
+        "description": "Old option for the move to null safety. Dart 3 does not need it."
+       },
+       {
+        "flags": [
+         "--offline"
+        ],
+        "description": "Use only packages that are already downloaded."
+       },
+       {
+        "flags": [
+         "-n",
+         "--dry-run"
+        ],
+        "description": "Show what would change, but change nothing."
+       },
+       {
+        "flags": [
+         "-C",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use the project in this directory."
+       },
+       {
+        "flags": [
+         "--no-example"
+        ],
+        "description": "Do not also do this in the example/ directory."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "name",
+        "description": "Only these packages.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ]
+     },
+     "downgrade": {
+      "description": "Moves packages to the oldest allowed versions, to test the lower limits.",
+      "options": [
+       {
+        "flags": [
+         "--offline"
+        ],
+        "description": "Use only packages that are already downloaded."
+       },
+       {
+        "flags": [
+         "-n",
+         "--dry-run"
+        ],
+        "description": "Show what would change, but change nothing."
+       },
+       {
+        "flags": [
+         "-C",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use the project in this directory."
+       },
+       {
+        "flags": [
+         "--no-example"
+        ],
+        "description": "Do not also do this in the example/ directory."
+       },
+       {
+        "flags": [
+         "--tighten"
+        ],
+        "description": "Raise the lower limits in pubspec.yaml."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "name",
+        "description": "Only these packages.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ]
+     },
+     "outdated": {
+      "description": "Shows which packages have newer versions.",
+      "options": [
+       {
+        "flags": [
+         "--json"
+        ],
+        "description": "Print JSON."
+       },
+       {
+        "flags": [
+         "--no-dev-dependencies"
+        ],
+        "description": "Leave out development packages."
+       },
+       {
+        "flags": [
+         "--show-all"
+        ],
+        "description": "Also show packages that are up to date."
+       },
+       {
+        "flags": [
+         "--transitive"
+        ],
+        "description": "Also show packages that are needed indirectly."
+       },
+       {
+        "flags": [
+         "-C",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use the project in this directory."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "network"
+      ]
+     },
+     "deps": {
+      "description": "Shows the packages and what they need.",
+      "options": [
+       {
+        "flags": [
+         "-s",
+         "--style"
+        ],
+        "arg": "style",
+        "description": "`tree`, `list` or `compact`."
+       },
+       {
+        "flags": [
+         "--no-dev"
+        ],
+        "description": "Leave out development packages."
+       },
+       {
+        "flags": [
+         "--executables"
+        ],
+        "description": "List the commands that packages offer."
+       },
+       {
+        "flags": [
+         "--json"
+        ],
+        "description": "Print JSON."
+       },
+       {
+        "flags": [
+         "-C",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use the project in this directory."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "publish": {
+      "description": "Publishes the package on pub.dev. A published version cannot be removed later.",
+      "options": [
+       {
+        "flags": [
+         "-n",
+         "--dry-run"
+        ],
+        "description": "Show what would change, but change nothing."
+       },
+       {
+        "flags": [
+         "-f",
+         "--force"
+        ],
+        "description": "Publish without asking."
+       },
+       {
+        "flags": [
+         "--skip-validation"
+        ],
+        "description": "Publish without the checks."
+       },
+       {
+        "flags": [
+         "--ignore-warnings"
+        ],
+        "description": "Warnings do not count as errors in a dry run."
+       },
+       {
+        "flags": [
+         "-C",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use the project in this directory."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "network"
+      ]
+     },
+     "cache": {
+      "description": "Works with the package cache of this computer.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "subcommands": {
+       "add": {
+        "description": "Downloads a package to the cache.",
+        "options": [
+         {
+          "flags": [
+           "--all"
+          ],
+          "description": "All matching versions."
+         },
+         {
+          "flags": [
+           "-v",
+           "--version"
+          ],
+          "arg": "version",
+          "description": "Versions to download."
+         }
+        ],
+        "args": [
+         {
+          "name": "package",
+          "type": "name",
+          "description": "Package name."
+         }
+        ],
+        "risks": [
+         "network",
+         "file-modification"
+        ]
+       },
+       "clean": {
+        "description": "Deletes the whole package cache. Every project must download its packages again.",
+        "options": [
+         {
+          "flags": [
+           "-f",
+           "--force"
+          ],
+          "description": "Do not ask."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "data-loss"
+        ]
+       },
+       "repair": {
+        "description": "Downloads all cached packages again.",
+        "options": [],
+        "args": [],
+        "risks": [
+         "network",
+         "file-modification"
+        ]
+       },
+       "list": {
+        "description": "Lists the cached packages.",
+        "options": [],
+        "args": [],
+        "risks": [
+         "read-only"
+        ]
+       },
+       "gc": {
+        "description": "Deletes cached packages that no known project uses.",
+        "options": [
+         {
+          "flags": [
+           "-f",
+           "--force"
+          ],
+          "description": "Do not ask."
+         },
+         {
+          "flags": [
+           "-n",
+           "--dry-run"
+          ],
+          "description": "Show what would change, but change nothing."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "file-modification"
+        ]
+       }
+      }
+     },
+     "global": {
+      "description": "Works with packages whose commands are available everywhere.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "subcommands": {
+       "activate": {
+        "description": "Installs a package so that its commands work everywhere.",
+        "options": [
+         {
+          "flags": [
+           "-s",
+           "--source"
+          ],
+          "arg": "source",
+          "description": "Where the package comes from: `hosted`, `git` or `path`."
+         },
+         {
+          "flags": [
+           "-x",
+           "--executable"
+          ],
+          "arg": "name",
+          "description": "Install only this command."
+         },
+         {
+          "flags": [
+           "--overwrite"
+          ],
+          "description": "Replace commands of other packages with the same name."
+         },
+         {
+          "flags": [
+           "--no-executables"
+          ],
+          "description": "Do not put commands on the PATH."
+         },
+         {
+          "flags": [
+           "-u",
+           "--hosted-url"
+          ],
+          "arg": "url",
+          "argType": "url",
+          "description": "Package server to use."
+         }
+        ],
+        "args": [
+         {
+          "name": "package",
+          "type": "name",
+          "description": "Package name, Git address or path."
+         },
+         {
+          "name": "version",
+          "type": "text",
+          "description": "Allowed versions.",
+          "optional": true
+         }
+        ],
+        "risks": [
+         "network",
+         "system-modification"
+        ]
+       },
+       "deactivate": {
+        "description": "Removes a globally installed package.",
+        "options": [],
+        "args": [
+         {
+          "name": "package",
+          "type": "name",
+          "description": "Package name."
+         }
+        ],
+        "risks": [
+         "system-modification"
+        ]
+       },
+       "list": {
+        "description": "Lists the globally installed packages.",
+        "options": [],
+        "args": [],
+        "risks": [
+         "read-only"
+        ]
+       },
+       "run": {
+        "description": "Runs a command of a globally installed package.",
+        "options": [],
+        "args": [
+         {
+          "name": "command",
+          "type": "name",
+          "description": "Package, or `package:command`."
+         },
+         {
+          "name": "args",
+          "type": "text",
+          "description": "Arguments for the command.",
+          "variadic": true,
+          "optional": true
+         }
+        ],
+        "risks": [
+         "unknown"
+        ],
+        "programArgs": true
+       }
+      }
+     },
+     "token": {
+      "description": "Works with tokens for private package servers.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "subcommands": {
+       "add": {
+        "description": "Saves a token for a server. It asks for the token.",
+        "options": [
+         {
+          "flags": [
+           "--env-var"
+          ],
+          "arg": "name",
+          "description": "Read the token from this environment variable instead."
+         }
+        ],
+        "args": [
+         {
+          "name": "url",
+          "type": "url",
+          "description": "Address of the server."
+         }
+        ],
+        "risks": [
+         "file-modification"
+        ]
+       },
+       "remove": {
+        "description": "Removes a token.",
+        "options": [
+         {
+          "flags": [
+           "--all"
+          ],
+          "description": "Remove all tokens."
+         }
+        ],
+        "args": [
+         {
+          "name": "url",
+          "type": "url",
+          "description": "Address of the server.",
+          "optional": true
+         }
+        ],
+        "risks": [
+         "file-modification"
+        ]
+       },
+       "list": {
+        "description": "Lists the servers with a token.",
+        "options": [],
+        "args": [],
+        "risks": [
+         "read-only"
+        ]
+       }
+      }
+     },
+     "unpack": {
+      "description": "Downloads a package and unpacks it, to look at its code.",
+      "options": [
+       {
+        "flags": [
+         "-o",
+         "--output"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory for the package."
+       },
+       {
+        "flags": [
+         "--no-resolve"
+        ],
+        "description": "Do not download what it needs."
+       },
+       {
+        "flags": [
+         "-f",
+         "--force"
+        ],
+        "description": "Replace an existing directory.",
+        "risks": [
+         "file-modification"
+        ]
+       }
+      ],
+      "args": [
+       {
+        "name": "package",
+        "type": "name",
+        "description": "Package, with an optional `:version`."
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ]
+     },
+     "bump": {
+      "description": "Raises the version in pubspec.yaml.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "subcommands": {
+       "major": {
+        "description": "Raises the major version.",
+        "options": [
+         {
+          "flags": [
+           "-n",
+           "--dry-run"
+          ],
+          "description": "Show what would change, but change nothing."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "file-modification"
+        ]
+       },
+       "minor": {
+        "description": "Raises the minor version.",
+        "options": [
+         {
+          "flags": [
+           "-n",
+           "--dry-run"
+          ],
+          "description": "Show what would change, but change nothing."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "file-modification"
+        ]
+       },
+       "patch": {
+        "description": "Raises the patch version.",
+        "options": [
+         {
+          "flags": [
+           "-n",
+           "--dry-run"
+          ],
+          "description": "Show what would change, but change nothing."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "file-modification"
+        ]
+       },
+       "breaking": {
+        "description": "Raises the breaking version.",
+        "options": [
+         {
+          "flags": [
+           "-n",
+           "--dry-run"
+          ],
+          "description": "Show what would change, but change nothing."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "file-modification"
+        ]
+       }
+      }
+     },
+     "workspace": {
+      "description": "Works with a project of several packages.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "subcommands": {
+       "list": {
+        "description": "Lists the packages of the workspace.",
+        "options": [
+         {
+          "flags": [
+           "--json"
+          ],
+          "description": "Print JSON."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "read-only"
+        ]
+       }
+      }
+     },
+     "login": {
+      "description": "Signs in to pub.dev.",
+      "options": [],
+      "args": [],
+      "risks": [
+       "network"
+      ]
+     },
+     "logout": {
+      "description": "Signs out of pub.dev.",
+      "options": [],
+      "args": [],
+      "risks": []
+     }
+    }
+   },
+   "install": {
+    "description": "Installs a command-line program of a package for this user.",
+    "options": [
+     {
+      "flags": [
+       "--overwrite"
+      ],
+      "description": "Replace commands with the same name."
+     }
+    ],
+    "args": [
+     {
+      "name": "package",
+      "type": "name",
+      "description": "Package name, Git address or path."
+     },
+     {
+      "name": "version",
+      "type": "text",
+      "description": "Allowed versions.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "system-modification"
+    ]
+   },
+   "installed": {
+    "description": "Lists the programs installed with `dart install`.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "uninstall": {
+    "description": "Removes a program installed with `dart install`.",
+    "options": [],
+    "args": [
+     {
+      "name": "package",
+      "type": "name",
+      "description": "Package name."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "info": {
+    "description": "Shows the Dart version, the system and running Dart programs.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "devtools": {
+    "description": "Opens the debugging and performance tools in the browser.",
+    "options": [],
+    "args": [
+     {
+      "name": "uri",
+      "type": "url",
+      "description": "Address of the running program.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "language-server": {
+    "description": "Starts the server that editors use. It is not meant for direct use.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "mcp-server": {
+    "description": "Starts a server that gives AI assistants access to Dart tools.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "help": {
+    "description": "Shows help for a command.",
+    "options": [],
+    "args": [
+     {
+      "name": "command",
+      "type": "name",
+      "description": "Command.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   }
+  },
+  "programArgs": true,
+  "combinable": false,
+  "mistakes": [
+   "Using `dart pub` in a Flutter project without Flutter's own Dart on the PATH. Use `flutter pub` there.",
+   "Not adding pubspec.lock to Git for an app. Then others can get other versions. For a published package, leave it out."
+  ],
+  "docs": "https://dart.dev/tools/dart-tool",
+  "verification": {
+   "status": "curated",
+   "source": "Dart SDK, pub and test package sources",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "flutter",
+  "title": "Flutter command line",
+  "description": "Creates, runs, tests and builds Flutter apps for phones, the web and desktop.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "dart",
+  "options": [
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "-d",
+     "--device-id"
+    ],
+    "arg": "id",
+    "description": "Device to use: id or name, `chrome`, `windows` or `all`."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "--disable-analytics"
+    ],
+    "description": "Send no usage data to Google."
+   },
+   {
+    "flags": [
+     "--enable-analytics"
+    ],
+    "description": "Send usage data to Google."
+   },
+   {
+    "flags": [
+     "--suppress-analytics"
+    ],
+    "description": "Send no usage data for this command."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "dart"
+  ],
+  "subcommands": {
+   "create": {
+    "description": "Creates a new Flutter project, or adds missing platforms to one.",
+    "options": [
+     {
+      "flags": [
+       "-t",
+       "--template"
+      ],
+      "arg": "template",
+      "description": "Kind of project: `app`, `module`, `package`, `plugin` or `plugin_ffi`."
+     },
+     {
+      "flags": [
+       "--org"
+      ],
+      "arg": "name",
+      "description": "Your domain in reverse, e.g. `com.example`. It becomes part of the app id."
+     },
+     {
+      "flags": [
+       "--project-name"
+      ],
+      "arg": "name",
+      "description": "Name of the project."
+     },
+     {
+      "flags": [
+       "--description"
+      ],
+      "arg": "text",
+      "argType": "text",
+      "description": "Description for pubspec.yaml."
+     },
+     {
+      "flags": [
+       "--platforms"
+      ],
+      "arg": "names",
+      "description": "Systems to support, e.g. `android,ios,web`."
+     },
+     {
+      "flags": [
+       "-a",
+       "--android-language"
+      ],
+      "arg": "language",
+      "description": "`kotlin` or `java`."
+     },
+     {
+      "flags": [
+       "-e",
+       "--empty"
+      ],
+      "description": "Start with a very small app."
+     },
+     {
+      "flags": [
+       "-s",
+       "--sample"
+      ],
+      "arg": "id",
+      "description": "Start with an example from the documentation."
+     },
+     {
+      "flags": [
+       "--overwrite"
+      ],
+      "description": "Replace existing files.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--no-pub"
+      ],
+      "description": "Do not download packages."
+     },
+     {
+      "flags": [
+       "--offline"
+      ],
+      "description": "Use only downloaded packages."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory for the project."
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "network"
+    ]
+   },
+   "run": {
+    "description": "Builds the app and starts it on a device. Press `r` for hot reload.",
+    "options": [
+     {
+      "flags": [
+       "--debug"
+      ],
+      "description": "Debug build. Slow, with checks and hot reload."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "description": "Build for measuring speed."
+     },
+     {
+      "flags": [
+       "--release"
+      ],
+      "description": "Fast build for users."
+     },
+     {
+      "flags": [
+       "--flavor"
+      ],
+      "arg": "name",
+      "description": "Variant of the app, e.g. `dev` or `prod`."
+     },
+     {
+      "flags": [
+       "-t",
+       "--target"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "File with the main function. Normally lib/main.dart."
+     },
+     {
+      "flags": [
+       "--dart-define"
+      ],
+      "arg": "name=value",
+      "description": "Set a value that the code reads with `String.fromEnvironment`. Users can find it in the app, so it is no place for secrets."
+     },
+     {
+      "flags": [
+       "--dart-define-from-file"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read these values from a .json or .env file."
+     },
+     {
+      "flags": [
+       "--no-pub"
+      ],
+      "description": "Do not run `flutter pub get` first."
+     },
+     {
+      "flags": [
+       "-d",
+       "--device-id"
+      ],
+      "arg": "id",
+      "description": "Device to use: id or name, `chrome`, `windows` or `all`."
+     },
+     {
+      "flags": [
+       "--web-port"
+      ],
+      "arg": "port",
+      "argType": "number",
+      "description": "Port for the web app."
+     },
+     {
+      "flags": [
+       "--web-hostname"
+      ],
+      "arg": "host",
+      "description": "Host name for the web app."
+     },
+     {
+      "flags": [
+       "--wasm"
+      ],
+      "description": "Use WebAssembly on the web."
+     },
+     {
+      "flags": [
+       "--route"
+      ],
+      "arg": "path",
+      "description": "Page to open first."
+     },
+     {
+      "flags": [
+       "--start-paused"
+      ],
+      "description": "Stop at the start, for a debugger."
+     },
+     {
+      "flags": [
+       "--no-hot"
+      ],
+      "description": "No hot reload."
+     },
+     {
+      "flags": [
+       "--trace-startup"
+      ],
+      "description": "Measure the start of the app."
+     },
+     {
+      "flags": [
+       "--use-application-binary"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Start this finished app file."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "build": {
+    "description": "Builds the app for a system.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "subcommands": {
+     "apk": {
+      "description": "Builds an Android APK file.",
+      "options": [
+       {
+        "flags": [
+         "--debug"
+        ],
+        "description": "Debug build. Slow, with checks and hot reload."
+       },
+       {
+        "flags": [
+         "--profile"
+        ],
+        "description": "Build for measuring speed."
+       },
+       {
+        "flags": [
+         "--release"
+        ],
+        "description": "Fast build for users."
+       },
+       {
+        "flags": [
+         "--flavor"
+        ],
+        "arg": "name",
+        "description": "Variant of the app, e.g. `dev` or `prod`."
+       },
+       {
+        "flags": [
+         "-t",
+         "--target"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "File with the main function. Normally lib/main.dart."
+       },
+       {
+        "flags": [
+         "--dart-define"
+        ],
+        "arg": "name=value",
+        "description": "Set a value that the code reads with `String.fromEnvironment`. Users can find it in the app, so it is no place for secrets."
+       },
+       {
+        "flags": [
+         "--dart-define-from-file"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Read these values from a .json or .env file."
+       },
+       {
+        "flags": [
+         "--no-pub"
+        ],
+        "description": "Do not run `flutter pub get` first."
+       },
+       {
+        "flags": [
+         "--build-name"
+        ],
+        "arg": "version",
+        "description": "Version for users, e.g. `1.2.0`."
+       },
+       {
+        "flags": [
+         "--build-number"
+        ],
+        "arg": "n",
+        "argType": "number",
+        "description": "Internal version. It must rise with every upload."
+       },
+       {
+        "flags": [
+         "--obfuscate"
+        ],
+        "description": "Make names in the code hard to read. Needs `--split-debug-info`."
+       },
+       {
+        "flags": [
+         "--split-debug-info"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Save debugging information here. Keep it to read crash reports."
+       },
+       {
+        "flags": [
+         "--analyze-size"
+        ],
+        "description": "Show what takes up space."
+       },
+       {
+        "flags": [
+         "--split-per-abi"
+        ],
+        "description": "One smaller file for each processor."
+       },
+       {
+        "flags": [
+         "--target-platform"
+        ],
+        "arg": "platforms",
+        "description": "Processors, e.g. `android-arm64`."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "appbundle": {
+      "description": "Builds an Android App Bundle for Google Play.",
+      "options": [
+       {
+        "flags": [
+         "--debug"
+        ],
+        "description": "Debug build. Slow, with checks and hot reload."
+       },
+       {
+        "flags": [
+         "--profile"
+        ],
+        "description": "Build for measuring speed."
+       },
+       {
+        "flags": [
+         "--release"
+        ],
+        "description": "Fast build for users."
+       },
+       {
+        "flags": [
+         "--flavor"
+        ],
+        "arg": "name",
+        "description": "Variant of the app, e.g. `dev` or `prod`."
+       },
+       {
+        "flags": [
+         "-t",
+         "--target"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "File with the main function. Normally lib/main.dart."
+       },
+       {
+        "flags": [
+         "--dart-define"
+        ],
+        "arg": "name=value",
+        "description": "Set a value that the code reads with `String.fromEnvironment`. Users can find it in the app, so it is no place for secrets."
+       },
+       {
+        "flags": [
+         "--dart-define-from-file"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Read these values from a .json or .env file."
+       },
+       {
+        "flags": [
+         "--no-pub"
+        ],
+        "description": "Do not run `flutter pub get` first."
+       },
+       {
+        "flags": [
+         "--build-name"
+        ],
+        "arg": "version",
+        "description": "Version for users, e.g. `1.2.0`."
+       },
+       {
+        "flags": [
+         "--build-number"
+        ],
+        "arg": "n",
+        "argType": "number",
+        "description": "Internal version. It must rise with every upload."
+       },
+       {
+        "flags": [
+         "--obfuscate"
+        ],
+        "description": "Make names in the code hard to read. Needs `--split-debug-info`."
+       },
+       {
+        "flags": [
+         "--split-debug-info"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Save debugging information here. Keep it to read crash reports."
+       },
+       {
+        "flags": [
+         "--analyze-size"
+        ],
+        "description": "Show what takes up space."
+       },
+       {
+        "flags": [
+         "--target-platform"
+        ],
+        "arg": "platforms",
+        "description": "Processors, e.g. `android-arm64`."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "ios": {
+      "description": "Builds an iOS app. Needs macOS with Xcode.",
+      "options": [
+       {
+        "flags": [
+         "--debug"
+        ],
+        "description": "Debug build. Slow, with checks and hot reload."
+       },
+       {
+        "flags": [
+         "--profile"
+        ],
+        "description": "Build for measuring speed."
+       },
+       {
+        "flags": [
+         "--release"
+        ],
+        "description": "Fast build for users."
+       },
+       {
+        "flags": [
+         "--flavor"
+        ],
+        "arg": "name",
+        "description": "Variant of the app, e.g. `dev` or `prod`."
+       },
+       {
+        "flags": [
+         "-t",
+         "--target"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "File with the main function. Normally lib/main.dart."
+       },
+       {
+        "flags": [
+         "--dart-define"
+        ],
+        "arg": "name=value",
+        "description": "Set a value that the code reads with `String.fromEnvironment`. Users can find it in the app, so it is no place for secrets."
+       },
+       {
+        "flags": [
+         "--dart-define-from-file"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Read these values from a .json or .env file."
+       },
+       {
+        "flags": [
+         "--no-pub"
+        ],
+        "description": "Do not run `flutter pub get` first."
+       },
+       {
+        "flags": [
+         "--build-name"
+        ],
+        "arg": "version",
+        "description": "Version for users, e.g. `1.2.0`."
+       },
+       {
+        "flags": [
+         "--build-number"
+        ],
+        "arg": "n",
+        "argType": "number",
+        "description": "Internal version. It must rise with every upload."
+       },
+       {
+        "flags": [
+         "--obfuscate"
+        ],
+        "description": "Make names in the code hard to read. Needs `--split-debug-info`."
+       },
+       {
+        "flags": [
+         "--split-debug-info"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Save debugging information here. Keep it to read crash reports."
+       },
+       {
+        "flags": [
+         "--analyze-size"
+        ],
+        "description": "Show what takes up space."
+       },
+       {
+        "flags": [
+         "--simulator"
+        ],
+        "description": "Build for the simulator."
+       },
+       {
+        "flags": [
+         "--no-codesign"
+        ],
+        "description": "Do not sign the app."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "ipa": {
+      "description": "Builds an iOS archive for the App Store. Needs macOS with Xcode.",
+      "options": [
+       {
+        "flags": [
+         "--debug"
+        ],
+        "description": "Debug build. Slow, with checks and hot reload."
+       },
+       {
+        "flags": [
+         "--profile"
+        ],
+        "description": "Build for measuring speed."
+       },
+       {
+        "flags": [
+         "--release"
+        ],
+        "description": "Fast build for users."
+       },
+       {
+        "flags": [
+         "--flavor"
+        ],
+        "arg": "name",
+        "description": "Variant of the app, e.g. `dev` or `prod`."
+       },
+       {
+        "flags": [
+         "-t",
+         "--target"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "File with the main function. Normally lib/main.dart."
+       },
+       {
+        "flags": [
+         "--dart-define"
+        ],
+        "arg": "name=value",
+        "description": "Set a value that the code reads with `String.fromEnvironment`. Users can find it in the app, so it is no place for secrets."
+       },
+       {
+        "flags": [
+         "--dart-define-from-file"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Read these values from a .json or .env file."
+       },
+       {
+        "flags": [
+         "--no-pub"
+        ],
+        "description": "Do not run `flutter pub get` first."
+       },
+       {
+        "flags": [
+         "--build-name"
+        ],
+        "arg": "version",
+        "description": "Version for users, e.g. `1.2.0`."
+       },
+       {
+        "flags": [
+         "--build-number"
+        ],
+        "arg": "n",
+        "argType": "number",
+        "description": "Internal version. It must rise with every upload."
+       },
+       {
+        "flags": [
+         "--obfuscate"
+        ],
+        "description": "Make names in the code hard to read. Needs `--split-debug-info`."
+       },
+       {
+        "flags": [
+         "--split-debug-info"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Save debugging information here. Keep it to read crash reports."
+       },
+       {
+        "flags": [
+         "--analyze-size"
+        ],
+        "description": "Show what takes up space."
+       },
+       {
+        "flags": [
+         "--export-method"
+        ],
+        "arg": "method",
+        "description": "How the app is distributed, e.g. `app-store` or `ad-hoc`."
+       },
+       {
+        "flags": [
+         "--export-options-plist"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Export settings."
+       },
+       {
+        "flags": [
+         "--no-codesign"
+        ],
+        "description": "Do not sign the app."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "web": {
+      "description": "Builds a website.",
+      "options": [
+       {
+        "flags": [
+         "--debug"
+        ],
+        "description": "Debug build. Slow, with checks and hot reload."
+       },
+       {
+        "flags": [
+         "--profile"
+        ],
+        "description": "Build for measuring speed."
+       },
+       {
+        "flags": [
+         "--release"
+        ],
+        "description": "Fast build for users."
+       },
+       {
+        "flags": [
+         "--flavor"
+        ],
+        "arg": "name",
+        "description": "Variant of the app, e.g. `dev` or `prod`."
+       },
+       {
+        "flags": [
+         "-t",
+         "--target"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "File with the main function. Normally lib/main.dart."
+       },
+       {
+        "flags": [
+         "--dart-define"
+        ],
+        "arg": "name=value",
+        "description": "Set a value that the code reads with `String.fromEnvironment`. Users can find it in the app, so it is no place for secrets."
+       },
+       {
+        "flags": [
+         "--dart-define-from-file"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Read these values from a .json or .env file."
+       },
+       {
+        "flags": [
+         "--no-pub"
+        ],
+        "description": "Do not run `flutter pub get` first."
+       },
+       {
+        "flags": [
+         "--build-name"
+        ],
+        "arg": "version",
+        "description": "Version for users, e.g. `1.2.0`."
+       },
+       {
+        "flags": [
+         "--build-number"
+        ],
+        "arg": "n",
+        "argType": "number",
+        "description": "Internal version. It must rise with every upload."
+       },
+       {
+        "flags": [
+         "--obfuscate"
+        ],
+        "description": "Make names in the code hard to read. Needs `--split-debug-info`."
+       },
+       {
+        "flags": [
+         "--split-debug-info"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Save debugging information here. Keep it to read crash reports."
+       },
+       {
+        "flags": [
+         "--analyze-size"
+        ],
+        "description": "Show what takes up space."
+       },
+       {
+        "flags": [
+         "--base-href"
+        ],
+        "arg": "path",
+        "description": "Path of the app on the server, e.g. `/app/`."
+       },
+       {
+        "flags": [
+         "--wasm"
+        ],
+        "description": "Build WebAssembly."
+       },
+       {
+        "flags": [
+         "--no-tree-shake-icons"
+        ],
+        "description": "Keep all icons."
+       },
+       {
+        "flags": [
+         "--source-maps"
+        ],
+        "description": "Write source maps."
+       },
+       {
+        "flags": [
+         "-o",
+         "--output"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory for the result."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "windows": {
+      "description": "Builds a Windows app. Needs Windows.",
+      "options": [
+       {
+        "flags": [
+         "--debug"
+        ],
+        "description": "Debug build. Slow, with checks and hot reload."
+       },
+       {
+        "flags": [
+         "--profile"
+        ],
+        "description": "Build for measuring speed."
+       },
+       {
+        "flags": [
+         "--release"
+        ],
+        "description": "Fast build for users."
+       },
+       {
+        "flags": [
+         "--flavor"
+        ],
+        "arg": "name",
+        "description": "Variant of the app, e.g. `dev` or `prod`."
+       },
+       {
+        "flags": [
+         "-t",
+         "--target"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "File with the main function. Normally lib/main.dart."
+       },
+       {
+        "flags": [
+         "--dart-define"
+        ],
+        "arg": "name=value",
+        "description": "Set a value that the code reads with `String.fromEnvironment`. Users can find it in the app, so it is no place for secrets."
+       },
+       {
+        "flags": [
+         "--dart-define-from-file"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Read these values from a .json or .env file."
+       },
+       {
+        "flags": [
+         "--no-pub"
+        ],
+        "description": "Do not run `flutter pub get` first."
+       },
+       {
+        "flags": [
+         "--build-name"
+        ],
+        "arg": "version",
+        "description": "Version for users, e.g. `1.2.0`."
+       },
+       {
+        "flags": [
+         "--build-number"
+        ],
+        "arg": "n",
+        "argType": "number",
+        "description": "Internal version. It must rise with every upload."
+       },
+       {
+        "flags": [
+         "--obfuscate"
+        ],
+        "description": "Make names in the code hard to read. Needs `--split-debug-info`."
+       },
+       {
+        "flags": [
+         "--split-debug-info"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Save debugging information here. Keep it to read crash reports."
+       },
+       {
+        "flags": [
+         "--analyze-size"
+        ],
+        "description": "Show what takes up space."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "macos": {
+      "description": "Builds a macOS app. Needs macOS.",
+      "options": [
+       {
+        "flags": [
+         "--debug"
+        ],
+        "description": "Debug build. Slow, with checks and hot reload."
+       },
+       {
+        "flags": [
+         "--profile"
+        ],
+        "description": "Build for measuring speed."
+       },
+       {
+        "flags": [
+         "--release"
+        ],
+        "description": "Fast build for users."
+       },
+       {
+        "flags": [
+         "--flavor"
+        ],
+        "arg": "name",
+        "description": "Variant of the app, e.g. `dev` or `prod`."
+       },
+       {
+        "flags": [
+         "-t",
+         "--target"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "File with the main function. Normally lib/main.dart."
+       },
+       {
+        "flags": [
+         "--dart-define"
+        ],
+        "arg": "name=value",
+        "description": "Set a value that the code reads with `String.fromEnvironment`. Users can find it in the app, so it is no place for secrets."
+       },
+       {
+        "flags": [
+         "--dart-define-from-file"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Read these values from a .json or .env file."
+       },
+       {
+        "flags": [
+         "--no-pub"
+        ],
+        "description": "Do not run `flutter pub get` first."
+       },
+       {
+        "flags": [
+         "--build-name"
+        ],
+        "arg": "version",
+        "description": "Version for users, e.g. `1.2.0`."
+       },
+       {
+        "flags": [
+         "--build-number"
+        ],
+        "arg": "n",
+        "argType": "number",
+        "description": "Internal version. It must rise with every upload."
+       },
+       {
+        "flags": [
+         "--obfuscate"
+        ],
+        "description": "Make names in the code hard to read. Needs `--split-debug-info`."
+       },
+       {
+        "flags": [
+         "--split-debug-info"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Save debugging information here. Keep it to read crash reports."
+       },
+       {
+        "flags": [
+         "--analyze-size"
+        ],
+        "description": "Show what takes up space."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "linux": {
+      "description": "Builds a Linux app. Needs Linux.",
+      "options": [
+       {
+        "flags": [
+         "--debug"
+        ],
+        "description": "Debug build. Slow, with checks and hot reload."
+       },
+       {
+        "flags": [
+         "--profile"
+        ],
+        "description": "Build for measuring speed."
+       },
+       {
+        "flags": [
+         "--release"
+        ],
+        "description": "Fast build for users."
+       },
+       {
+        "flags": [
+         "--flavor"
+        ],
+        "arg": "name",
+        "description": "Variant of the app, e.g. `dev` or `prod`."
+       },
+       {
+        "flags": [
+         "-t",
+         "--target"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "File with the main function. Normally lib/main.dart."
+       },
+       {
+        "flags": [
+         "--dart-define"
+        ],
+        "arg": "name=value",
+        "description": "Set a value that the code reads with `String.fromEnvironment`. Users can find it in the app, so it is no place for secrets."
+       },
+       {
+        "flags": [
+         "--dart-define-from-file"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Read these values from a .json or .env file."
+       },
+       {
+        "flags": [
+         "--no-pub"
+        ],
+        "description": "Do not run `flutter pub get` first."
+       },
+       {
+        "flags": [
+         "--build-name"
+        ],
+        "arg": "version",
+        "description": "Version for users, e.g. `1.2.0`."
+       },
+       {
+        "flags": [
+         "--build-number"
+        ],
+        "arg": "n",
+        "argType": "number",
+        "description": "Internal version. It must rise with every upload."
+       },
+       {
+        "flags": [
+         "--obfuscate"
+        ],
+        "description": "Make names in the code hard to read. Needs `--split-debug-info`."
+       },
+       {
+        "flags": [
+         "--split-debug-info"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Save debugging information here. Keep it to read crash reports."
+       },
+       {
+        "flags": [
+         "--analyze-size"
+        ],
+        "description": "Show what takes up space."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "aar": {
+      "description": "Builds an Android library for an existing app.",
+      "options": [
+       {
+        "flags": [
+         "--debug"
+        ],
+        "description": "Debug build. Slow, with checks and hot reload."
+       },
+       {
+        "flags": [
+         "--profile"
+        ],
+        "description": "Build for measuring speed."
+       },
+       {
+        "flags": [
+         "--release"
+        ],
+        "description": "Fast build for users."
+       },
+       {
+        "flags": [
+         "--flavor"
+        ],
+        "arg": "name",
+        "description": "Variant of the app, e.g. `dev` or `prod`."
+       },
+       {
+        "flags": [
+         "-t",
+         "--target"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "File with the main function. Normally lib/main.dart."
+       },
+       {
+        "flags": [
+         "--dart-define"
+        ],
+        "arg": "name=value",
+        "description": "Set a value that the code reads with `String.fromEnvironment`. Users can find it in the app, so it is no place for secrets."
+       },
+       {
+        "flags": [
+         "--dart-define-from-file"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Read these values from a .json or .env file."
+       },
+       {
+        "flags": [
+         "--no-pub"
+        ],
+        "description": "Do not run `flutter pub get` first."
+       },
+       {
+        "flags": [
+         "--build-name"
+        ],
+        "arg": "version",
+        "description": "Version for users, e.g. `1.2.0`."
+       },
+       {
+        "flags": [
+         "--build-number"
+        ],
+        "arg": "n",
+        "argType": "number",
+        "description": "Internal version. It must rise with every upload."
+       },
+       {
+        "flags": [
+         "--obfuscate"
+        ],
+        "description": "Make names in the code hard to read. Needs `--split-debug-info`."
+       },
+       {
+        "flags": [
+         "--split-debug-info"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Save debugging information here. Keep it to read crash reports."
+       },
+       {
+        "flags": [
+         "--analyze-size"
+        ],
+        "description": "Show what takes up space."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "ios-framework": {
+      "description": "Builds iOS frameworks for an existing app.",
+      "options": [
+       {
+        "flags": [
+         "--debug"
+        ],
+        "description": "Debug build. Slow, with checks and hot reload."
+       },
+       {
+        "flags": [
+         "--profile"
+        ],
+        "description": "Build for measuring speed."
+       },
+       {
+        "flags": [
+         "--release"
+        ],
+        "description": "Fast build for users."
+       },
+       {
+        "flags": [
+         "--flavor"
+        ],
+        "arg": "name",
+        "description": "Variant of the app, e.g. `dev` or `prod`."
+       },
+       {
+        "flags": [
+         "-t",
+         "--target"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "File with the main function. Normally lib/main.dart."
+       },
+       {
+        "flags": [
+         "--dart-define"
+        ],
+        "arg": "name=value",
+        "description": "Set a value that the code reads with `String.fromEnvironment`. Users can find it in the app, so it is no place for secrets."
+       },
+       {
+        "flags": [
+         "--dart-define-from-file"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Read these values from a .json or .env file."
+       },
+       {
+        "flags": [
+         "--no-pub"
+        ],
+        "description": "Do not run `flutter pub get` first."
+       },
+       {
+        "flags": [
+         "--build-name"
+        ],
+        "arg": "version",
+        "description": "Version for users, e.g. `1.2.0`."
+       },
+       {
+        "flags": [
+         "--build-number"
+        ],
+        "arg": "n",
+        "argType": "number",
+        "description": "Internal version. It must rise with every upload."
+       },
+       {
+        "flags": [
+         "--obfuscate"
+        ],
+        "description": "Make names in the code hard to read. Needs `--split-debug-info`."
+       },
+       {
+        "flags": [
+         "--split-debug-info"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Save debugging information here. Keep it to read crash reports."
+       },
+       {
+        "flags": [
+         "--analyze-size"
+        ],
+        "description": "Show what takes up space."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "bundle": {
+      "description": "Builds only the assets.",
+      "options": [
+       {
+        "flags": [
+         "--debug"
+        ],
+        "description": "Debug build. Slow, with checks and hot reload."
+       },
+       {
+        "flags": [
+         "--profile"
+        ],
+        "description": "Build for measuring speed."
+       },
+       {
+        "flags": [
+         "--release"
+        ],
+        "description": "Fast build for users."
+       },
+       {
+        "flags": [
+         "--flavor"
+        ],
+        "arg": "name",
+        "description": "Variant of the app, e.g. `dev` or `prod`."
+       },
+       {
+        "flags": [
+         "-t",
+         "--target"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "File with the main function. Normally lib/main.dart."
+       },
+       {
+        "flags": [
+         "--dart-define"
+        ],
+        "arg": "name=value",
+        "description": "Set a value that the code reads with `String.fromEnvironment`. Users can find it in the app, so it is no place for secrets."
+       },
+       {
+        "flags": [
+         "--dart-define-from-file"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Read these values from a .json or .env file."
+       },
+       {
+        "flags": [
+         "--no-pub"
+        ],
+        "description": "Do not run `flutter pub get` first."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "file-modification"
+      ]
+     }
+    }
+   },
+   "test": {
+    "description": "Runs the tests of the project.",
+    "options": [
+     {
+      "flags": [
+       "-n",
+       "--name"
+      ],
+      "arg": "pattern",
+      "argType": "regex",
+      "description": "Run only tests whose name matches this regular expression."
+     },
+     {
+      "flags": [
+       "-N",
+       "--plain-name"
+      ],
+      "arg": "text",
+      "argType": "text",
+      "description": "Run only tests whose name contains this text."
+     },
+     {
+      "flags": [
+       "-t",
+       "--tags"
+      ],
+      "arg": "tags",
+      "description": "Run only tests with these tags."
+     },
+     {
+      "flags": [
+       "-x",
+       "--exclude-tags"
+      ],
+      "arg": "tags",
+      "description": "Leave out tests with these tags."
+     },
+     {
+      "flags": [
+       "-j",
+       "--concurrency"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of test files at the same time."
+     },
+     {
+      "flags": [
+       "-r",
+       "--reporter"
+      ],
+      "arg": "style",
+      "description": "Output: `compact`, `expanded`, `github`, `json` or `silent`."
+     },
+     {
+      "flags": [
+       "--file-reporter"
+      ],
+      "arg": "style",
+      "argType": "file",
+      "description": "Also write the results to a file.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--timeout"
+      ],
+      "arg": "time",
+      "description": "Longest time for a test, e.g. `30s` or `none`."
+     },
+     {
+      "flags": [
+       "--run-skipped"
+      ],
+      "description": "Also run tests that are marked as skipped."
+     },
+     {
+      "flags": [
+       "--fail-fast"
+      ],
+      "description": "Stop at the first failed test."
+     },
+     {
+      "flags": [
+       "--total-shards"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parts that the tests are split into."
+     },
+     {
+      "flags": [
+       "--shard-index"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Run only this part."
+     },
+     {
+      "flags": [
+       "--test-randomize-ordering-seed"
+      ],
+      "arg": "seed",
+      "description": "Run in random order."
+     },
+     {
+      "flags": [
+       "--coverage"
+      ],
+      "description": "Collect coverage data in coverage/lcov.info.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--coverage-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "File for the coverage data.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--update-goldens"
+      ],
+      "description": "Replace the reference images with the current ones.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--platform"
+      ],
+      "arg": "platform",
+      "description": "`tester` or `chrome`."
+     },
+     {
+      "flags": [
+       "--start-paused"
+      ],
+      "description": "Stop before the tests, for a debugger."
+     },
+     {
+      "flags": [
+       "--no-pub"
+      ],
+      "description": "Do not run `flutter pub get` first."
+     },
+     {
+      "flags": [
+       "--flavor"
+      ],
+      "arg": "name",
+      "description": "Variant of the app."
+     },
+     {
+      "flags": [
+       "--dart-define"
+      ],
+      "arg": "name=value",
+      "description": "Set a value for the code."
+     },
+     {
+      "flags": [
+       "-d",
+       "--device-id"
+      ],
+      "arg": "id",
+      "description": "Device to use: id or name, `chrome`, `windows` or `all`."
+     }
+    ],
+    "args": [
+     {
+      "name": "paths",
+      "type": "path",
+      "description": "Test files or directories.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "analyze": {
+    "description": "Finds errors and problems in the code.",
+    "options": [
+     {
+      "flags": [
+       "--fatal-infos"
+      ],
+      "description": "Hints also count as failure."
+     },
+     {
+      "flags": [
+       "--no-fatal-infos"
+      ],
+      "description": "Hints do not count as failure."
+     },
+     {
+      "flags": [
+       "--no-fatal-warnings"
+      ],
+      "description": "Warnings do not count as failure."
+     },
+     {
+      "flags": [
+       "--watch"
+      ],
+      "description": "Keep running and check again after each change."
+     },
+     {
+      "flags": [
+       "--write"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Also write the results to a file.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--no-pub"
+      ],
+      "description": "Do not run `flutter pub get` first."
+     }
+    ],
+    "args": [
+     {
+      "name": "paths",
+      "type": "path",
+      "description": "Files or directories.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "pub": {
+    "description": "Works with packages. Uses the Dart version of Flutter.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "subcommands": {
+     "get": {
+      "description": "Downloads the packages in pubspec.yaml. Versions in pubspec.lock are kept.",
+      "options": [
+       {
+        "flags": [
+         "--offline"
+        ],
+        "description": "Use only packages that are already downloaded."
+       },
+       {
+        "flags": [
+         "--dry-run",
+         "-n"
+        ],
+        "description": "Show what would change, but change nothing."
+       },
+       {
+        "flags": [
+         "--enforce-lockfile"
+        ],
+        "description": "Fail when pubspec.lock does not fit. For CI."
+       },
+       {
+        "flags": [
+         "--no-example"
+        ],
+        "description": "Do not also do this in the example/ directory."
+       },
+       {
+        "flags": [
+         "-C",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use the project in this directory."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "network",
+       "file-modification"
+      ]
+     },
+     "add": {
+      "description": "Adds packages to pubspec.yaml and downloads them.",
+      "options": [
+       {
+        "flags": [
+         "--offline"
+        ],
+        "description": "Use only packages that are already downloaded."
+       },
+       {
+        "flags": [
+         "-n",
+         "--dry-run"
+        ],
+        "description": "Show what would change, but change nothing."
+       },
+       {
+        "flags": [
+         "-C",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use the project in this directory."
+       },
+       {
+        "flags": [
+         "--no-example"
+        ],
+        "description": "Do not also do this in the example/ directory."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "name",
+        "description": "Package, with an optional version, e.g. `http:^1.2.0`. `dev:` before the name adds it for development only.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ]
+     },
+     "remove": {
+      "description": "Removes packages from pubspec.yaml.",
+      "options": [
+       {
+        "flags": [
+         "--offline"
+        ],
+        "description": "Use only packages that are already downloaded."
+       },
+       {
+        "flags": [
+         "-n",
+         "--dry-run"
+        ],
+        "description": "Show what would change, but change nothing."
+       },
+       {
+        "flags": [
+         "-C",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use the project in this directory."
+       },
+       {
+        "flags": [
+         "--no-example"
+        ],
+        "description": "Do not also do this in the example/ directory."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "name",
+        "description": "Packages to remove.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "upgrade": {
+      "description": "Moves packages to the newest versions that pubspec.yaml allows.",
+      "options": [
+       {
+        "flags": [
+         "--major-versions"
+        ],
+        "description": "Also allow new major versions and change pubspec.yaml. Code may need changes."
+       },
+       {
+        "flags": [
+         "--tighten"
+        ],
+        "description": "Raise the lower limits in pubspec.yaml."
+       },
+       {
+        "flags": [
+         "--unlock-transitive"
+        ],
+        "description": "Also upgrade the packages that these need."
+       },
+       {
+        "flags": [
+         "--null-safety"
+        ],
+        "description": "Old option for the move to null safety. Dart 3 does not need it."
+       },
+       {
+        "flags": [
+         "--offline"
+        ],
+        "description": "Use only packages that are already downloaded."
+       },
+       {
+        "flags": [
+         "-n",
+         "--dry-run"
+        ],
+        "description": "Show what would change, but change nothing."
+       },
+       {
+        "flags": [
+         "-C",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use the project in this directory."
+       },
+       {
+        "flags": [
+         "--no-example"
+        ],
+        "description": "Do not also do this in the example/ directory."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "name",
+        "description": "Only these packages.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ]
+     },
+     "downgrade": {
+      "description": "Moves packages to the oldest allowed versions, to test the lower limits.",
+      "options": [
+       {
+        "flags": [
+         "--offline"
+        ],
+        "description": "Use only packages that are already downloaded."
+       },
+       {
+        "flags": [
+         "-n",
+         "--dry-run"
+        ],
+        "description": "Show what would change, but change nothing."
+       },
+       {
+        "flags": [
+         "-C",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use the project in this directory."
+       },
+       {
+        "flags": [
+         "--no-example"
+        ],
+        "description": "Do not also do this in the example/ directory."
+       },
+       {
+        "flags": [
+         "--tighten"
+        ],
+        "description": "Raise the lower limits in pubspec.yaml."
+       }
+      ],
+      "args": [
+       {
+        "name": "packages",
+        "type": "name",
+        "description": "Only these packages.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ]
+     },
+     "outdated": {
+      "description": "Shows which packages have newer versions.",
+      "options": [
+       {
+        "flags": [
+         "--json"
+        ],
+        "description": "Print JSON."
+       },
+       {
+        "flags": [
+         "--no-dev-dependencies"
+        ],
+        "description": "Leave out development packages."
+       },
+       {
+        "flags": [
+         "--show-all"
+        ],
+        "description": "Also show packages that are up to date."
+       },
+       {
+        "flags": [
+         "--transitive"
+        ],
+        "description": "Also show packages that are needed indirectly."
+       },
+       {
+        "flags": [
+         "-C",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use the project in this directory."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "network"
+      ]
+     },
+     "deps": {
+      "description": "Shows the packages and what they need.",
+      "options": [
+       {
+        "flags": [
+         "-s",
+         "--style"
+        ],
+        "arg": "style",
+        "description": "`tree`, `list` or `compact`."
+       },
+       {
+        "flags": [
+         "--no-dev"
+        ],
+        "description": "Leave out development packages."
+       },
+       {
+        "flags": [
+         "--executables"
+        ],
+        "description": "List the commands that packages offer."
+       },
+       {
+        "flags": [
+         "--json"
+        ],
+        "description": "Print JSON."
+       },
+       {
+        "flags": [
+         "-C",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use the project in this directory."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "publish": {
+      "description": "Publishes the package on pub.dev. A published version cannot be removed later.",
+      "options": [
+       {
+        "flags": [
+         "-n",
+         "--dry-run"
+        ],
+        "description": "Show what would change, but change nothing."
+       },
+       {
+        "flags": [
+         "-f",
+         "--force"
+        ],
+        "description": "Publish without asking."
+       },
+       {
+        "flags": [
+         "--skip-validation"
+        ],
+        "description": "Publish without the checks."
+       },
+       {
+        "flags": [
+         "--ignore-warnings"
+        ],
+        "description": "Warnings do not count as errors in a dry run."
+       },
+       {
+        "flags": [
+         "-C",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use the project in this directory."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "network"
+      ]
+     },
+     "cache": {
+      "description": "Works with the package cache of this computer.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "subcommands": {
+       "add": {
+        "description": "Downloads a package to the cache.",
+        "options": [
+         {
+          "flags": [
+           "--all"
+          ],
+          "description": "All matching versions."
+         },
+         {
+          "flags": [
+           "-v",
+           "--version"
+          ],
+          "arg": "version",
+          "description": "Versions to download."
+         }
+        ],
+        "args": [
+         {
+          "name": "package",
+          "type": "name",
+          "description": "Package name."
+         }
+        ],
+        "risks": [
+         "network",
+         "file-modification"
+        ]
+       },
+       "clean": {
+        "description": "Deletes the whole package cache. Every project must download its packages again.",
+        "options": [
+         {
+          "flags": [
+           "-f",
+           "--force"
+          ],
+          "description": "Do not ask."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "data-loss"
+        ]
+       },
+       "repair": {
+        "description": "Downloads all cached packages again.",
+        "options": [],
+        "args": [],
+        "risks": [
+         "network",
+         "file-modification"
+        ]
+       },
+       "list": {
+        "description": "Lists the cached packages.",
+        "options": [],
+        "args": [],
+        "risks": [
+         "read-only"
+        ]
+       },
+       "gc": {
+        "description": "Deletes cached packages that no known project uses.",
+        "options": [
+         {
+          "flags": [
+           "-f",
+           "--force"
+          ],
+          "description": "Do not ask."
+         },
+         {
+          "flags": [
+           "-n",
+           "--dry-run"
+          ],
+          "description": "Show what would change, but change nothing."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "file-modification"
+        ]
+       }
+      }
+     },
+     "global": {
+      "description": "Works with packages whose commands are available everywhere.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "subcommands": {
+       "activate": {
+        "description": "Installs a package so that its commands work everywhere.",
+        "options": [
+         {
+          "flags": [
+           "-s",
+           "--source"
+          ],
+          "arg": "source",
+          "description": "Where the package comes from: `hosted`, `git` or `path`."
+         },
+         {
+          "flags": [
+           "-x",
+           "--executable"
+          ],
+          "arg": "name",
+          "description": "Install only this command."
+         },
+         {
+          "flags": [
+           "--overwrite"
+          ],
+          "description": "Replace commands of other packages with the same name."
+         },
+         {
+          "flags": [
+           "--no-executables"
+          ],
+          "description": "Do not put commands on the PATH."
+         },
+         {
+          "flags": [
+           "-u",
+           "--hosted-url"
+          ],
+          "arg": "url",
+          "argType": "url",
+          "description": "Package server to use."
+         }
+        ],
+        "args": [
+         {
+          "name": "package",
+          "type": "name",
+          "description": "Package name, Git address or path."
+         },
+         {
+          "name": "version",
+          "type": "text",
+          "description": "Allowed versions.",
+          "optional": true
+         }
+        ],
+        "risks": [
+         "network",
+         "system-modification"
+        ]
+       },
+       "deactivate": {
+        "description": "Removes a globally installed package.",
+        "options": [],
+        "args": [
+         {
+          "name": "package",
+          "type": "name",
+          "description": "Package name."
+         }
+        ],
+        "risks": [
+         "system-modification"
+        ]
+       },
+       "list": {
+        "description": "Lists the globally installed packages.",
+        "options": [],
+        "args": [],
+        "risks": [
+         "read-only"
+        ]
+       },
+       "run": {
+        "description": "Runs a command of a globally installed package.",
+        "options": [],
+        "args": [
+         {
+          "name": "command",
+          "type": "name",
+          "description": "Package, or `package:command`."
+         },
+         {
+          "name": "args",
+          "type": "text",
+          "description": "Arguments for the command.",
+          "variadic": true,
+          "optional": true
+         }
+        ],
+        "risks": [
+         "unknown"
+        ],
+        "programArgs": true
+       }
+      }
+     },
+     "token": {
+      "description": "Works with tokens for private package servers.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "subcommands": {
+       "add": {
+        "description": "Saves a token for a server. It asks for the token.",
+        "options": [
+         {
+          "flags": [
+           "--env-var"
+          ],
+          "arg": "name",
+          "description": "Read the token from this environment variable instead."
+         }
+        ],
+        "args": [
+         {
+          "name": "url",
+          "type": "url",
+          "description": "Address of the server."
+         }
+        ],
+        "risks": [
+         "file-modification"
+        ]
+       },
+       "remove": {
+        "description": "Removes a token.",
+        "options": [
+         {
+          "flags": [
+           "--all"
+          ],
+          "description": "Remove all tokens."
+         }
+        ],
+        "args": [
+         {
+          "name": "url",
+          "type": "url",
+          "description": "Address of the server.",
+          "optional": true
+         }
+        ],
+        "risks": [
+         "file-modification"
+        ]
+       },
+       "list": {
+        "description": "Lists the servers with a token.",
+        "options": [],
+        "args": [],
+        "risks": [
+         "read-only"
+        ]
+       }
+      }
+     },
+     "unpack": {
+      "description": "Downloads a package and unpacks it, to look at its code.",
+      "options": [
+       {
+        "flags": [
+         "-o",
+         "--output"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory for the package."
+       },
+       {
+        "flags": [
+         "--no-resolve"
+        ],
+        "description": "Do not download what it needs."
+       },
+       {
+        "flags": [
+         "-f",
+         "--force"
+        ],
+        "description": "Replace an existing directory.",
+        "risks": [
+         "file-modification"
+        ]
+       }
+      ],
+      "args": [
+       {
+        "name": "package",
+        "type": "name",
+        "description": "Package, with an optional `:version`."
+       }
+      ],
+      "risks": [
+       "network",
+       "file-modification"
+      ]
+     },
+     "bump": {
+      "description": "Raises the version in pubspec.yaml.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "subcommands": {
+       "major": {
+        "description": "Raises the major version.",
+        "options": [
+         {
+          "flags": [
+           "-n",
+           "--dry-run"
+          ],
+          "description": "Show what would change, but change nothing."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "file-modification"
+        ]
+       },
+       "minor": {
+        "description": "Raises the minor version.",
+        "options": [
+         {
+          "flags": [
+           "-n",
+           "--dry-run"
+          ],
+          "description": "Show what would change, but change nothing."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "file-modification"
+        ]
+       },
+       "patch": {
+        "description": "Raises the patch version.",
+        "options": [
+         {
+          "flags": [
+           "-n",
+           "--dry-run"
+          ],
+          "description": "Show what would change, but change nothing."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "file-modification"
+        ]
+       },
+       "breaking": {
+        "description": "Raises the breaking version.",
+        "options": [
+         {
+          "flags": [
+           "-n",
+           "--dry-run"
+          ],
+          "description": "Show what would change, but change nothing."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "file-modification"
+        ]
+       }
+      }
+     },
+     "workspace": {
+      "description": "Works with a project of several packages.",
+      "options": [],
+      "args": [],
+      "risks": [],
+      "subcommands": {
+       "list": {
+        "description": "Lists the packages of the workspace.",
+        "options": [
+         {
+          "flags": [
+           "--json"
+          ],
+          "description": "Print JSON."
+         }
+        ],
+        "args": [],
+        "risks": [
+         "read-only"
+        ]
+       }
+      }
+     },
+     "login": {
+      "description": "Signs in to pub.dev.",
+      "options": [],
+      "args": [],
+      "risks": [
+       "network"
+      ]
+     },
+     "logout": {
+      "description": "Signs out of pub.dev.",
+      "options": [],
+      "args": [],
+      "risks": []
+     }
+    }
+   },
+   "doctor": {
+    "description": "Checks the installation and lists what is missing.",
+    "options": [
+     {
+      "flags": [
+       "--android-licenses"
+      ],
+      "description": "Show the Android licenses and ask you to accept them."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "More details."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "devices": {
+    "description": "Lists the connected devices.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "emulators": {
+    "description": "Lists, starts and creates emulators.",
+    "options": [
+     {
+      "flags": [
+       "--launch"
+      ],
+      "arg": "id",
+      "description": "Start this emulator."
+     },
+     {
+      "flags": [
+       "--cold"
+      ],
+      "description": "Start it from the beginning."
+     },
+     {
+      "flags": [
+       "--create"
+      ],
+      "description": "Create an Android emulator.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--name"
+      ],
+      "arg": "name",
+      "description": "Name of the new emulator."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "clean": {
+    "description": "Deletes the build/ and .dart_tool/ directories. The next build takes longer.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "install": {
+    "description": "Installs the finished app on a device.",
+    "options": [
+     {
+      "flags": [
+       "-d",
+       "--device-id"
+      ],
+      "arg": "id",
+      "description": "Device to use: id or name, `chrome`, `windows` or `all`."
+     },
+     {
+      "flags": [
+       "--uninstall-only"
+      ],
+      "description": "Only remove the app."
+     },
+     {
+      "flags": [
+       "--debug"
+      ],
+      "description": "Install the debug build."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "description": "Install the profile build."
+     },
+     {
+      "flags": [
+       "--release"
+      ],
+      "description": "Install the release build."
+     },
+     {
+      "flags": [
+       "--flavor"
+      ],
+      "arg": "name",
+      "description": "Variant of the app."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "attach": {
+    "description": "Connects to a running app, for hot reload.",
+    "options": [
+     {
+      "flags": [
+       "-d",
+       "--device-id"
+      ],
+      "arg": "id",
+      "description": "Device to use: id or name, `chrome`, `windows` or `all`."
+     },
+     {
+      "flags": [
+       "--debug-url"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Address of the running app."
+     },
+     {
+      "flags": [
+       "--app-id"
+      ],
+      "arg": "id",
+      "description": "Id of the app."
+     },
+     {
+      "flags": [
+       "-t",
+       "--target"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "File with the main function."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "logs": {
+    "description": "Shows the messages of running apps.",
+    "options": [
+     {
+      "flags": [
+       "-d",
+       "--device-id"
+      ],
+      "arg": "id",
+      "description": "Device to use: id or name, `chrome`, `windows` or `all`."
+     },
+     {
+      "flags": [
+       "-c",
+       "--clear"
+      ],
+      "description": "Delete old messages first."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "screenshot": {
+    "description": "Takes a screenshot of a device.",
+    "options": [
+     {
+      "flags": [
+       "-d",
+       "--device-id"
+      ],
+      "arg": "id",
+      "description": "Device to use: id or name, `chrome`, `windows` or `all`."
+     },
+     {
+      "flags": [
+       "-o",
+       "--out"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "File for the image.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--type"
+      ],
+      "arg": "type",
+      "description": "`device` or `skia`."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "drive": {
+    "description": "Runs integration tests on a device.",
+    "options": [
+     {
+      "flags": [
+       "-d",
+       "--device-id"
+      ],
+      "arg": "id",
+      "description": "Device to use: id or name, `chrome`, `windows` or `all`."
+     },
+     {
+      "flags": [
+       "--driver"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Test script that runs on the computer."
+     },
+     {
+      "flags": [
+       "-t",
+       "--target"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "App or test that runs on the device."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "description": "Use the profile build."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "gen-l10n": {
+    "description": "Creates Dart code from translation files.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "channel": {
+    "description": "Shows the release channels, or changes to another one.",
+    "options": [
+     {
+      "flags": [
+       "-a",
+       "--all"
+      ],
+      "description": "Also list other branches."
+     }
+    ],
+    "args": [
+     {
+      "name": "channel",
+      "type": "name",
+      "description": "Channel to use.",
+      "optional": true,
+      "values": {
+       "stable": "Tested releases. The normal choice.",
+       "beta": "Newer, released about once a month.",
+       "main": "Newest code. It can be broken.",
+       "master": "Newest code. It can be broken.",
+       "dev": "Old channel that no longer gets updates."
+      }
+     }
+    ],
+    "risks": [
+     "system-modification",
+     "network"
+    ]
+   },
+   "upgrade": {
+    "description": "Updates Flutter.",
+    "options": [
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Update even if you changed files of Flutter. Those changes are lost.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--verify-only"
+      ],
+      "description": "Only check for a new version."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "system-modification",
+     "network"
+    ]
+   },
+   "downgrade": {
+    "description": "Goes back to the version of Flutter before the last update.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "config": {
+    "description": "Shows or changes the settings of Flutter.",
+    "options": [
+     {
+      "flags": [
+       "--list"
+      ],
+      "description": "List all settings."
+     },
+     {
+      "flags": [
+       "--jdk-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Java to use for Android builds."
+     },
+     {
+      "flags": [
+       "--android-sdk"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory of the Android SDK."
+     },
+     {
+      "flags": [
+       "--build-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for builds."
+     },
+     {
+      "flags": [
+       "--enable-web"
+      ],
+      "description": "Turn on web support."
+     },
+     {
+      "flags": [
+       "--no-enable-web"
+      ],
+      "description": "Turn off web support."
+     },
+     {
+      "flags": [
+       "--enable-windows-desktop"
+      ],
+      "description": "Turn on Windows support."
+     },
+     {
+      "flags": [
+       "--enable-macos-desktop"
+      ],
+      "description": "Turn on macOS support."
+     },
+     {
+      "flags": [
+       "--enable-linux-desktop"
+      ],
+      "description": "Turn on Linux support."
+     },
+     {
+      "flags": [
+       "--no-analytics"
+      ],
+      "description": "Send no usage data to Google."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "precache": {
+    "description": "Downloads the tools for building now, so that you can work offline later.",
+    "options": [
+     {
+      "flags": [
+       "-a",
+       "--all-platforms"
+      ],
+      "description": "For all systems."
+     },
+     {
+      "flags": [
+       "--android"
+      ],
+      "description": "For Android."
+     },
+     {
+      "flags": [
+       "--ios"
+      ],
+      "description": "For iOS."
+     },
+     {
+      "flags": [
+       "--web"
+      ],
+      "description": "For the web."
+     },
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Download again."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "symbolize": {
+    "description": "Makes the stack trace of an obfuscated app readable.",
+    "options": [
+     {
+      "flags": [
+       "-d",
+       "--debug-info"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "File that `--split-debug-info` saved."
+     },
+     {
+      "flags": [
+       "-i",
+       "--input"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "File with the stack trace."
+     },
+     {
+      "flags": [
+       "-o",
+       "--output"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "File for the result.",
+      "risks": [
+       "file-modification"
+      ]
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "help": {
+    "description": "Shows help for a command.",
+    "options": [],
+    "args": [
+     {
+      "name": "command",
+      "type": "name",
+      "description": "Command.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   }
+  },
+  "combinable": false,
+  "mistakes": [
+   "Judging speed in a debug build. Use `flutter run --profile` on a real device.",
+   "Putting secrets in `--dart-define`: anyone with the app can read them."
+  ],
+  "docs": "https://docs.flutter.dev/reference/flutter-cli",
+  "verification": {
+   "status": "curated",
+   "source": "Flutter tool, pub and test package sources",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
   "name": "java",
   "title": "Java launcher",
   "description": "Runs a Java program: a class, a JAR file, a module or a single .java source file.",

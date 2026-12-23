@@ -1,6 +1,6 @@
 # Known limitations
 
-- Option-level explanations written from official documentation exist only for the 202 curated commands. For other programs, a flag is explained by quoting a tldr example that uses it, which shows its use but not its exact meaning. Flags that no example uses are marked *unknown*.
+- Option-level explanations written from official documentation exist only for the 212 curated commands. For other programs, a flag is explained by quoting a tldr example that uses it, which shows its use but not its exact meaning. Flags that no example uses are marked *unknown*.
 - The YAML, TOML, HTML, CSS and Markdown explainers describe syntax. They are not validators; use the Toolbox to validate YAML and TOML. CSS properties outside the built-in list are named but not described.
 - Bash `case … esac` patterns, here-documents and arrays are tokenized but not explained in detail.
 - Zsh and fish-specific syntax is parsed with the POSIX rules. Cisco IOS has library pages but no dedicated parser.
@@ -22,6 +22,7 @@
 - Dart: Dart code is not explained, only commands. `fvm` and `flutterfire` are explained from tldr-pages only. The JSON to Dart tool guesses types from one example, reads `1.0` as `int`, and keeps dates as `String`. Its output is covered by tests that compare text; it was not compiled with a Dart SDK.
 - JSON: the explainer checks the syntax, but does not validate data against a JSON Schema. Key meanings exist only for `package.json`, `tsconfig.json` and JSON Schema. The formatter reads numbers as JavaScript does, so whole numbers above 9007199254740991 are rounded; it warns when that happens. JSON ⇄ CSV does not split nested values into columns.
 - Kubernetes: the manifest explainer describes the common fields of 25 built-in kinds and of kustomizations. Other fields and custom resources are named but not described. It finds some mistakes, but it does not check the full schema; use `kubectl apply --dry-run=server` for that. Helm templates are explained line by line and are not rendered. The specs follow the current documentation of kubectl, Helm 4, minikube and kind, so older versions can lack options.
+- Perl: Perl code, also the code after `-e`, is not explained, only commands. `perltidy` has more than 300 options; about 90 common ones and their opposites are described. Options that `plackup` hands on to a server such as Starman are unknown. The command `rename` is explained from tldr-pages only, because systems ship different programs with this name. The JSON to Perl tool guesses types from one example.
 - Django: Python code such as models, views and settings, and templates are not explained, only commands. Commands of your own project or of other packages are named as such without a description, and their options are unknown. The specs follow the development version 6.2, so older versions lack some options and `listurls`. The JSON to Django tool guesses fields from one example, and its models were not run with Django.
 - Selenium: only JavaScript code is explained, not Python, Java, C# or Ruby code. The explainer follows variables with simple assignments; an element that comes from your own function or class is not recognized. The locator tool sees one element, so it cannot tell whether a locator fits several elements of the page. The Grid options follow the current development sources.
 - Ruby: Ruby code, Gemfiles and Rakefiles are not explained, only commands. Own Rake and Rails tasks are named as tasks without a description. The specs follow the current development sources, so older versions can lack some options. `rvm`, `foreman`, `ri` and similar tools are explained from tldr-pages only. The JSON to Ruby tool needs Ruby 3.2 and guesses types from one example; they are comments, not checks.
@@ -31,7 +32,7 @@
 - CSS: the toolbox formatter keeps a space before `:` (it cannot tell selectors from declarations without a full parser) and does not reorder or shorten values.
 - YAML: `yq` options follow the Go yq v4 by Mike Farah; the Python `yq` (a jq wrapper) is not described. The toolbox parses YAML 1.2, so results can differ from YAML 1.1 tools such as PyYAML.
 - TOML: `taplo` and `tombi` have manuals and explanations but no library pages, because tldr-pages does not cover them. The toolbox converter drops comments.
-- Only 2,068 of the 7,729 imported pages have a category. The rest appear under their platform.
+- Only 2,070 of the 7,729 imported pages have a category. The rest appear under their platform.
 - Environment detection is heuristic. Short, ambiguous inputs (such as `cd ..`) may need the environment picked by hand.
 - No Playwright end-to-end suite yet. The UI was checked by hand in desktop and mobile viewports.
 - The workspace uses `localStorage` (about 5 MB limit), not IndexedDB.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.29.0 — 2026-12-23
+
+- Perl everywhere: new specs for `perl`, `prove`, `cpan`, `cpanm`, `carton`, `perldoc`, `perltidy`, `perlcritic`, `plackup` and `perlbrew`, with option names checked against the sources.
+- Short options with a value in the same word are split as the program does it: `perl -0777ne`, `perl -lanF:`, `perl -ne'print'`. This also works for other tools.
+- With `perl -e` and `ruby -e`, the words after the code are no longer called the script.
+- Toolbox: JSON to Perl classes that need no modules.
+- Perl category, cheat sheet and a tip about `-pie`.
+
 ## 0.28.0 — 2026-12-23
 
 - Django everywhere: a new spec for `django-admin` with all built-in commands. It also explains `python manage.py ...`, `./manage.py ...` and `python -m django ...`. All option names are checked against the Django source.

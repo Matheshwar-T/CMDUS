@@ -1,4 +1,4 @@
-/** Types for classes, taken from an example in JSON. Used by the Dart, C#, Rust, Kotlin, Swift, Ruby, Django and C converters. */
+/** Types for classes, taken from an example in JSON. Used by the Dart, C#, Rust, Kotlin, Swift, Ruby, Perl, Django and C converters. */
 export const MAX_JSON = 200_000;
 const MAX_DEPTH = 32;
 

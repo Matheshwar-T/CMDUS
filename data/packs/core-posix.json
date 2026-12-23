@@ -81128,7 +81128,8 @@
     ],
     "arg": "octal",
     "description": "Character that ends a line, as an octal number. `-00` reads paragraphs, `-0777` whole files.",
-    "attached": "only"
+    "attached": "only",
+    "valuePattern": "[0-7]*"
    },
    {
     "flags": [
@@ -88093,6 +88094,4997 @@
   "verification": {
    "status": "curated",
    "source": "ERB source: libexec/erb",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "perl",
+  "title": "Perl interpreter",
+  "description": "Runs a Perl program from a file, from `-e`, or from standard input.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "perl",
+  "options": [
+   {
+    "flags": [
+     "-e"
+    ],
+    "arg": "code",
+    "description": "Run this Perl code. May be given several times.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "arg": "code",
+    "description": "Run this Perl code with all new features of the language, such as `say`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Run the code once for each input line. The line is in `$_`."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "Like `-n`, and print `$_` after each line."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "ending",
+    "description": "Change the input files themselves. With an ending, such as `-i.bak`, the old file is kept.",
+    "risks": [
+     "file-modification"
+    ],
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "arg": "octal",
+    "description": "Remove line ends from the input and add them to each `print`. An octal number sets another line end.",
+    "attached": "only",
+    "valuePattern": "[0-7]*"
+   },
+   {
+    "flags": [
+     "-a"
+    ],
+    "description": "Split each line into `@F`. Switches on `-n`."
+   },
+   {
+    "flags": [
+     "-F"
+    ],
+    "arg": "pattern",
+    "description": "Separator for `-a`, e.g. `-F,` or `-F:`. Switches on `-a` and `-n`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-0"
+    ],
+    "arg": "number",
+    "description": "Character that ends an input line, as an octal number. Without a number it is the zero byte, `-00` reads paragraphs, `-0777` whole files.",
+    "attached": "only",
+    "valuePattern": "x[0-9A-Fa-f]+|[0-7]*"
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "description": "Read each file as a whole. Same as `-0777`. Perl 5.36 or later."
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "arg": "module",
+    "description": "Load a module first, e.g. `-MJSON::PP`. `-MList::Util=sum` also imports names. `-M-strict` switches a module off.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "arg": "module",
+    "description": "Load a module first without importing its names.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for modules in this directory first.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "description": "Check the syntax without running the program. `BEGIN` blocks still run."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "description": "Show warnings."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "description": "Show all warnings, even those the code switches off."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "description": "Show no warnings."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "arg": "",
+    "argType": "module",
+    "description": "Run in the debugger, or with a debug module: `-d:NYTProf`.",
+    "attached": "only",
+    "valuePattern": "t?(?::.*)?"
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "arg": "flags",
+    "description": "Debug Perl itself. Only in a Perl built for that.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "arg": "letters",
+    "description": "Which streams use UTF-8: `S` standard input, output and errors, `D` files, `A` arguments. Example: `-CSDA`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Turn options after the script name into global variables."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "description": "Look for the script in the directories of PATH."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Skip everything before the first line with `#!` and `perl`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "description": "Taint mode: do not trust data from outside until the program has checked it."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "Like `-T`, but only warn."
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "description": "Allow unsafe operations."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "description": "Write a core dump after compiling. Hardly ever useful."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Do not run `sitecustomize.pl` at the start."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "arg": "",
+    "argType": "name",
+    "description": "Show how Perl was built, or one setting: `-V:version`.",
+    "risks": [
+     "read-only"
+    ],
+    "attached": "only",
+    "valuePattern": "(?::.*)?"
+   },
+   {
+    "flags": [
+     "-h",
+     "-?"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "script",
+    "type": "file",
+    "description": "Perl program to run. Words after it go to the program.",
+    "optional": true,
+    "values": {
+     "Makefile.PL": "Checks what the module needs and writes a Makefile. Then follow `make`, `make test` and `make install`.",
+     "Build.PL": "Checks what the module needs and writes the program `Build`. Then follow `./Build`, `./Build test` and `./Build install`."
+    }
+   },
+   {
+    "name": "argument",
+    "type": "any",
+    "description": "Argument for the program, in `@ARGV`. With `-n` or `-p` it is a file to read.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "cpanm",
+   "prove",
+   "perldoc"
+  ],
+  "combinable": true,
+  "programArgs": true,
+  "mistakes": [
+   "Writing `-pie`. Perl reads the `e` as the ending for `-i`, so the code is taken for a file name. Write `-pi -e`.",
+   "Changing files with `-i` without an ending. There is then no copy of the old file.",
+   "Using double quotes around `-e` code in Bash. The shell replaces `$_` and `@F` before Perl sees them."
+  ],
+  "docs": "https://perldoc.perl.org/perlrun",
+  "verification": {
+   "status": "curated",
+   "source": "Perl source: pod/perlrun.pod",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "prove",
+  "title": "Perl test runner",
+  "description": "Runs test files and sums up the results. Without files it runs `t/*.t`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "perl",
+  "options": [
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Show all output of the tests."
+   },
+   {
+    "flags": [
+     "-l",
+     "--lib"
+    ],
+    "description": "Also look for modules in `lib`."
+   },
+   {
+    "flags": [
+     "-b",
+     "--blib"
+    ],
+    "description": "Also look for modules in `blib/lib` and `blib/arch`, where `make` puts them."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Also look for modules here.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-r",
+     "--recurse"
+    ],
+    "description": "Also run tests in subdirectories."
+   },
+   {
+    "flags": [
+     "-j",
+     "--jobs"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Run this many tests at the same time."
+   },
+   {
+    "flags": [
+     "-s",
+     "--shuffle"
+    ],
+    "description": "Run the tests in random order."
+   },
+   {
+    "flags": [
+     "--reverse"
+    ],
+    "description": "Run the tests in reverse order."
+   },
+   {
+    "flags": [
+     "-c",
+     "--color",
+     "--colour"
+    ],
+    "description": "Use colors."
+   },
+   {
+    "flags": [
+     "--nocolor",
+     "--no-color",
+     "--nocolour",
+     "--no-colour"
+    ],
+    "description": "Do not use colors."
+   },
+   {
+    "flags": [
+     "--count"
+    ],
+    "description": "Show the test count while running."
+   },
+   {
+    "flags": [
+     "--nocount",
+     "--no-count"
+    ],
+    "description": "Do not show the test count while running."
+   },
+   {
+    "flags": [
+     "-D",
+     "--dry"
+    ],
+    "description": "Only show which tests would run.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-f",
+     "--failures"
+    ],
+    "description": "Show failed tests."
+   },
+   {
+    "flags": [
+     "-o",
+     "--comments"
+    ],
+    "description": "Show comments of the tests."
+   },
+   {
+    "flags": [
+     "--ignore-exit"
+    ],
+    "description": "Ignore the exit status of the test programs."
+   },
+   {
+    "flags": [
+     "-m",
+     "--merge"
+    ],
+    "description": "Mix error output into normal output."
+   },
+   {
+    "flags": [
+     "--skip-missing"
+    ],
+    "description": "Skip test files that do not exist."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Print less."
+   },
+   {
+    "flags": [
+     "-Q",
+     "--QUIET"
+    ],
+    "description": "Only print the summary."
+   },
+   {
+    "flags": [
+     "-p",
+     "--parse"
+    ],
+    "description": "Show all errors in the test output format (TAP)."
+   },
+   {
+    "flags": [
+     "--directives"
+    ],
+    "description": "Only show results marked `TODO` or `SKIP`."
+   },
+   {
+    "flags": [
+     "--timer"
+    ],
+    "description": "Show the time after each test."
+   },
+   {
+    "flags": [
+     "--trap"
+    ],
+    "description": "Print the summary even after Ctrl+C."
+   },
+   {
+    "flags": [
+     "--normalize"
+    ],
+    "description": "Clean up the test output in verbose mode."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "description": "Run the tests in taint mode."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "Run the tests with taint warnings."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "description": "Make warnings fatal."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "description": "Show warnings."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "plugin",
+    "description": "Load a plugin of prove.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "arg": "module",
+    "description": "Load a module first.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-e",
+     "--exec"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Program that runs the tests. Empty for compiled tests."
+   },
+   {
+    "flags": [
+     "--ext"
+    ],
+    "arg": "ending",
+    "description": "File ending of the tests. Default: `.t`."
+   },
+   {
+    "flags": [
+     "--harness"
+    ],
+    "arg": "class",
+    "description": "Class that runs the tests."
+   },
+   {
+    "flags": [
+     "--formatter"
+    ],
+    "arg": "class",
+    "description": "Class that prints the results."
+   },
+   {
+    "flags": [
+     "--source"
+    ],
+    "arg": "name",
+    "description": "Handler for another kind of test file."
+   },
+   {
+    "flags": [
+     "-a",
+     "--archive"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Save the test output in an archive.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--state"
+    ],
+    "arg": "words",
+    "description": "Use the results of earlier runs. `save` stores them, `failed` runs the tests that failed last time, `last` the same tests, `slow` the slow ones first. Join words with commas: `failed,save`."
+   },
+   {
+    "flags": [
+     "--statefile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File for the results. Default: `.prove`."
+   },
+   {
+    "flags": [
+     "--rc"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read options from this file."
+   },
+   {
+    "flags": [
+     "--norc"
+    ],
+    "description": "Do not read `.proverc`."
+   },
+   {
+    "flags": [
+     "--rules"
+    ],
+    "arg": "rule",
+    "description": "Which tests may run at the same time."
+   },
+   {
+    "flags": [
+     "--tapversion"
+    ],
+    "arg": "version",
+    "description": "Version of the test output format."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help",
+     "-?"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-H",
+     "--man"
+    ],
+    "description": "Show the manual.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "test",
+    "type": "path",
+    "description": "Test file or directory. Default: `t`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "perl",
+   "cpanm"
+  ],
+  "combinable": true,
+  "mistakes": [
+   "Forgetting `-l`. The tests then use the installed module, not the one in `lib`."
+  ],
+  "docs": "https://perldoc.perl.org/prove",
+  "verification": {
+   "status": "curated",
+   "source": "Test::Harness source: App::Prove",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "cpan",
+  "title": "CPAN client",
+  "description": "Installs Perl modules from CPAN. Without arguments it opens a shell. Modules can run any code while they are installed.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "perl",
+  "options": [
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Install the modules. This is the default."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Go on where cpan would stop, e.g. install although tests fail.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "description": "Install without running the tests."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "description": "Update all installed modules. This can break programs.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "Only run the tests of the modules."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Only build the modules."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "description": "Clean up the build directories of the modules."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "description": "Only download the modules into this directory.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-G"
+    ],
+    "description": "Not implemented. Was meant to download into Git repositories."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "List all installed modules with their versions.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "description": "List modules with a newer version on CPAN.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Show details about the modules.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "description": "Show the maintainers of the modules.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Show the change logs of the modules.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "description": "List the modules of these authors.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Find modules with similar names.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "description": "List all names of modules on CPAN.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-a"
+    ],
+    "description": "Save a list of all installed modules, to install them again elsewhere.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-j"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this configuration file.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-J"
+    ],
+    "description": "Print the configuration.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "arg": "mirrors",
+    "description": "Mirrors to use, joined with commas.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "Test the configured mirrors.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "description": "Find the best mirrors and use them this time."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Load `local::lib`, which installs into your home directory."
+   },
+   {
+    "flags": [
+     "-F"
+    ],
+    "description": "Do not lock files. Only for special cases."
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "description": "Build installed modules with C code again.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Open the shell of CPAN."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "description": "Not implemented. Was meant to switch on warnings."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Not implemented: a dry run. Do not rely on it."
+   },
+   {
+    "flags": [
+     "-h"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "description": "Show details about the CPAN client.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "module",
+    "type": "any",
+    "description": "Module, e.g. `JSON::XS`, or a distribution, or `.` for this directory.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "network",
+   "system-modification"
+  ],
+  "related": [
+   "cpanm",
+   "carton",
+   "perl"
+  ],
+  "combinable": true,
+  "docs": "https://perldoc.perl.org/cpan",
+  "verification": {
+   "status": "curated",
+   "source": "CPAN.pm source: App::Cpan",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "cpanm",
+  "title": "cpanminus",
+  "description": "Installs Perl modules from CPAN without questions. Modules can run any code while they are installed.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "perl",
+  "options": [
+   {
+    "flags": [
+     "-i",
+     "--install"
+    ],
+    "description": "Install the modules. This is the default."
+   },
+   {
+    "flags": [
+     "--installdeps"
+    ],
+    "description": "Only install what the module or project needs, not the module itself."
+   },
+   {
+    "flags": [
+     "--showdeps"
+    ],
+    "description": "Only list what the module needs directly.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--info"
+    ],
+    "description": "Only show the name of the distribution.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--look"
+    ],
+    "description": "Unpack the module and open a shell there."
+   },
+   {
+    "flags": [
+     "-U",
+     "--uninstall"
+    ],
+    "description": "Remove modules.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "--self-upgrade"
+    ],
+    "description": "Update cpanm itself.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--test-only"
+    ],
+    "description": "Only run the tests. Install nothing."
+   },
+   {
+    "flags": [
+     "-n",
+     "--notest"
+    ],
+    "description": "Do not run the tests. Faster, but problems stay hidden."
+   },
+   {
+    "flags": [
+     "--no-notest",
+     "--nonotest"
+    ],
+    "description": "Run the tests."
+   },
+   {
+    "flags": [
+     "-f",
+     "--force"
+    ],
+    "description": "Install although tests fail."
+   },
+   {
+    "flags": [
+     "--reinstall"
+    ],
+    "description": "Install again, even if the newest version is there."
+   },
+   {
+    "flags": [
+     "-S",
+     "--sudo"
+    ],
+    "description": "Use `sudo` for the install step.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--no-sudo",
+     "--nosudo"
+    ],
+    "description": "Do not use `sudo`."
+   },
+   {
+    "flags": [
+     "-l",
+     "--local-lib"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Install into this directory."
+   },
+   {
+    "flags": [
+     "-L",
+     "--local-lib-contained"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Install into this directory, with everything that is not part of Perl, even if it is already installed elsewhere."
+   },
+   {
+    "flags": [
+     "--self-contained"
+    ],
+    "description": "Act as if no other modules were installed."
+   },
+   {
+    "flags": [
+     "--exclude-vendor"
+    ],
+    "description": "With `--self-contained`: also ignore modules of the operating system."
+   },
+   {
+    "flags": [
+     "--mirror"
+    ],
+    "arg": "url",
+    "argType": "url",
+    "description": "CPAN mirror to use. May be given several times."
+   },
+   {
+    "flags": [
+     "--mirror-only"
+    ],
+    "description": "Use the index of the mirror, not the CPAN Meta DB."
+   },
+   {
+    "flags": [
+     "-M",
+     "--from"
+    ],
+    "arg": "url",
+    "argType": "url",
+    "description": "Use only this mirror and its index."
+   },
+   {
+    "flags": [
+     "--mirror-index"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Index file of modules."
+   },
+   {
+    "flags": [
+     "--cpanmetadb"
+    ],
+    "arg": "url",
+    "argType": "url",
+    "description": "Other address of the CPAN Meta DB."
+   },
+   {
+    "flags": [
+     "--metacpan"
+    ],
+    "description": "Prefer the MetaCPAN API."
+   },
+   {
+    "flags": [
+     "--cascade-search"
+    ],
+    "description": "Search the next mirror if a module is missing or older on the first."
+   },
+   {
+    "flags": [
+     "--cpanfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Other `cpanfile` for `--installdeps`."
+   },
+   {
+    "flags": [
+     "--with-develop"
+    ],
+    "description": "Also install what developers need."
+   },
+   {
+    "flags": [
+     "--without-develop"
+    ],
+    "description": "Leave out what developers need."
+   },
+   {
+    "flags": [
+     "--with-configure"
+    ],
+    "description": "Also install what the configure step needs."
+   },
+   {
+    "flags": [
+     "--without-configure"
+    ],
+    "description": "Leave out what the configure step needs."
+   },
+   {
+    "flags": [
+     "--with-recommends"
+    ],
+    "description": "Also install recommended modules."
+   },
+   {
+    "flags": [
+     "--without-recommends"
+    ],
+    "description": "Leave out recommended modules."
+   },
+   {
+    "flags": [
+     "--with-suggests"
+    ],
+    "description": "Also install suggested modules."
+   },
+   {
+    "flags": [
+     "--without-suggests"
+    ],
+    "description": "Leave out suggested modules."
+   },
+   {
+    "flags": [
+     "--with-feature"
+    ],
+    "arg": "name",
+    "description": "Also install what this feature needs."
+   },
+   {
+    "flags": [
+     "--without-feature"
+    ],
+    "arg": "name",
+    "description": "Leave out this feature."
+   },
+   {
+    "flags": [
+     "--with-all-features"
+    ],
+    "description": "Install what all features need."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Print more."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Print less."
+   },
+   {
+    "flags": [
+     "--prompt"
+    ],
+    "description": "Ask what to do when a test fails."
+   },
+   {
+    "flags": [
+     "--interactive"
+    ],
+    "description": "Let modules ask questions while they are configured."
+   },
+   {
+    "flags": [
+     "--dev"
+    ],
+    "description": "Also accept developer releases."
+   },
+   {
+    "flags": [
+     "--pp",
+     "--pureperl"
+    ],
+    "description": "Prefer builds without C code."
+   },
+   {
+    "flags": [
+     "--verify"
+    ],
+    "description": "Check the checksums and signatures."
+   },
+   {
+    "flags": [
+     "--configure-timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Time limit for the configure step."
+   },
+   {
+    "flags": [
+     "--build-timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Time limit for the build."
+   },
+   {
+    "flags": [
+     "--test-timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Time limit for the tests."
+   },
+   {
+    "flags": [
+     "--configure-args"
+    ],
+    "arg": "text",
+    "description": "Arguments for the configure step."
+   },
+   {
+    "flags": [
+     "--build-args"
+    ],
+    "arg": "text",
+    "description": "Arguments for the build."
+   },
+   {
+    "flags": [
+     "--test-args"
+    ],
+    "arg": "text",
+    "description": "Arguments for the tests."
+   },
+   {
+    "flags": [
+     "--install-args"
+    ],
+    "arg": "text",
+    "description": "Arguments for the install step."
+   },
+   {
+    "flags": [
+     "--skip-installed"
+    ],
+    "description": "Skip modules whose newest version is installed. This is the default."
+   },
+   {
+    "flags": [
+     "--skip-satisfied"
+    ],
+    "description": "Skip modules if the installed version is good enough."
+   },
+   {
+    "flags": [
+     "--skip-configure"
+    ],
+    "description": "Skip the configure step."
+   },
+   {
+    "flags": [
+     "--static-install"
+    ],
+    "description": "Install simple modules without running their build program."
+   },
+   {
+    "flags": [
+     "--uninst-shadows"
+    ],
+    "description": "Remove older copies of the module that would hide the new one."
+   },
+   {
+    "flags": [
+     "--save-dists"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Keep the downloaded archives here."
+   },
+   {
+    "flags": [
+     "--auto-cleanup"
+    ],
+    "arg": "days",
+    "argType": "number",
+    "description": "Delete work directories after this many days. Default: 7."
+   },
+   {
+    "flags": [
+     "--man-pages"
+    ],
+    "description": "Make manual pages."
+   },
+   {
+    "flags": [
+     "--report-perl-version"
+    ],
+    "description": "Send your Perl version to the servers."
+   },
+   {
+    "flags": [
+     "--no-report-perl-version",
+     "--noreport-perl-version"
+    ],
+    "description": "Do not send your Perl version to the servers."
+   },
+   {
+    "flags": [
+     "--lwp"
+    ],
+    "description": "Download with LWP."
+   },
+   {
+    "flags": [
+     "--wget"
+    ],
+    "description": "Download with Wget."
+   },
+   {
+    "flags": [
+     "--curl"
+    ],
+    "description": "Download with cURL."
+   },
+   {
+    "flags": [
+     "--scandeps"
+    ],
+    "description": "Old: show the tree of needed modules."
+   },
+   {
+    "flags": [
+     "--format"
+    ],
+    "arg": "name",
+    "description": "Old: format for `--scandeps`: `tree`, `json`, `yaml` or `dists`."
+   },
+   {
+    "flags": [
+     "--perl"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Old: other Perl to install for. Run `that-perl -S cpanm` instead."
+   },
+   {
+    "flags": [
+     "--no-cascade-search",
+     "--nocascade-search"
+    ],
+    "description": "Switch this off: search the next mirror if a module is missing or older on the first."
+   },
+   {
+    "flags": [
+     "--no-curl",
+     "--nocurl"
+    ],
+    "description": "Switch this off: download with cURL."
+   },
+   {
+    "flags": [
+     "--no-dev",
+     "--nodev"
+    ],
+    "description": "Switch this off: also accept developer releases."
+   },
+   {
+    "flags": [
+     "--no-exclude-vendor",
+     "--noexclude-vendor"
+    ],
+    "description": "Switch this off: with `--self-contained`: also ignore modules of the operating system."
+   },
+   {
+    "flags": [
+     "--no-interactive",
+     "--nointeractive"
+    ],
+    "description": "Switch this off: let modules ask questions while they are configured."
+   },
+   {
+    "flags": [
+     "--no-lwp",
+     "--nolwp"
+    ],
+    "description": "Switch this off: download with LWP."
+   },
+   {
+    "flags": [
+     "--no-man-pages",
+     "--noman-pages"
+    ],
+    "description": "Switch this off: make manual pages."
+   },
+   {
+    "flags": [
+     "--no-metacpan",
+     "--nometacpan"
+    ],
+    "description": "Switch this off: prefer the MetaCPAN API."
+   },
+   {
+    "flags": [
+     "--no-mirror-only",
+     "--nomirror-only"
+    ],
+    "description": "Switch this off: use the index of the mirror, not the CPAN Meta DB."
+   },
+   {
+    "flags": [
+     "--no-pp",
+     "--nopp"
+    ],
+    "description": "Switch this off: prefer builds without C code."
+   },
+   {
+    "flags": [
+     "--no-prompt",
+     "--noprompt"
+    ],
+    "description": "Switch this off: ask what to do when a test fails."
+   },
+   {
+    "flags": [
+     "--no-pureperl",
+     "--nopureperl"
+    ],
+    "description": "Switch this off: prefer builds without C code."
+   },
+   {
+    "flags": [
+     "--no-quiet",
+     "--noquiet"
+    ],
+    "description": "Switch this off: print less."
+   },
+   {
+    "flags": [
+     "--no-self-contained",
+     "--noself-contained"
+    ],
+    "description": "Switch this off: act as if no other modules were installed."
+   },
+   {
+    "flags": [
+     "--no-skip-configure",
+     "--noskip-configure"
+    ],
+    "description": "Switch this off: skip the configure step."
+   },
+   {
+    "flags": [
+     "--no-skip-installed",
+     "--noskip-installed"
+    ],
+    "description": "Switch this off: skip modules whose newest version is installed. This is the default."
+   },
+   {
+    "flags": [
+     "--no-skip-satisfied",
+     "--noskip-satisfied"
+    ],
+    "description": "Switch this off: skip modules if the installed version is good enough."
+   },
+   {
+    "flags": [
+     "--no-static-install",
+     "--nostatic-install"
+    ],
+    "description": "Switch this off: install simple modules without running their build program."
+   },
+   {
+    "flags": [
+     "--no-uninst-shadows",
+     "--nouninst-shadows"
+    ],
+    "description": "Switch this off: remove older copies of the module that would hide the new one."
+   },
+   {
+    "flags": [
+     "--no-verify",
+     "--noverify"
+    ],
+    "description": "Switch this off: check the checksums and signatures."
+   },
+   {
+    "flags": [
+     "--no-wget",
+     "--nowget"
+    ],
+    "description": "Switch this off: download with Wget."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "module",
+    "type": "any",
+    "description": "Module such as `Mojolicious` or `Mojolicious@9.0`, archive, URL, or `.` for this directory.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "network",
+   "system-modification"
+  ],
+  "related": [
+   "cpan",
+   "carton",
+   "perl"
+  ],
+  "combinable": true,
+  "mistakes": [
+   "Using `-l` to list installed modules, as with `cpan -l`. Here `-l` sets the install directory.",
+   "Using `sudo` or `--sudo` with the Perl of the operating system. That can break system tools; use `-l`, `local::lib` or perlbrew."
+  ],
+  "docs": "https://metacpan.org/dist/App-cpanminus/view/bin/cpanm",
+  "verification": {
+   "status": "curated",
+   "source": "cpanminus source: Menlo::CLI::Compat and cpanm documentation",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "carton",
+  "title": "Carton",
+  "description": "Keeps the Perl modules of a project in the project, with fixed versions. The `cpanfile` says what you want.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "perl",
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--verbose"
+    ],
+    "description": "Print more."
+   },
+   {
+    "flags": [
+     "--no-verbose",
+     "--noverbose"
+    ],
+    "description": "Print less."
+   }
+  ],
+  "args": [],
+  "risks": [
+   "network",
+   "file-modification"
+  ],
+  "related": [
+   "cpanm",
+   "perl"
+  ],
+  "subcommands": {
+   "install": {
+    "description": "Installs the modules of the `cpanfile` into `local` and writes the versions into `cpanfile.snapshot`. This is the default.",
+    "options": [
+     {
+      "flags": [
+       "--deployment"
+      ],
+      "description": "Install exactly the versions of `cpanfile.snapshot`. For servers."
+     },
+     {
+      "flags": [
+       "--no-deployment",
+       "--nodeployment"
+      ],
+      "description": "Install normally."
+     },
+     {
+      "flags": [
+       "--cached"
+      ],
+      "description": "Take the archives from `vendor/cache`."
+     },
+     {
+      "flags": [
+       "--no-cached",
+       "--nocached"
+      ],
+      "description": "Download the archives."
+     },
+     {
+      "flags": [
+       "--without"
+      ],
+      "arg": "phases",
+      "description": "Leave out these phases, e.g. `develop,test`."
+     },
+     {
+      "flags": [
+       "-p",
+       "--path"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Install here. Default: `local`."
+     },
+     {
+      "flags": [
+       "--cpanfile"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Other `cpanfile`."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "exec": {
+    "description": "Runs a program with the modules of the project.",
+    "options": [],
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Program and its arguments."
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "run": {
+    "description": "Runs a program with the modules of the project, like `exec`.",
+    "options": [],
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Program and its arguments."
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "update": {
+    "description": "Installs newer versions that fit the `cpanfile`, and updates the snapshot.",
+    "options": [],
+    "args": [
+     {
+      "name": "module",
+      "type": "name",
+      "description": "Only these modules.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "list": {
+    "description": "Lists the installed distributions.",
+    "options": [
+     {
+      "flags": [
+       "--distfile"
+      ],
+      "description": "Show the path of the archives."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "show": {
+    "description": "Shows which distribution a module comes from.",
+    "options": [],
+    "args": [
+     {
+      "name": "module",
+      "type": "name",
+      "description": "Module.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "tree": {
+    "description": "Shows which module needs which.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "check": {
+    "description": "Checks that the snapshot fits the `cpanfile`.",
+    "options": [
+     {
+      "flags": [
+       "--cpanfile"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Other `cpanfile`."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "bundle": {
+    "description": "Collects the archives of all modules in `vendor/cache`, for installing without a network.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "fatpack": {
+    "description": "Writes carton itself as one file to `vendor/bin`.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "version": {
+    "description": "Shows the version.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "help": {
+    "description": "Shows help.",
+    "options": [],
+    "args": [
+     {
+      "name": "command",
+      "type": "name",
+      "description": "Command.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   }
+  },
+  "combinable": false,
+  "mistakes": [
+   "Leaving `cpanfile.snapshot` out of Git. Then others can get other versions. Leave out `local` instead."
+  ],
+  "docs": "https://metacpan.org/pod/Carton",
+  "verification": {
+   "status": "curated",
+   "source": "Carton source: Carton::CLI",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "perldoc",
+  "title": "Perl documentation",
+  "description": "Shows the documentation of Perl and of installed modules.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "perl",
+  "options": [
+   {
+    "flags": [
+     "-f"
+    ],
+    "arg": "function",
+    "description": "Show a built-in function, e.g. `sprintf`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "arg": "variable",
+    "description": "Show a built-in variable, e.g. `$_`. Put it in single quotes.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "arg": "regex",
+    "argType": "regex",
+    "description": "Search the questions of the Perl FAQ.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-a"
+    ],
+    "arg": "function",
+    "description": "Show a function of the C interface of Perl.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Show the source code of the module."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Only show where the file is."
+   },
+   {
+    "flags": [
+     "-F"
+    ],
+    "description": "Read the names as files."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "Show plain text."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "description": "Show the unformatted documentation."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "description": "Print directly, without a pager."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Ignore upper and lower case."
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "description": "Search in subdirectories."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Show where it searches."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "description": "Use an index if there is one."
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "description": "Keep the rights of root. Not safe."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write to this file.",
+    "risks": [
+     "file-modification"
+    ],
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "format",
+    "description": "Output format, e.g. `man`, `html` or `text`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "arg": "class",
+    "description": "Class that formats the text.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "arg": "option",
+    "description": "Option for the formatter, with a value after a colon, e.g. `textsize:15`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "arg": "program",
+    "description": "Program to use instead of `groff`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "arg": "language",
+    "description": "Show a translation, e.g. `it`. The package `POD2::IT` must be installed.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-h"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "page",
+    "type": "any",
+    "description": "Page such as `perlre`, module such as `List::Util`, program, or address.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "perl",
+   "man"
+  ],
+  "combinable": true,
+  "docs": "https://perldoc.perl.org/perldoc",
+  "verification": {
+   "status": "curated",
+   "source": "Pod::Perldoc source: perldoc.pod",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "perltidy",
+  "title": "Perl code formatter",
+  "description": "Formats Perl code. For `x.pl` it writes `x.pl.tdy` and leaves the original alone.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "perl",
+  "options": [
+   {
+    "flags": [
+     "-b",
+     "--backup-and-modify-in-place"
+    ],
+    "description": "Change the files themselves. The old file stays with the ending `.bak`.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-st",
+     "--standard-output"
+    ],
+    "description": "Print the result instead of writing a `.tdy` file.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-nst",
+     "--nostandard-output",
+     "--no-standard-output"
+    ],
+    "description": "Write to a file, not to standard output."
+   },
+   {
+    "flags": [
+     "-nb",
+     "--nobackup-and-modify-in-place",
+     "--no-backup-and-modify-in-place"
+    ],
+    "description": "Do not change the files themselves."
+   },
+   {
+    "flags": [
+     "-pbp",
+     "--perl-best-practices"
+    ],
+    "description": "Use the style of the book *Perl Best Practices*. It also switches on `-st`."
+   },
+   {
+    "flags": [
+     "-gnu",
+     "--gnu-style"
+    ],
+    "description": "Use a style like GNU programs."
+   },
+   {
+    "flags": [
+     "-io",
+     "--indent-only"
+    ],
+    "description": "Only change the indentation."
+   },
+   {
+    "flags": [
+     "--notidy"
+    ],
+    "description": "Do not format. Only for `--html`."
+   },
+   {
+    "flags": [
+     "-conv",
+     "--converge"
+    ],
+    "description": "Repeat until nothing changes."
+   },
+   {
+    "flags": [
+     "-npro",
+     "--noprofile"
+    ],
+    "description": "Do not read `.perltidyrc`."
+   },
+   {
+    "flags": [
+     "-html"
+    ],
+    "description": "Write an HTML page with colors.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-dop",
+     "--dump-options"
+    ],
+    "description": "Show the options in use and exit.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-ddf",
+     "--dump-defaults"
+    ],
+    "description": "Show the default options and exit.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-dpro",
+     "--dump-profile"
+    ],
+    "description": "Show the profile and exit.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-dln",
+     "--dump-long-names"
+    ],
+    "description": "Show all long option names and exit.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-dsn",
+     "--dump-short-names"
+    ],
+    "description": "Show all short option names and exit.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-bext",
+     "--backup-file-extension"
+    ],
+    "arg": "ending",
+    "description": "Ending of the copy that `-b` keeps. Default: `bak`. With `/`, the copy is deleted if there was no error."
+   },
+   {
+    "flags": [
+     "-bm",
+     "--backup-method"
+    ],
+    "arg": "method",
+    "description": "How `-b` makes the copy: `copy` or `move`."
+   },
+   {
+    "flags": [
+     "-enc",
+     "--character-encoding"
+    ],
+    "arg": "encoding",
+    "description": "Encoding of the files, e.g. `utf8`."
+   },
+   {
+    "flags": [
+     "-fmt",
+     "--format"
+    ],
+    "arg": "format",
+    "description": "Output format: `tidy` or `html`."
+   },
+   {
+    "flags": [
+     "-it",
+     "--iterations"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Number of passes."
+   },
+   {
+    "flags": [
+     "-g",
+     "-g=",
+     "--logfile-gap"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Line distance of entries in the log.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-o",
+     "-o=",
+     "--outfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Output file. Only for one input file.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-oext",
+     "--output-file-extension"
+    ],
+    "arg": "ending",
+    "description": "Ending of the output files. Default: `tdy`."
+   },
+   {
+    "flags": [
+     "-opath",
+     "--output-path"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for the output files."
+   },
+   {
+    "flags": [
+     "-pro",
+     "--profile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read options from this file instead of `.perltidyrc`."
+   },
+   {
+    "flags": [
+     "-lrt",
+     "--line-range-tidy"
+    ],
+    "arg": "range",
+    "description": "Only format these lines, e.g. `10:25`."
+   },
+   {
+    "flags": [
+     "-tos",
+     "--timeout-in-seconds"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Time limit for reading from standard input."
+   },
+   {
+    "flags": [
+     "-ole",
+     "--output-line-ending"
+    ],
+    "arg": "system",
+    "description": "Line ends: `dos`, `win`, `mac` or `unix`."
+   },
+   {
+    "flags": [
+     "-sil",
+     "--starting-indentation-level"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Starting indentation level."
+   },
+   {
+    "flags": [
+     "-et",
+     "--entab-leading-whitespace"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Write this many leading spaces as a tab."
+   },
+   {
+    "flags": [
+     "-i",
+     "-i=",
+     "--indent-columns"
+    ],
+    "arg": "columns",
+    "argType": "number",
+    "description": "Spaces for each indentation level. Default: 4.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-l",
+     "-l=",
+     "--maximum-line-length"
+    ],
+    "arg": "columns",
+    "argType": "number",
+    "description": "Longest line. Default: 80. `0` means no limit.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-dt",
+     "--default-tabsize"
+    ],
+    "arg": "columns",
+    "argType": "number",
+    "description": "Width of a tab in the input."
+   },
+   {
+    "flags": [
+     "-ci",
+     "--continuation-indentation"
+    ],
+    "arg": "columns",
+    "argType": "number",
+    "description": "Extra spaces for continued lines. Default: 2."
+   },
+   {
+    "flags": [
+     "-cti",
+     "--closing-token-indentation"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Where closing brackets are indented: 0 to 3."
+   },
+   {
+    "flags": [
+     "-pt",
+     "--paren-tightness"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Space inside parentheses: `0` always, `1` for longer content, `2` never."
+   },
+   {
+    "flags": [
+     "-bt",
+     "--brace-tightness"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Space inside braces: `0` always, `1` for longer content, `2` never."
+   },
+   {
+    "flags": [
+     "-sbt",
+     "--square-bracket-tightness"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Space inside square brackets: `0` always, `1` for longer content, `2` never."
+   },
+   {
+    "flags": [
+     "-bbt",
+     "--block-brace-tightness"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Space inside braces of a block: `0` always, `1` for longer content, `2` never."
+   },
+   {
+    "flags": [
+     "-vt",
+     "--vertical-tightness"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How tightly opening brackets are packed: 0 to 2."
+   },
+   {
+    "flags": [
+     "-vtc",
+     "--vertical-tightness-closing"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How tightly closing brackets are packed: 0 to 3."
+   },
+   {
+    "flags": [
+     "-wba",
+     "--want-break-after"
+    ],
+    "arg": "operators",
+    "argType": "text",
+    "description": "Break lines after these operators."
+   },
+   {
+    "flags": [
+     "-wbb",
+     "--want-break-before"
+    ],
+    "arg": "operators",
+    "argType": "text",
+    "description": "Break lines before these operators."
+   },
+   {
+    "flags": [
+     "-wtc",
+     "--want-trailing-commas"
+    ],
+    "arg": "kind",
+    "description": "Which lists get a comma at the end."
+   },
+   {
+    "flags": [
+     "-blbs",
+     "--blank-lines-before-subs"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Blank lines before a sub."
+   },
+   {
+    "flags": [
+     "-blbp",
+     "--blank-lines-before-packages"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Blank lines before a package."
+   },
+   {
+    "flags": [
+     "-mbl",
+     "--maximum-consecutive-blank-lines"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Most blank lines in a row."
+   },
+   {
+    "flags": [
+     "-kbl",
+     "--keep-old-blank-lines"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "What to do with old blank lines: `0` remove, `1` keep, `2` keep all."
+   },
+   {
+    "flags": [
+     "-cab",
+     "--comma-arrow-breakpoints"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How lists with `=>` are broken into lines."
+   },
+   {
+    "flags": [
+     "-log",
+     "--logfile"
+    ],
+    "description": "Write a log file `.LOG`."
+   },
+   {
+    "flags": [
+     "-nlog",
+     "--nologfile",
+     "--no-logfile"
+    ],
+    "description": "Do not do this: write a log file `.LOG`."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Print no messages."
+   },
+   {
+    "flags": [
+     "-nq",
+     "--noquiet",
+     "--no-quiet"
+    ],
+    "description": "Do not do this: print no messages."
+   },
+   {
+    "flags": [
+     "-f",
+     "--force-read-binary"
+    ],
+    "description": "Also read files that look binary."
+   },
+   {
+    "flags": [
+     "-nf",
+     "--noforce-read-binary",
+     "--no-force-read-binary"
+    ],
+    "description": "Do not do this: also read files that look binary."
+   },
+   {
+    "flags": [
+     "-se",
+     "--standard-error-output"
+    ],
+    "description": "Write error messages to the error output instead of `.ERR` files."
+   },
+   {
+    "flags": [
+     "-nse",
+     "--nostandard-error-output",
+     "--no-standard-error-output"
+    ],
+    "description": "Do not do this: write error messages to the error output instead of `.ERR` files."
+   },
+   {
+    "flags": [
+     "-w",
+     "--warning-output"
+    ],
+    "description": "Also show warnings that are not errors."
+   },
+   {
+    "flags": [
+     "-nw",
+     "--nowarning-output",
+     "--no-warning-output"
+    ],
+    "description": "Do not do this: also show warnings that are not errors."
+   },
+   {
+    "flags": [
+     "-ast",
+     "--assert-tidy"
+    ],
+    "description": "Fail if the file was not already formatted. For checks."
+   },
+   {
+    "flags": [
+     "-nast",
+     "--noassert-tidy",
+     "--no-assert-tidy"
+    ],
+    "description": "Do not do this: fail if the file was not already formatted. For checks."
+   },
+   {
+    "flags": [
+     "-asu",
+     "--assert-untidy"
+    ],
+    "description": "Fail if the file was already formatted."
+   },
+   {
+    "flags": [
+     "-nasu",
+     "--noassert-untidy",
+     "--no-assert-untidy"
+    ],
+    "description": "Do not do this: fail if the file was already formatted."
+   },
+   {
+    "flags": [
+     "-atnl",
+     "--add-terminal-newline"
+    ],
+    "description": "End the file with a line end."
+   },
+   {
+    "flags": [
+     "-natnl",
+     "--noadd-terminal-newline",
+     "--no-add-terminal-newline"
+    ],
+    "description": "Do not do this: end the file with a line end."
+   },
+   {
+    "flags": [
+     "-vmll",
+     "--variable-maximum-line-length"
+    ],
+    "description": "Let the longest line grow with the indentation."
+   },
+   {
+    "flags": [
+     "-nvmll",
+     "--novariable-maximum-line-length",
+     "--no-variable-maximum-line-length"
+    ],
+    "description": "Do not do this: let the longest line grow with the indentation."
+   },
+   {
+    "flags": [
+     "-ple",
+     "--preserve-line-endings"
+    ],
+    "description": "Keep the line ends of the input."
+   },
+   {
+    "flags": [
+     "-nple",
+     "--nopreserve-line-endings",
+     "--no-preserve-line-endings"
+    ],
+    "description": "Do not do this: keep the line ends of the input."
+   },
+   {
+    "flags": [
+     "-t",
+     "--tabs"
+    ],
+    "description": "Use one tab for each indentation level."
+   },
+   {
+    "flags": [
+     "-nt",
+     "--notabs",
+     "--no-tabs"
+    ],
+    "description": "Do not do this: use one tab for each indentation level."
+   },
+   {
+    "flags": [
+     "-xs",
+     "--extended-syntax"
+    ],
+    "description": "Accept some syntax of add-on modules."
+   },
+   {
+    "flags": [
+     "-nxs",
+     "--noextended-syntax",
+     "--no-extended-syntax"
+    ],
+    "description": "Do not do this: accept some syntax of add-on modules."
+   },
+   {
+    "flags": [
+     "-xci",
+     "--extended-continuation-indentation"
+    ],
+    "description": "Indent continued lines more clearly."
+   },
+   {
+    "flags": [
+     "-nxci",
+     "--noextended-continuation-indentation",
+     "--no-extended-continuation-indentation"
+    ],
+    "description": "Do not do this: indent continued lines more clearly."
+   },
+   {
+    "flags": [
+     "-lp",
+     "--line-up-parentheses"
+    ],
+    "description": "Line up lists with their opening bracket."
+   },
+   {
+    "flags": [
+     "-nlp",
+     "--noline-up-parentheses",
+     "--no-line-up-parentheses"
+    ],
+    "description": "Do not do this: line up lists with their opening bracket."
+   },
+   {
+    "flags": [
+     "-olq",
+     "--outdent-long-quotes"
+    ],
+    "description": "Move long quoted text to the left."
+   },
+   {
+    "flags": [
+     "-nolq",
+     "--nooutdent-long-quotes",
+     "--no-outdent-long-quotes"
+    ],
+    "description": "Do not do this: move long quoted text to the left."
+   },
+   {
+    "flags": [
+     "-okw",
+     "--outdent-keywords"
+    ],
+    "description": "Move `next`, `last`, `redo` and `goto` to the left."
+   },
+   {
+    "flags": [
+     "-nokw",
+     "--nooutdent-keywords",
+     "--no-outdent-keywords"
+    ],
+    "description": "Do not do this: move `next`, `last`, `redo` and `goto` to the left."
+   },
+   {
+    "flags": [
+     "-ola",
+     "--outdent-labels"
+    ],
+    "description": "Move labels to the left."
+   },
+   {
+    "flags": [
+     "-nola",
+     "--nooutdent-labels",
+     "--no-outdent-labels"
+    ],
+    "description": "Do not do this: move labels to the left."
+   },
+   {
+    "flags": [
+     "-olc",
+     "--outdent-long-comments"
+    ],
+    "description": "Move long comments to the left."
+   },
+   {
+    "flags": [
+     "-nolc",
+     "--nooutdent-long-comments",
+     "--no-outdent-long-comments"
+    ],
+    "description": "Do not do this: move long comments to the left."
+   },
+   {
+    "flags": [
+     "-icb",
+     "--indent-closing-brace"
+    ],
+    "description": "Indent closing braces like the block."
+   },
+   {
+    "flags": [
+     "-nicb",
+     "--noindent-closing-brace",
+     "--no-indent-closing-brace"
+    ],
+    "description": "Do not do this: indent closing braces like the block."
+   },
+   {
+    "flags": [
+     "-bli",
+     "--brace-left-and-indent"
+    ],
+    "description": "Put braces on a new line and indent them."
+   },
+   {
+    "flags": [
+     "-nbli",
+     "--nobrace-left-and-indent",
+     "--no-brace-left-and-indent"
+    ],
+    "description": "Do not do this: put braces on a new line and indent them."
+   },
+   {
+    "flags": [
+     "-atc",
+     "--add-trailing-commas"
+    ],
+    "description": "Add commas at the end of lists, as `-wtc` says."
+   },
+   {
+    "flags": [
+     "-natc",
+     "--noadd-trailing-commas",
+     "--no-add-trailing-commas"
+    ],
+    "description": "Do not do this: add commas at the end of lists, as `-wtc` says."
+   },
+   {
+    "flags": [
+     "-dtc",
+     "--delete-trailing-commas"
+    ],
+    "description": "Delete commas at the end of lists, as `-wtc` says."
+   },
+   {
+    "flags": [
+     "-ndtc",
+     "--nodelete-trailing-commas",
+     "--no-delete-trailing-commas"
+    ],
+    "description": "Do not do this: delete commas at the end of lists, as `-wtc` says."
+   },
+   {
+    "flags": [
+     "-asc",
+     "--add-semicolons"
+    ],
+    "description": "Add missing semicolons at the end of blocks."
+   },
+   {
+    "flags": [
+     "-nasc",
+     "--noadd-semicolons",
+     "--no-add-semicolons"
+    ],
+    "description": "Do not do this: add missing semicolons at the end of blocks."
+   },
+   {
+    "flags": [
+     "-dsm",
+     "--delete-semicolons"
+    ],
+    "description": "Delete needless semicolons."
+   },
+   {
+    "flags": [
+     "-ndsm",
+     "--nodelete-semicolons",
+     "--no-delete-semicolons"
+    ],
+    "description": "Do not do this: delete needless semicolons."
+   },
+   {
+    "flags": [
+     "-aws",
+     "--add-whitespace"
+    ],
+    "description": "Add spaces where the style wants them."
+   },
+   {
+    "flags": [
+     "-naws",
+     "--noadd-whitespace",
+     "--no-add-whitespace"
+    ],
+    "description": "Do not do this: add spaces where the style wants them."
+   },
+   {
+    "flags": [
+     "-dws",
+     "--delete-old-whitespace"
+    ],
+    "description": "Delete old spaces."
+   },
+   {
+    "flags": [
+     "-ndws",
+     "--nodelete-old-whitespace",
+     "--no-delete-old-whitespace"
+    ],
+    "description": "Do not do this: delete old spaces."
+   },
+   {
+    "flags": [
+     "-sfs",
+     "--space-for-semicolon"
+    ],
+    "description": "Put a space before the semicolons of a `for`."
+   },
+   {
+    "flags": [
+     "-nsfs",
+     "--nospace-for-semicolon",
+     "--no-space-for-semicolon"
+    ],
+    "description": "Do not do this: put a space before the semicolons of a `for`."
+   },
+   {
+    "flags": [
+     "-sts",
+     "--space-terminal-semicolon"
+    ],
+    "description": "Put a space before the semicolon at the end of a line."
+   },
+   {
+    "flags": [
+     "-nsts",
+     "--nospace-terminal-semicolon",
+     "--no-space-terminal-semicolon"
+    ],
+    "description": "Do not do this: put a space before the semicolon at the end of a line."
+   },
+   {
+    "flags": [
+     "-vc",
+     "--valign-code"
+    ],
+    "description": "Line up code vertically."
+   },
+   {
+    "flags": [
+     "-nvc",
+     "--novalign-code",
+     "--no-valign-code"
+    ],
+    "description": "Do not do this: line up code vertically."
+   },
+   {
+    "flags": [
+     "-csc",
+     "--closing-side-comments"
+    ],
+    "description": "Add comments after closing braces of long blocks."
+   },
+   {
+    "flags": [
+     "-ncsc",
+     "--noclosing-side-comments",
+     "--no-closing-side-comments"
+    ],
+    "description": "Do not do this: add comments after closing braces of long blocks."
+   },
+   {
+    "flags": [
+     "-hsc",
+     "--hanging-side-comments"
+    ],
+    "description": "Line up comments that go over several lines."
+   },
+   {
+    "flags": [
+     "-nhsc",
+     "--nohanging-side-comments",
+     "--no-hanging-side-comments"
+    ],
+    "description": "Do not do this: line up comments that go over several lines."
+   },
+   {
+    "flags": [
+     "-ibc",
+     "--indent-block-comments"
+    ],
+    "description": "Indent comment lines."
+   },
+   {
+    "flags": [
+     "-nibc",
+     "--noindent-block-comments",
+     "--no-indent-block-comments"
+    ],
+    "description": "Do not do this: indent comment lines."
+   },
+   {
+    "flags": [
+     "-fs",
+     "--format-skipping"
+    ],
+    "description": "Leave parts between `#<<<` and `#>>>` as they are."
+   },
+   {
+    "flags": [
+     "-nfs",
+     "--noformat-skipping",
+     "--no-format-skipping"
+    ],
+    "description": "Do not do this: leave parts between `#<<<` and `#>>>` as they are."
+   },
+   {
+    "flags": [
+     "-cs",
+     "--code-skipping"
+    ],
+    "description": "Leave parts between `#<<V` and `#>>V` as they are."
+   },
+   {
+    "flags": [
+     "-ncs",
+     "--nocode-skipping",
+     "--no-code-skipping"
+    ],
+    "description": "Do not do this: leave parts between `#<<V` and `#>>V` as they are."
+   },
+   {
+    "flags": [
+     "-anl",
+     "--add-newlines"
+    ],
+    "description": "Add new line breaks."
+   },
+   {
+    "flags": [
+     "-nanl",
+     "--noadd-newlines",
+     "--no-add-newlines"
+    ],
+    "description": "Do not do this: add new line breaks."
+   },
+   {
+    "flags": [
+     "-dnl",
+     "--delete-old-newlines"
+    ],
+    "description": "Delete old line breaks before formatting."
+   },
+   {
+    "flags": [
+     "-ndnl",
+     "--nodelete-old-newlines",
+     "--no-delete-old-newlines"
+    ],
+    "description": "Do not do this: delete old line breaks before formatting."
+   },
+   {
+    "flags": [
+     "-ce",
+     "--cuddled-else"
+    ],
+    "description": "Write `} else {` on one line."
+   },
+   {
+    "flags": [
+     "-nce",
+     "--nocuddled-else",
+     "--no-cuddled-else"
+    ],
+    "description": "Do not do this: write `} else {` on one line."
+   },
+   {
+    "flags": [
+     "-bar",
+     "--opening-brace-always-on-right"
+    ],
+    "description": "Always put opening braces at the end of the line."
+   },
+   {
+    "flags": [
+     "-nbar",
+     "--noopening-brace-always-on-right",
+     "--no-opening-brace-always-on-right"
+    ],
+    "description": "Do not do this: always put opening braces at the end of the line."
+   },
+   {
+    "flags": [
+     "-bl",
+     "--opening-brace-on-new-line"
+    ],
+    "description": "Put opening braces on a new line."
+   },
+   {
+    "flags": [
+     "-nbl",
+     "--noopening-brace-on-new-line",
+     "--no-opening-brace-on-new-line"
+    ],
+    "description": "Do not do this: put opening braces on a new line."
+   },
+   {
+    "flags": [
+     "-sbl",
+     "--opening-sub-brace-on-new-line"
+    ],
+    "description": "Put the opening brace of a sub on a new line."
+   },
+   {
+    "flags": [
+     "-nsbl",
+     "--noopening-sub-brace-on-new-line",
+     "--no-opening-sub-brace-on-new-line"
+    ],
+    "description": "Do not do this: put the opening brace of a sub on a new line."
+   },
+   {
+    "flags": [
+     "-wn",
+     "--weld-nested-containers"
+    ],
+    "description": "Join nested brackets that open or close together."
+   },
+   {
+    "flags": [
+     "-nwn",
+     "--noweld-nested-containers",
+     "--no-weld-nested-containers"
+    ],
+    "description": "Do not do this: join nested brackets that open or close together."
+   },
+   {
+    "flags": [
+     "-baao",
+     "--break-after-all-operators"
+    ],
+    "description": "Break lines after operators."
+   },
+   {
+    "flags": [
+     "-nbaao",
+     "--nobreak-after-all-operators",
+     "--no-break-after-all-operators"
+    ],
+    "description": "Do not do this: break lines after operators."
+   },
+   {
+    "flags": [
+     "-bbao",
+     "--break-before-all-operators"
+    ],
+    "description": "Break lines before operators."
+   },
+   {
+    "flags": [
+     "-nbbao",
+     "--nobreak-before-all-operators",
+     "--no-break-before-all-operators"
+    ],
+    "description": "Do not do this: break lines before operators."
+   },
+   {
+    "flags": [
+     "-boc",
+     "--break-at-old-comma-breakpoints"
+    ],
+    "description": "Keep old line breaks at commas."
+   },
+   {
+    "flags": [
+     "-nboc",
+     "--nobreak-at-old-comma-breakpoints",
+     "--no-break-at-old-comma-breakpoints"
+    ],
+    "description": "Do not do this: keep old line breaks at commas."
+   },
+   {
+    "flags": [
+     "-bom",
+     "--break-at-old-method-breakpoints"
+    ],
+    "description": "Keep old line breaks before method calls."
+   },
+   {
+    "flags": [
+     "-nbom",
+     "--nobreak-at-old-method-breakpoints",
+     "--no-break-at-old-method-breakpoints"
+    ],
+    "description": "Do not do this: keep old line breaks before method calls."
+   },
+   {
+    "flags": [
+     "-iob",
+     "--ignore-old-breakpoints"
+    ],
+    "description": "Ignore old line breaks."
+   },
+   {
+    "flags": [
+     "-niob",
+     "--noignore-old-breakpoints",
+     "--no-ignore-old-breakpoints"
+    ],
+    "description": "Do not do this: ignore old line breaks."
+   },
+   {
+    "flags": [
+     "-bbb",
+     "--blanks-before-blocks"
+    ],
+    "description": "Put a blank line before blocks."
+   },
+   {
+    "flags": [
+     "-nbbb",
+     "--noblanks-before-blocks",
+     "--no-blanks-before-blocks"
+    ],
+    "description": "Do not do this: put a blank line before blocks."
+   },
+   {
+    "flags": [
+     "-bbc",
+     "--blanks-before-comments"
+    ],
+    "description": "Put a blank line before comments."
+   },
+   {
+    "flags": [
+     "-nbbc",
+     "--noblanks-before-comments",
+     "--no-blanks-before-comments"
+    ],
+    "description": "Do not do this: put a blank line before comments."
+   },
+   {
+    "flags": [
+     "-dbc",
+     "--delete-block-comments"
+    ],
+    "description": "Delete comment lines."
+   },
+   {
+    "flags": [
+     "-ndbc",
+     "--nodelete-block-comments",
+     "--no-delete-block-comments"
+    ],
+    "description": "Do not do this: delete comment lines."
+   },
+   {
+    "flags": [
+     "-dp",
+     "--delete-pod"
+    ],
+    "description": "Delete documentation (POD)."
+   },
+   {
+    "flags": [
+     "-ndp",
+     "--nodelete-pod",
+     "--no-delete-pod"
+    ],
+    "description": "Do not do this: delete documentation (POD)."
+   },
+   {
+    "flags": [
+     "-dsc",
+     "--delete-side-comments"
+    ],
+    "description": "Delete comments after code."
+   },
+   {
+    "flags": [
+     "-ndsc",
+     "--nodelete-side-comments",
+     "--no-delete-side-comments"
+    ],
+    "description": "Do not do this: delete comments after code."
+   },
+   {
+    "flags": [
+     "-opt",
+     "--show-options"
+    ],
+    "description": "Write the options in use to the log."
+   },
+   {
+    "flags": [
+     "-nopt",
+     "--noshow-options",
+     "--no-show-options"
+    ],
+    "description": "Do not do this: write the options in use to the log."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "Perl file. Without files it reads standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "perlcritic",
+   "perl"
+  ],
+  "combinable": false,
+  "docs": "https://perltidy.github.io/perltidy/perltidy.html",
+  "verification": {
+   "status": "curated",
+   "source": "Perl::Tidy source: option table and manual",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "perlcritic",
+  "title": "Perl code checker",
+  "description": "Checks Perl code for bad style and common mistakes. It does not run or change the code.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "perl",
+  "options": [
+   {
+    "flags": [
+     "-5",
+     "--5",
+     "--gentle"
+    ],
+    "description": "Severity 5: only the worst problems. This is the default."
+   },
+   {
+    "flags": [
+     "-4",
+     "--4",
+     "--stern"
+    ],
+    "description": "Severity 4: also serious problems."
+   },
+   {
+    "flags": [
+     "-3",
+     "--3",
+     "--harsh"
+    ],
+    "description": "Severity 3: also medium problems."
+   },
+   {
+    "flags": [
+     "-2",
+     "--2",
+     "--cruel"
+    ],
+    "description": "Severity 2: also small problems."
+   },
+   {
+    "flags": [
+     "-1",
+     "--1",
+     "--brutal"
+    ],
+    "description": "Severity 1: everything."
+   },
+   {
+    "flags": [
+     "--severity"
+    ],
+    "arg": "level",
+    "description": "Report problems of this severity and higher: 5 or `gentle` (default) to 1 or `brutal`."
+   },
+   {
+    "flags": [
+     "--theme"
+    ],
+    "arg": "rule",
+    "description": "Only use rules with these themes, e.g. `security` or `bugs && pbp`."
+   },
+   {
+    "flags": [
+     "--include"
+    ],
+    "arg": "regex",
+    "argType": "regex",
+    "description": "Also use rules that fit this pattern."
+   },
+   {
+    "flags": [
+     "--exclude"
+    ],
+    "arg": "regex",
+    "argType": "regex",
+    "description": "Leave out rules that fit this pattern."
+   },
+   {
+    "flags": [
+     "-s",
+     "--single-policy"
+    ],
+    "arg": "regex",
+    "argType": "regex",
+    "description": "Use only this rule."
+   },
+   {
+    "flags": [
+     "--top"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Only show the worst problems. Without a number: 20.",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-p",
+     "--profile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this configuration instead of `.perlcriticrc`."
+   },
+   {
+    "flags": [
+     "--noprofile"
+    ],
+    "description": "Use no configuration file."
+   },
+   {
+    "flags": [
+     "--profile-strictness"
+    ],
+    "arg": "level",
+    "description": "What to do with mistakes in the configuration: `warn`, `fatal` or `quiet`."
+   },
+   {
+    "flags": [
+     "--profile-proto"
+    ],
+    "description": "Print an example for `.perlcriticrc`."
+   },
+   {
+    "flags": [
+     "--only"
+    ],
+    "description": "Use only the rules named in the configuration."
+   },
+   {
+    "flags": [
+     "--no-only",
+     "--noonly"
+    ],
+    "description": "Use all rules, not only those in the configuration."
+   },
+   {
+    "flags": [
+     "--force"
+    ],
+    "description": "Ignore `## no critic` comments."
+   },
+   {
+    "flags": [
+     "--no-force",
+     "--noforce"
+    ],
+    "description": "Obey `## no critic` comments."
+   },
+   {
+    "flags": [
+     "--verbose"
+    ],
+    "arg": "format",
+    "description": "Format of the report: a number from 1 to 11, or a pattern such as `\"%f:%l %m\\n\"`."
+   },
+   {
+    "flags": [
+     "-C",
+     "--count"
+    ],
+    "description": "Only show the number of problems per file."
+   },
+   {
+    "flags": [
+     "--statistics"
+    ],
+    "description": "Also show statistics."
+   },
+   {
+    "flags": [
+     "--no-statistics",
+     "--nostatistics"
+    ],
+    "description": "Show no statistics."
+   },
+   {
+    "flags": [
+     "--statistics-only"
+    ],
+    "description": "Only show statistics."
+   },
+   {
+    "flags": [
+     "--no-statistics-only",
+     "--nostatistics-only"
+    ],
+    "description": "Show problems too."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-violations"
+    ],
+    "description": "Only show files with problems."
+   },
+   {
+    "flags": [
+     "-L",
+     "--files-without-violations"
+    ],
+    "description": "Only show files without problems."
+   },
+   {
+    "flags": [
+     "--quiet"
+    ],
+    "description": "Do not print `source OK`."
+   },
+   {
+    "flags": [
+     "--color",
+     "--colour"
+    ],
+    "description": "Use colors."
+   },
+   {
+    "flags": [
+     "--no-color",
+     "--nocolor",
+     "--no-colour",
+     "--nocolour"
+    ],
+    "description": "Do not use colors."
+   },
+   {
+    "flags": [
+     "--pager"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Show the output with this program."
+   },
+   {
+    "flags": [
+     "--color-severity-highest",
+     "--colour-severity-highest",
+     "--color-severity-5",
+     "--colour-severity-5"
+    ],
+    "arg": "color",
+    "description": "Color for severity 5."
+   },
+   {
+    "flags": [
+     "--color-severity-high",
+     "--colour-severity-high",
+     "--color-severity-4",
+     "--colour-severity-4"
+    ],
+    "arg": "color",
+    "description": "Color for severity 4."
+   },
+   {
+    "flags": [
+     "--color-severity-medium",
+     "--colour-severity-medium",
+     "--color-severity-3",
+     "--colour-severity-3"
+    ],
+    "arg": "color",
+    "description": "Color for severity 3."
+   },
+   {
+    "flags": [
+     "--color-severity-low",
+     "--colour-severity-low",
+     "--color-severity-2",
+     "--colour-severity-2"
+    ],
+    "arg": "color",
+    "description": "Color for severity 2."
+   },
+   {
+    "flags": [
+     "--color-severity-lowest",
+     "--colour-severity-lowest",
+     "--color-severity-1",
+     "--colour-severity-1"
+    ],
+    "arg": "color",
+    "description": "Color for severity 1."
+   },
+   {
+    "flags": [
+     "--program-extensions"
+    ],
+    "arg": "ending",
+    "description": "Treat files with this ending as programs, not as modules."
+   },
+   {
+    "flags": [
+     "--list"
+    ],
+    "description": "List all rules."
+   },
+   {
+    "flags": [
+     "--list-enabled"
+    ],
+    "description": "List the rules that would be used."
+   },
+   {
+    "flags": [
+     "--list-themes"
+    ],
+    "description": "List all themes."
+   },
+   {
+    "flags": [
+     "--doc"
+    ],
+    "arg": "regex",
+    "argType": "regex",
+    "description": "Show the documentation of rules that fit."
+   },
+   {
+    "flags": [
+     "--allow-unsafe"
+    ],
+    "description": "Allow rules that run the checked code. Only for code you trust.",
+    "risks": [
+     "unknown"
+    ]
+   },
+   {
+    "flags": [
+     "-?",
+     "-H",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--options"
+    ],
+    "description": "Describe all options.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--man"
+    ],
+    "description": "Show the manual.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File or directory. Without files it reads standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "perltidy",
+   "perl"
+  ],
+  "combinable": false,
+  "docs": "https://metacpan.org/dist/Perl-Critic/view/bin/perlcritic",
+  "verification": {
+   "status": "curated",
+   "source": "Perl::Critic source: Perl::Critic::Command and manual",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "plackup",
+  "title": "Plack server",
+  "description": "Starts a Perl web application (PSGI).",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "perl",
+  "options": [
+   {
+    "flags": [
+     "-a",
+     "--app"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Application file. Default: `app.psgi`."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "arg": "code",
+    "description": "Use this Perl code as the application, or wrap the application with it.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-o",
+     "--host"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Address to listen on. Default: all addresses."
+   },
+   {
+    "flags": [
+     "-p",
+     "--port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port. Default: 5000."
+   },
+   {
+    "flags": [
+     "-s",
+     "--server"
+    ],
+    "arg": "name",
+    "description": "Server to use, e.g. `Starman`."
+   },
+   {
+    "flags": [
+     "-S",
+     "--socket"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Listen on this Unix socket."
+   },
+   {
+    "flags": [
+     "-l",
+     "--listen"
+    ],
+    "arg": "address",
+    "description": "Listen here: `HOST:PORT`, `:PORT` or a path. May be given several times."
+   },
+   {
+    "flags": [
+     "-D",
+     "--daemonize"
+    ],
+    "description": "Run in the background, if the server can do that."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Also look for modules here.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "arg": "module",
+    "description": "Load a module first.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-E",
+     "--env"
+    ],
+    "arg": "name",
+    "description": "Environment: `development` (default), `deployment` or `test`. In `development`, error pages show details."
+   },
+   {
+    "flags": [
+     "--default-middleware"
+    ],
+    "description": "Load the helpers of the environment."
+   },
+   {
+    "flags": [
+     "--no-default-middleware",
+     "--nodefault-middleware"
+    ],
+    "description": "Do not load the helpers for development."
+   },
+   {
+    "flags": [
+     "-r",
+     "--reload"
+    ],
+    "description": "Restart when a file in `lib` or next to the application changes."
+   },
+   {
+    "flags": [
+     "-R",
+     "--Reload"
+    ],
+    "arg": "directories",
+    "description": "Restart when a file in these directories changes. Join them with commas."
+   },
+   {
+    "flags": [
+     "-L",
+     "--loader"
+    ],
+    "arg": "name",
+    "description": "How to load the application: `Restarter`, `Delayed` or `Shotgun`."
+   },
+   {
+    "flags": [
+     "--access-log"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the access log here."
+   },
+   {
+    "flags": [
+     "--path"
+    ],
+    "arg": "path",
+    "argType": "text",
+    "description": "Path in the address under which the application runs."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [
+   {
+    "name": "app",
+    "type": "file",
+    "description": "Application file. Default: `app.psgi`.",
+    "optional": true
+   },
+   {
+    "name": "argument",
+    "type": "any",
+    "description": "Argument for the application.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "perl",
+   "carton"
+  ],
+  "combinable": false,
+  "mistakes": [
+   "Using the default server in production. Choose one that is made for it, such as Starman, and set `-E deployment`."
+  ],
+  "docs": "https://metacpan.org/dist/Plack/view/script/plackup",
+  "verification": {
+   "status": "curated",
+   "source": "Plack source: Plack::Runner",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "perlbrew",
+  "title": "perlbrew",
+  "description": "Installs several versions of Perl in your home directory, apart from the one of the operating system.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "category": "perl",
+  "options": [
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Print less."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Print more."
+   },
+   {
+    "flags": [
+     "--root"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory of perlbrew."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  ],
+  "args": [],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "cpanm",
+   "perl"
+  ],
+  "subcommands": {
+   "init": {
+    "description": "Sets up perlbrew.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "info": {
+    "description": "Shows facts about the installation, or about a module.",
+    "options": [],
+    "args": [
+     {
+      "name": "module",
+      "type": "name",
+      "description": "Module.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "install": {
+    "description": "Downloads, builds and installs a Perl. This takes a while.",
+    "options": [
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Install although tests fail."
+     },
+     {
+      "flags": [
+       "-j"
+      ],
+      "arg": "number",
+      "argType": "number",
+      "description": "Number of build steps at the same time.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-n",
+       "--notest"
+      ],
+      "description": "Do not run the tests."
+     },
+     {
+      "flags": [
+       "--switch"
+      ],
+      "description": "Use this Perl as the default afterwards."
+     },
+     {
+      "flags": [
+       "--as"
+      ],
+      "arg": "name",
+      "description": "Give it another name."
+     },
+     {
+      "flags": [
+       "--noman"
+      ],
+      "description": "Install no manual pages."
+     },
+     {
+      "flags": [
+       "--thread",
+       "--threads"
+      ],
+      "description": "Build with threads."
+     },
+     {
+      "flags": [
+       "--multi"
+      ],
+      "description": "Build with several interpreters in one process."
+     },
+     {
+      "flags": [
+       "--64int"
+      ],
+      "description": "Build with 64-bit integers."
+     },
+     {
+      "flags": [
+       "--64all"
+      ],
+      "description": "Build with everything in 64 bits."
+     },
+     {
+      "flags": [
+       "--ld"
+      ],
+      "description": "Build with long floating-point numbers."
+     },
+     {
+      "flags": [
+       "--debug"
+      ],
+      "description": "Build with debugging."
+     },
+     {
+      "flags": [
+       "--clang"
+      ],
+      "description": "Build with Clang."
+     },
+     {
+      "flags": [
+       "--no-patchperl"
+      ],
+      "description": "Do not patch old versions."
+     },
+     {
+      "flags": [
+       "-D"
+      ],
+      "arg": "setting",
+      "description": "Setting for the Configure script.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-U"
+      ],
+      "arg": "setting",
+      "description": "Remove a setting of the Configure script.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-A"
+      ],
+      "arg": "setting",
+      "description": "Change a setting of the Configure script.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--destdir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Put the files under this directory."
+     },
+     {
+      "flags": [
+       "--sitecustomize"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Install this file as `sitecustomize.pl`."
+     },
+     {
+      "flags": [
+       "--mirror"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "CPAN mirror."
+     }
+    ],
+    "args": [
+     {
+      "name": "perl",
+      "type": "any",
+      "description": "Version such as `5.42.0`, `stable` or `blead`, an archive, a directory with the source, or an address."
+     }
+    ],
+    "risks": [
+     "network",
+     "system-modification"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "install-multiple": {
+    "description": "Installs several Perls.",
+    "options": [
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Install although tests fail."
+     },
+     {
+      "flags": [
+       "-j"
+      ],
+      "arg": "number",
+      "argType": "number",
+      "description": "Number of build steps at the same time.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-n",
+       "--notest"
+      ],
+      "description": "Do not run the tests."
+     },
+     {
+      "flags": [
+       "--switch"
+      ],
+      "description": "Use this Perl as the default afterwards."
+     },
+     {
+      "flags": [
+       "--as"
+      ],
+      "arg": "name",
+      "description": "Give it another name."
+     },
+     {
+      "flags": [
+       "--noman"
+      ],
+      "description": "Install no manual pages."
+     },
+     {
+      "flags": [
+       "--thread",
+       "--threads"
+      ],
+      "description": "Build with threads."
+     },
+     {
+      "flags": [
+       "--multi"
+      ],
+      "description": "Build with several interpreters in one process."
+     },
+     {
+      "flags": [
+       "--64int"
+      ],
+      "description": "Build with 64-bit integers."
+     },
+     {
+      "flags": [
+       "--64all"
+      ],
+      "description": "Build with everything in 64 bits."
+     },
+     {
+      "flags": [
+       "--ld"
+      ],
+      "description": "Build with long floating-point numbers."
+     },
+     {
+      "flags": [
+       "--debug"
+      ],
+      "description": "Build with debugging."
+     },
+     {
+      "flags": [
+       "--clang"
+      ],
+      "description": "Build with Clang."
+     },
+     {
+      "flags": [
+       "--no-patchperl"
+      ],
+      "description": "Do not patch old versions."
+     },
+     {
+      "flags": [
+       "-D"
+      ],
+      "arg": "setting",
+      "description": "Setting for the Configure script.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-U"
+      ],
+      "arg": "setting",
+      "description": "Remove a setting of the Configure script.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-A"
+      ],
+      "arg": "setting",
+      "description": "Change a setting of the Configure script.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--destdir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Put the files under this directory."
+     },
+     {
+      "flags": [
+       "--sitecustomize"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Install this file as `sitecustomize.pl`."
+     },
+     {
+      "flags": [
+       "--mirror"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "CPAN mirror."
+     },
+     {
+      "flags": [
+       "-b",
+       "--both"
+      ],
+      "arg": "kind",
+      "description": "Build with and without this kind, e.g. `thread`."
+     },
+     {
+      "flags": [
+       "--common-variations"
+      ],
+      "description": "Build all mixes of `thread`, `ld` and `64int`."
+     },
+     {
+      "flags": [
+       "--all-variations"
+      ],
+      "description": "Build all possible mixes."
+     },
+     {
+      "flags": [
+       "--append"
+      ],
+      "arg": "text",
+      "description": "Add this to the names."
+     }
+    ],
+    "args": [
+     {
+      "name": "perl",
+      "type": "name",
+      "description": "Version or name, e.g. `perl-5.42.0` or `stable`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network",
+     "system-modification"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "uninstall": {
+    "description": "Deletes a Perl with all its modules and libraries.",
+    "options": [
+     {
+      "flags": [
+       "--yes"
+      ],
+      "description": "Do not ask."
+     }
+    ],
+    "args": [
+     {
+      "name": "perl",
+      "type": "name",
+      "description": "Name as shown by `perlbrew list`."
+     }
+    ],
+    "risks": [
+     "data-loss"
+    ],
+    "aliases": [
+     "rm",
+     "delete"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "available": {
+    "description": "Lists the versions you can install.",
+    "options": [
+     {
+      "flags": [
+       "--all"
+      ],
+      "description": "Also old and development versions."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only",
+     "network"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "list": {
+    "description": "Lists the installed Perls. `*` marks the one in use.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "use": {
+    "description": "Uses this Perl in the current shell only.",
+    "options": [],
+    "args": [
+     {
+      "name": "perl",
+      "type": "name",
+      "description": "Name. Without it: show the one in use.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "switch": {
+    "description": "Uses this Perl from now on, in new shells too.",
+    "options": [],
+    "args": [
+     {
+      "name": "perl",
+      "type": "name",
+      "description": "Name. Without it: show the one in use.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "off": {
+    "description": "Uses the Perl of the operating system in the current shell.",
+    "options": [
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Remember the current Perl for `perlbrew on`."
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "With `-s`: replace a remembered one."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "on": {
+    "description": "Uses the Perl again that `perlbrew off -s` remembered.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "switch-off": {
+    "description": "Uses the Perl of the operating system from now on.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "alias": {
+    "description": "Gives an installed Perl another name.",
+    "options": [
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Replace an alias that exists."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ],
+    "subcommands": {
+     "create": {
+      "description": "Creates an alias.",
+      "options": [],
+      "args": [
+       {
+        "name": "name",
+        "type": "name",
+        "description": "Installed Perl."
+       },
+       {
+        "name": "alias",
+        "type": "name",
+        "description": "New name."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "rename": {
+      "description": "Renames an alias.",
+      "options": [],
+      "args": [
+       {
+        "name": "old",
+        "type": "name",
+        "description": "Old alias."
+       },
+       {
+        "name": "new",
+        "type": "name",
+        "description": "New alias."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "delete": {
+      "description": "Deletes an alias. The Perl stays.",
+      "options": [],
+      "args": [
+       {
+        "name": "alias",
+        "type": "name",
+        "description": "Alias."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     }
+    },
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "exec": {
+    "description": "Runs a program with each installed Perl, one after the other.",
+    "options": [
+     {
+      "flags": [
+       "--with"
+      ],
+      "arg": "perls",
+      "description": "Only these, joined with commas."
+     },
+     {
+      "flags": [
+       "--min"
+      ],
+      "arg": "version",
+      "description": "Only this version and newer, e.g. `5.036`."
+     },
+     {
+      "flags": [
+       "--max"
+      ],
+      "arg": "version",
+      "description": "Only this version and older."
+     },
+     {
+      "flags": [
+       "--halt-on-error"
+      ],
+      "description": "Stop at the first error."
+     }
+    ],
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Program and its arguments."
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "env": {
+    "description": "Shows the environment variables that perlbrew sets.",
+    "options": [],
+    "args": [
+     {
+      "name": "perl",
+      "type": "name",
+      "description": "Name.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "lib": {
+    "description": "Manages libraries: separate places for modules.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "subcommands": {
+     "list": {
+      "description": "Lists the libraries.",
+      "options": [],
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "create": {
+      "description": "Creates a library: a separate place for modules.",
+      "options": [],
+      "args": [
+       {
+        "name": "name",
+        "type": "name",
+        "description": "Name, e.g. `work` or `perl-5.42.0@work`."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "delete": {
+      "description": "Deletes a library with all its modules.",
+      "options": [],
+      "args": [
+       {
+        "name": "name",
+        "type": "name",
+        "description": "Name of the library."
+       }
+      ],
+      "risks": [
+       "data-loss"
+      ]
+     }
+    },
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "list-modules": {
+    "description": "Lists the installed CPAN modules.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "clone-modules": {
+    "description": "Installs the modules of one Perl for another one, in their newest versions.",
+    "options": [
+     {
+      "flags": [
+       "-n",
+       "--notest"
+      ],
+      "description": "Do not run the tests."
+     }
+    ],
+    "args": [
+     {
+      "name": "source",
+      "type": "name",
+      "description": "From this Perl. With only one name: from the current one."
+     },
+     {
+      "name": "destination",
+      "type": "name",
+      "description": "To this Perl.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "system-modification"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "upgrade-perl": {
+    "description": "Updates the current Perl to the last release of its line.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "network",
+     "system-modification"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "download": {
+    "description": "Only downloads a Perl.",
+    "options": [],
+    "args": [
+     {
+      "name": "perl",
+      "type": "name",
+      "description": "Version or name, e.g. `perl-5.42.0` or `stable`."
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "clean": {
+    "description": "Deletes downloaded archives and build directories.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "symlink-executables": {
+    "description": "Creates the link `perl` for old installations.",
+    "options": [],
+    "args": [
+     {
+      "name": "perl",
+      "type": "name",
+      "description": "Name.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "install-cpanm": {
+    "description": "Installs `cpanm`.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "network",
+     "system-modification"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "install-cpm": {
+    "description": "Installs `cpm`, a faster installer.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "network",
+     "system-modification"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "install-patchperl": {
+    "description": "Installs `patchperl`.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "network",
+     "system-modification"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "self-install": {
+    "description": "Installs perlbrew itself.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "self-upgrade": {
+    "description": "Updates perlbrew itself.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "network",
+     "system-modification"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "make-shim": {
+    "description": "Writes a small start file for a program, so that it always uses the current Perl.",
+    "options": [
+     {
+      "flags": [
+       "-o",
+       "--output"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Name of the start file."
+     }
+    ],
+    "args": [
+     {
+      "name": "program",
+      "type": "name",
+      "description": "Program."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "make-pp": {
+    "description": "Packs a program, Perl and all modules into one file.",
+    "options": [
+     {
+      "flags": [
+       "-i",
+       "--input"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Perl program."
+     },
+     {
+      "flags": [
+       "-o",
+       "--output"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "File to write."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "version": {
+    "description": "Shows the version.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   },
+   "help": {
+    "description": "Shows help.",
+    "options": [],
+    "args": [
+     {
+      "name": "command",
+      "type": "name",
+      "description": "Command.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://metacpan.org/dist/App-perlbrew/view/script/perlbrew"
+   }
+  },
+  "combinable": false,
+  "docs": "https://perlbrew.pl/",
+  "verification": {
+   "status": "curated",
+   "source": "App::perlbrew source and manual",
    "lastVerified": "2026-12-23"
   }
  },

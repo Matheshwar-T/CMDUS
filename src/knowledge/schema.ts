@@ -17,6 +17,8 @@ export interface OptionSpec {
   risks?: RiskTag[];
   /** The value is written directly after the flag (-Xmx2g). `also`: a separate word works too (mvn -D name). */
   attached?: 'only' | 'also';
+  /** What a value in the same word can look like (regular expression). Other letters after it are further options: perl -0777ne. */
+  valuePattern?: string;
   /** The value may be left out; the next word is the value only if it is a number (make -j 8). */
   optionalNumber?: boolean;
   /** The value may be left out; the next word is the value unless it is an option (vite --host --port 80). */

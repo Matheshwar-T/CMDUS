@@ -411,7 +411,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
       continue;
     }
     const optionLike = !ended && (!w.quoted || w.raw.startsWith('-')) && (raw.startsWith('-') && raw.length > 1 || (ctx.env === 'cmd' && /^\/[^/]/.test(raw)) || (spec.name === 'ps' && raw === 'aux'));
-    if (raw === '--' && !ended && !(level.programArgs && positionals.length) && (ctx.env === 'bash' || level.args.some(a => a.afterDashes)) && !((positionals.length || handedOver) && levels.length === 1 && INTERPRETERS.has(spec.name))) {
+    if (raw === '--' && !ended && !(level.programArgs && positionals.length) && (ctx.env === 'bash' || level.args.some(a => a.afterDashes || a.type === 'command')) && !((positionals.length || handedOver) && levels.length === 1 && INTERPRETERS.has(spec.name))) {
       out.push(node(ctx, 'operator', w.start, w.end, raw, 'End of options: every following word is treated as an argument, even if it starts with -.', 'verified', { parent, command: name }));
       ended = true; dashes = positionals.length; i++; continue;
     }
@@ -424,6 +424,12 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
     if (level.programArgs && positionals.length && !w.quoted && raw.startsWith('-') && raw.length > 1) {
       out.push(node(ctx, 'argument', w.start, w.end, raw, `Argument for the program, not for ${name}.`, 'verified', { parent, command: name }));
       i++; continue;
+    }
+    // `prove t/a.t :: --url x`: everything after the colons goes to the tests.
+    if (spec.name === 'prove' && raw === '::') {
+      out.push(node(ctx, 'operator', w.start, w.end, raw, 'Every following word goes to the test programs.', 'verified', { parent, command: name }));
+      for (const x of words.slice(i + 1)) out.push(typedValue(ctx, x, 'any', 'Argument for the test programs.', parent, name));
+      break;
     }
     if (optionLike) {
       const consumed = explainOption(ctx, words, i, levels, name, parent, risks, out);
@@ -459,7 +465,9 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
 
   // Assign positionals to argument specs (variadic args absorb extras; a trailing
   // non-variadic arg after a variadic one takes the last word, as in cp src... dst).
-  const argSpecs = level.args.length ? level.args : levels.slice(0, -1).flatMap(l => l.args).filter(a => !a.topLevel);
+  // With `perl -e code` there is no script file: every word is an argument.
+  const inline = /^(perl|ruby)$/.test(spec.name) && levels.length === 1 && out.some(n => n.kind === 'option' && [n, ...n.children].some(c => /^-?[eE]$/.test(c.raw) || /^-[eE][^A-Za-z]/.test(c.raw)));
+  const argSpecs = inline ? level.args.filter(a => a.name !== 'script') : level.args.length ? level.args : levels.slice(0, -1).flatMap(l => l.args).filter(a => !a.topLevel);
   const after = argSpecs.find(a => a.afterDashes);
   const cut = after ? Math.min(dashes, positionals.length) : positionals.length;
   const plain = argSpecs.filter(a => !a.afterDashes), before = positionals.slice(0, cut);
@@ -533,10 +541,27 @@ function assignPositionals(words: Word[], specs: ArgSpec[]): (ArgSpec | undefine
   return words.map((_, k) => (k < vIdx ? specs[k] : k >= tailStart ? tail[k - tailStart] : specs[vIdx]));
 }
 
+/** How much of the text directly after a flag is its value: 777 in -0777ne. */
+const valueLength = (o: OptionSpec, rest: string) => (o.valuePattern ? new RegExp(`^(?:${o.valuePattern})`).exec(rest)?.[0].length ?? 0 : rest.length);
+
+/** Short options in one word, where one can have its value in the same word: -lanF: or -ne'print'. */
+function isBundle(levels: Level[], raw: string): boolean {
+  if (!levels[0].combinable || !/^-[A-Za-z0-9]{2}/.test(raw)) return false;
+  for (let k = 1; k < raw.length; k++) {
+    const o = findOption(levels, `-${raw[k]}`, false);
+    if (!o) return false;
+    if (o.arg) {
+      if (!o.valuePattern) return true;
+      k += valueLength(o, raw.slice(k + 1));
+    }
+  }
+  return true;
+}
+
 /** The longest flag that the word starts with and that takes its value directly: -Xmx2g, -Dname=value. */
 function findAttached(levels: Level[], raw: string): [OptionSpec, string] | undefined {
   let best: [OptionSpec, string] | undefined;
-  for (const l of levels) for (const o of l.options) if (o.attached) for (const f of o.flags) if ((!f.startsWith('--') || f.endsWith(':')) && raw.length > f.length && raw.startsWith(f) && f.length > (best?.[1].length ?? 0)) best = [o, f];
+  for (const l of levels) for (const o of l.options) if (o.attached) for (const f of o.flags) if ((!f.startsWith('--') || f.endsWith(':')) && raw.length > f.length && raw.startsWith(f) && f.length > (best?.[1].length ?? 0) && valueLength(o, raw.slice(f.length)) === raw.length - f.length) best = [o, f];
   return best;
 }
 
@@ -573,7 +598,8 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
   /** A flag that ends in '=' or ':' has its own meaning: -Werror=shadow is not -Werror, and -p:A=b sets A. */
   const ownEq = /[=:]$/.test(near?.[1] ?? '');
   const att = !ownEq && eqSep && findOption(levels, raw.slice(0, eq), ci) ? undefined : near;
-  const sep = ownEq ? -1 : eqSep ? eq : ctx.env === 'bash' || att ? -1 : raw.indexOf(':');
+  const bundle = !att && !eqSep && isBundle(levels, raw);
+  const sep = ownEq || bundle ? -1 : eqSep ? eq : ctx.env === 'bash' || att ? -1 : raw.indexOf(':');
   if (sep > 0) {
     const flag = raw.slice(0, sep);
     const o = ctx.env === 'powershell' && !eqSep ? findPsParam(levels, flag) : findOption(levels, flag, ci);
@@ -619,7 +645,7 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
   // -n5 style attached value
   if (ctx.env === 'bash' && /^-[A-Za-z][^-]/.test(raw)) {
     const so = findOption(levels, raw.slice(0, 2), false);
-    if (so?.arg) {
+    if (so?.arg && !so.valuePattern) {
       const n = node(ctx, 'option', w.start, w.end, raw, so.description, 'verified', { parent, command: program, role: so.flags.join(', ') });
       const vs = w.start + 2;
       n.children.push(typedValue(ctx, { start: vs, end: w.end, raw: raw.slice(2), value: raw.slice(2), quoted: false, parts: [{ kind: 'literal', start: vs, end: w.end, raw: raw.slice(2) }] }, so.argType ?? 'text', `Attached value for ${so.flags[0]}.`, n.id, program));
@@ -628,7 +654,7 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
     }
   }
   // Tools such as docker and kubectl read -it in every shell.
-  const combinable = levels[0].combinable && (/^-[A-Za-z0-9]{2,}$/.test(raw) || /^-[a-z]+i\.\w+$/.test(raw) && findOption(levels, '-i', false)?.attached === 'only') && (ctx.env === 'bash' || [...raw.slice(1).replace(/\..*/, '')].every(c => findOption(levels, `-${c}`, false)));
+  const combinable = bundle || levels[0].combinable && (/^-[A-Za-z0-9]{2,}$/.test(raw) || /^-[a-z]+i\.\w+$/.test(raw) && findOption(levels, '-i', false)?.attached === 'only') && (ctx.env === 'bash' || [...raw.slice(1).replace(/\..*/, '')].every(c => findOption(levels, `-${c}`, false)));
   if (combinable) {
     const n = expandBundle(ctx, w, 1, levels, program, parent, risks, false);
     out.push(n);
@@ -660,10 +686,11 @@ function expandBundle(ctx: Ctx, w: Word, dash: number, levels: Level[], program:
     if (!o) { unknown = true; n.children.push(node(ctx, 'option', s, s + 1, letters[k], unknownOption(program, flag), 'unknown', { parent: n.id, command: program })); continue; }
     o.risks?.forEach(r => { risks.add(r); risks.delete('read-only'); });
     n.children.push(node(ctx, 'option', s, s + 1, letters[k], o.description, 'verified', { parent: n.id, command: program, role: o.flags.join(', ') }));
-    if (o.arg && k < letters.length - 1 && !oldStyle) {
-      const vs = s + 1;
-      n.children.push(typedValue(ctx, { start: vs, end: w.end, raw: w.raw.slice(dash + k + 1), value: w.raw.slice(dash + k + 1), quoted: false, parts: [{ kind: 'literal', start: vs, end: w.end, raw: w.raw.slice(dash + k + 1) }] }, o.argType ?? 'text', `Attached value for ${flag}.`, n.id, program));
-      break;
+    const len = o.arg && !oldStyle ? valueLength(o, letters.slice(k + 1)) : 0;
+    if (len) {
+      const vs = s + 1, ve = vs + len, value = letters.slice(k + 1, k + 1 + len);
+      n.children.push(typedValue(ctx, { start: vs, end: ve, raw: value, value, quoted: false, parts: [{ kind: 'literal', start: vs, end: ve, raw: value }] }, o.argType ?? 'text', `Attached value for ${flag}.`, n.id, program));
+      k += len;
     }
   }
   if (unknown) { n.confidence = 'inferred'; risks.add('unknown'); }

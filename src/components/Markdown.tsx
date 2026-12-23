@@ -20,7 +20,11 @@ function renderInline(ns: Inline[]): ReactNode {
   });
 }
 
+const BLOCK_LANGS: Record<string, string> = { dockerfile: 'dockerfile', docker: 'dockerfile', yaml: 'yaml', yml: 'yaml', toml: 'toml', css: 'css' };
+
 function CodeFence({ lang, code }: { lang: string; code: string }) {
+  const block = BLOCK_LANGS[lang.toLowerCase()];
+  if (block) return <div className="ex-line md-code"><pre className="code" data-lang={lang}><code>{code}</code></pre><Link className="btn small" to={`/explain?c=${encodeURIComponent(code)}&env=${block}`} aria-label={`Explain ${lang} block`}>Explain</Link></div>;
   const env = SHELL_LANGS[lang];
   if (!env) return <pre className="code md-code" data-lang={lang || undefined}><code>{code}</code></pre>;
   // Shell fences: one row per line, each with Explain and Copy (comments and prompts are skipped).

@@ -1,9 +1,9 @@
 /** Shared intermediate representation for every parser adapter. */
 
-export type Environment = 'bash' | 'powershell' | 'cmd' | 'sql' | 'yaml' | 'toml' | 'css' | 'markdown' | 'regex' | 'keys';
+export type Environment = 'bash' | 'powershell' | 'cmd' | 'sql' | 'dockerfile' | 'yaml' | 'toml' | 'css' | 'markdown' | 'regex' | 'keys';
 /** Every environment, for menus and for validating stored settings. */
 export const ENV_LABELS: Record<Environment, string> = {
-  bash: 'Bash / POSIX / Zsh', powershell: 'PowerShell', cmd: 'Windows CMD', sql: 'SQL', yaml: 'YAML', toml: 'TOML', css: 'CSS', markdown: 'Markdown', regex: 'Regular expression', keys: 'Key sequence',
+  bash: 'Bash / POSIX / Zsh', powershell: 'PowerShell', cmd: 'Windows CMD', sql: 'SQL', dockerfile: 'Dockerfile', yaml: 'YAML', toml: 'TOML', css: 'CSS', markdown: 'Markdown', regex: 'Regular expression', keys: 'Key sequence',
 };
 
 export type SyntaxKind =

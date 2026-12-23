@@ -50,6 +50,8 @@ function exampleMatches(e: Example, source: string): boolean {
   return t.length === u.length && t.every((x, k) => tokenMatches(x, u[k]));
 }
 
+/** `docker build` has the id common/docker-build. */
+const slug = (p: Page) => p.id.split('/')[1];
 const base = (program: string) => program.replace(/^.*[/\\]/, '').replace(/\.exe$/i, '').toLowerCase();
 const flagOf = (raw: string) => (raw.startsWith('--') ? raw.split('=')[0] : /^\/[^:]+:/.test(raw) ? raw.split(':')[0] : raw);
 const cite = (e: Example) => `tldr example: “${e.description}” — \`${collapse(e.command).replace(/\{\{/g, '<').replace(/\}\}/g, '>').replace(/`/g, "'")}\``;
@@ -113,7 +115,7 @@ export function enrich(r: Explanation, pages: Page[], hint?: Page): Explanation 
     return undefined;
   };
   const whole = find(source);
-  const byName = (n: string) => all.find(p => p.name.toLowerCase() === n);
+  const byName = (n: string) => all.find(p => slug(p) === n);
   const commands = r.commands.map(c => {
     const page = c.known ? undefined : byName(base(c.program));
     return page ? { ...c, description: page.description, page: page.id } : c;
@@ -130,7 +132,7 @@ export function enrich(r: Explanation, pages: Page[], hint?: Page): Explanation 
     const names = words.slice(0, 2).map(x => x.raw.toLowerCase());
     const sub = [byName(`${p}-${names.join('-')}`), byName(`${p}-${names[0]}`)].filter((x): x is Page => !!x);
     const own = byName(p);
-    const evidence = [...new Set([...sub, ...(own ? [own] : []), ...(hint && (whole?.p === hint || hint.name.toLowerCase().split('-')[0] === p.split('-')[0]) ? [hint] : [])])];
+    const evidence = [...new Set([...sub, ...(own ? [own] : []), ...(hint && (whole?.p === hint || slug(hint).split('-')[0] === p.split('-')[0]) ? [hint] : [])])];
     const matched = whole?.e ?? find(r.source.slice(c.start, c.end).trim())?.e;
 
     if (n.kind === 'program') {

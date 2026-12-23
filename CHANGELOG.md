@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.0 — 2026-12-23
+
+- Docker everywhere: the `docker` spec now covers containers, images, networks, volumes, contexts, system, Compose and Buildx, with flags checked against the official references. New specs for `docker-compose` and `hadolint`.
+- Dockerfile explainer: every instruction and option, with the shell code in `RUN` explained too. It warns about secrets in `ENV` and `ARG`, unpinned base images, invalid exec forms and repeated `CMD`.
+- Compose files: the YAML explainer describes Compose keys by their place in the file.
+- Toolbox: `docker run` to Compose converter. Options it cannot convert are listed, not dropped silently.
+- Larger Docker cheat sheet, a tip about volumes, and Podman pages in the Docker & Containers category.
+- Markdown code blocks in Dockerfile, YAML, TOML and CSS get an Explain button.
+- Fixed: subcommand pages such as `docker build` were not used when explaining imported commands.
+
 ## 0.10.0 — 2026-12-23
 
 - Explain works for everything in Cheat Sheets and Commands. Every sheet command, snippet and table row has an Explain button, and so does every row of the Commands list.

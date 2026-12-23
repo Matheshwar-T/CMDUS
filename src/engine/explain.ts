@@ -3,6 +3,7 @@
  * using command knowledge. Syntax parsing never looks at knowledge; this file
  * is the only place where "what does -r mean for this program" is decided.
  */
+import { explainDockerfile } from './dockerfile';
 import { explainLang, isKeySequence, isLang } from './langs';
 import { lookup } from '../knowledge/core';
 import type { ArgSpec, ArgType, CommandSpec, OptionSpec, SubSpec } from '../knowledge/schema';
@@ -138,7 +139,7 @@ export function explain(source: string, envOverride?: Environment): Explanation 
   const candidates = detect(source);
   const guess: Environment = envOverride ?? candidates[0]?.env ?? 'bash';
   // tldr writes key presses as <Ctrl b><d>; a shell would read those as redirections.
-  const env: Environment = guess !== 'sql' && !isLang(guess) && isKeySequence(source) ? 'keys' : guess;
+  const env: Environment = guess !== 'sql' && guess !== 'dockerfile' && !isLang(guess) && isKeySequence(source) ? 'keys' : guess;
   const ctx: Ctx = { src: source, env, nodes: [], commands: [], diagnostics: [], risks: new Set(), flow: [], n: 0 };
   const base = { source, env, candidates, secrets: findSecrets(source) };
 
@@ -151,6 +152,7 @@ export function explain(source: string, envOverride?: Environment): Explanation 
   if (!envOverride && candidates.length > 1 && candidates[0].score - candidates[1].score <= 1) {
     ctx.diagnostics.push({ severity: 'info', message: `Ambiguous environment: could be ${candidates[0].env} or ${candidates[1].env}. Pick one manually if the interpretation looks wrong.`, start: 0, end: source.length });
   }
+  if (env === 'dockerfile') return { ...base, ...explainDockerfile(source, s => explain(s, 'bash')), risks: [], flow: [] };
   if (isLang(env)) return { ...base, ...explainLang(source, env), commands: [], risks: [], flow: [] };
   if (env === 'sql') {
     const r = explainSql(source);

@@ -3,12 +3,14 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ExplainView } from '../components/ExplainView';
 import { explain } from '../engine/explain';
 import { CORE } from '../knowledge/core';
+import { dockerRunToCompose } from '../toolbox/compose';
+import { InlineMarkdown } from '../components/Markdown';
 import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../toolbox/tools';
 
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'Regex tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['compose', 'docker run → Compose'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -242,6 +244,25 @@ function Toml() {
   );
 }
 
+function Compose() {
+  const [t, setT] = useState('docker run -d --name db -p 127.0.0.1:5432:5432 \\\n  -e POSTGRES_PASSWORD_FILE=/run/pw -v pgdata:/var/lib/postgresql/data \\\n  --restart unless-stopped postgres:17');
+  const [res, setRes] = useState<{ yaml: string; notes: string[] } | null>(null);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    let live = true;
+    dockerRunToCompose(t).then(r => { if (live) { setRes(r); setErr(''); } }, (e: Error) => { if (live) { setRes(null); setErr(e.message); } });
+    return () => { live = false; };
+  }, [t]);
+  return (
+    <div className="stack">
+      <textarea rows={5} aria-label="docker run command" value={t} spellCheck={false} onChange={e => setT(e.target.value)} />
+      {err && <pre className="diag error" role="alert">{err}</pre>}
+      {res && <><div className="row"><button onClick={() => navigator.clipboard?.writeText(res.yaml)}>Copy</button><Link className="btn" to={`/explain?c=${encodeURIComponent(res.yaml)}&env=yaml`}>Explain</Link></div><pre className="code out">{res.yaml}</pre></>}
+      {res?.notes.map(n => <p key={n} className="note"><InlineMarkdown source={n} /></p>)}
+    </div>
+  );
+}
+
 function Time() {
   const [t, setT] = useState(String(Math.floor(Date.now() / 1000)));
   const [d, setD] = useState(new Date().toISOString().slice(0, 16));
@@ -258,7 +279,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, css: Css, yaml: Yaml, toml: Toml, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, css: Css, yaml: Yaml, toml: Toml, compose: Compose, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

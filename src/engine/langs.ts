@@ -170,8 +170,29 @@ function yamlValue(b: Builder, i: number, end: number, indent: number, parent?: 
   return end;
 }
 
+const COMPOSE: Record<string, Record<string, string>> = {
+  top: { name: 'Project name.', services: 'The containers of the application.', volumes: 'Named volumes, kept when containers are removed.', networks: 'Networks for the services.', secrets: 'Secrets that services can use.', configs: 'Configuration files that services can use.', include: 'Other Compose files to load.' },
+  service: {
+    image: 'Image to run.', build: 'Build the image from this context.', container_name: 'Fixed container name. It prevents running several copies.', command: 'Replaces the CMD of the image.', entrypoint: 'Replaces the ENTRYPOINT of the image.', ports: 'Published ports, as `host:container`.', expose: 'Ports open to other services only.',
+    volumes: 'Mounted volumes and host paths, as `source:target[:ro]`.', environment: 'Environment variables.', env_file: 'File with environment variables.', depends_on: 'Services to start first. It waits for health only with `condition: service_healthy`.', restart: 'Restart policy: `no`, `always`, `on-failure` or `unless-stopped`.', healthcheck: 'How to test that the service works.',
+    networks: 'Networks to join. Services on the same network reach each other by service name.', network_mode: 'Network mode, e.g. `host`.', user: 'User that runs the process.', working_dir: 'Working directory.', deploy: 'Replicas and resource limits.', profiles: 'Start only when one of these profiles is active.', secrets: 'Secrets available in /run/secrets.', configs: 'Configuration files to mount.', labels: 'Metadata labels.', platform: 'Platform, e.g. `linux/amd64`.',
+    develop: 'Rules for `docker compose watch`.', privileged: 'Nearly full access to the host.', init: 'Runs a small init process.', read_only: 'Read-only root file system.', tmpfs: 'In-memory directories.', cap_add: 'Extra Linux capabilities.', cap_drop: 'Removed Linux capabilities.', extra_hosts: 'Extra lines for /etc/hosts.', logging: 'Log driver settings.', stdin_open: 'Keeps standard input open (`-i`).', tty: 'Allocates a terminal (`-t`).', pull_policy: 'When to pull the image.', hostname: 'Host name in the container.', mem_limit: 'Memory limit.', cpus: 'CPU limit.', extends: 'Reuses another service definition.',
+  },
+  build: { context: 'Directory with the files for the build.', dockerfile: 'Path of the Dockerfile inside the context.', args: 'Build-time ARG values.', target: 'Stage to build.', platforms: 'Platforms to build for.', secrets: 'Secrets for the build.' },
+  healthcheck: { test: 'Command that checks the service.', interval: 'Time between checks.', timeout: 'Longest time for one check.', retries: 'Failures in a row before it is unhealthy.', start_period: 'Start-up time during which failures do not count.', start_interval: 'Time between checks during the start period.', disable: 'Turns off the health check of the image.' },
+};
+/** Meaning of a key in a Compose file, given the keys above it. */
+function composeKey(path: string[]): string | undefined {
+  const key = path[path.length - 1];
+  const table = path.length === 1 ? 'top' : path[0] !== 'services' ? '' : path.length === 3 ? 'service' : path.length === 4 && /^(build|healthcheck)$/.test(path[2]) ? path[2] : '';
+  if (path[0] === 'services' && path.length === 2) return 'Service: also its host name for the other services.';
+  return table && Object.hasOwn(COMPOSE[table], key) ? COMPOSE[table][key] : undefined;
+}
+
 function yaml(src: string): Out {
   const b = new Builder(src);
+  const compose = /^services:\s*(#.*)?$/m.test(src);
+  const path: { indent: number; key: string }[] = [];
   let p = 0;
   while (p < src.length) {
     const end = b.lineEnd(p);
@@ -193,7 +214,10 @@ function yaml(src: string): Out {
         const rest = src.slice(colon + 1, end).replace(/(^|\s)#.*$/, '').trim();
         const next = src.slice(end + 1).split('\n', 40).find(l => l.trim() && !l.trim().startsWith('#'));
         const deeper = !!next && (next.search(/\S/) > indent || (next.search(/\S/) === indent && /^\s*-(\s|$)/.test(next)));
-        b.add(key === '<<' ? 'operator' : 'identifier', i, colon + 1, key === '<<' ? 'Merge key: copies the keys of the referenced map into this one (YAML 1.1 extension).' : `Key ${code(key)}.${rest ? '' : deeper ? ' Its value is the indented block below.' : ' No value, so it is null.'}`);
+        while (path.length && path[path.length - 1].indent >= i - p) path.pop();
+        path.push({ indent: i - p, key });
+        const known = compose ? composeKey(path.map(x => x.key)) : undefined;
+        b.add(key === '<<' ? 'operator' : 'identifier', i, colon + 1, key === '<<' ? 'Merge key: copies the keys of the referenced map into this one (YAML 1.1 extension).' : `Key ${code(key)}.${known ? ` ${known}` : ''}${rest ? '' : deeper ? ' Its value is the indented block below.' : ' No value, so it is null.'}`);
         i = colon + 1;
       }
       const stop = yamlValue(b, i, end, indent);

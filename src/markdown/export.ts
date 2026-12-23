@@ -22,7 +22,7 @@ export function mdFence(code: string, lang = ''): string {
 }
 
 const cell = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' ');
-const LANG: Record<string, string> = { bash: 'bash', powershell: 'powershell', cmd: 'bat', sql: 'sql', yaml: 'yaml', toml: 'toml', css: 'css', markdown: 'markdown' };
+const LANG: Record<string, string> = { bash: 'bash', powershell: 'powershell', cmd: 'bat', sql: 'sql', dockerfile: 'dockerfile', yaml: 'yaml', toml: 'toml', css: 'css', markdown: 'markdown' };
 
 export function explanationToMarkdown(r: Explanation): string {
   const out = [`# Command explanation`, '', mdFence(r.source, LANG[r.env]), '', `**Environment:** ${r.env}`];

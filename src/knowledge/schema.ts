@@ -23,6 +23,8 @@ export interface ArgSpec {
   description: string;
   variadic?: boolean;
   optional?: boolean;
+  /** Applies only when no subcommand was given, e.g. `yarn <script>`. */
+  topLevel?: boolean;
 }
 
 export interface CommandSpec {

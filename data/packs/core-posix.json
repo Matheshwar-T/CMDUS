@@ -6521,6 +6521,14 @@
      },
      {
       "flags": [
+       "-fuzztime"
+      ],
+      "description": "How long to fuzz, e.g. `30s`, or a count such as `100x`.",
+      "arg": "time",
+      "argType": "text"
+     },
+     {
+      "flags": [
        "-c"
       ],
       "description": "Compile the test binary but do not run it."
@@ -7437,7 +7445,39 @@
       "description": "Tool name followed by its arguments."
      }
     ],
-    "docs": "https://pkg.go.dev/cmd/go#hdr-Run_specified_go_tool"
+    "docs": "https://pkg.go.dev/cmd/go#hdr-Run_specified_go_tool",
+    "subcommands": {
+     "cover": {
+      "description": "Shows results from a coverage profile made by `go test -coverprofile`.",
+      "options": [
+       {
+        "flags": [
+         "-html"
+        ],
+        "description": "Open an HTML view of this profile.",
+        "arg": "profile",
+        "argType": "file"
+       },
+       {
+        "flags": [
+         "-func"
+        ],
+        "description": "Print coverage for each function of this profile.",
+        "arg": "profile",
+        "argType": "file"
+       },
+       {
+        "flags": [
+         "-o"
+        ],
+        "description": "Write the output to this file.",
+        "arg": "file",
+        "argType": "file"
+       }
+      ],
+      "docs": "https://pkg.go.dev/cmd/cover"
+     }
+    }
    },
    "bug": {
     "description": "Opens a pre-filled bug report for the Go project in the browser.",
@@ -11940,7 +11980,17 @@
    "status": "curated",
    "lastVerified": "2026-12-11",
    "source": "Yarn CLI documentation"
-  }
+  },
+  "args": [
+   {
+    "name": "script",
+    "type": "name",
+    "description": "Not a yarn command, so yarn runs the package.json script (or package binary) of this name, followed by its arguments.",
+    "variadic": true,
+    "optional": true,
+    "topLevel": true
+   }
+  ]
  },
  {
   "name": "pnpm",
@@ -12485,7 +12535,17 @@
    "status": "curated",
    "lastVerified": "2026-12-11",
    "source": "pnpm CLI documentation"
-  }
+  },
+  "args": [
+   {
+    "name": "script",
+    "type": "name",
+    "description": "Not a pnpm command, so pnpm runs the package.json script (or package binary) of this name, followed by its arguments.",
+    "variadic": true,
+    "optional": true,
+    "topLevel": true
+   }
+  ]
  },
  {
   "name": "bun",
@@ -12852,7 +12912,17 @@
    "status": "curated",
    "lastVerified": "2026-12-11",
    "source": "Bun documentation"
-  }
+  },
+  "args": [
+   {
+    "name": "script",
+    "type": "name",
+    "description": "Not a bun command, so bun runs this file or package.json script, followed by its arguments.",
+    "variadic": true,
+    "optional": true,
+    "topLevel": true
+   }
+  ]
  },
  {
   "name": "deno",
@@ -14926,7 +14996,10 @@
    "status": "curated",
    "lastVerified": "2026-12-11",
    "source": "Tailwind CSS CLI documentation"
-  }
+  },
+  "aliases": [
+   "@tailwindcss/cli"
+  ]
  },
  {
   "name": "yq",
@@ -16364,6 +16437,2584 @@
   "verification": {
    "status": "curated",
    "source": "tombi-cli argument definitions (tombi-toml/tombi)",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "gzip",
+  "title": "Compress files",
+  "description": "Compresses each file and replaces it with a .gz file.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "category": "compression",
+  "implementation": "GNU gzip",
+  "options": [
+   {
+    "flags": [
+     "-d",
+     "--decompress",
+     "--uncompress"
+    ],
+    "description": "Decompress."
+   },
+   {
+    "flags": [
+     "-k",
+     "--keep"
+    ],
+    "description": "Keep the original file."
+   },
+   {
+    "flags": [
+     "-c",
+     "--stdout",
+     "--to-stdout"
+    ],
+    "description": "Write to standard output and keep the original file."
+   },
+   {
+    "flags": [
+     "-f",
+     "--force"
+    ],
+    "description": "Overwrite existing files and compress even when there are several links.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "-r",
+     "--recursive"
+    ],
+    "description": "Compress files in directories recursively."
+   },
+   {
+    "flags": [
+     "-l",
+     "--list"
+    ],
+    "description": "List compressed size, size and ratio.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-t",
+     "--test"
+    ],
+    "description": "Check the integrity of the compressed file."
+   },
+   {
+    "flags": [
+     "-n",
+     "--no-name"
+    ],
+    "description": "Do not save the original name and time."
+   },
+   {
+    "flags": [
+     "-N",
+     "--name"
+    ],
+    "description": "Save or restore the original name and time."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Suppress warnings."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Show the name and reduction for each file."
+   },
+   {
+    "flags": [
+     "-S",
+     "--suffix"
+    ],
+    "description": "Use this suffix instead of .gz.",
+    "arg": "suffix",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-1",
+     "--fast"
+    ],
+    "description": "Fastest, least compression."
+   },
+   {
+    "flags": [
+     "-6"
+    ],
+    "description": "Default compression level."
+   },
+   {
+    "flags": [
+     "-9",
+     "--best"
+    ],
+    "description": "Slowest, best compression."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Files to compress; without files, standard input is compressed.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "tar",
+   "zip",
+   "xz"
+  ],
+  "docs": "https://www.gnu.org/software/gzip/manual/gzip.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU gzip manual",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "read",
+  "title": "Read a line",
+  "description": "Reads one line from standard input and splits it into shell variables.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "category": "shell-scripting",
+  "implementation": "Bash built-in",
+  "options": [
+   {
+    "flags": [
+     "-r"
+    ],
+    "description": "Keep backslashes as they are."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "Show this prompt first.",
+    "arg": "prompt",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Do not show what is typed."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Return after this many characters.",
+    "arg": "count",
+    "argType": "number"
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Read exactly this many characters.",
+    "arg": "count",
+    "argType": "number"
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "Give up after this many seconds.",
+    "arg": "seconds",
+    "argType": "number"
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Stop at this character instead of a newline.",
+    "arg": "delimiter",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-a"
+    ],
+    "description": "Store the words in this array.",
+    "arg": "array",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "description": "Read from this file descriptor.",
+    "arg": "fd",
+    "argType": "number"
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Use Readline for editing."
+   }
+  ],
+  "args": [
+   {
+    "name": "names",
+    "type": "name",
+    "description": "Variables that receive the words; the last gets the rest of the line. Without names, the line goes to `REPLY`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "docs": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html",
+  "verification": {
+   "status": "curated",
+   "source": "Bash manual: Bash Builtins",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "set",
+  "title": "Set shell options",
+  "description": "Turns shell options on (`-`) or off (`+`), or replaces the positional parameters.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "category": "shell-scripting",
+  "implementation": "Bash built-in",
+  "options": [
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Exit when a command fails, with exceptions such as commands in an `if` test."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "description": "Treat unset variables as an error."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Print each command before running it."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "description": "Turn on an option by name. `pipefail` makes a pipeline fail if any command in it fails.",
+    "arg": "option",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Read commands but do not run them."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Turn off wildcard expansion."
+   },
+   {
+    "flags": [
+     "-a"
+    ],
+    "description": "Export every variable that is set from now on."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Print input lines as they are read."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Do not let `>` overwrite existing files."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Turn on job control."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Report finished background jobs immediately."
+   }
+  ],
+  "args": [
+   {
+    "name": "args",
+    "type": "any",
+    "description": "New positional parameters ($1, $2, ...), or `+x` style words that turn options off.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "docs": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html",
+  "verification": {
+   "status": "curated",
+   "source": "Bash manual: The Set Builtin",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "readonly",
+  "title": "Make a variable read-only",
+  "description": "Marks shell variables so they cannot be changed or unset.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "category": "shell-scripting",
+  "implementation": "Bash built-in",
+  "options": [
+   {
+    "flags": [
+     "-a"
+    ],
+    "description": "The names are indexed arrays."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "description": "The names are associative arrays."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "The names are functions."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "List all read-only names."
+   }
+  ],
+  "args": [
+   {
+    "name": "name[=value]",
+    "type": "text",
+    "description": "Variable to protect, with an optional value.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "docs": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+  "verification": {
+   "status": "curated",
+   "source": "Bash manual: Bourne Shell Builtins",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "source",
+  "title": "Run a file in this shell",
+  "description": "Runs the commands of a file in the current shell, so its variables and functions stay available.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "category": "shell-scripting",
+  "implementation": "Bash built-in",
+  "options": [],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File with shell commands."
+   },
+   {
+    "name": "args",
+    "type": "any",
+    "description": "Positional parameters for the file.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "aliases": [
+   "."
+  ],
+  "docs": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html",
+  "verification": {
+   "status": "curated",
+   "source": "Bash manual: Bash Builtins",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "sh",
+  "title": "POSIX shell",
+  "description": "Starts the system's POSIX shell, interactively or to run a script.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "category": "shell-scripting",
+  "options": [
+   {
+    "flags": [
+     "-c"
+    ],
+    "description": "Read and run commands from this string.",
+    "arg": "command_string",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Exit immediately when a command fails."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Interactive shell."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Read commands but do not run them (syntax check)."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Read commands from standard input."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "description": "Treat unset variables as an error."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Print each command before running it (trace)."
+   }
+  ],
+  "args": [
+   {
+    "name": "script",
+    "type": "file",
+    "description": "Script file to run.",
+    "optional": true
+   },
+   {
+    "name": "args",
+    "type": "any",
+    "description": "Arguments passed to the script as $1, $2, ...",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "bash"
+  ],
+  "docs": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sh.html",
+  "verification": {
+   "status": "curated",
+   "source": "POSIX.1-2024: sh",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "tmux",
+  "title": "Terminal multiplexer",
+  "description": "Runs several terminal sessions, windows and panes that keep running after you disconnect.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "category": "tmux",
+  "options": [
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Use this configuration file.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "description": "Server socket name.",
+    "arg": "socket-name",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "description": "Server socket path.",
+    "arg": "socket-path",
+    "argType": "path"
+   },
+   {
+    "flags": [
+     "-2"
+    ],
+    "description": "Assume 256 colors."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "description": "Assume UTF-8 support."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "description": "Print the version."
+   }
+  ],
+  "args": [],
+  "risks": [
+   "read-only"
+  ],
+  "subcommands": {
+   "new": {
+    "description": "Creates a session and attaches to it.",
+    "options": [
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Name of the session.",
+      "arg": "name",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Name of the first window.",
+      "arg": "window-name",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Do not attach."
+     },
+     {
+      "flags": [
+       "-A"
+      ],
+      "description": "Attach if the session already exists."
+     },
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Start directory.",
+      "arg": "directory",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Group the new session with this one.",
+      "arg": "group",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Command to run in the first window.",
+      "optional": true,
+      "variadic": true
+     }
+    ]
+   },
+   "new-session": {
+    "description": "Creates a session and attaches to it.",
+    "options": [
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Name of the session.",
+      "arg": "name",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Name of the first window.",
+      "arg": "window-name",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Do not attach."
+     },
+     {
+      "flags": [
+       "-A"
+      ],
+      "description": "Attach if the session already exists."
+     },
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Start directory.",
+      "arg": "directory",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Group the new session with this one.",
+      "arg": "group",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Command to run in the first window.",
+      "optional": true,
+      "variadic": true
+     }
+    ]
+   },
+   "ls": {
+    "description": "Lists sessions.",
+    "options": [
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Output format.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Show only sessions that match this filter.",
+      "arg": "filter",
+      "argType": "text"
+     }
+    ]
+   },
+   "list-sessions": {
+    "description": "Lists sessions.",
+    "options": [
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Output format.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Show only sessions that match this filter.",
+      "arg": "filter",
+      "argType": "text"
+     }
+    ]
+   },
+   "a": {
+    "description": "Attaches to an existing session.",
+    "options": [
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Target session, window or pane, e.g. `work`, `work:1` or `work:1.0`.",
+      "arg": "target",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Detach other clients."
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Read-only."
+     }
+    ]
+   },
+   "attach": {
+    "description": "Attaches to an existing session.",
+    "options": [
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Target session, window or pane, e.g. `work`, `work:1` or `work:1.0`.",
+      "arg": "target",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Detach other clients."
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Read-only."
+     }
+    ]
+   },
+   "attach-session": {
+    "description": "Attaches to an existing session.",
+    "options": [
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Target session, window or pane, e.g. `work`, `work:1` or `work:1.0`.",
+      "arg": "target",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Detach other clients."
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Read-only."
+     }
+    ]
+   },
+   "kill-session": {
+    "description": "Ends a session and the programs in it.",
+    "options": [
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Target session, window or pane, e.g. `work`, `work:1` or `work:1.0`.",
+      "arg": "target",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "End all sessions except the target."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "kill-server": {
+    "description": "Ends the tmux server and all sessions.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "detach": {
+    "description": "Detaches a client from its session.",
+    "options": [
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Detach all clients of this session.",
+      "arg": "session",
+      "argType": "name"
+     }
+    ]
+   },
+   "new-window": {
+    "description": "Creates a window.",
+    "options": [
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Target session, window or pane, e.g. `work`, `work:1` or `work:1.0`.",
+      "arg": "target",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Window name.",
+      "arg": "name",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Start directory.",
+      "arg": "directory",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Do not switch to it."
+     }
+    ],
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Command to run in the window.",
+      "optional": true,
+      "variadic": true
+     }
+    ]
+   },
+   "split-window": {
+    "description": "Splits a pane.",
+    "options": [
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Target session, window or pane, e.g. `work`, `work:1` or `work:1.0`.",
+      "arg": "target",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-h"
+      ],
+      "description": "Side by side."
+     },
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "One above the other (default)."
+     },
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Start directory.",
+      "arg": "directory",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "-l"
+      ],
+      "description": "Size in lines or columns, or a percentage.",
+      "arg": "size",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Keep the current pane active."
+     },
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Put the new pane left of or above the target."
+     }
+    ],
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Command to run in the pane.",
+      "optional": true,
+      "variadic": true
+     }
+    ]
+   },
+   "source-file": {
+    "description": "Runs tmux commands from a file, such as ~/.tmux.conf.",
+    "args": [
+     {
+      "name": "file",
+      "type": "file",
+      "description": "File with tmux commands.",
+      "variadic": true
+     }
+    ]
+   },
+   "send-keys": {
+    "description": "Sends keys or text to a pane.",
+    "options": [
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Target session, window or pane, e.g. `work`, `work:1` or `work:1.0`.",
+      "arg": "target",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-l"
+      ],
+      "description": "Send the text literally."
+     }
+    ],
+    "args": [
+     {
+      "name": "keys",
+      "type": "text",
+      "description": "Key names or text, e.g. `Enter` or `C-c`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   }
+  },
+  "docs": "https://man.openbsd.org/tmux.1",
+  "verification": {
+   "status": "curated",
+   "source": "tmux(1) manual",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "ssh-keygen",
+  "title": "Create SSH keys",
+  "description": "Creates, converts and manages SSH authentication keys.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "ssh",
+  "implementation": "OpenSSH",
+  "options": [
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "Key type: `ed25519` (default), `ecdsa`, `rsa`, or `ed25519-sk` and `ecdsa-sk` for security keys.",
+    "arg": "type",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Comment stored in the public key.",
+    "arg": "comment",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Key file.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Key size in bits; for RSA the default is 3072.",
+    "arg": "bits",
+    "argType": "number"
+   },
+   {
+    "flags": [
+     "-a"
+    ],
+    "description": "Rounds of key derivation for the passphrase; more is slower to guess.",
+    "arg": "rounds",
+    "argType": "number"
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "New passphrase. It is visible in shell history.",
+    "arg": "passphrase",
+    "argType": "text",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "description": "Current passphrase. It is visible in shell history.",
+    "arg": "passphrase",
+    "argType": "text",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "Change the passphrase of a private key."
+   },
+   {
+    "flags": [
+     "-y"
+    ],
+    "description": "Print the public key of a private key file."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Show the fingerprint of a public key."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "description": "Remove all keys of this host from known_hosts.",
+    "arg": "hostname",
+    "argType": "host"
+   },
+   {
+    "flags": [
+     "-F"
+    ],
+    "description": "Search known_hosts for this host.",
+    "arg": "hostname",
+    "argType": "host"
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Hash used for fingerprints: `md5` or `sha256`.",
+    "arg": "hash",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Key format: `RFC4716`, `PKCS8` or `PEM`.",
+    "arg": "format",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Import a key in another format."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Export a key to another format."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "description": "Quiet."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Verbose."
+   }
+  ],
+  "args": [],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "ssh",
+   "ssh-copy-id"
+  ],
+  "combinable": true,
+  "docs": "https://man.openbsd.org/ssh-keygen.1",
+  "verification": {
+   "status": "curated",
+   "source": "OpenSSH: ssh-keygen(1)",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "ssh-copy-id",
+  "title": "Install your SSH key",
+  "description": "Adds your public key to authorized_keys on a server, so you can log in with the key.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "category": "ssh",
+  "options": [
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Public key file to install.",
+    "arg": "identity-file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "SSH port.",
+    "arg": "port",
+    "argType": "port"
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "description": "SSH option in ssh_config format.",
+    "arg": "option",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Install without checking whether the key is already there."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Dry run: show the keys, install nothing."
+   }
+  ],
+  "args": [
+   {
+    "name": "destination",
+    "type": "user-host",
+    "description": "Server, as host or user@host."
+   }
+  ],
+  "risks": [
+   "network",
+   "system-modification"
+  ],
+  "related": [
+   "ssh",
+   "ssh-keygen"
+  ],
+  "docs": "https://github.com/openssh/openssh-portable/blob/master/contrib/ssh-copy-id.1",
+  "verification": {
+   "status": "curated",
+   "source": "ssh-copy-id(1) manual, OpenSSH portable",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "deactivate",
+  "title": "Leave a virtual environment",
+  "description": "Shell function that a Python virtual environment defines when it is activated. It restores PATH and the prompt.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "python",
+  "options": [],
+  "args": [],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "python"
+  ],
+  "docs": "https://docs.python.org/3/library/venv.html",
+  "verification": {
+   "status": "curated",
+   "source": "Python documentation: venv",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "ruff",
+  "title": "Python linter and formatter",
+  "description": "Checks and formats Python code.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "python",
+  "options": [
+   {
+    "flags": [
+     "--config"
+    ],
+    "description": "Path to a pyproject.toml or ruff.toml file, or an inline setting.",
+    "arg": "config",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "--isolated"
+    ],
+    "description": "Ignore all configuration files."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Print only problems."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "mypy",
+   "pytest"
+  ],
+  "subcommands": {
+   "check": {
+    "description": "Lints files. Without `--fix` it changes nothing.",
+    "options": [
+     {
+      "flags": [
+       "--fix"
+      ],
+      "description": "Apply safe fixes.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--unsafe-fixes"
+      ],
+      "description": "Include fixes that may change behavior."
+     },
+     {
+      "flags": [
+       "--diff"
+      ],
+      "description": "Show the fixes as a diff, change nothing."
+     },
+     {
+      "flags": [
+       "-w",
+       "--watch"
+      ],
+      "description": "Run again when files change."
+     },
+     {
+      "flags": [
+       "--select"
+      ],
+      "description": "Rules to enable, e.g. `E,F`.",
+      "arg": "rules",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--extend-select"
+      ],
+      "description": "Rules to add to the selection.",
+      "arg": "rules",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--ignore"
+      ],
+      "description": "Rules to disable.",
+      "arg": "rules",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--output-format"
+      ],
+      "description": "Output format, e.g. `full`, `concise`, `json` or `github`.",
+      "arg": "format",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--add-noqa"
+      ],
+      "description": "Add noqa comments to all lines with problems.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--exit-zero"
+      ],
+      "description": "Exit with 0 even when problems are found."
+     },
+     {
+      "flags": [
+       "--statistics"
+      ],
+      "description": "Show counts for each rule."
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "path",
+      "description": "Files or directories; default is the current directory.",
+      "variadic": true,
+      "optional": true
+     }
+    ]
+   },
+   "format": {
+    "description": "Formats files in place.",
+    "risks": [
+     "file-modification"
+    ],
+    "options": [
+     {
+      "flags": [
+       "--check"
+      ],
+      "description": "Change nothing; fail if a file is not formatted.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--diff"
+      ],
+      "description": "Show the changes, write nothing."
+     },
+     {
+      "flags": [
+       "--line-length"
+      ],
+      "description": "Maximum line length.",
+      "arg": "length",
+      "argType": "number"
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "path",
+      "description": "Files or directories; default is the current directory.",
+      "variadic": true,
+      "optional": true
+     }
+    ]
+   },
+   "rule": {
+    "description": "Explains a rule.",
+    "args": [
+     {
+      "name": "rule",
+      "type": "name",
+      "description": "Rule code, e.g. `F401`.",
+      "optional": true
+     }
+    ]
+   },
+   "clean": {
+    "description": "Clears ruff caches.",
+    "risks": [
+     "file-modification"
+    ]
+   }
+  },
+  "docs": "https://docs.astral.sh/ruff/",
+  "verification": {
+   "status": "curated",
+   "source": "Ruff documentation",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "mypy",
+  "title": "Python type checker",
+  "description": "Checks the type annotations of Python code without running it.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "python",
+  "options": [
+   {
+    "flags": [
+     "--strict"
+    ],
+    "description": "Turn on all optional checks of strict mode."
+   },
+   {
+    "flags": [
+     "--ignore-missing-imports"
+    ],
+    "description": "Do not report imports that cannot be resolved."
+   },
+   {
+    "flags": [
+     "--config-file"
+    ],
+    "description": "Configuration file.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "--python-version"
+    ],
+    "description": "Check as if running this version.",
+    "arg": "version",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "--exclude"
+    ],
+    "description": "Skip paths that match this regular expression.",
+    "arg": "regex",
+    "argType": "regex"
+   },
+   {
+    "flags": [
+     "-m",
+     "--module"
+    ],
+    "description": "Check this module.",
+    "arg": "module",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-p",
+     "--package"
+    ],
+    "description": "Check this package.",
+    "arg": "package",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-c",
+     "--command"
+    ],
+    "description": "Check this code.",
+    "arg": "code",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "--show-error-codes"
+    ],
+    "description": "Show error codes."
+   },
+   {
+    "flags": [
+     "--install-types"
+    ],
+    "description": "Install missing stub packages.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "--no-incremental"
+    ],
+    "description": "Do not use the cache."
+   },
+   {
+    "flags": [
+     "--tb",
+     "--show-traceback"
+    ],
+    "description": "Show a traceback on internal errors."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "path",
+    "description": "Files or directories to check.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "ruff"
+  ],
+  "combinable": false,
+  "docs": "https://mypy.readthedocs.io/en/stable/command_line.html",
+  "verification": {
+   "status": "curated",
+   "source": "mypy documentation: command line",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "eslint",
+  "title": "JavaScript linter",
+  "description": "Finds problems in JavaScript code and can fix some of them.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "javascript",
+  "options": [
+   {
+    "flags": [
+     "--fix"
+    ],
+    "description": "Fix problems in place where possible.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--fix-dry-run"
+    ],
+    "description": "Compute fixes without saving them."
+   },
+   {
+    "flags": [
+     "-c",
+     "--config"
+    ],
+    "description": "Configuration file.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "--max-warnings"
+    ],
+    "description": "Fail when there are more warnings than this.",
+    "arg": "count",
+    "argType": "number"
+   },
+   {
+    "flags": [
+     "--quiet"
+    ],
+    "description": "Report errors only."
+   },
+   {
+    "flags": [
+     "-f",
+     "--format"
+    ],
+    "description": "Output format, e.g. `stylish` or `json`.",
+    "arg": "format",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-o",
+     "--output-file"
+    ],
+    "description": "Write the report to this file.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "--cache"
+    ],
+    "description": "Check only changed files."
+   },
+   {
+    "flags": [
+     "--ext"
+    ],
+    "description": "More file extensions to lint.",
+    "arg": "extensions",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "--rule"
+    ],
+    "description": "Set a rule.",
+    "arg": "rule",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "--init"
+    ],
+    "description": "Create a configuration interactively.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "path",
+    "description": "Files, directories or patterns.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "combinable": false,
+  "docs": "https://eslint.org/docs/latest/use/command-line-interface",
+  "verification": {
+   "status": "curated",
+   "source": "ESLint documentation: command line",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "serve",
+  "title": "Static file server",
+  "description": "Serves a directory over HTTP for local testing (npm package `serve`).",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "javascript",
+  "options": [
+   {
+    "flags": [
+     "-l",
+     "--listen"
+    ],
+    "description": "Address or port to listen on; default 3000.",
+    "arg": "uri",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "Port to listen on.",
+    "arg": "port",
+    "argType": "port"
+   },
+   {
+    "flags": [
+     "-s",
+     "--single"
+    ],
+    "description": "Single-page app: send unknown paths to index.html."
+   },
+   {
+    "flags": [
+     "-c",
+     "--config"
+    ],
+    "description": "Path to serve.json.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "-C",
+     "--cors"
+    ],
+    "description": "Allow requests from any origin."
+   },
+   {
+    "flags": [
+     "-n",
+     "--no-clipboard"
+    ],
+    "description": "Do not copy the address."
+   },
+   {
+    "flags": [
+     "--ssl-cert"
+    ],
+    "description": "TLS certificate file.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "--ssl-key"
+    ],
+    "description": "TLS private key file.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "directory",
+    "type": "directory",
+    "description": "Directory to serve; default is the current one.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "combinable": false,
+  "docs": "https://github.com/vercel/serve",
+  "verification": {
+   "status": "curated",
+   "source": "serve README",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "create-vite",
+  "title": "Scaffold a Vite project",
+  "description": "Creates a new Vite project from a template.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "javascript",
+  "options": [
+   {
+    "flags": [
+     "-t",
+     "--template"
+    ],
+    "description": "Template, e.g. `react-ts` or `vue`.",
+    "arg": "name",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "--overwrite"
+    ],
+    "description": "Remove existing files in the target directory.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "directory",
+    "type": "directory",
+    "description": "Directory for the project.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "combinable": false,
+  "docs": "https://vite.dev/guide/#scaffolding-your-first-vite-project",
+  "verification": {
+   "status": "curated",
+   "source": "Vite documentation: guide",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "bunx",
+  "title": "Run a package with Bun",
+  "description": "Runs a command from an npm package, downloading it when needed. Same as `bun x`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "javascript",
+  "options": [
+   {
+    "flags": [
+     "--bun"
+    ],
+    "description": "Run with Bun even if the script asks for Node.js."
+   },
+   {
+    "flags": [
+     "-p",
+     "--package"
+    ],
+    "description": "Package that contains the command.",
+    "arg": "package",
+    "argType": "name"
+   }
+  ],
+  "args": [
+   {
+    "name": "command",
+    "type": "command",
+    "description": "Package command (optionally `package@version`) followed by its arguments."
+   }
+  ],
+  "risks": [
+   "network",
+   "unknown"
+  ],
+  "related": [
+   "bun",
+   "npx"
+  ],
+  "combinable": false,
+  "docs": "https://bun.com/docs/cli/bunx",
+  "verification": {
+   "status": "curated",
+   "source": "Bun documentation: bunx",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "govulncheck",
+  "title": "Go vulnerability check",
+  "description": "Reports known vulnerabilities that your Go code can reach.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "go",
+  "options": [
+   {
+    "flags": [
+     "-mode"
+    ],
+    "description": "What to scan: `source` (default), `binary` or `extract`.",
+    "arg": "mode",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-test"
+    ],
+    "description": "Include test files."
+   },
+   {
+    "flags": [
+     "-format"
+    ],
+    "description": "Output format: `text`, `json`, `sarif` or `openvex`.",
+    "arg": "format",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-json"
+    ],
+    "description": "JSON output."
+   },
+   {
+    "flags": [
+     "-show"
+    ],
+    "description": "Extra output: `traces`, `color`, `version` or `verbose`.",
+    "arg": "list",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-scan"
+    ],
+    "description": "Level of detail: `module`, `package` or `symbol`.",
+    "arg": "level",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-tags"
+    ],
+    "description": "Build tags.",
+    "arg": "tags",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Change to this directory first.",
+    "arg": "dir",
+    "argType": "directory"
+   },
+   {
+    "flags": [
+     "-db"
+    ],
+    "description": "Vulnerability database address.",
+    "arg": "url",
+    "argType": "url"
+   },
+   {
+    "flags": [
+     "-version"
+    ],
+    "description": "Print the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "packages",
+    "type": "pattern",
+    "description": "Package pattern, e.g. `./...`, or a binary.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "go"
+  ],
+  "combinable": false,
+  "docs": "https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck",
+  "verification": {
+   "status": "curated",
+   "source": "govulncheck documentation",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "golangci-lint",
+  "title": "Go linter runner",
+  "description": "Runs many Go linters at once.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "go",
+  "options": [
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "--color"
+    ],
+    "description": "Color: `always`, `auto` or `never`.",
+    "arg": "when",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "go"
+  ],
+  "subcommands": {
+   "run": {
+    "description": "Runs the linters.",
+    "options": [
+     {
+      "flags": [
+       "--fix"
+      ],
+      "description": "Apply fixes when a linter supports them.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-c",
+       "--config"
+      ],
+      "description": "Configuration file.",
+      "arg": "file",
+      "argType": "file"
+     },
+     {
+      "flags": [
+       "-E",
+       "--enable"
+      ],
+      "description": "Enable a linter.",
+      "arg": "linter",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-D",
+       "--disable"
+      ],
+      "description": "Disable a linter.",
+      "arg": "linter",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "--timeout"
+      ],
+      "description": "Time limit, e.g. `5m`.",
+      "arg": "duration",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--new-from-rev"
+      ],
+      "description": "Report only problems added since this Git revision.",
+      "arg": "rev",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--build-tags"
+      ],
+      "description": "Build tags.",
+      "arg": "tags",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "--tests"
+      ],
+      "description": "Also check test files (default true)."
+     }
+    ],
+    "args": [
+     {
+      "name": "packages",
+      "type": "pattern",
+      "description": "Packages or files; default `./...`.",
+      "variadic": true,
+      "optional": true
+     }
+    ]
+   },
+   "fmt": {
+    "description": "Formats Go files.",
+    "risks": [
+     "file-modification"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-d",
+       "--diff"
+      ],
+      "description": "Show a diff, write nothing."
+     }
+    ],
+    "args": [
+     {
+      "name": "files",
+      "type": "path",
+      "description": "Files or directories.",
+      "variadic": true,
+      "optional": true
+     }
+    ]
+   },
+   "linters": {
+    "description": "Lists the enabled and disabled linters."
+   },
+   "version": {
+    "description": "Prints the version."
+   },
+   "cache": {
+    "description": "Manages the cache.",
+    "args": [
+     {
+      "name": "action",
+      "type": "name",
+      "description": "`clean` or `status`."
+     }
+    ]
+   }
+  },
+  "docs": "https://golangci-lint.run/docs/",
+  "verification": {
+   "status": "curated",
+   "source": "golangci-lint documentation",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "glow",
+  "title": "Read Markdown in the terminal",
+  "description": "Renders Markdown files in the terminal.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "markdown",
+  "options": [
+   {
+    "flags": [
+     "-p",
+     "--pager"
+    ],
+    "description": "Show the result in a pager."
+   },
+   {
+    "flags": [
+     "-s",
+     "--style"
+    ],
+    "description": "Style name, e.g. `dark` or `light`, or a JSON style file.",
+    "arg": "style",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-w",
+     "--width"
+    ],
+    "description": "Wrap at this width.",
+    "arg": "columns",
+    "argType": "number"
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "source",
+    "type": "any",
+    "description": "File, URL or GitHub repository; without one, Glow opens a file browser.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "pandoc"
+  ],
+  "docs": "https://github.com/charmbracelet/glow",
+  "verification": {
+   "status": "curated",
+   "source": "Glow README",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "markdownlint",
+  "title": "Markdown linter",
+  "description": "Checks Markdown files for style problems (npm package markdownlint-cli).",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "markdown",
+  "options": [
+   {
+    "flags": [
+     "-c",
+     "--config"
+    ],
+    "description": "Configuration file.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "-f",
+     "--fix"
+    ],
+    "description": "Fix basic problems in place.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore"
+    ],
+    "description": "File, directory or pattern to skip.",
+    "arg": "pattern",
+    "argType": "pattern"
+   },
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "description": "Write problems to this file.",
+    "arg": "file",
+    "argType": "file"
+   },
+   {
+    "flags": [
+     "-j",
+     "--json"
+    ],
+    "description": "Write problems as JSON."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Do not write problems to standard error."
+   },
+   {
+    "flags": [
+     "-d",
+     "--dot"
+    ],
+    "description": "Include files and folders that start with a dot."
+   },
+   {
+    "flags": [
+     "--disable"
+    ],
+    "description": "Rules to turn off.",
+    "arg": "rules",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "--enable"
+    ],
+    "description": "Rules to turn on.",
+    "arg": "rules",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "pattern",
+    "description": "Files, directories or patterns.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "docs": "https://github.com/igorshubovych/markdownlint-cli",
+  "verification": {
+   "status": "curated",
+   "source": "markdownlint-cli README",
    "lastVerified": "2026-12-23"
   }
  }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CORE } from '../knowledge/core';
-import { CATEGORIES, displayExample, explainableExample, getRecord, type LibraryRecord } from '../knowledge/library';
+import { CATEGORIES, displayExample, explainableExample, getRecord, pageEnv, type LibraryRecord } from '../knowledge/library';
 import { update, useWorkspace } from '../store';
 import { SpecReference } from '../components/SpecReference';
 import { InlineMarkdown, Markdown } from '../components/Markdown';
@@ -15,7 +15,7 @@ export default function CommandDetail() {
   useEffect(() => { setRec(undefined); getRecord(id).then(r => setRec(r ?? null)).catch(() => setRec(null)); }, [id]);
   const specs = CORE.filter(c => c.name === name || c.aliases?.includes(name));
   const fav = ws.favorites.includes(id);
-  const env = platform === 'windows' ? (/^[A-Z][a-z]+-/.test(name) ? 'powershell' : 'cmd') : 'bash';
+  const env = pageEnv(platform, rec?.name ?? name);
 
   if (rec === undefined) return <p className="muted">Loading…</p>;
   if (rec === null && !specs.length) return <><h1>{name}</h1><p>No page for <code>{id}</code> in the installed knowledge packs. <Link to={`/explain?c=${encodeURIComponent(name)}`}>Explain it structurally</Link>.</p></>;
@@ -29,7 +29,7 @@ export default function CommandDetail() {
           <button aria-pressed={fav} onClick={() => update(w => ({ ...w, favorites: fav ? w.favorites.filter(f => f !== id) : [id, ...w.favorites] }))}>{fav ? '★ Favorite' : '☆ Favorite'}</button>
           <button onClick={() => navigator.clipboard?.writeText(recordToMarkdown(rec ?? null, specs, displayExample, ws.notes[id]))}>Copy as Markdown</button>
           <button onClick={() => downloadText(`${name}.md`, recordToMarkdown(rec ?? null, specs, displayExample, ws.notes[id]))}>Download .md</button>
-          <Link className="btn primary" to={`/explain?c=${encodeURIComponent(name)}&env=${env}`}>Explain</Link>
+          <Link className="btn primary" to={rec ? `/explain?page=${encodeURIComponent(id)}` : `/explain?c=${encodeURIComponent(name)}&env=${env}`}>Explain</Link>
         </div>
       </div>
       {rec && <p className="summary"><InlineMarkdown source={rec.description} /></p>}
@@ -48,7 +48,7 @@ export default function CommandDetail() {
                 <div className="muted" style={{ fontSize: 14 }}><InlineMarkdown source={e.description} /></div>
                 <div className="ex-line">
                   <pre className="code">{displayExample(e.command)}</pre>
-                  <Link className="btn" to={`/explain?c=${encodeURIComponent(explainableExample(e.command))}&env=${env}`} aria-label={`Explain: ${displayExample(e.command)}`}>Explain</Link>
+                  <Link className="btn" to={`/explain?c=${encodeURIComponent(explainableExample(e.command))}&env=${env}&page=${encodeURIComponent(id)}`} aria-label={`Explain: ${displayExample(e.command)}`}>Explain</Link>
                   <button onClick={() => navigator.clipboard?.writeText(displayExample(e.command))} aria-label="Copy example">Copy</button>
                 </div>
               </div>

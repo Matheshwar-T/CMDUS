@@ -2,9 +2,10 @@ import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ExplainView } from '../components/ExplainView';
 import { explain } from '../engine/explain';
-import type { Environment } from '../engine/types';
+import { ENV_LABELS, type Environment } from '../engine/types';
+import { useEnriched } from '../knowledge/useEnriched';
 import { coreNames } from '../knowledge/core';
-import { CATEGORIES, loadManifest, type Manifest } from '../knowledge/library';
+import { CATEGORIES, explainableExample, getRecord, loadManifest, pageEnv, type Manifest } from '../knowledge/library';
 import { addHistory, uid, update, useWorkspace } from '../store';
 import { CORE } from '../knowledge/core';
 import { explanationToMarkdown } from '../markdown/export';
@@ -14,7 +15,7 @@ const EXAMPLES: [string, Environment | undefined][] = [
   ['docker run -it --rm ubuntu:24.04 bash', undefined], ['git log --oneline --graph', undefined], ['find . -type f -print0 | xargs -0 grep -l TODO', undefined],
   ['Get-Service | Where-Object {$_.Status -eq "Running"}', 'powershell'], ['ipconfig /all', 'cmd'], ['SELECT name FROM users WHERE active = 1;', 'sql'],
 ];
-const ENVS: [Environment | 'auto', string][] = [['auto', 'Auto-detect'], ['bash', 'Bash / POSIX / Zsh'], ['powershell', 'PowerShell'], ['cmd', 'Windows CMD'], ['sql', 'SQL']];
+const ENVS = [['auto', 'Auto-detect'], ...Object.entries(ENV_LABELS)] as [Environment | 'auto', string][];
 
 export default function ExplainPage() {
   const [params, setParams] = useSearchParams();
@@ -23,9 +24,18 @@ export default function ExplainPage() {
   const [env, setEnv] = useState<Environment | 'auto'>((params.get('env') as Environment) || ws.defaultEnv);
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const deferred = useDeferredValue(text);
-  const result = useMemo(() => explain(deferred, env === 'auto' ? undefined : env), [deferred, env]);
+  const parsed = useMemo(() => explain(deferred, env === 'auto' ? undefined : env), [deferred, env]);
+  const result = useEnriched(parsed, params.get('page'));
 
   useEffect(() => { const c = params.get('c'); if (c !== null) setText(c); const e = params.get('env'); if (e) setEnv(e as Environment); }, [params]);
+  // A page without a command (from the Commands list) opens on the page's first example.
+  useEffect(() => {
+    const page = params.get('page');
+    if (!page || params.get('c') !== null) return;
+    let live = true;
+    getRecord(page).then(r => { if (live && r?.examples[0]) { setText(explainableExample(r.examples[0].command)); setEnv(pageEnv(r.platform, r.name)); } }).catch(() => undefined);
+    return () => { live = false; };
+  }, [params]);
   useEffect(() => { loadManifest().then(setManifest).catch(() => setManifest(null)); }, []);
   // Record history after the user pauses typing.
   useEffect(() => {
@@ -42,12 +52,12 @@ export default function ExplainPage() {
   return (
     <>
       <h1>Explain a command</h1>
-      <p className="lede">Every command. Every argument. Explained. Paste any command; CMDUS breaks it into parts and explains each one. Nothing is executed.</p>
+      <p className="lede">Every command. Every argument. Explained. Paste a command, or YAML, TOML, CSS, Markdown or a regular expression; CMDUS breaks it into parts and explains each one. Nothing is executed.</p>
       <form onSubmit={e => { e.preventDefault(); submit(); }} className="stack">
         <label htmlFor="cmd" className="sr-only">Command</label>
-        <textarea id="cmd" className="cmd-input" rows={multiline ? Math.min(12, text.split('\n').length + 1) : 1} value={text} spellCheck={false} autoCapitalize="off" autoComplete="off"
+        <textarea id="cmd" className="cmd-input" rows={multiline ? Math.min(12, text.split('\n').length + 1) : Math.min(4, Math.ceil(text.length / 60) || 1)} value={text} spellCheck={false} autoCapitalize="off" autoComplete="off"
           placeholder="e.g. tar -czf backup.tar.gz Documents/" onChange={e => setText(e.target.value)}
-          onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); } }} aria-describedby="cmd-help" />
+          onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !multiline) { e.preventDefault(); submit(); } }} aria-describedby="cmd-help" />
         <div className="row spread">
           <div className="row">
             <label htmlFor="env">Environment</label>
@@ -63,12 +73,12 @@ export default function ExplainPage() {
             {text.trim() && <button type="button" onClick={() => navigator.clipboard?.writeText(explanationToMarkdown(result))}>Copy as Markdown</button>}
           </div>
         </div>
-        <p id="cmd-help" className="muted" style={{ fontSize: 13, margin: 0 }}>Enter explains · Shift+Enter adds a line · Tab moves through components</p>
+        <p id="cmd-help" className="muted" style={{ fontSize: 13, margin: 0 }}>Enter explains a single line · Shift+Enter adds a line · Tab moves through components</p>
       </form>
 
       {result.secrets.length > 0 && <p className="note warn">This input appears to contain a secret ({result.secrets.map(s => s.kind).join(', ')}). It stays on this device, but consider rotating it if you pasted it anywhere else.</p>}
 
-      {text.trim() ? <ExplainView key={`${result.env}:${deferred}`} result={result} /> : (
+      {text.trim() ? <ExplainView key={`${result.env}:${deferred}`} result={result} enriched /> : (
         <>
           <h2>Try an example</h2>
           <div className="row">{EXAMPLES.map(([c, e]) => <button key={c} className="example" onClick={() => { setText(c); setEnv(e ?? 'auto'); }}>{c}</button>)}</div>

@@ -3,6 +3,7 @@
  * using command knowledge. Syntax parsing never looks at knowledge; this file
  * is the only place where "what does -r mean for this program" is decided.
  */
+import { explainLang, isKeySequence, isLang } from './langs';
 import { lookup } from '../knowledge/core';
 import type { ArgSpec, ArgType, CommandSpec, OptionSpec, SubSpec } from '../knowledge/schema';
 import { parseBash } from './bash';
@@ -81,6 +82,42 @@ const REDIRECT_TEXT: Record<string, string> = {
   '<>': 'Opens a file for both reading and writing.',
 };
 
+const TEST_TEXT = 'Evaluates a condition and succeeds when it is true.';
+const TEST_JOIN: Record<string, string> = { '&&': 'And: both conditions must be true.', '||': 'Or: at least one condition must be true.', '(': 'Groups conditions.', ')': 'Ends the group.' };
+const TEST_UNARY: Record<string, string> = {
+  '-e': 'the path exists', '-f': 'the path is a regular file', '-d': 'the path is a directory', '-L': 'the path is a symbolic link', '-h': 'the path is a symbolic link', '-s': 'the file is not empty',
+  '-r': 'the file is readable', '-w': 'the file is writable', '-x': 'the file is executable (or the directory searchable)', '-p': 'the path is a named pipe', '-S': 'the path is a socket', '-b': 'the path is a block device', '-c': 'the path is a character device',
+  '-t': 'the file descriptor is a terminal', '-z': 'the string is empty', '-n': 'the string is not empty', '-v': 'the variable is set',
+};
+const TEST_BINARY: Record<string, string> = {
+  '-eq': 'the integers are equal', '-ne': 'the integers differ', '-gt': 'the left integer is greater', '-ge': 'the left integer is greater or equal', '-lt': 'the left integer is smaller', '-le': 'the left integer is smaller or equal',
+  '=': 'the strings are equal', '==': 'the strings are equal ([[ ]] treats an unquoted right side as a pattern)', '!=': 'the strings differ', '=~': 'the left side matches the regular expression on the right',
+  '-nt': 'the left file is newer', '-ot': 'the left file is older', '-ef': 'both paths are the same file',
+};
+/** Files named by extension are scripts, not installed programs. */
+const SCRIPT_FILE = /[^/\\.]\.(py|sh|bash|js|mjs|cjs|ts|rb|pl|ps1|bat|cmd)$/i;
+
+function explainTest(ctx: Ctx, words: Word[], parent: string | undefined): SyntaxNode[] {
+  return words.map((w, k) => {
+    const add = (kind: SyntaxKind, text: string, confidence: Confidence = 'verified') => node(ctx, kind, w.start, w.end, w.raw, text, confidence, { parent });
+    if (w.raw === ']]') return add('keyword', KEYWORD_TEXT[']]']);
+    if (w.raw === ']') return add('operator', 'Ends the condition.');
+    if (w.raw === '!') return add('operator', 'Not: reverses the condition.');
+    if (!w.quoted && k > 0 && TEST_BINARY[w.raw]) return add('operator', `True when ${TEST_BINARY[w.raw]}.`);
+    if (!w.quoted && TEST_UNARY[w.raw]) return add('operator', `True when ${TEST_UNARY[w.raw]}.`);
+    if (!w.quoted && /^-[ao]$/.test(w.raw)) return add('operator', w.raw === '-a' ? 'And: both conditions must be true.' : 'Or: at least one condition must be true.');
+    const n = add(w.quoted ? 'string' : 'argument', 'Value being tested.', 'structural');
+    n.children = wordParts(ctx, w, n.id);
+    return n;
+  });
+}
+
+function arithText(raw: string): string {
+  const p = raw.slice(2, -2).split(';').map(s => s.trim());
+  if (p.length !== 3) return 'Arithmetic command: evaluates the integer expression. It succeeds when the result is not zero.';
+  return `Counting loop: ${p[0] ? `start with \`${p[0]}\`` : 'no start step'}, repeat ${p[1] ? `while \`${p[1]}\` is true` : 'forever'}${p[2] ? `, and run \`${p[2]}\` after each pass` : ''}.`;
+}
+
 interface Ctx {
   src: string;
   env: Environment;
@@ -99,7 +136,9 @@ function node(ctx: Ctx, kind: SyntaxKind, start: number, end: number, raw: strin
 
 export function explain(source: string, envOverride?: Environment): Explanation {
   const candidates = detect(source);
-  const env: Environment = envOverride ?? candidates[0]?.env ?? 'bash';
+  const guess: Environment = envOverride ?? candidates[0]?.env ?? 'bash';
+  // tldr writes key presses as <Ctrl b><d>; a shell would read those as redirections.
+  const env: Environment = guess !== 'sql' && !isLang(guess) && isKeySequence(source) ? 'keys' : guess;
   const ctx: Ctx = { src: source, env, nodes: [], commands: [], diagnostics: [], risks: new Set(), flow: [], n: 0 };
   const base = { source, env, candidates, secrets: findSecrets(source) };
 
@@ -112,6 +151,7 @@ export function explain(source: string, envOverride?: Environment): Explanation 
   if (!envOverride && candidates.length > 1 && candidates[0].score - candidates[1].score <= 1) {
     ctx.diagnostics.push({ severity: 'info', message: `Ambiguous environment: could be ${candidates[0].env} or ${candidates[1].env}. Pick one manually if the interpretation looks wrong.`, start: 0, end: source.length });
   }
+  if (isLang(env)) return { ...base, ...explainLang(source, env), commands: [], risks: [], flow: [] };
   if (env === 'sql') {
     const r = explainSql(source);
     return { ...base, nodes: r.nodes, commands: [], diagnostics: [...ctx.diagnostics, ...r.diagnostics], risks: r.risks, flow: r.flow };
@@ -137,19 +177,29 @@ function walkScript(ctx: Ctx, script: Script, parent: string | undefined): Synta
   const out: SyntaxNode[] = [];
   const table = ctx.env === 'powershell' ? PS_OPERATOR_TEXT : ctx.env === 'cmd' ? CMD_OPERATOR_TEXT : OPERATOR_TEXT;
   let prevName: string | null = null;
+  let inTest = false;
   for (let k = 0; k < script.items.length; k++) {
     const it = script.items[k];
     if (isCommand(it)) {
+      if (inTest) {
+        out.push(...explainTest(ctx, it.words, parent));
+        for (const r of it.redirects) out.push(node(ctx, 'operator', r.op.start, r.op.end, r.op.raw, 'Compares two strings by sort order.', 'verified', { parent }), ...(r.target ? explainTest(ctx, [r.target], parent) : []));
+        if (it.words.some(w => w.raw === ']]')) inTest = false;
+        prevName = null;
+        continue;
+      }
       const nodes = explainCommand(ctx, it, parent);
       out.push(...nodes);
       prevName = nodes.find(n => n.kind === 'program')?.raw ?? prevName;
       continue;
     }
     if (it.kind === 'comment') { out.push(node(ctx, 'comment', it.start, it.end, it.raw, 'Comment: ignored by the shell.', 'verified', { parent })); continue; }
+    if (it.kind === 'arith') { out.push(node(ctx, 'substitution', it.start, it.end, it.raw, arithText(it.raw), 'verified', { parent })); continue; }
+    if (it.raw === '[[') inTest = true;
     if (it.kind === 'keyword') { out.push(node(ctx, 'keyword', it.start, it.end, it.raw, KEYWORD_TEXT[it.raw] ?? `Loop variable '${it.raw}': takes each value of the list in turn.`, KEYWORD_TEXT[it.raw] ? 'verified' : 'structural', { parent })); continue; }
     if (it.kind === 'word') { out.push(node(ctx, 'argument', it.start, it.end, it.raw, 'An item of the loop list.', 'structural', { parent })); continue; }
     if (it.raw === '\n') continue;
-    const text = table[it.raw];
+    const text = inTest ? TEST_JOIN[it.raw] : table[it.raw];
     out.push(node(ctx, it.raw === '|' || it.raw === '|&' ? 'pipe' : 'operator', it.start, it.end, it.raw, text ?? `Operator '${it.raw}'.`, text ? 'verified' : 'structural', { parent }));
     const next = script.items.slice(k + 1).find(isCommand);
     const nextName = next?.words[0]?.value;
@@ -210,14 +260,20 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   const out: SyntaxNode[] = [];
   const first = words[0];
   const name = first.value;
-  const spec = lookup(name, ctx.env);
+  if ((name === '[' || name === 'test') && ctx.env === 'bash') {
+    ctx.commands.push({ program: name, start: first.start, end: words[words.length - 1].end, known: true, related: [], risks: ['read-only'], title: 'Evaluate a condition', description: TEST_TEXT });
+    ctx.risks.add('read-only');
+    return [node(ctx, 'program', first.start, first.end, first.raw, TEST_TEXT, 'verified', { parent, command: name, role: 'Evaluate a condition' }), ...explainTest(ctx, words.slice(1), parent)];
+  }
+  // `create-vite@latest` is create-vite at a given version.
+  const spec = lookup(name, ctx.env) ?? lookup(name.replace(/(.)@[^/@]*$/, '$1'), ctx.env);
   const summary: CommandSummary = { program: name, start: first.start, end: words[words.length - 1].end, known: !!spec, related: spec?.related ?? [], risks: [], title: spec?.title, description: spec?.description, docUrl: spec?.docs };
   ctx.commands.push(summary);
   const risks = new Set<RiskTag>(spec?.risks ?? []);
 
   const prog = node(ctx, 'program', first.start, first.end, first.raw,
     spec ? spec.description : unknownProgram(name, ctx.env),
-    spec ? 'verified' : 'unknown', { parent, command: name, role: spec ? spec.title : 'Unrecognized program', docUrl: spec?.docs });
+    spec ? 'verified' : SCRIPT_FILE.test(name) ? 'structural' : 'unknown', { parent, command: name, role: spec ? spec.title : SCRIPT_FILE.test(name) ? 'Script file' : 'Unrecognized program', docUrl: spec?.docs });
   prog.children = first.parts.some(p => p.kind !== 'literal') ? wordParts(ctx, first, prog.id) : [];
   out.push(prog);
 
@@ -305,7 +361,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
 
   // Assign positionals to argument specs (variadic args absorb extras; a trailing
   // non-variadic arg after a variadic one takes the last word, as in cp src... dst).
-  const argSpecs = level.args.length ? level.args : levels.flatMap(l => l.args);
+  const argSpecs = level.args.length ? level.args : levels.slice(0, -1).flatMap(l => l.args).filter(a => !a.topLevel);
   const assigned = assignPositionals(positionals, argSpecs);
   for (let k = 0; k < positionals.length; k++) {
     const w = positionals[k];
@@ -378,10 +434,13 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
   const valueNode = (o: OptionSpec, vw: Word, pid: string) => typedValue(ctx, vw, o.argType ?? 'text', `Value for ${o.flags[0]}: ${o.arg ?? 'value'}.`, pid, program);
 
   // --name=value / -Param:value / /switch:value
-  const sep = ctx.env === 'powershell' ? raw.indexOf(':') : ctx.env === 'cmd' ? raw.indexOf(':') : raw.startsWith('--') ? raw.indexOf('=') : -1;
+  const eq = raw.indexOf('=');
+  // Go tools also accept a single dash: -count=1.
+  const eqSep = eq > 0 && (raw.startsWith('--') || (eq > 2 && findOption(levels, raw.slice(0, eq), ci)));
+  const sep = eqSep ? eq : ctx.env === 'bash' ? -1 : raw.indexOf(':');
   if (sep > 0) {
     const flag = raw.slice(0, sep);
-    const o = ctx.env === 'powershell' ? findPsParam(levels, flag) : findOption(levels, flag, ci);
+    const o = ctx.env === 'powershell' && !eqSep ? findPsParam(levels, flag) : findOption(levels, flag, ci);
     const n = node(ctx, 'option', w.start, w.end, raw, o ? o.description : unknownOption(program, flag), o ? 'verified' : 'unknown', { parent, command: program, role: o?.flags.join(', ') });
     const vStart = w.start + sep + 1;
     const vraw = raw.slice(sep + 1);
@@ -526,6 +585,7 @@ function variableText(raw: string, env: Environment): string {
 }
 
 function unknownProgram(name: string, env: Environment): string {
+  if (SCRIPT_FILE.test(name)) return `Script file '${name}'. What it does depends on its contents.`;
   if (/[/\\]/.test(name)) return `Runs the program or script at path '${name}'. Its behavior is not in the offline knowledge packs.`;
   return `'${name}' is not in the curated knowledge pack for ${env}. It is probably an executable, script, alias or function. Its options are shown structurally but not explained.`;
 }

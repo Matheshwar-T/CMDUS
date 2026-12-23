@@ -1,6 +1,10 @@
 /** Shared intermediate representation for every parser adapter. */
 
-export type Environment = 'bash' | 'powershell' | 'cmd' | 'sql';
+export type Environment = 'bash' | 'powershell' | 'cmd' | 'sql' | 'yaml' | 'toml' | 'css' | 'markdown' | 'regex' | 'keys';
+/** Every environment, for menus and for validating stored settings. */
+export const ENV_LABELS: Record<Environment, string> = {
+  bash: 'Bash / POSIX / Zsh', powershell: 'PowerShell', cmd: 'Windows CMD', sql: 'SQL', yaml: 'YAML', toml: 'TOML', css: 'CSS', markdown: 'Markdown', regex: 'Regular expression', keys: 'Key sequence',
+};
 
 export type SyntaxKind =
   | 'program' | 'subcommand' | 'option' | 'option-value' | 'argument' | 'path' | 'path-part'
@@ -8,7 +12,8 @@ export type SyntaxKind =
   | 'keyword' | 'comment' | 'glob' | 'url' | 'number' | 'placeholder' | 'scriptblock'
   | 'identifier' | 'clause' | 'unknown';
 
-export type Confidence = 'verified' | 'structural' | 'inferred' | 'unknown';
+/** `tldr`: taken from an imported tldr page (its description or an example that uses the part). */
+export type Confidence = 'verified' | 'tldr' | 'structural' | 'inferred' | 'unknown';
 
 export interface Diagnostic {
   severity: 'error' | 'warning' | 'info';
@@ -44,6 +49,8 @@ export interface CommandSummary {
   title?: string;
   description?: string;
   known: boolean;
+  /** Imported page the description comes from, when there is no curated spec. */
+  page?: string;
   docUrl?: string;
   related: string[];
   risks: RiskTag[];
@@ -66,4 +73,6 @@ export interface Explanation {
   secrets: { kind: string; start: number; end: number }[];
   /** Plain-language narration of control flow (pipes, &&, ||, ;). */
   flow: string[];
+  /** What the whole input does, when it matches an imported example. */
+  meaning?: { text: string; page: string };
 }

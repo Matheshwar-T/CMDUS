@@ -2483,5 +2483,530 @@
     "docs": "https://docs.python.org/3/library/webbrowser.html"
    }
   }
+ },
+ {
+  "name": "Get-Command",
+  "title": "List commands",
+  "description": "Lists the cmdlets, functions, aliases and programs that are available.",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows",
+   "linux",
+   "macos"
+  ],
+  "category": "powershell",
+  "implementation": "PowerShell",
+  "options": [
+   {
+    "flags": [
+     "-Name"
+    ],
+    "description": "Command name; wildcards work.",
+    "arg": "name",
+    "argType": "pattern"
+   },
+   {
+    "flags": [
+     "-Module"
+    ],
+    "description": "Only commands from this module.",
+    "arg": "module",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-Verb"
+    ],
+    "description": "Only this verb, e.g. `Get`.",
+    "arg": "verb",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-Noun"
+    ],
+    "description": "Only this noun, e.g. `Service`.",
+    "arg": "noun",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-CommandType"
+    ],
+    "description": "Only this type, e.g. `Cmdlet` or `Application`.",
+    "arg": "type",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-Syntax"
+    ],
+    "description": "Show only the syntax."
+   },
+   {
+    "flags": [
+     "-All"
+    ],
+    "description": "Include commands hidden by others with the same name."
+   },
+   {
+    "flags": [
+     "-ListImported"
+    ],
+    "description": "Only commands in the current session."
+   }
+  ],
+  "args": [
+   {
+    "name": "Name",
+    "type": "pattern",
+    "description": "Command name to look for; wildcards work.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "caseInsensitive": true,
+  "combinable": false,
+  "aliases": [
+   "gcm"
+  ],
+  "docs": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/get-command",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: Get-Command",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "Get-Help",
+  "title": "Show help",
+  "description": "Shows help for a command or concept.",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows",
+   "linux",
+   "macos"
+  ],
+  "category": "powershell",
+  "implementation": "PowerShell",
+  "options": [
+   {
+    "flags": [
+     "-Name"
+    ],
+    "description": "Command or topic.",
+    "arg": "name",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-Examples"
+    ],
+    "description": "Show only the name, synopsis and examples."
+   },
+   {
+    "flags": [
+     "-Detailed"
+    ],
+    "description": "Add parameter descriptions and examples."
+   },
+   {
+    "flags": [
+     "-Full"
+    ],
+    "description": "Show the whole help article."
+   },
+   {
+    "flags": [
+     "-Online"
+    ],
+    "description": "Open the online version in a browser.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-Parameter"
+    ],
+    "description": "Show help for this parameter.",
+    "arg": "name",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-ShowWindow"
+    ],
+    "description": "Show the help in a window."
+   }
+  ],
+  "args": [
+   {
+    "name": "Name",
+    "type": "name",
+    "description": "Command or topic, e.g. `Get-Process` or `about_Operators`.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "caseInsensitive": true,
+  "combinable": false,
+  "aliases": [],
+  "docs": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/get-help",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: Get-Help",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "Get-Member",
+  "title": "List properties and methods",
+  "description": "Shows the type, properties and methods of the objects it receives.",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows",
+   "linux",
+   "macos"
+  ],
+  "category": "powershell",
+  "implementation": "PowerShell",
+  "options": [
+   {
+    "flags": [
+     "-Name"
+    ],
+    "description": "Only members with this name.",
+    "arg": "name",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-MemberType"
+    ],
+    "description": "Only this kind, e.g. `Property` or `Method`.",
+    "arg": "type",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-InputObject"
+    ],
+    "description": "Object to inspect.",
+    "arg": "object",
+    "argType": "any"
+   },
+   {
+    "flags": [
+     "-Static"
+    ],
+    "description": "Show static members."
+   },
+   {
+    "flags": [
+     "-Force"
+    ],
+    "description": "Include hidden members."
+   }
+  ],
+  "args": [
+   {
+    "name": "Name",
+    "type": "name",
+    "description": "Only members with this name.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "caseInsensitive": true,
+  "combinable": false,
+  "aliases": [
+   "gm"
+  ],
+  "docs": "https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/get-member",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: Get-Member",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "Sort-Object",
+  "title": "Sort objects",
+  "description": "Sorts objects by property values, ascending by default.",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows",
+   "linux",
+   "macos"
+  ],
+  "category": "powershell",
+  "implementation": "PowerShell",
+  "options": [
+   {
+    "flags": [
+     "-Property"
+    ],
+    "description": "Properties to sort by.",
+    "arg": "names",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-Descending"
+    ],
+    "description": "Largest first."
+   },
+   {
+    "flags": [
+     "-Unique"
+    ],
+    "description": "Drop duplicates."
+   },
+   {
+    "flags": [
+     "-CaseSensitive"
+    ],
+    "description": "Compare text with case."
+   },
+   {
+    "flags": [
+     "-Culture"
+    ],
+    "description": "Culture used for comparing text.",
+    "arg": "culture",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "-Top"
+    ],
+    "description": "Keep the first n (PowerShell 6 and later).",
+    "arg": "n",
+    "argType": "number"
+   },
+   {
+    "flags": [
+     "-Bottom"
+    ],
+    "description": "Keep the last n (PowerShell 6 and later).",
+    "arg": "n",
+    "argType": "number"
+   },
+   {
+    "flags": [
+     "-Stable"
+    ],
+    "description": "Keep the order of equal items (PowerShell 6 and later)."
+   }
+  ],
+  "args": [
+   {
+    "name": "Property",
+    "type": "name",
+    "description": "Properties to sort by.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "caseInsensitive": true,
+  "combinable": false,
+  "aliases": [
+   "sort"
+  ],
+  "docs": "https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/sort-object",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: Sort-Object",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "set",
+  "title": "Set a variable (CMD)",
+  "description": "Shows, sets or removes environment variables of the current Command Prompt.",
+  "envs": [
+   "cmd"
+  ],
+  "platforms": [
+   "windows"
+  ],
+  "category": "windows-cmd",
+  "options": [
+   {
+    "flags": [
+     "/a"
+    ],
+    "description": "Treat the text as arithmetic."
+   },
+   {
+    "flags": [
+     "/p"
+    ],
+    "description": "Ask the user for the value; the text after = is the prompt."
+   }
+  ],
+  "args": [
+   {
+    "name": "name=value",
+    "type": "text",
+    "description": "Variable and value. `name=` removes it; a name alone lists variables that start with it.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "caseInsensitive": true,
+  "combinable": false,
+  "docs": "https://learn.microsoft.com/windows-server/administration/windows-commands/set_1",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: set",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "echo",
+  "title": "Print text (CMD)",
+  "description": "Prints text, or turns command echoing on or off.",
+  "envs": [
+   "cmd"
+  ],
+  "platforms": [
+   "windows"
+  ],
+  "category": "windows-cmd",
+  "options": [],
+  "args": [
+   {
+    "name": "text",
+    "type": "text",
+    "description": "Text to print, or `on` / `off`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "caseInsensitive": true,
+  "combinable": false,
+  "docs": "https://learn.microsoft.com/windows-server/administration/windows-commands/echo",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: echo",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "setx",
+  "title": "Set a permanent variable",
+  "description": "Saves an environment variable for future command windows; the current one does not change. Values longer than 1,024 characters are cut.",
+  "envs": [
+   "cmd"
+  ],
+  "platforms": [
+   "windows"
+  ],
+  "category": "windows-cmd",
+  "options": [
+   {
+    "flags": [
+     "/m"
+    ],
+    "description": "Set it for the whole machine instead of the current user; needs administrator rights.",
+    "risks": [
+     "elevated"
+    ]
+   },
+   {
+    "flags": [
+     "/s"
+    ],
+    "description": "Remote computer.",
+    "arg": "computer",
+    "argType": "host",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "/u"
+    ],
+    "description": "User for the remote computer.",
+    "arg": "user",
+    "argType": "name"
+   },
+   {
+    "flags": [
+     "/p"
+    ],
+    "description": "Password for the remote computer.",
+    "arg": "password",
+    "argType": "text",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "/k"
+    ],
+    "description": "Take the value from this registry key.",
+    "arg": "path",
+    "argType": "text"
+   },
+   {
+    "flags": [
+     "/f"
+    ],
+    "description": "Take the value from this file.",
+    "arg": "file",
+    "argType": "file"
+   }
+  ],
+  "args": [
+   {
+    "name": "variable",
+    "type": "name",
+    "description": "Variable name."
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "description": "Value to save.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "system-modification"
+  ],
+  "caseInsensitive": true,
+  "combinable": false,
+  "docs": "https://learn.microsoft.com/windows-server/administration/windows-commands/setx",
+  "verification": {
+   "status": "curated",
+   "source": "Microsoft Learn: setx",
+   "lastVerified": "2026-12-23"
+  }
  }
 ]

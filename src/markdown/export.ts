@@ -22,10 +22,11 @@ export function mdFence(code: string, lang = ''): string {
 }
 
 const cell = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' ');
-const LANG: Record<string, string> = { bash: 'bash', powershell: 'powershell', cmd: 'bat', sql: 'sql' };
+const LANG: Record<string, string> = { bash: 'bash', powershell: 'powershell', cmd: 'bat', sql: 'sql', yaml: 'yaml', toml: 'toml', css: 'css', markdown: 'markdown' };
 
 export function explanationToMarkdown(r: Explanation): string {
   const out = [`# Command explanation`, '', mdFence(r.source, LANG[r.env]), '', `**Environment:** ${r.env}`];
+  if (r.meaning) out.push('', `**What it does:** ${r.meaning.text} (tldr-pages, CC BY 4.0: ${r.meaning.page})`);
   if (r.risks.length) out.push(`**Risks:** ${r.risks.join(', ')}`);
   out.push('', '## Commands', '');
   for (const c of r.commands) out.push(`- ${mdCode(c.program)}${c.known ? ` — ${mdEscape(c.title ?? '')}${c.description ? `. ${mdEscape(c.description)}` : ''}` : ' — not in the installed knowledge packs'}`);
@@ -73,16 +74,21 @@ export function recordToMarkdown(rec: LibraryRecord | null, specs: CommandSpec[]
   return out.join('\n').replace(/\n{3,}/g, '\n\n');
 }
 
-type SheetBlock = { type: 'code'; code: string } | { type: 'text' | 'tip' | 'warning'; text: string } | { type: 'table'; head: string[]; rows: string[][] };
-export interface SheetLike { title: string; intro: string; env?: string; sections: { title: string; blocks: SheetBlock[] }[] }
+/**
+ * `whole`: explain the code as one piece, not line by line. Tables are explained either by `env`
+ * (column `col`, default 0, is code) or by `notes`, one per row.
+ */
+export type SheetBlock = { type: 'code'; code: string; whole?: boolean } | { type: 'text' | 'tip' | 'warning'; text: string } | { type: 'table'; head: string[]; rows: string[][]; env?: string; col?: number; notes?: string[] };
+export interface SheetLike { title: string; intro: string; env?: string; sections: { title: string; env?: string; blocks: SheetBlock[] }[] }
 
 export function sheetToMarkdown(s: SheetLike): string {
   const out = [`# ${s.title}`, '', s.intro];
   for (const sec of s.sections) {
+    const env = sec.env ?? s.env;
     out.push('', `## ${sec.title}`, '');
     for (const b of sec.blocks) {
-      if (b.type === 'code') out.push(mdFence(b.code, LANG[s.env ?? ''] ?? (s.env ? 'sh' : 'markdown')), '');
-      else if (b.type === 'table') out.push(`| ${b.head.map(cell).join(' | ')} |`, `| ${b.head.map(() => '---').join(' | ')} |`, ...b.rows.map(r => `| ${r.map((c, j) => (j === 0 ? cell(mdCode(c)) : cell(c))).join(' | ')} |`), '');
+      if (b.type === 'code') out.push(mdFence(b.code, LANG[env ?? ''] ?? (env ? 'sh' : '')), '');
+      else if (b.type === 'table') out.push(`| ${b.head.map(cell).join(' | ')} |`, `| ${b.head.map(() => '---').join(' | ')} |`, ...b.rows.map(r => `| ${r.map((c, j) => (j === 0 || j === b.col ? cell(mdCode(c)) : cell(c))).join(' | ')} |`), '', ...(b.notes ? [...b.notes.map((n, i) => `- ${mdCode(b.rows[i][0])}: ${n}`), ''] : []));
       else out.push(b.type === 'text' ? b.text : `> **${b.type === 'tip' ? 'Tip' : 'Warning'}:** ${b.text}`, '');
     }
   }

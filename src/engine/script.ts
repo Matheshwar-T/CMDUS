@@ -39,7 +39,7 @@ export interface SimpleCommand {
 }
 
 export interface Token {
-  kind: 'op' | 'keyword' | 'comment' | 'word';
+  kind: 'op' | 'keyword' | 'comment' | 'word' | 'arith';
   raw: string;
   start: number;
   end: number;

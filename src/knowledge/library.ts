@@ -3,6 +3,8 @@
  * fetched once on demand; full records live in per-letter shards.
  */
 import categories from '../../data/categories.json';
+import { collapse, wanted } from '../engine/enrich';
+import type { Environment, Explanation } from '../engine/types';
 
 export interface Example { description: string; command: string }
 export interface LibraryRecord {
@@ -52,16 +54,28 @@ const PLATFORM_PREF: Record<string, string[]> = {
   sql: ['common'],
 };
 
-/** Find the best imported record for a program name in a shell environment. */
-export async function findByName(name: string, env: string): Promise<LibraryRecord | undefined> {
-  const idx = await loadIndex();
-  const lower = name.toLowerCase();
-  const hits = idx.filter(e => e[0].split('/')[1] === lower);
-  for (const p of PLATFORM_PREF[env] ?? ['common']) {
-    const h = hits.find(e => e[0].startsWith(`${p}/`));
-    if (h) return getRecord(h[0]);
-  }
-  return hits[0] ? getRecord(hits[0][0]) : undefined;
+let namesP: Promise<Map<string, string[]>> | null = null;
+/** Page ids by command name. */
+function pageNames(): Promise<Map<string, string[]>> {
+  namesP ??= loadIndex().then(idx => {
+    const m = new Map<string, string[]>();
+    for (const [id] of idx) { const n = id.split('/')[1]; m.set(n, [...(m.get(n) ?? []), id]); }
+    return m;
+  }).catch(e => { namesP = null; throw e; });
+  return namesP;
+}
+
+/** Imported pages that fill the gaps in an explanation. Local files only. */
+export async function pagesFor(r: Explanation): Promise<LibraryRecord[]> {
+  const want = wanted(r);
+  if (!want.length) return [];
+  const names = await pageNames();
+  const pref = PLATFORM_PREF[r.env] ?? ['common'];
+  const ids = want.flatMap(n => {
+    const rank = (id: string) => { const k = pref.indexOf(id.split('/')[0]); return k < 0 ? pref.length : k; };
+    return [...(names.get(n) ?? [])].sort((a, b) => rank(a) - rank(b)).slice(0, 1);
+  });
+  return (await Promise.all(ids.map(getRecord))).filter(x => x !== undefined);
 }
 
 /** tldr examples write placeholders as {{path/to/file}}; show them as <path/to/file>. */
@@ -70,6 +84,7 @@ export function displayExample(cmd: string): string {
 }
 
 /** Version sent to the explainer: alternatives collapsed, {{placeholders}} kept (the parsers understand them). */
-export function explainableExample(cmd: string): string {
-  return cmd.replace(/\{\{\[([^\]|]+)\|[^\]]+\]\}\}/g, '$1');
-}
+export const explainableExample = collapse;
+
+/** Shell to read a page's examples with. */
+export const pageEnv = (platform: string, name: string): Environment => (platform !== 'windows' ? 'bash' : /^[A-Z][A-Za-z]+-/.test(name) ? 'powershell' : 'cmd');

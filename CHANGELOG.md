@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0 — 2026-12-23
+
+- Explain works for everything in Cheat Sheets and Commands. Every sheet command, snippet and table row has an Explain button, and so does every row of the Commands list.
+- Commands without a curated spec are now explained from their tldr page: what the command does, and for each part the example that uses it, labelled *from tldr-pages*. Parts that the page does not cover stay *unknown*.
+- New explainers for YAML, TOML, CSS, Markdown, regular expressions and key sequences such as `<Ctrl b><d>`.
+- 27 new curated specs, including `tmux`, `ssh-keygen`, `ssh-copy-id`, `gzip`, `read`, `set`, `ruff`, `mypy`, `eslint`, `golangci-lint`, `glow`, `Get-Command`, `Get-Help`, `Get-Member`, `Sort-Object`, and CMD `set`, `echo` and `setx`.
+- The Bash engine now explains `[[ ]]` and `[ ]` conditions and `for ((...))` loops. Go style `-flag=value` options and `name@version` packages are recognized. PowerShell and CMD read `{{placeholders}}` as placeholders, not script blocks or pipes.
+
 ## 0.9.0 — 2026-12-23
 
 - TOML everywhere: curated `taplo` and `tombi` specs; TOML cheat sheet (values, strings, tables, traps, tools); "the last header owns the key" tip.

@@ -231,6 +231,17 @@ export function parseBashRange(src: string, from: number, to: number, depth: num
       ensure(op.start).redirects.push(r);
       continue;
     }
+    // ((expression)): an arithmetic command, or the header of a C-style for loop.
+    if (src.startsWith('((', sc.i) && !cmd && (expectCommand || afterFor)) {
+      const end = arithEnd(src, sc.i, to);
+      if (end > 0) {
+        items.push({ kind: 'arith', raw: src.slice(sc.i, end), start: sc.i, end });
+        sc.i = end;
+        expectCommand = afterFor;
+        afterFor = false;
+        continue;
+      }
+    }
     const op = CONTROL_OPS.find(o => src.startsWith(o, sc.i));
     if (op && !(op === '(' && cmd) ) {
       finish();
@@ -270,6 +281,16 @@ export function parseBashRange(src: string, from: number, to: number, depth: num
   finish();
   checkStructure(items, sc.diags);
   return { items, diagnostics: sc.diags };
+}
+
+/** Index after the `))` that closes the `((` at i, or -1 if this is not an arithmetic command. */
+function arithEnd(src: string, i: number, to: number): number {
+  let depth = 0;
+  for (let k = i; k < to; k++) {
+    if (src[k] === '(') depth++;
+    else if (src[k] === ')' && --depth === 1) return src[k + 1] === ')' && k + 1 < to ? k + 2 : -1;
+  }
+  return -1;
 }
 
 function checkStructure(items: Item[], diags: Diagnostic[]) {

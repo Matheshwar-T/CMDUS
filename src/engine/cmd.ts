@@ -22,6 +22,9 @@ export function parseCmd(src: string): Script {
     const flush = () => { if (lit >= 0) { parts.push({ kind: /[*?]/.test(src.slice(lit, i)) ? 'glob' : 'literal', start: lit, end: i, raw: src.slice(lit, i) }); lit = -1; } };
     while (i < src.length) {
       const c = src[i];
+      // {{placeholder}} from tldr examples: | and spaces inside it are not syntax.
+      const ph = c === '{' ? /^\{\{[^{}\n]+\}\}/.exec(src.slice(i)) : null;
+      if (ph) { flush(); parts.push({ kind: 'placeholder', start: i, end: i + ph[0].length, raw: ph[0] }); value += ph[0]; i += ph[0].length; continue; }
       if (/[\s&|<>()]/.test(c)) break;
       // a "/" switch boundary: dir/a/b is valid CMD, but keep paths like C:/x intact
       if (c === '/' && i > start && cmd && (cmd as SimpleCommand).words.length === 0 && /^[a-z]+$/i.test(src.slice(start, i))) break;

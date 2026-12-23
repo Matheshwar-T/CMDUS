@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Explanation, RiskTag, SyntaxNode } from '../engine/types';
-import { findByName, displayExample, explainableExample, type LibraryRecord } from '../knowledge/library';
+import { useEnriched } from '../knowledge/useEnriched';
 import { InlineMarkdown } from './Markdown';
 
 const KIND_LABEL: Partial<Record<SyntaxNode['kind'], string>> = {
@@ -20,7 +20,7 @@ export const RISK_TEXT: Record<RiskTag, { label: string; tone: string; text: str
   privacy: { label: 'Privacy-sensitive', tone: 'danger', text: 'Contains or exposes credentials or private data.' },
   unknown: { label: 'Unknown effects', tone: 'warn', text: 'Part of this command is not in the knowledge packs, so its effects are not known.' },
 };
-const CONF_TEXT: Record<SyntaxNode['confidence'], string> = { verified: 'from documentation', structural: 'syntax only', inferred: 'inferred', unknown: 'not documented' };
+const CONF_TEXT: Record<SyntaxNode['confidence'], string> = { verified: 'from documentation', tldr: 'from tldr-pages', structural: 'syntax only', inferred: 'inferred', unknown: 'not documented' };
 
 function Token({ n, active, dimmed, onPick }: { n: SyntaxNode; active: boolean; dimmed: boolean; onPick: (id: string) => void }) {
   return (
@@ -52,9 +52,10 @@ function Children({ nodes, onPick, active }: { nodes: SyntaxNode[]; onPick: (id:
   );
 }
 
-export function ExplainView({ result }: { result: Explanation }) {
+export function ExplainView({ result: input, enriched }: { result: Explanation; enriched?: boolean }) {
+  const filled = useEnriched(enriched ? null : input);
+  const result = filled ?? input;
   const [active, setActive] = useState<string | null>(null);
-  const [lookups, setLookups] = useState<Record<string, LibraryRecord | null>>({});
   const wrap = useRef<HTMLDivElement>(null);
   const [paths, setPaths] = useState<{ id: string; d: string; kind: string }[]>([]);
 
@@ -82,20 +83,12 @@ export function ExplainView({ result }: { result: Explanation }) {
   }, [top]);
   const activeTop = active ? ownerOf.get(active) ?? null : null;
 
-  // Optional enrichment for unknown programs from the imported tldr pack (local files, no third-party request).
-  useEffect(() => {
-    const unknown = result.commands.filter(c => !c.known).map(c => c.program).filter(p => /^[\w.+-]+$/.test(p) && !(p in lookups));
-    if (!unknown.length) return;
-    let live = true;
-    Promise.all(unknown.map(p => findByName(p, result.env).then(r => [p, r ?? null] as const).catch(() => [p, null] as const)))
-      .then(rs => { if (live) setLookups(l => ({ ...l, ...Object.fromEntries(rs) })); });
-    return () => { live = false; };
-  }, [result, lookups]);
-
   // Draw connectors from tokens to their explanation cards.
   useLayoutEffect(() => {
     const el = wrap.current;
     if (!el) return;
+    // With several lines of tokens the connectors would run through the text.
+    if (result.source.includes('\n')) { setPaths([]); return; }
     const draw = () => {
       const box = el.getBoundingClientRect();
       const next: typeof paths = [];
@@ -116,20 +109,21 @@ export function ExplainView({ result }: { result: Explanation }) {
     const ro = new ResizeObserver(draw);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [top]);
+  }, [top, result.source]);
 
   const pick = (id: string) => setActive(id);
   const risks = result.risks;
 
   return (
     <div>
+      {result.meaning && <p className="note meaning"><strong>What this does:</strong> <InlineMarkdown source={result.meaning.text} /> <Link to={`/commands/${result.meaning.page}`}>tldr-pages: {result.meaning.page}</Link></p>}
       {result.commands.length > 0 && (
         <div className="stack">
           {result.commands.map((c, k) => (
             <p key={k} className="summary" style={{ margin: 0 }}>
               <strong className="mono k-program">{c.program}</strong>{' '}
               {c.known ? <>— {c.title}. <span className="muted"><InlineMarkdown source={c.description ?? ''} /></span></> :
-                lookups[c.program] ? <>— <span className="chip">imported: tldr-pages</span> <InlineMarkdown source={lookups[c.program]!.description} /> <Link to={`/commands/${lookups[c.program]!.id}`}>Examples</Link></> :
+                c.page ? <>— <InlineMarkdown source={c.description ?? ''} /> <Link to={`/commands/${c.page}`}>Examples</Link></> :
                 <span className="muted">— not in the installed knowledge packs. Structure is shown; meanings of its options are not guessed.</span>}
             </p>
           ))}
@@ -137,7 +131,7 @@ export function ExplainView({ result }: { result: Explanation }) {
       )}
       {result.flow.length > 0 && <p className="muted" style={{ margin: '8px 0 0' }}>Flow: {result.flow.join(' ')}</p>}
 
-      <div className="row" style={{ marginTop: 12 }} aria-label="Risk classification">
+      <div className="row" style={{ marginTop: 12 }} aria-label="Risk classification" hidden={!risks.length && !result.secrets.length}>
         {risks.map(r => <span key={r} className={`chip ${RISK_TEXT[r].tone}`} title={RISK_TEXT[r].text}>{RISK_TEXT[r].label}</span>)}
         {result.secrets.length > 0 && <span className="chip danger">Credential detected: {result.secrets.map(s => s.kind).join(', ')}</span>}
       </div>
@@ -189,19 +183,6 @@ export function ExplainView({ result }: { result: Explanation }) {
           {result.commands.map((c, k) => (
             <p key={k}><code>{c.program}</code>{c.docUrl && <> · <a href={c.docUrl} target="_blank" rel="noreferrer noopener">Official documentation ↗</a></>}
               {c.related.length > 0 && <> · Related: {c.related.map(r => <Link key={r} style={{ marginRight: 8 }} to={`/explain?c=${encodeURIComponent(r)}&env=${result.env}`}>{r}</Link>)}</>}</p>
-          ))}
-        </details>
-      )}
-      {Object.values(lookups).some(Boolean) && (
-        <details>
-          <summary>Examples from imported pages</summary>
-          {Object.values(lookups).filter(Boolean).map(r => (
-            <div key={r!.id}>
-              <h3>{r!.name} <span className="muted">({r!.platform})</span></h3>
-              {r!.examples.slice(0, 5).map((e, k) => (
-                <p key={k}><InlineMarkdown source={e.description} /><br /><Link className="mono" to={`/explain?c=${encodeURIComponent(explainableExample(e.command))}`}>{displayExample(e.command)}</Link></p>
-              ))}
-            </div>
           ))}
         </details>
       )}

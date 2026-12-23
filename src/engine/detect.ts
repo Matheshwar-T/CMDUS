@@ -1,4 +1,4 @@
-import type { Environment, EnvironmentGuess } from './types';
+import type { EnvironmentGuess } from './types';
 
 const PS_VERBS = 'Get|Set|New|Remove|Start|Stop|Invoke|Test|Add|Clear|Copy|Move|Out|Select|Where|ForEach|Sort|Measure|Import|Export|ConvertTo|ConvertFrom|Write|Enable|Disable|Restart|Update|Install|Uninstall|Format|Compare|Group|Rename|Join|Split|Wait|Expand|Compress|Find|Resolve|Read|Enter|Exit';
 const PS_CMDLET = new RegExp(`(^|[|;(\\s])(${PS_VERBS})-[A-Z][A-Za-z]+`);
@@ -6,10 +6,10 @@ const CMD_ONLY = /^\s*(ipconfig|dir|cls|xcopy|robocopy|tasklist|taskkill|systemi
 const SQL = /^\s*(SELECT|INSERT\s+INTO|UPDATE\s+\w+\s+SET|DELETE\s+FROM|CREATE\s+(TABLE|INDEX|VIEW|DATABASE)|ALTER\s+TABLE|DROP\s+(TABLE|INDEX|VIEW|DATABASE)|WITH\s+\w+\s+AS|TRUNCATE\s+TABLE)\b/i;
 
 export function detect(src: string): EnvironmentGuess[] {
-  const s: Record<Environment, { score: number; why: string[] }> = {
+  const s: Record<'bash' | 'powershell' | 'cmd' | 'sql', { score: number; why: string[] }> = {
     bash: { score: 1, why: ['default POSIX shell'] }, powershell: { score: 0, why: [] }, cmd: { score: 0, why: [] }, sql: { score: 0, why: [] },
   };
-  const add = (e: Environment, n: number, why: string) => { s[e].score += n; s[e].why.push(why); };
+  const add = (e: keyof typeof s, n: number, why: string) => { s[e].score += n; s[e].why.push(why); };
   if (SQL.test(src)) add('sql', 8, 'starts with an SQL statement keyword');
   if (PS_CMDLET.test(src)) add('powershell', 6, 'Verb-Noun cmdlet name');
   if (/\$_\b|\$PSItem|\$true|\$false|\$null/i.test(src)) add('powershell', 3, 'PowerShell automatic variable');
@@ -26,7 +26,7 @@ export function detect(src: string): EnvironmentGuess[] {
   if (/\$\(|`|\|\||&&|~\/|\$\{?\w|(^|\s)-{1,2}[a-z]/.test(src)) add('bash', 2, 'POSIX shell syntax (options, expansions or operators)');
   if (/(^|\s)\/(home|usr|etc|var|tmp|opt|dev|bin)\b/.test(src)) add('bash', 2, 'Unix path');
   if (/^\s*(sudo|apt|ls|grep|cat|chmod|chown|tar|find|ssh|export)\b/.test(src)) add('bash', 2, 'Unix command');
-  return (Object.keys(s) as Environment[])
+  return (Object.keys(s) as (keyof typeof s)[])
     .map(env => ({ env, score: s[env].score, reason: s[env].why.join('; ') }))
     .filter(g => g.score > 0)
     .sort((a, b) => b.score - a.score);

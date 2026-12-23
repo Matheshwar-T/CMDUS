@@ -1,39 +1,60 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import sheets from '../../data/cheatsheets.json';
 import { useWorkspace } from '../store';
 import { InlineMarkdown, Markdown } from '../components/Markdown';
-import { downloadText, sheetToMarkdown } from '../markdown/export';
+import { downloadText, sheetToMarkdown, type SheetBlock, type SheetLike } from '../markdown/export';
 
-type Block =
-  | { type: 'code'; code: string }
-  | { type: 'text' | 'tip' | 'warning'; text: string }
-  | { type: 'table'; head: string[]; rows: string[][] };
-interface Sheet { id: string; title: string; category: string; env?: string; intro: string; sections: { title: string; blocks: Block[] }[] }
+type Sheet = SheetLike & { id: string; category: string };
 const SHEETS = sheets as Sheet[];
+const explainLink = (c: string, env: string) => `/explain?c=${encodeURIComponent(c)}&env=${env}`;
+const isShell = (env?: string) => ['bash', 'powershell', 'cmd', 'sql'].includes(env ?? '');
 
 /** Sheets made before Markdown support were one command per line: show those as a shell block. */
 const legacySheet = (body: string) => (/^(#|```|[-*] |\d+\. |>|\|)/m.test(body) ? body : '```sh\n' + body + '\n```');
 
-function CodeBlock({ code, env }: { code: string; env?: string }) {
-  // Non-shell sheets (e.g. Markdown syntax) are shown as one block: lines are not commands.
-  if (!env) return <div className="ex-line"><pre className="code">{code}</pre><button style={{ padding: '2px 8px', fontSize: 12 }} onClick={() => navigator.clipboard?.writeText(code)} aria-label="Copy block">Copy</button></div>;
+function CodeBlock({ code, env, whole }: { code: string; env?: string; whole?: boolean }) {
+  // Lines of YAML, CSS or a multi-line `if` make no sense alone, so those blocks are explained as one piece.
+  const parts = whole || !isShell(env) ? [code] : code.split('\n');
   return (
     <div className="stack">
-      {code.split('\n').map((line, k) => (
+      {parts.map((part, k) => (
         <div key={k} className="ex-line">
-          <pre className="code" style={{ padding: '4px 10px' }}>{line}</pre>
-          {env && !line.startsWith('#') && line.trim() && <Link className="btn" style={{ padding: '2px 8px', fontSize: 12 }} to={`/explain?c=${encodeURIComponent(line)}&env=${env}`} aria-label={`Explain ${line}`}>Explain</Link>}
-          <button style={{ padding: '2px 8px', fontSize: 12 }} onClick={() => navigator.clipboard?.writeText(line)} aria-label={`Copy ${line}`}>Copy</button>
+          <pre className="code" style={parts.length > 1 ? { padding: '4px 10px' } : undefined}>{part}</pre>
+          {env && part.trim() && !(parts.length > 1 && part.startsWith('#')) && <Link className="btn small" to={explainLink(part, env)} aria-label={`Explain ${part.split('\n')[0]}`}>Explain</Link>}
+          <button className="small" onClick={() => navigator.clipboard?.writeText(part)} aria-label={`Copy ${part.split('\n')[0]}`}>Copy</button>
         </div>
       ))}
     </div>
   );
 }
 
-function render(b: Block, env?: string, k?: number) {
-  if (b.type === 'code') return <CodeBlock key={k} code={b.code} env={env} />;
-  if (b.type === 'table') return <table key={k}><thead><tr>{b.head.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{b.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{j === 0 ? <code>{c}</code> : <InlineMarkdown source={c} />}</td>)}</tr>)}</tbody></table>;
+/** Rows that are code link to the explainer; the rest (keys, variables) open a written note. */
+function TableBlock({ b }: { b: Extract<SheetBlock, { type: 'table' }> }) {
+  const [open, setOpen] = useState<number[]>([]);
+  return (
+    <div className="table-wrap">
+      <table>
+        <thead><tr>{b.head.map(h => <th key={h} scope="col">{h}</th>)}<th><span className="sr-only">Explain</span></th></tr></thead>
+        <tbody>{b.rows.map((r, i) => (
+          <Fragment key={i}>
+            <tr>
+              {r.map((c, j) => <td key={j}>{j === 0 || j === b.col ? <code>{c}</code> : <InlineMarkdown source={c} />}</td>)}
+              <td className="act">{b.env
+                ? <Link className="btn small" to={explainLink(r[b.col ?? 0], b.env)} aria-label={`Explain ${r[b.col ?? 0]}`}>Explain</Link>
+                : b.notes && <button className="small" aria-expanded={open.includes(i)} aria-label={`Explain ${r[0]}`} onClick={() => setOpen(o => (o.includes(i) ? o.filter(x => x !== i) : [...o, i]))}>Explain</button>}</td>
+            </tr>
+            {b.notes && open.includes(i) && <tr><td colSpan={r.length + 1} className="row-note"><InlineMarkdown source={b.notes[i]} /></td></tr>}
+          </Fragment>
+        ))}</tbody>
+      </table>
+    </div>
+  );
+}
+
+function render(b: SheetBlock, env?: string, k?: number) {
+  if (b.type === 'code') return <CodeBlock key={k} code={b.code} env={env} whole={b.whole} />;
+  if (b.type === 'table') return <TableBlock key={k} b={b} />;
   return <p key={k} className={b.type === 'text' ? '' : `note ${b.type === 'warning' ? 'warn' : ''}`}>{b.type === 'tip' ? 'Tip: ' : b.type === 'warning' ? 'Warning: ' : ''}<InlineMarkdown source={b.text} /></p>;
 }
 
@@ -61,7 +82,7 @@ export default function CheatsPage() {
           {sheet.sections.map(s => (
             <section key={s.title} id={`s-${s.title}`} className="card stack">
               <h2 style={{ margin: 0 }}>{s.title}</h2>
-              {s.blocks.map((b, k) => render(b, sheet.env, k))}
+              {s.blocks.map((b, k) => render(b, s.env ?? sheet.env, k))}
             </section>
           ))}
         </div>
@@ -71,7 +92,7 @@ export default function CheatsPage() {
   return (
     <>
       <h1>Cheat Sheets</h1>
-      <p className="lede">{SHEETS.length} built-in references{ws.sheets.length ? ` and ${ws.sheets.length} of your own` : ''}. Command lines link straight to the explainer.</p>
+      <p className="lede">{SHEETS.length} built-in references{ws.sheets.length ? ` and ${ws.sheets.length} of your own` : ''}. Every command, snippet and table row has an Explain button.</p>
       <label htmlFor="cs-q" className="sr-only">Search cheat sheets</label>
       <input id="cs-q" type="search" placeholder="Search cheat sheets" value={q} onChange={e => setQ(e.target.value)} style={{ width: '100%', maxWidth: 420 }} />
       <div className="grid" style={{ marginTop: 16 }}>

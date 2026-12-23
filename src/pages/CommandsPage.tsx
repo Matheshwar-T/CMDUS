@@ -20,11 +20,14 @@ function VirtualList({ items }: { items: IndexEntry[] }) {
         {items.slice(first, last).map((e, k) => {
           const [platform, name] = e[0].split('/');
           return (
-            <Link role="listitem" key={e[0]} to={`/commands/${e[0]}`} className="list-row" style={{ top: (first + k) * ROW, height: ROW, color: 'inherit' }}>
-              <span className="mono" style={{ color: 'var(--accent)' }}>{name}</span>
-              <span className="chip">{platform}</span>
-              <span className="desc"><InlineMarkdown source={e[1]} /></span>
-            </Link>
+            <div role="listitem" key={e[0]} className="list-row" style={{ top: (first + k) * ROW, height: ROW }}>
+              <Link to={`/commands/${e[0]}`} className="list-main">
+                <span className="mono" style={{ color: 'var(--accent)' }}>{name}</span>
+                <span className="chip">{platform}</span>
+                <span className="desc"><InlineMarkdown source={e[1]} /></span>
+              </Link>
+              <Link className="btn small" to={`/explain?page=${encodeURIComponent(e[0])}`} aria-label={`Explain ${name}`}>Explain</Link>
+            </div>
           );
         })}
       </div>

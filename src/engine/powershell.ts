@@ -68,6 +68,9 @@ function parseRange(src: string, from: number, to: number, depth: number): Scrip
         value += src.slice(s + 1, k >= to ? to : k);
         continue;
       }
+      // {{placeholder}} from tldr examples; a real nested block starts with a space.
+      const ph = c === '{' ? /^\{\{(?!\s)[^{}\n]+\}\}/.exec(src.slice(i, to)) : null;
+      if (ph) { flush(); parts.push({ kind: 'placeholder', start: i, end: i + ph[0].length, raw: ph[0] }); value += ph[0]; i += ph[0].length; continue; }
       if (c === '{') { flush(); const p = group('scriptblock', '{', '}', i, i + 1); if (p) { parts.push(p); value += p.raw; } continue; }
       if ((c === '$' || c === '@') && src[i + 1] === '(') { flush(); const p = group('subst', '(', ')', i, i + 2); if (p) { parts.push(p); value += p.raw; } continue; }
       if (c === '(') { flush(); const p = group('subst', '(', ')', i, i + 1); if (p) { parts.push(p); value += p.raw; } continue; }

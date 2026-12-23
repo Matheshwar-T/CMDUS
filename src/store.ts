@@ -1,6 +1,6 @@
 /** Personal workspace: stored only in this browser (localStorage), never sent anywhere. */
 import { useSyncExternalStore } from 'react';
-import type { Environment } from './engine/types';
+import { ENV_LABELS, type Environment } from './engine/types';
 
 export interface SavedCommand { id: string; command: string; env?: Environment; note?: string; collection?: string; created: number }
 export interface CustomSheet { id: string; title: string; body: string; created: number }
@@ -42,7 +42,7 @@ export function validate(x: unknown): Partial<Workspace> {
   out.favorites = arr(o.favorites, e => typeof e === 'string');
   out.sheets = arr(o.sheets, e => !!e && typeof (e as CustomSheet).title === 'string' && typeof (e as CustomSheet).body === 'string');
   if (o.notes && typeof o.notes === 'object') out.notes = Object.fromEntries(Object.entries(o.notes as object).filter(([, v]) => typeof v === 'string'));
-  if (['auto', 'bash', 'powershell', 'cmd', 'sql'].includes(o.defaultEnv as string)) out.defaultEnv = o.defaultEnv as Workspace['defaultEnv'];
+  if ((o.defaultEnv === 'auto' || Object.hasOwn(ENV_LABELS, String(o.defaultEnv)))) out.defaultEnv = o.defaultEnv as Workspace['defaultEnv'];
   return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined));
 }
 

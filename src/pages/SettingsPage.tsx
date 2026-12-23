@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { loadManifest, type Manifest } from '../knowledge/library';
 import { resetWorkspace, update, useWorkspace, type Workspace } from '../store';
+import { ENV_LABELS } from '../engine/types';
 
 async function cacheInfo() {
   if (!('caches' in window)) return null;
@@ -43,7 +44,7 @@ export default function SettingsPage() {
       </div>
       <h2>Explainer</h2>
       <div className="row"><label htmlFor="denv">Default environment</label>
-        <select id="denv" value={ws.defaultEnv} onChange={e => update(w => ({ ...w, defaultEnv: e.target.value as Workspace['defaultEnv'] }))}>{['auto', 'bash', 'powershell', 'cmd', 'sql'].map(v => <option key={v}>{v}</option>)}</select></div>
+        <select id="denv" value={ws.defaultEnv} onChange={e => update(w => ({ ...w, defaultEnv: e.target.value as Workspace['defaultEnv'] }))}>{['auto', ...Object.keys(ENV_LABELS)].map(v => <option key={v}>{v}</option>)}</select></div>
       <h2>Privacy</h2>
       <ul>
         <li>Commands are parsed in this browser and never executed or uploaded.</li>

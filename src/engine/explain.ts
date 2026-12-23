@@ -96,6 +96,8 @@ const TEST_BINARY: Record<string, string> = {
   '-nt': 'the left file is newer', '-ot': 'the left file is older', '-ef': 'both paths are the same file',
 };
 /** Files named by extension are scripts, not installed programs. */
+/** ./app names a file, not a command, so there is nothing to look up. */
+const LOCAL_FILE = /^\.{1,2}[/\\]./;
 const SCRIPT_FILE = /[^/\\.]\.(py|sh|bash|js|mjs|cjs|ts|rb|pl|ps1|bat|cmd)$/i;
 
 function explainTest(ctx: Ctx, words: Word[], parent: string | undefined): SyntaxNode[] {
@@ -278,7 +280,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
 
   const prog = node(ctx, 'program', first.start, first.end, first.raw,
     spec ? spec.description : unknownProgram(name, ctx.env),
-    spec ? 'verified' : SCRIPT_FILE.test(name) ? 'structural' : 'unknown', { parent, command: name, role: spec ? spec.title : SCRIPT_FILE.test(name) ? 'Script file' : 'Unrecognized program', docUrl: spec?.docs });
+    spec ? 'verified' : SCRIPT_FILE.test(name) || LOCAL_FILE.test(name) ? 'structural' : 'unknown', { parent, command: name, role: spec ? spec.title : SCRIPT_FILE.test(name) ? 'Script file' : LOCAL_FILE.test(name) ? 'Local program' : 'Unrecognized program', docUrl: spec?.docs });
   prog.children = first.parts.some(p => p.kind !== 'literal') ? wordParts(ctx, first, prog.id) : [];
   out.push(prog);
 
@@ -294,6 +296,8 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   const levels: Level[] = [level];
   const positionals: Word[] = [];
   let ended = false;
+  /** Number of positionals before `--`. */
+  let dashes = Infinity;
   let i = 1;
   const ci = level.ci;
   /** Set after `java -jar app.jar`: the rest belongs to the program. */
@@ -363,7 +367,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
     const optionLike = !ended && !w.quoted && (raw.startsWith('-') && raw.length > 1 || (ctx.env === 'cmd' && /^\/[^/]/.test(raw)) || (spec.name === 'ps' && raw === 'aux'));
     if (raw === '--' && !ended && ctx.env === 'bash' && !((positionals.length || handedOver) && levels.length === 1 && INTERPRETERS.has(spec.name))) {
       out.push(node(ctx, 'operator', w.start, w.end, raw, 'End of options: every following word is treated as an argument, even if it starts with -.', 'verified', { parent, command: name }));
-      ended = true; i++; continue;
+      ended = true; dashes = positionals.length; i++; continue;
     }
     if ((positionals.length || handedOver) && levels.length === 1 && INTERPRETERS.has(spec.name) && (optionLike || raw === '--' || (handedOver && spec.name === 'java'))) {
       const early = spec.name === 'java' && /^-(D|X|javaagent|agentlib)/.test(raw);
@@ -395,7 +399,9 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   // Assign positionals to argument specs (variadic args absorb extras; a trailing
   // non-variadic arg after a variadic one takes the last word, as in cp src... dst).
   const argSpecs = level.args.length ? level.args : levels.slice(0, -1).flatMap(l => l.args).filter(a => !a.topLevel);
-  const assigned = assignPositionals(positionals, argSpecs);
+  const after = argSpecs.find(a => a.afterDashes);
+  const cut = after ? Math.min(dashes, positionals.length) : positionals.length;
+  const assigned = [...assignPositionals(positionals.slice(0, cut), argSpecs.filter(a => !a.afterDashes)), ...positionals.slice(cut).map(() => after)];
   for (let k = 0; k < positionals.length; k++) {
     const w = positionals[k];
     const a = assigned[k];
@@ -482,8 +488,11 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
   const eq = raw.indexOf('=');
   // Go tools also accept a single dash: -count=1.
   const eqSep = eq > 0 && (raw.startsWith('--') || (eq > 2 && findOption(levels, raw.slice(0, eq), ci)));
-  const att = eqSep && findOption(levels, raw.slice(0, eq), ci) ? undefined : findAttached(levels, raw);
-  const sep = eqSep ? eq : ctx.env === 'bash' || att ? -1 : raw.indexOf(':');
+  const near = findAttached(levels, raw);
+  /** A flag that ends in '=' has its own meaning: -Werror=shadow is not -Werror. */
+  const ownEq = !!near?.[1].endsWith('=');
+  const att = !ownEq && eqSep && findOption(levels, raw.slice(0, eq), ci) ? undefined : near;
+  const sep = ownEq ? -1 : eqSep ? eq : ctx.env === 'bash' || att ? -1 : raw.indexOf(':');
   if (sep > 0) {
     const flag = raw.slice(0, sep);
     const o = ctx.env === 'powershell' && !eqSep ? findPsParam(levels, flag) : findOption(levels, flag, ci);
@@ -511,6 +520,7 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
     out.push(n);
     if (o.arg) {
       const vw = words[i + 1];
+      if (o.optionalNumber && !/^\d+(\.\d+)?$/.test(vw?.value ?? '') && !vw?.parts.some(p => p.kind !== 'literal')) return 1;
       if (!vw) { ctx.diagnostics.push({ severity: 'warning', message: `${raw} expects a value (${o.arg}) but none follows.`, start: w.start, end: w.end }); return 1; }
       out.push(valueNode(o, vw, n.id));
       let used = 2;

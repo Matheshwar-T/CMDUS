@@ -23347,6 +23347,5048 @@
   }
  },
  {
+  "name": "g++",
+  "title": "GNU C++ compiler",
+  "description": "Compiles C++ source files and links them into a program with the C++ library.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "cpp",
+  "options": [
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Name of the output file. Without it a program is called a.out."
+   },
+   {
+    "flags": [
+     "-c",
+     "--compile"
+    ],
+    "description": "Compile only, without linking. Writes an object file (.o)."
+   },
+   {
+    "flags": [
+     "-S",
+     "--assemble"
+    ],
+    "description": "Stop after compiling and write assembly code (.s)."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Run only the preprocessor and print the result."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "arg": "language",
+    "description": "Treat the following files as this language, e.g. `c++`."
+   },
+   {
+    "flags": [
+     "-std"
+    ],
+    "arg": "standard",
+    "description": "Language standard, e.g. `-std=c++20`. `gnu++20` adds compiler extensions."
+   },
+   {
+    "flags": [
+     "-ansi"
+    ],
+    "description": "Use the C90 or C++98 standard."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for header files in this directory first.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-isystem"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for header files here and hide warnings from them. Good for libraries."
+   },
+   {
+    "flags": [
+     "-iquote"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look here for headers in quotes only."
+   },
+   {
+    "flags": [
+     "-include"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Include this file before the first line."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "arg": "name[=value]",
+    "description": "Define a macro, e.g. `-DNDEBUG` turns `assert` off.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "arg": "name",
+    "description": "Remove a macro.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for libraries in this directory.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "arg": "library",
+    "description": "Link this library: `-lm` uses libm. Put it after the files that need it.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-static"
+    ],
+    "description": "Link libraries into the program instead of loading them at start."
+   },
+   {
+    "flags": [
+     "-shared"
+    ],
+    "description": "Create a shared library."
+   },
+   {
+    "flags": [
+     "-pthread"
+    ],
+    "description": "Turn on support for threads."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Remove symbols from the program."
+   },
+   {
+    "flags": [
+     "-nostdlib"
+    ],
+    "description": "Do not link the standard libraries."
+   },
+   {
+    "flags": [
+     "-rdynamic"
+    ],
+    "description": "Export all symbols, for stack traces and plugins."
+   },
+   {
+    "flags": [
+     "-Wl",
+     ""
+    ],
+    "arg": "options",
+    "description": "Pass these options to the linker. Commas separate them.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Xlinker"
+    ],
+    "arg": "option",
+    "description": "Pass one option to the linker."
+   },
+   {
+    "flags": [
+     "-O0"
+    ],
+    "description": "No optimization. This is the default and the best for debugging."
+   },
+   {
+    "flags": [
+     "-O",
+     "-O1"
+    ],
+    "description": "Light optimization."
+   },
+   {
+    "flags": [
+     "-O2"
+    ],
+    "description": "Normal optimization. The usual choice for release builds."
+   },
+   {
+    "flags": [
+     "-O3"
+    ],
+    "description": "Strong optimization. Can make the program larger."
+   },
+   {
+    "flags": [
+     "-Os"
+    ],
+    "description": "Optimize for size."
+   },
+   {
+    "flags": [
+     "-Oz"
+    ],
+    "description": "Optimize for size, more strongly than `-Os`."
+   },
+   {
+    "flags": [
+     "-Og"
+    ],
+    "description": "Optimize, but keep debugging possible."
+   },
+   {
+    "flags": [
+     "-Ofast"
+    ],
+    "description": "Like `-O3`, but breaks standard rules for floating-point math. Results can change."
+   },
+   {
+    "flags": [
+     "-g",
+     "--debug"
+    ],
+    "description": "Add debugging information."
+   },
+   {
+    "flags": [
+     "-g3"
+    ],
+    "description": "Add more debugging information, with macros."
+   },
+   {
+    "flags": [
+     "-ggdb"
+    ],
+    "description": "Add debugging information for GDB."
+   },
+   {
+    "flags": [
+     "-Wall"
+    ],
+    "description": "Turn on common warnings. It does not turn on all of them."
+   },
+   {
+    "flags": [
+     "-Wextra"
+    ],
+    "description": "Turn on more warnings."
+   },
+   {
+    "flags": [
+     "-Wpedantic",
+     "-pedantic"
+    ],
+    "description": "Warn about code that is not standard."
+   },
+   {
+    "flags": [
+     "-pedantic-errors"
+    ],
+    "description": "Report code that is not standard as an error."
+   },
+   {
+    "flags": [
+     "-Werror"
+    ],
+    "description": "Treat warnings as errors."
+   },
+   {
+    "flags": [
+     "-Werror="
+    ],
+    "arg": "warning",
+    "description": "Treat this warning as an error.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Wshadow"
+    ],
+    "description": "Warn when a variable hides another one."
+   },
+   {
+    "flags": [
+     "-Wconversion"
+    ],
+    "description": "Warn about conversions that can change a value."
+   },
+   {
+    "flags": [
+     "-Wsign-conversion"
+    ],
+    "description": "Warn about conversions between signed and unsigned."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "description": "Hide all warnings."
+   },
+   {
+    "flags": [
+     "-Wno-"
+    ],
+    "arg": "warning",
+    "description": "Turn this warning off.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "warning",
+    "description": "Turn this warning on.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-fsanitize"
+    ],
+    "arg": "checks",
+    "description": "Add checks at run time, e.g. `address`, `undefined` or `thread`. Slower; for testing."
+   },
+   {
+    "flags": [
+     "-fno-omit-frame-pointer"
+    ],
+    "description": "Keep the frame pointer, for better stack traces."
+   },
+   {
+    "flags": [
+     "-fPIC"
+    ],
+    "description": "Create code that works at any address. Needed for shared libraries."
+   },
+   {
+    "flags": [
+     "-fPIE"
+    ],
+    "description": "Create code for a program that can load at any address."
+   },
+   {
+    "flags": [
+     "-pie"
+    ],
+    "description": "Create a program that can load at any address."
+   },
+   {
+    "flags": [
+     "-flto"
+    ],
+    "description": "Optimize across all files when linking."
+   },
+   {
+    "flags": [
+     "-fno-exceptions"
+    ],
+    "description": "Turn off C++ exceptions."
+   },
+   {
+    "flags": [
+     "-fno-rtti"
+    ],
+    "description": "Turn off type information at run time."
+   },
+   {
+    "flags": [
+     "-fopenmp"
+    ],
+    "description": "Turn on OpenMP."
+   },
+   {
+    "flags": [
+     "-fvisibility"
+    ],
+    "arg": "mode",
+    "description": "Default visibility of symbols: `default` or `hidden`."
+   },
+   {
+    "flags": [
+     "-fstack-protector-strong"
+    ],
+    "description": "Add checks against stack overflows."
+   },
+   {
+    "flags": [
+     "-fno-"
+    ],
+    "arg": "feature",
+    "description": "Turn this compiler feature off.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "arg": "feature",
+    "description": "Turn this compiler feature on.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-march"
+    ],
+    "arg": "cpu",
+    "description": "Use the instructions of this CPU. `native` means this computer; the program may not run on others."
+   },
+   {
+    "flags": [
+     "-mtune"
+    ],
+    "arg": "cpu",
+    "description": "Tune for this CPU, but still run on others."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "arg": "setting",
+    "description": "Machine setting, e.g. `-m32` or `-mavx2`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "description": "Print the dependencies of a file as a Make rule."
+   },
+   {
+    "flags": [
+     "-MM"
+    ],
+    "description": "Like `-M`, without system headers."
+   },
+   {
+    "flags": [
+     "-MD"
+    ],
+    "description": "Write the dependencies to a .d file while compiling."
+   },
+   {
+    "flags": [
+     "-MMD"
+    ],
+    "description": "Like `-MD`, without system headers."
+   },
+   {
+    "flags": [
+     "-MP"
+    ],
+    "description": "Add an empty rule for each header, so a deleted header does not stop Make."
+   },
+   {
+    "flags": [
+     "-MF"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File for the dependencies."
+   },
+   {
+    "flags": [
+     "-MT"
+    ],
+    "arg": "target",
+    "description": "Target name in the dependency rule."
+   },
+   {
+    "flags": [
+     "-save-temps"
+    ],
+    "description": "Keep the intermediate files."
+   },
+   {
+    "flags": [
+     "-pipe"
+    ],
+    "description": "Use pipes instead of temporary files."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Print the commands that run."
+   },
+   {
+    "flags": [
+     "-###"
+    ],
+    "description": "Print the commands, but do not run them."
+   },
+   {
+    "flags": [
+     "--sysroot"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Root directory for headers and libraries."
+   },
+   {
+    "flags": [
+     "-dumpversion"
+    ],
+    "description": "Print the version number only."
+   },
+   {
+    "flags": [
+     "-dumpmachine"
+    ],
+    "description": "Print the target system."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-fanalyzer"
+    ],
+    "description": "Look for bugs with static analysis. Slower; made for C."
+   },
+   {
+    "flags": [
+     "-fmodules-ts",
+     "-fmodules"
+    ],
+    "description": "Turn on C++ modules."
+   },
+   {
+    "flags": [
+     "-static-libstdc++"
+    ],
+    "description": "Link the C++ library into the program."
+   },
+   {
+    "flags": [
+     "-static-libgcc"
+    ],
+    "description": "Link the GCC library into the program."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Source, object or library files.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "gcc",
+   "clang++",
+   "make",
+   "cmake",
+   "gdb"
+  ],
+  "combinable": false,
+  "docs": "https://gcc.gnu.org/onlinedocs/gcc/Invoking-GCC.html",
+  "verification": {
+   "status": "curated",
+   "source": "GCC 15 manual",
+   "lastVerified": "2026-12-23"
+  },
+  "mistakes": [
+   "Forgetting `-Wall -Wextra`: without them the compiler hides many real mistakes.",
+   "Writing `-lfoo` before the source files: the linker then may not find its functions."
+  ]
+ },
+ {
+  "name": "gcc",
+  "title": "GNU C compiler",
+  "description": "Compiles C source files and links them into a program. For C++ use `g++`, which also links the C++ library.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "cpp",
+  "options": [
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Name of the output file. Without it a program is called a.out."
+   },
+   {
+    "flags": [
+     "-c",
+     "--compile"
+    ],
+    "description": "Compile only, without linking. Writes an object file (.o)."
+   },
+   {
+    "flags": [
+     "-S",
+     "--assemble"
+    ],
+    "description": "Stop after compiling and write assembly code (.s)."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Run only the preprocessor and print the result."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "arg": "language",
+    "description": "Treat the following files as this language, e.g. `c++`."
+   },
+   {
+    "flags": [
+     "-std"
+    ],
+    "arg": "standard",
+    "description": "Language standard, e.g. `-std=c++20`. `gnu++20` adds compiler extensions."
+   },
+   {
+    "flags": [
+     "-ansi"
+    ],
+    "description": "Use the C90 or C++98 standard."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for header files in this directory first.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-isystem"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for header files here and hide warnings from them. Good for libraries."
+   },
+   {
+    "flags": [
+     "-iquote"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look here for headers in quotes only."
+   },
+   {
+    "flags": [
+     "-include"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Include this file before the first line."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "arg": "name[=value]",
+    "description": "Define a macro, e.g. `-DNDEBUG` turns `assert` off.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "arg": "name",
+    "description": "Remove a macro.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for libraries in this directory.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "arg": "library",
+    "description": "Link this library: `-lm` uses libm. Put it after the files that need it.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-static"
+    ],
+    "description": "Link libraries into the program instead of loading them at start."
+   },
+   {
+    "flags": [
+     "-shared"
+    ],
+    "description": "Create a shared library."
+   },
+   {
+    "flags": [
+     "-pthread"
+    ],
+    "description": "Turn on support for threads."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Remove symbols from the program."
+   },
+   {
+    "flags": [
+     "-nostdlib"
+    ],
+    "description": "Do not link the standard libraries."
+   },
+   {
+    "flags": [
+     "-rdynamic"
+    ],
+    "description": "Export all symbols, for stack traces and plugins."
+   },
+   {
+    "flags": [
+     "-Wl",
+     ""
+    ],
+    "arg": "options",
+    "description": "Pass these options to the linker. Commas separate them.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Xlinker"
+    ],
+    "arg": "option",
+    "description": "Pass one option to the linker."
+   },
+   {
+    "flags": [
+     "-O0"
+    ],
+    "description": "No optimization. This is the default and the best for debugging."
+   },
+   {
+    "flags": [
+     "-O",
+     "-O1"
+    ],
+    "description": "Light optimization."
+   },
+   {
+    "flags": [
+     "-O2"
+    ],
+    "description": "Normal optimization. The usual choice for release builds."
+   },
+   {
+    "flags": [
+     "-O3"
+    ],
+    "description": "Strong optimization. Can make the program larger."
+   },
+   {
+    "flags": [
+     "-Os"
+    ],
+    "description": "Optimize for size."
+   },
+   {
+    "flags": [
+     "-Oz"
+    ],
+    "description": "Optimize for size, more strongly than `-Os`."
+   },
+   {
+    "flags": [
+     "-Og"
+    ],
+    "description": "Optimize, but keep debugging possible."
+   },
+   {
+    "flags": [
+     "-Ofast"
+    ],
+    "description": "Like `-O3`, but breaks standard rules for floating-point math. Results can change."
+   },
+   {
+    "flags": [
+     "-g",
+     "--debug"
+    ],
+    "description": "Add debugging information."
+   },
+   {
+    "flags": [
+     "-g3"
+    ],
+    "description": "Add more debugging information, with macros."
+   },
+   {
+    "flags": [
+     "-ggdb"
+    ],
+    "description": "Add debugging information for GDB."
+   },
+   {
+    "flags": [
+     "-Wall"
+    ],
+    "description": "Turn on common warnings. It does not turn on all of them."
+   },
+   {
+    "flags": [
+     "-Wextra"
+    ],
+    "description": "Turn on more warnings."
+   },
+   {
+    "flags": [
+     "-Wpedantic",
+     "-pedantic"
+    ],
+    "description": "Warn about code that is not standard."
+   },
+   {
+    "flags": [
+     "-pedantic-errors"
+    ],
+    "description": "Report code that is not standard as an error."
+   },
+   {
+    "flags": [
+     "-Werror"
+    ],
+    "description": "Treat warnings as errors."
+   },
+   {
+    "flags": [
+     "-Werror="
+    ],
+    "arg": "warning",
+    "description": "Treat this warning as an error.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Wshadow"
+    ],
+    "description": "Warn when a variable hides another one."
+   },
+   {
+    "flags": [
+     "-Wconversion"
+    ],
+    "description": "Warn about conversions that can change a value."
+   },
+   {
+    "flags": [
+     "-Wsign-conversion"
+    ],
+    "description": "Warn about conversions between signed and unsigned."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "description": "Hide all warnings."
+   },
+   {
+    "flags": [
+     "-Wno-"
+    ],
+    "arg": "warning",
+    "description": "Turn this warning off.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "warning",
+    "description": "Turn this warning on.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-fsanitize"
+    ],
+    "arg": "checks",
+    "description": "Add checks at run time, e.g. `address`, `undefined` or `thread`. Slower; for testing."
+   },
+   {
+    "flags": [
+     "-fno-omit-frame-pointer"
+    ],
+    "description": "Keep the frame pointer, for better stack traces."
+   },
+   {
+    "flags": [
+     "-fPIC"
+    ],
+    "description": "Create code that works at any address. Needed for shared libraries."
+   },
+   {
+    "flags": [
+     "-fPIE"
+    ],
+    "description": "Create code for a program that can load at any address."
+   },
+   {
+    "flags": [
+     "-pie"
+    ],
+    "description": "Create a program that can load at any address."
+   },
+   {
+    "flags": [
+     "-flto"
+    ],
+    "description": "Optimize across all files when linking."
+   },
+   {
+    "flags": [
+     "-fno-exceptions"
+    ],
+    "description": "Turn off C++ exceptions."
+   },
+   {
+    "flags": [
+     "-fno-rtti"
+    ],
+    "description": "Turn off type information at run time."
+   },
+   {
+    "flags": [
+     "-fopenmp"
+    ],
+    "description": "Turn on OpenMP."
+   },
+   {
+    "flags": [
+     "-fvisibility"
+    ],
+    "arg": "mode",
+    "description": "Default visibility of symbols: `default` or `hidden`."
+   },
+   {
+    "flags": [
+     "-fstack-protector-strong"
+    ],
+    "description": "Add checks against stack overflows."
+   },
+   {
+    "flags": [
+     "-fno-"
+    ],
+    "arg": "feature",
+    "description": "Turn this compiler feature off.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "arg": "feature",
+    "description": "Turn this compiler feature on.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-march"
+    ],
+    "arg": "cpu",
+    "description": "Use the instructions of this CPU. `native` means this computer; the program may not run on others."
+   },
+   {
+    "flags": [
+     "-mtune"
+    ],
+    "arg": "cpu",
+    "description": "Tune for this CPU, but still run on others."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "arg": "setting",
+    "description": "Machine setting, e.g. `-m32` or `-mavx2`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "description": "Print the dependencies of a file as a Make rule."
+   },
+   {
+    "flags": [
+     "-MM"
+    ],
+    "description": "Like `-M`, without system headers."
+   },
+   {
+    "flags": [
+     "-MD"
+    ],
+    "description": "Write the dependencies to a .d file while compiling."
+   },
+   {
+    "flags": [
+     "-MMD"
+    ],
+    "description": "Like `-MD`, without system headers."
+   },
+   {
+    "flags": [
+     "-MP"
+    ],
+    "description": "Add an empty rule for each header, so a deleted header does not stop Make."
+   },
+   {
+    "flags": [
+     "-MF"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File for the dependencies."
+   },
+   {
+    "flags": [
+     "-MT"
+    ],
+    "arg": "target",
+    "description": "Target name in the dependency rule."
+   },
+   {
+    "flags": [
+     "-save-temps"
+    ],
+    "description": "Keep the intermediate files."
+   },
+   {
+    "flags": [
+     "-pipe"
+    ],
+    "description": "Use pipes instead of temporary files."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Print the commands that run."
+   },
+   {
+    "flags": [
+     "-###"
+    ],
+    "description": "Print the commands, but do not run them."
+   },
+   {
+    "flags": [
+     "--sysroot"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Root directory for headers and libraries."
+   },
+   {
+    "flags": [
+     "-dumpversion"
+    ],
+    "description": "Print the version number only."
+   },
+   {
+    "flags": [
+     "-dumpmachine"
+    ],
+    "description": "Print the target system."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-fanalyzer"
+    ],
+    "description": "Look for bugs with static analysis. Slower; made for C."
+   },
+   {
+    "flags": [
+     "-fmodules-ts",
+     "-fmodules"
+    ],
+    "description": "Turn on C++ modules."
+   },
+   {
+    "flags": [
+     "-static-libstdc++"
+    ],
+    "description": "Link the C++ library into the program."
+   },
+   {
+    "flags": [
+     "-static-libgcc"
+    ],
+    "description": "Link the GCC library into the program."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Source, object or library files.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "g++",
+   "clang",
+   "make",
+   "cmake",
+   "gdb"
+  ],
+  "combinable": false,
+  "docs": "https://gcc.gnu.org/onlinedocs/gcc/Invoking-GCC.html",
+  "verification": {
+   "status": "curated",
+   "source": "GCC 15 manual",
+   "lastVerified": "2026-12-23"
+  },
+  "mistakes": [
+   "Forgetting `-Wall -Wextra`: without them the compiler hides many real mistakes.",
+   "Writing `-lfoo` before the source files: the linker then may not find its functions."
+  ]
+ },
+ {
+  "name": "clang++",
+  "title": "Clang C++ compiler",
+  "description": "Compiles C++ source files and links them into a program with the C++ library.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "cpp",
+  "options": [
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Name of the output file. Without it a program is called a.out."
+   },
+   {
+    "flags": [
+     "-c",
+     "--compile"
+    ],
+    "description": "Compile only, without linking. Writes an object file (.o)."
+   },
+   {
+    "flags": [
+     "-S",
+     "--assemble"
+    ],
+    "description": "Stop after compiling and write assembly code (.s)."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Run only the preprocessor and print the result."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "arg": "language",
+    "description": "Treat the following files as this language, e.g. `c++`."
+   },
+   {
+    "flags": [
+     "-std"
+    ],
+    "arg": "standard",
+    "description": "Language standard, e.g. `-std=c++20`. `gnu++20` adds compiler extensions."
+   },
+   {
+    "flags": [
+     "-ansi"
+    ],
+    "description": "Use the C90 or C++98 standard."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for header files in this directory first.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-isystem"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for header files here and hide warnings from them. Good for libraries."
+   },
+   {
+    "flags": [
+     "-iquote"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look here for headers in quotes only."
+   },
+   {
+    "flags": [
+     "-include"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Include this file before the first line."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "arg": "name[=value]",
+    "description": "Define a macro, e.g. `-DNDEBUG` turns `assert` off.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "arg": "name",
+    "description": "Remove a macro.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for libraries in this directory.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "arg": "library",
+    "description": "Link this library: `-lm` uses libm. Put it after the files that need it.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-static"
+    ],
+    "description": "Link libraries into the program instead of loading them at start."
+   },
+   {
+    "flags": [
+     "-shared"
+    ],
+    "description": "Create a shared library."
+   },
+   {
+    "flags": [
+     "-pthread"
+    ],
+    "description": "Turn on support for threads."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Remove symbols from the program."
+   },
+   {
+    "flags": [
+     "-nostdlib"
+    ],
+    "description": "Do not link the standard libraries."
+   },
+   {
+    "flags": [
+     "-rdynamic"
+    ],
+    "description": "Export all symbols, for stack traces and plugins."
+   },
+   {
+    "flags": [
+     "-Wl",
+     ""
+    ],
+    "arg": "options",
+    "description": "Pass these options to the linker. Commas separate them.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Xlinker"
+    ],
+    "arg": "option",
+    "description": "Pass one option to the linker."
+   },
+   {
+    "flags": [
+     "-O0"
+    ],
+    "description": "No optimization. This is the default and the best for debugging."
+   },
+   {
+    "flags": [
+     "-O",
+     "-O1"
+    ],
+    "description": "Light optimization."
+   },
+   {
+    "flags": [
+     "-O2"
+    ],
+    "description": "Normal optimization. The usual choice for release builds."
+   },
+   {
+    "flags": [
+     "-O3"
+    ],
+    "description": "Strong optimization. Can make the program larger."
+   },
+   {
+    "flags": [
+     "-Os"
+    ],
+    "description": "Optimize for size."
+   },
+   {
+    "flags": [
+     "-Oz"
+    ],
+    "description": "Optimize for size, more strongly than `-Os`."
+   },
+   {
+    "flags": [
+     "-Og"
+    ],
+    "description": "Optimize, but keep debugging possible."
+   },
+   {
+    "flags": [
+     "-Ofast"
+    ],
+    "description": "Like `-O3`, but breaks standard rules for floating-point math. Results can change."
+   },
+   {
+    "flags": [
+     "-g",
+     "--debug"
+    ],
+    "description": "Add debugging information."
+   },
+   {
+    "flags": [
+     "-g3"
+    ],
+    "description": "Add more debugging information, with macros."
+   },
+   {
+    "flags": [
+     "-ggdb"
+    ],
+    "description": "Add debugging information for GDB."
+   },
+   {
+    "flags": [
+     "-Wall"
+    ],
+    "description": "Turn on common warnings. It does not turn on all of them."
+   },
+   {
+    "flags": [
+     "-Wextra"
+    ],
+    "description": "Turn on more warnings."
+   },
+   {
+    "flags": [
+     "-Wpedantic",
+     "-pedantic"
+    ],
+    "description": "Warn about code that is not standard."
+   },
+   {
+    "flags": [
+     "-pedantic-errors"
+    ],
+    "description": "Report code that is not standard as an error."
+   },
+   {
+    "flags": [
+     "-Werror"
+    ],
+    "description": "Treat warnings as errors."
+   },
+   {
+    "flags": [
+     "-Werror="
+    ],
+    "arg": "warning",
+    "description": "Treat this warning as an error.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Wshadow"
+    ],
+    "description": "Warn when a variable hides another one."
+   },
+   {
+    "flags": [
+     "-Wconversion"
+    ],
+    "description": "Warn about conversions that can change a value."
+   },
+   {
+    "flags": [
+     "-Wsign-conversion"
+    ],
+    "description": "Warn about conversions between signed and unsigned."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "description": "Hide all warnings."
+   },
+   {
+    "flags": [
+     "-Wno-"
+    ],
+    "arg": "warning",
+    "description": "Turn this warning off.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "warning",
+    "description": "Turn this warning on.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-fsanitize"
+    ],
+    "arg": "checks",
+    "description": "Add checks at run time, e.g. `address`, `undefined` or `thread`. Slower; for testing."
+   },
+   {
+    "flags": [
+     "-fno-omit-frame-pointer"
+    ],
+    "description": "Keep the frame pointer, for better stack traces."
+   },
+   {
+    "flags": [
+     "-fPIC"
+    ],
+    "description": "Create code that works at any address. Needed for shared libraries."
+   },
+   {
+    "flags": [
+     "-fPIE"
+    ],
+    "description": "Create code for a program that can load at any address."
+   },
+   {
+    "flags": [
+     "-pie"
+    ],
+    "description": "Create a program that can load at any address."
+   },
+   {
+    "flags": [
+     "-flto"
+    ],
+    "description": "Optimize across all files when linking."
+   },
+   {
+    "flags": [
+     "-fno-exceptions"
+    ],
+    "description": "Turn off C++ exceptions."
+   },
+   {
+    "flags": [
+     "-fno-rtti"
+    ],
+    "description": "Turn off type information at run time."
+   },
+   {
+    "flags": [
+     "-fopenmp"
+    ],
+    "description": "Turn on OpenMP."
+   },
+   {
+    "flags": [
+     "-fvisibility"
+    ],
+    "arg": "mode",
+    "description": "Default visibility of symbols: `default` or `hidden`."
+   },
+   {
+    "flags": [
+     "-fstack-protector-strong"
+    ],
+    "description": "Add checks against stack overflows."
+   },
+   {
+    "flags": [
+     "-fno-"
+    ],
+    "arg": "feature",
+    "description": "Turn this compiler feature off.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "arg": "feature",
+    "description": "Turn this compiler feature on.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-march"
+    ],
+    "arg": "cpu",
+    "description": "Use the instructions of this CPU. `native` means this computer; the program may not run on others."
+   },
+   {
+    "flags": [
+     "-mtune"
+    ],
+    "arg": "cpu",
+    "description": "Tune for this CPU, but still run on others."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "arg": "setting",
+    "description": "Machine setting, e.g. `-m32` or `-mavx2`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "description": "Print the dependencies of a file as a Make rule."
+   },
+   {
+    "flags": [
+     "-MM"
+    ],
+    "description": "Like `-M`, without system headers."
+   },
+   {
+    "flags": [
+     "-MD"
+    ],
+    "description": "Write the dependencies to a .d file while compiling."
+   },
+   {
+    "flags": [
+     "-MMD"
+    ],
+    "description": "Like `-MD`, without system headers."
+   },
+   {
+    "flags": [
+     "-MP"
+    ],
+    "description": "Add an empty rule for each header, so a deleted header does not stop Make."
+   },
+   {
+    "flags": [
+     "-MF"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File for the dependencies."
+   },
+   {
+    "flags": [
+     "-MT"
+    ],
+    "arg": "target",
+    "description": "Target name in the dependency rule."
+   },
+   {
+    "flags": [
+     "-save-temps"
+    ],
+    "description": "Keep the intermediate files."
+   },
+   {
+    "flags": [
+     "-pipe"
+    ],
+    "description": "Use pipes instead of temporary files."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Print the commands that run."
+   },
+   {
+    "flags": [
+     "-###"
+    ],
+    "description": "Print the commands, but do not run them."
+   },
+   {
+    "flags": [
+     "--sysroot"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Root directory for headers and libraries."
+   },
+   {
+    "flags": [
+     "-dumpversion"
+    ],
+    "description": "Print the version number only."
+   },
+   {
+    "flags": [
+     "-dumpmachine"
+    ],
+    "description": "Print the target system."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-emit-llvm"
+    ],
+    "description": "With `-S` or `-c`, write LLVM code instead of machine code."
+   },
+   {
+    "flags": [
+     "-stdlib"
+    ],
+    "arg": "library",
+    "description": "C++ library to use: `libc++` or `libstdc++`."
+   },
+   {
+    "flags": [
+     "-Weverything"
+    ],
+    "description": "Turn on every warning. Useful for exploring, not for daily use."
+   },
+   {
+    "flags": [
+     "--target"
+    ],
+    "arg": "triple",
+    "description": "Build for another system, e.g. `aarch64-linux-gnu`."
+   },
+   {
+    "flags": [
+     "-fuse-ld"
+    ],
+    "arg": "linker",
+    "description": "Linker to use, e.g. `lld`."
+   },
+   {
+    "flags": [
+     "-ftime-trace"
+    ],
+    "description": "Write a file that shows where compile time goes."
+   },
+   {
+    "flags": [
+     "-Xclang"
+    ],
+    "arg": "option",
+    "description": "Pass an option to the inner compiler."
+   },
+   {
+    "flags": [
+     "-fmodules"
+    ],
+    "description": "Turn on modules."
+   },
+   {
+    "flags": [
+     "-static-libstdc++"
+    ],
+    "description": "Link the C++ library into the program."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Source, object or library files.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "clang",
+   "g++",
+   "clang-tidy",
+   "clang-format",
+   "cmake"
+  ],
+  "combinable": false,
+  "docs": "https://clang.llvm.org/docs/ClangCommandLineReference.html",
+  "verification": {
+   "status": "curated",
+   "source": "LLVM 21 driver option table",
+   "lastVerified": "2026-12-23"
+  },
+  "mistakes": [
+   "Forgetting `-Wall -Wextra`: without them the compiler hides many real mistakes.",
+   "Writing `-lfoo` before the source files: the linker then may not find its functions."
+  ]
+ },
+ {
+  "name": "clang",
+  "title": "Clang C compiler",
+  "description": "Compiles C source files and links them into a program. For C++ use `clang++`, which also links the C++ library.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "cpp",
+  "options": [
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Name of the output file. Without it a program is called a.out."
+   },
+   {
+    "flags": [
+     "-c",
+     "--compile"
+    ],
+    "description": "Compile only, without linking. Writes an object file (.o)."
+   },
+   {
+    "flags": [
+     "-S",
+     "--assemble"
+    ],
+    "description": "Stop after compiling and write assembly code (.s)."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Run only the preprocessor and print the result."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "arg": "language",
+    "description": "Treat the following files as this language, e.g. `c++`."
+   },
+   {
+    "flags": [
+     "-std"
+    ],
+    "arg": "standard",
+    "description": "Language standard, e.g. `-std=c++20`. `gnu++20` adds compiler extensions."
+   },
+   {
+    "flags": [
+     "-ansi"
+    ],
+    "description": "Use the C90 or C++98 standard."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for header files in this directory first.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-isystem"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for header files here and hide warnings from them. Good for libraries."
+   },
+   {
+    "flags": [
+     "-iquote"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look here for headers in quotes only."
+   },
+   {
+    "flags": [
+     "-include"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Include this file before the first line."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "arg": "name[=value]",
+    "description": "Define a macro, e.g. `-DNDEBUG` turns `assert` off.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "arg": "name",
+    "description": "Remove a macro.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for libraries in this directory.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "arg": "library",
+    "description": "Link this library: `-lm` uses libm. Put it after the files that need it.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-static"
+    ],
+    "description": "Link libraries into the program instead of loading them at start."
+   },
+   {
+    "flags": [
+     "-shared"
+    ],
+    "description": "Create a shared library."
+   },
+   {
+    "flags": [
+     "-pthread"
+    ],
+    "description": "Turn on support for threads."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Remove symbols from the program."
+   },
+   {
+    "flags": [
+     "-nostdlib"
+    ],
+    "description": "Do not link the standard libraries."
+   },
+   {
+    "flags": [
+     "-rdynamic"
+    ],
+    "description": "Export all symbols, for stack traces and plugins."
+   },
+   {
+    "flags": [
+     "-Wl",
+     ""
+    ],
+    "arg": "options",
+    "description": "Pass these options to the linker. Commas separate them.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Xlinker"
+    ],
+    "arg": "option",
+    "description": "Pass one option to the linker."
+   },
+   {
+    "flags": [
+     "-O0"
+    ],
+    "description": "No optimization. This is the default and the best for debugging."
+   },
+   {
+    "flags": [
+     "-O",
+     "-O1"
+    ],
+    "description": "Light optimization."
+   },
+   {
+    "flags": [
+     "-O2"
+    ],
+    "description": "Normal optimization. The usual choice for release builds."
+   },
+   {
+    "flags": [
+     "-O3"
+    ],
+    "description": "Strong optimization. Can make the program larger."
+   },
+   {
+    "flags": [
+     "-Os"
+    ],
+    "description": "Optimize for size."
+   },
+   {
+    "flags": [
+     "-Oz"
+    ],
+    "description": "Optimize for size, more strongly than `-Os`."
+   },
+   {
+    "flags": [
+     "-Og"
+    ],
+    "description": "Optimize, but keep debugging possible."
+   },
+   {
+    "flags": [
+     "-Ofast"
+    ],
+    "description": "Like `-O3`, but breaks standard rules for floating-point math. Results can change."
+   },
+   {
+    "flags": [
+     "-g",
+     "--debug"
+    ],
+    "description": "Add debugging information."
+   },
+   {
+    "flags": [
+     "-g3"
+    ],
+    "description": "Add more debugging information, with macros."
+   },
+   {
+    "flags": [
+     "-ggdb"
+    ],
+    "description": "Add debugging information for GDB."
+   },
+   {
+    "flags": [
+     "-Wall"
+    ],
+    "description": "Turn on common warnings. It does not turn on all of them."
+   },
+   {
+    "flags": [
+     "-Wextra"
+    ],
+    "description": "Turn on more warnings."
+   },
+   {
+    "flags": [
+     "-Wpedantic",
+     "-pedantic"
+    ],
+    "description": "Warn about code that is not standard."
+   },
+   {
+    "flags": [
+     "-pedantic-errors"
+    ],
+    "description": "Report code that is not standard as an error."
+   },
+   {
+    "flags": [
+     "-Werror"
+    ],
+    "description": "Treat warnings as errors."
+   },
+   {
+    "flags": [
+     "-Werror="
+    ],
+    "arg": "warning",
+    "description": "Treat this warning as an error.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-Wshadow"
+    ],
+    "description": "Warn when a variable hides another one."
+   },
+   {
+    "flags": [
+     "-Wconversion"
+    ],
+    "description": "Warn about conversions that can change a value."
+   },
+   {
+    "flags": [
+     "-Wsign-conversion"
+    ],
+    "description": "Warn about conversions between signed and unsigned."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "description": "Hide all warnings."
+   },
+   {
+    "flags": [
+     "-Wno-"
+    ],
+    "arg": "warning",
+    "description": "Turn this warning off.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "warning",
+    "description": "Turn this warning on.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-fsanitize"
+    ],
+    "arg": "checks",
+    "description": "Add checks at run time, e.g. `address`, `undefined` or `thread`. Slower; for testing."
+   },
+   {
+    "flags": [
+     "-fno-omit-frame-pointer"
+    ],
+    "description": "Keep the frame pointer, for better stack traces."
+   },
+   {
+    "flags": [
+     "-fPIC"
+    ],
+    "description": "Create code that works at any address. Needed for shared libraries."
+   },
+   {
+    "flags": [
+     "-fPIE"
+    ],
+    "description": "Create code for a program that can load at any address."
+   },
+   {
+    "flags": [
+     "-pie"
+    ],
+    "description": "Create a program that can load at any address."
+   },
+   {
+    "flags": [
+     "-flto"
+    ],
+    "description": "Optimize across all files when linking."
+   },
+   {
+    "flags": [
+     "-fno-exceptions"
+    ],
+    "description": "Turn off C++ exceptions."
+   },
+   {
+    "flags": [
+     "-fno-rtti"
+    ],
+    "description": "Turn off type information at run time."
+   },
+   {
+    "flags": [
+     "-fopenmp"
+    ],
+    "description": "Turn on OpenMP."
+   },
+   {
+    "flags": [
+     "-fvisibility"
+    ],
+    "arg": "mode",
+    "description": "Default visibility of symbols: `default` or `hidden`."
+   },
+   {
+    "flags": [
+     "-fstack-protector-strong"
+    ],
+    "description": "Add checks against stack overflows."
+   },
+   {
+    "flags": [
+     "-fno-"
+    ],
+    "arg": "feature",
+    "description": "Turn this compiler feature off.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "arg": "feature",
+    "description": "Turn this compiler feature on.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-march"
+    ],
+    "arg": "cpu",
+    "description": "Use the instructions of this CPU. `native` means this computer; the program may not run on others."
+   },
+   {
+    "flags": [
+     "-mtune"
+    ],
+    "arg": "cpu",
+    "description": "Tune for this CPU, but still run on others."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "arg": "setting",
+    "description": "Machine setting, e.g. `-m32` or `-mavx2`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "description": "Print the dependencies of a file as a Make rule."
+   },
+   {
+    "flags": [
+     "-MM"
+    ],
+    "description": "Like `-M`, without system headers."
+   },
+   {
+    "flags": [
+     "-MD"
+    ],
+    "description": "Write the dependencies to a .d file while compiling."
+   },
+   {
+    "flags": [
+     "-MMD"
+    ],
+    "description": "Like `-MD`, without system headers."
+   },
+   {
+    "flags": [
+     "-MP"
+    ],
+    "description": "Add an empty rule for each header, so a deleted header does not stop Make."
+   },
+   {
+    "flags": [
+     "-MF"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File for the dependencies."
+   },
+   {
+    "flags": [
+     "-MT"
+    ],
+    "arg": "target",
+    "description": "Target name in the dependency rule."
+   },
+   {
+    "flags": [
+     "-save-temps"
+    ],
+    "description": "Keep the intermediate files."
+   },
+   {
+    "flags": [
+     "-pipe"
+    ],
+    "description": "Use pipes instead of temporary files."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Print the commands that run."
+   },
+   {
+    "flags": [
+     "-###"
+    ],
+    "description": "Print the commands, but do not run them."
+   },
+   {
+    "flags": [
+     "--sysroot"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Root directory for headers and libraries."
+   },
+   {
+    "flags": [
+     "-dumpversion"
+    ],
+    "description": "Print the version number only."
+   },
+   {
+    "flags": [
+     "-dumpmachine"
+    ],
+    "description": "Print the target system."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-emit-llvm"
+    ],
+    "description": "With `-S` or `-c`, write LLVM code instead of machine code."
+   },
+   {
+    "flags": [
+     "-stdlib"
+    ],
+    "arg": "library",
+    "description": "C++ library to use: `libc++` or `libstdc++`."
+   },
+   {
+    "flags": [
+     "-Weverything"
+    ],
+    "description": "Turn on every warning. Useful for exploring, not for daily use."
+   },
+   {
+    "flags": [
+     "--target"
+    ],
+    "arg": "triple",
+    "description": "Build for another system, e.g. `aarch64-linux-gnu`."
+   },
+   {
+    "flags": [
+     "-fuse-ld"
+    ],
+    "arg": "linker",
+    "description": "Linker to use, e.g. `lld`."
+   },
+   {
+    "flags": [
+     "-ftime-trace"
+    ],
+    "description": "Write a file that shows where compile time goes."
+   },
+   {
+    "flags": [
+     "-Xclang"
+    ],
+    "arg": "option",
+    "description": "Pass an option to the inner compiler."
+   },
+   {
+    "flags": [
+     "-fmodules"
+    ],
+    "description": "Turn on modules."
+   },
+   {
+    "flags": [
+     "-static-libstdc++"
+    ],
+    "description": "Link the C++ library into the program."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Source, object or library files.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "clang++",
+   "gcc",
+   "clang-tidy",
+   "clang-format",
+   "cmake"
+  ],
+  "combinable": false,
+  "docs": "https://clang.llvm.org/docs/ClangCommandLineReference.html",
+  "verification": {
+   "status": "curated",
+   "source": "LLVM 21 driver option table",
+   "lastVerified": "2026-12-23"
+  },
+  "mistakes": [
+   "Forgetting `-Wall -Wextra`: without them the compiler hides many real mistakes.",
+   "Writing `-lfoo` before the source files: the linker then may not find its functions."
+  ]
+ },
+ {
+  "name": "cmake",
+  "title": "C++ build system generator",
+  "description": "Reads CMakeLists.txt and creates build files for Make, Ninja or an IDE. `--build` then runs the build. A project's CMake files can run any code.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "cpp",
+  "options": [
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Source directory, with CMakeLists.txt."
+   },
+   {
+    "flags": [
+     "-B"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Build directory. It is created if missing.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-G"
+    ],
+    "arg": "generator",
+    "description": "Build system to create, e.g. `Ninja` or `\"Unix Makefiles\"`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "arg": "toolset",
+    "description": "Toolset for the generator."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "arg": "platform",
+    "description": "Platform for the generator, e.g. `x64`."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "arg": "name=value",
+    "description": "Set a cache variable, e.g. `-DCMAKE_BUILD_TYPE=Release`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "arg": "pattern",
+    "argType": "pattern",
+    "description": "Remove matching variables from the cache.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Load this script first to fill the cache."
+   },
+   {
+    "flags": [
+     "--preset"
+    ],
+    "arg": "name",
+    "description": "Use this preset from CMakePresets.json."
+   },
+   {
+    "flags": [
+     "--list-presets"
+    ],
+    "description": "List the presets."
+   },
+   {
+    "flags": [
+     "--toolchain"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Toolchain file, for cross-compiling or vcpkg."
+   },
+   {
+    "flags": [
+     "--install-prefix"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for `cmake --install`."
+   },
+   {
+    "flags": [
+     "--fresh"
+    ],
+    "description": "Delete the cache first and configure from the beginning.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "description": "List the cache variables."
+   },
+   {
+    "flags": [
+     "-LA"
+    ],
+    "description": "List all cache variables, with advanced ones."
+   },
+   {
+    "flags": [
+     "-LH"
+    ],
+    "description": "List the cache variables with their help text."
+   },
+   {
+    "flags": [
+     "-LAH"
+    ],
+    "description": "List all cache variables with their help text."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Only read the cache; do not configure.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Run this CMake script. It creates no build files."
+   },
+   {
+    "flags": [
+     "--graphviz"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write a graph of the dependencies."
+   },
+   {
+    "flags": [
+     "--log-level"
+    ],
+    "arg": "level",
+    "description": "Amount of output, e.g. `VERBOSE` or `WARNING`."
+   },
+   {
+    "flags": [
+     "--debug-output"
+    ],
+    "description": "Print debugging output."
+   },
+   {
+    "flags": [
+     "--debug-find"
+    ],
+    "description": "Print where `find_...` commands look."
+   },
+   {
+    "flags": [
+     "--debug-find-pkg"
+    ],
+    "arg": "packages",
+    "description": "Print where these packages are searched."
+   },
+   {
+    "flags": [
+     "--trace"
+    ],
+    "description": "Print every CMake command that runs."
+   },
+   {
+    "flags": [
+     "--trace-expand"
+    ],
+    "description": "Like `--trace`, with variables filled in."
+   },
+   {
+    "flags": [
+     "--warn-uninitialized"
+    ],
+    "description": "Warn about variables without a value."
+   },
+   {
+    "flags": [
+     "--no-warn-unused-cli"
+    ],
+    "description": "Do not warn about unused `-D` variables."
+   },
+   {
+    "flags": [
+     "-Wno-dev"
+    ],
+    "description": "Hide warnings for the authors of the project."
+   },
+   {
+    "flags": [
+     "-Wdev"
+    ],
+    "description": "Show warnings for the authors of the project."
+   },
+   {
+    "flags": [
+     "--system-information"
+    ],
+    "description": "Print information about this system."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "path",
+    "type": "directory",
+    "description": "Source directory, or an existing build directory.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification",
+   "unknown"
+  ],
+  "related": [
+   "ctest",
+   "ninja",
+   "make",
+   "g++",
+   "clang++"
+  ],
+  "subcommands": {
+   "--build": {
+    "description": "Builds the project in this build directory.",
+    "options": [
+     {
+      "flags": [
+       "-j",
+       "--parallel"
+      ],
+      "arg": "jobs",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also",
+      "optionalNumber": true
+     },
+     {
+      "flags": [
+       "-t",
+       "--target"
+      ],
+      "arg": "target",
+      "description": "Build only this target, e.g. `clean`."
+     },
+     {
+      "flags": [
+       "--config"
+      ],
+      "arg": "config",
+      "description": "Configuration, e.g. `Release`. Needed for Visual Studio and Xcode."
+     },
+     {
+      "flags": [
+       "--clean-first"
+      ],
+      "description": "Run `clean` first."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Print the full commands."
+     },
+     {
+      "flags": [
+       "--preset"
+      ],
+      "arg": "name",
+      "description": "Use this build preset."
+     },
+     {
+      "flags": [
+       "--list-presets"
+      ],
+      "description": "List the build presets."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Build directory.",
+      "optional": true
+     },
+     {
+      "name": "native",
+      "type": "text",
+      "description": "Option for the build tool itself, e.g. Make or Ninja.",
+      "variadic": true,
+      "optional": true,
+      "afterDashes": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "unknown"
+    ],
+    "docs": "https://cmake.org/cmake/help/latest/manual/cmake.1.html"
+   },
+   "--install": {
+    "description": "Installs the built project.",
+    "options": [
+     {
+      "flags": [
+       "--prefix"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Install to this directory."
+     },
+     {
+      "flags": [
+       "--config"
+      ],
+      "arg": "config",
+      "description": "Configuration, e.g. `Release`."
+     },
+     {
+      "flags": [
+       "--component"
+      ],
+      "arg": "name",
+      "description": "Install only this component."
+     },
+     {
+      "flags": [
+       "--strip"
+      ],
+      "description": "Remove symbols from the installed programs."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "More output."
+     },
+     {
+      "flags": [
+       "-j",
+       "--parallel"
+      ],
+      "arg": "jobs",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also",
+      "optionalNumber": true
+     },
+     {
+      "flags": [
+       "--default-directory-permissions"
+      ],
+      "arg": "permissions",
+      "description": "Permissions for new directories."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Build directory."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://cmake.org/cmake/help/latest/manual/cmake.1.html"
+   },
+   "-E": {
+    "description": "Runs a small built-in tool that works the same on every system.",
+    "options": [],
+    "args": [
+     {
+      "name": "command",
+      "type": "name",
+      "description": "Tool name.",
+      "optional": true
+     },
+     {
+      "name": "args",
+      "type": "text",
+      "description": "Arguments of the tool.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://cmake.org/cmake/help/latest/manual/cmake.1.html",
+    "subcommands": {
+     "copy": {
+      "description": "Copies files. The last path is the target.",
+      "args": [
+       {
+        "name": "files",
+        "type": "path",
+        "description": "Files.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "copy_directory": {
+      "description": "Copies directories. The last path is the target.",
+      "args": [
+       {
+        "name": "directories",
+        "type": "path",
+        "description": "Directories.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "copy_if_different": {
+      "description": "Copies files that changed.",
+      "args": [
+       {
+        "name": "files",
+        "type": "path",
+        "description": "Files.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "make_directory": {
+      "description": "Creates directories, with their parents.",
+      "args": [
+       {
+        "name": "directories",
+        "type": "path",
+        "description": "Directories.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "rm": {
+      "description": "Deletes files or directories for good.",
+      "args": [
+       {
+        "name": "files",
+        "type": "path",
+        "description": "Files.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "data-loss"
+      ],
+      "options": [
+       {
+        "flags": [
+         "-r",
+         "-R"
+        ],
+        "description": "Delete directories too."
+       },
+       {
+        "flags": [
+         "-f"
+        ],
+        "description": "Ignore missing files."
+       }
+      ]
+     },
+     "rename": {
+      "description": "Renames a file or directory.",
+      "args": [
+       {
+        "name": "old",
+        "type": "path",
+        "description": "Old name."
+       },
+       {
+        "name": "new",
+        "type": "path",
+        "description": "New name."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "touch": {
+      "description": "Creates files or updates their time.",
+      "args": [
+       {
+        "name": "files",
+        "type": "path",
+        "description": "Files.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "echo": {
+      "description": "Prints text.",
+      "args": [
+       {
+        "name": "text",
+        "type": "text",
+        "description": "Text.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "create_symlink": {
+      "description": "Creates a symbolic link.",
+      "args": [
+       {
+        "name": "target",
+        "type": "path",
+        "description": "What the link points to."
+       },
+       {
+        "name": "link",
+        "type": "path",
+        "description": "Name of the link."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "sha256sum": {
+      "description": "Prints the SHA-256 checksum of files.",
+      "args": [
+       {
+        "name": "files",
+        "type": "path",
+        "description": "Files.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "environment": {
+      "description": "Prints the environment variables. They can contain secrets.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "capabilities": {
+      "description": "Prints the abilities of this CMake as JSON.",
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "sleep": {
+      "description": "Waits.",
+      "args": [
+       {
+        "name": "seconds",
+        "type": "number",
+        "description": "Seconds.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "time": {
+      "description": "Runs a command and prints how long it takes.",
+      "args": [
+       {
+        "name": "command",
+        "type": "command",
+        "description": "Command to run.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "unknown"
+      ]
+     },
+     "chdir": {
+      "description": "Runs a command in another directory.",
+      "args": [
+       {
+        "name": "directory",
+        "type": "directory",
+        "description": "Directory."
+       },
+       {
+        "name": "command",
+        "type": "command",
+        "description": "Command to run.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "unknown"
+      ]
+     }
+    }
+   },
+   "--workflow": {
+    "description": "Runs several steps from a workflow preset.",
+    "options": [
+     {
+      "flags": [
+       "--preset"
+      ],
+      "arg": "name",
+      "description": "Workflow preset."
+     },
+     {
+      "flags": [
+       "--list-presets"
+      ],
+      "description": "List the workflow presets."
+     },
+     {
+      "flags": [
+       "--fresh"
+      ],
+      "description": "Configure from the beginning."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification",
+     "unknown"
+    ],
+    "docs": "https://cmake.org/cmake/help/latest/manual/cmake.1.html"
+   }
+  },
+  "combinable": false,
+  "mistakes": [
+   "Running `cmake .` in the source directory: it mixes build files with your code. Use `cmake -B build`.",
+   "Leaving out `CMAKE_BUILD_TYPE` with Make or Ninja: the program is then built without optimization."
+  ],
+  "docs": "https://cmake.org/cmake/help/latest/manual/cmake.1.html",
+  "verification": {
+   "status": "curated",
+   "source": "CMake 4.1 manual",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "ctest",
+  "title": "CMake test runner",
+  "description": "Runs the tests of a CMake project from its build directory.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "cpp",
+  "options": [
+   {
+    "flags": [
+     "-j",
+     "--parallel"
+    ],
+    "arg": "jobs",
+    "argType": "number",
+    "description": "Number of parallel tests.",
+    "attached": "also",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "--output-on-failure"
+    ],
+    "description": "Show the output of failed tests."
+   },
+   {
+    "flags": [
+     "--test-dir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Build directory with the tests."
+   },
+   {
+    "flags": [
+     "-C",
+     "--build-config"
+    ],
+    "arg": "config",
+    "description": "Configuration, e.g. `Release`."
+   },
+   {
+    "flags": [
+     "-R",
+     "--tests-regex"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Run only tests whose name matches."
+   },
+   {
+    "flags": [
+     "-E",
+     "--exclude-regex"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Leave out tests whose name matches."
+   },
+   {
+    "flags": [
+     "-L",
+     "--label-regex"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Run only tests whose label matches."
+   },
+   {
+    "flags": [
+     "-LE",
+     "--label-exclude"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Leave out tests whose label matches."
+   },
+   {
+    "flags": [
+     "-N",
+     "--show-only"
+    ],
+    "description": "List the tests, but do not run them.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-V",
+     "--verbose"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "-VV",
+     "--extra-verbose"
+    ],
+    "description": "Even more output."
+   },
+   {
+    "flags": [
+     "-Q",
+     "--quiet"
+    ],
+    "description": "Print nothing."
+   },
+   {
+    "flags": [
+     "--progress"
+    ],
+    "description": "Show progress on one line."
+   },
+   {
+    "flags": [
+     "--stop-on-failure"
+    ],
+    "description": "Stop at the first failed test."
+   },
+   {
+    "flags": [
+     "--rerun-failed"
+    ],
+    "description": "Run only the tests that failed last time."
+   },
+   {
+    "flags": [
+     "--repeat"
+    ],
+    "arg": "mode",
+    "argType": "n",
+    "description": "Repeat tests, e.g. `until-fail:10` or `until-pass:3`."
+   },
+   {
+    "flags": [
+     "--timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Default time limit for a test."
+   },
+   {
+    "flags": [
+     "--schedule-random"
+    ],
+    "description": "Run the tests in random order."
+   },
+   {
+    "flags": [
+     "--preset"
+    ],
+    "arg": "name",
+    "description": "Use this test preset."
+   },
+   {
+    "flags": [
+     "--list-presets"
+    ],
+    "description": "List the test presets."
+   },
+   {
+    "flags": [
+     "--print-labels"
+    ],
+    "description": "List the labels."
+   },
+   {
+    "flags": [
+     "--no-tests"
+    ],
+    "arg": "action",
+    "description": "What to do without tests: `error` or `ignore`."
+   },
+   {
+    "flags": [
+     "--output-junit"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the results as JUnit XML.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-O",
+     "--output-log"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the output to this file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "cmake"
+  ],
+  "combinable": false,
+  "docs": "https://cmake.org/cmake/help/latest/manual/ctest.1.html",
+  "verification": {
+   "status": "curated",
+   "source": "CMake 4.1 manual for ctest",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "make",
+  "title": "GNU Make build tool",
+  "description": "Builds targets by the rules in a Makefile. It runs the shell commands in that file, so read it before you use it.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "cpp",
+  "options": [
+   {
+    "flags": [
+     "-j",
+     "--jobs"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Number of parallel jobs. Without a number there is no limit.",
+    "attached": "also",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-C",
+     "--directory"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Go to this directory first."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file",
+     "--makefile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this makefile."
+   },
+   {
+    "flags": [
+     "-B",
+     "--always-make"
+    ],
+    "description": "Build everything, even what is up to date."
+   },
+   {
+    "flags": [
+     "-n",
+     "--just-print",
+     "--dry-run",
+     "--recon"
+    ],
+    "description": "Print the commands, but do not run them. Lines that start with `+` still run."
+   },
+   {
+    "flags": [
+     "-k",
+     "--keep-going"
+    ],
+    "description": "Continue with other targets after an error."
+   },
+   {
+    "flags": [
+     "-S",
+     "--no-keep-going",
+     "--stop"
+    ],
+    "description": "Stop at the first error."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-errors"
+    ],
+    "description": "Ignore all errors."
+   },
+   {
+    "flags": [
+     "-s",
+     "--silent",
+     "--quiet"
+    ],
+    "description": "Do not print the commands."
+   },
+   {
+    "flags": [
+     "--no-silent"
+    ],
+    "description": "Print the commands."
+   },
+   {
+    "flags": [
+     "-e",
+     "--environment-overrides"
+    ],
+    "description": "Environment variables replace variables in the makefile."
+   },
+   {
+    "flags": [
+     "-E",
+     "--eval"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Read this text as makefile code."
+   },
+   {
+    "flags": [
+     "-I",
+     "--include-dir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look here for included makefiles."
+   },
+   {
+    "flags": [
+     "-l",
+     "--load-average"
+    ],
+    "arg": "load",
+    "argType": "number",
+    "description": "Start no new jobs above this system load.",
+    "attached": "also",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-L",
+     "--check-symlink-times"
+    ],
+    "description": "Use the newer time of a link and its target."
+   },
+   {
+    "flags": [
+     "-o",
+     "--old-file",
+     "--assume-old"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Do not rebuild this file."
+   },
+   {
+    "flags": [
+     "-W",
+     "--what-if",
+     "--new-file",
+     "--assume-new"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Treat this file as just changed."
+   },
+   {
+    "flags": [
+     "-O",
+     "--output-sync"
+    ],
+    "description": "Keep the output of parallel jobs together."
+   },
+   {
+    "flags": [
+     "-p",
+     "--print-data-base"
+    ],
+    "description": "Print all rules and variables."
+   },
+   {
+    "flags": [
+     "-q",
+     "--question"
+    ],
+    "description": "Run nothing; the exit code tells whether the target is up to date.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-r",
+     "--no-builtin-rules"
+    ],
+    "description": "Do not use the built-in rules."
+   },
+   {
+    "flags": [
+     "-R",
+     "--no-builtin-variables"
+    ],
+    "description": "Do not use the built-in variables."
+   },
+   {
+    "flags": [
+     "-t",
+     "--touch"
+    ],
+    "description": "Mark files as up to date without building them."
+   },
+   {
+    "flags": [
+     "--trace"
+    ],
+    "description": "Print why each target is built."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Print debugging output."
+   },
+   {
+    "flags": [
+     "--debug"
+    ],
+    "description": "Print debugging output; `=flags` chooses the kind."
+   },
+   {
+    "flags": [
+     "-w",
+     "--print-directory"
+    ],
+    "description": "Print the directory."
+   },
+   {
+    "flags": [
+     "--no-print-directory"
+    ],
+    "description": "Do not print the directory."
+   },
+   {
+    "flags": [
+     "--shuffle"
+    ],
+    "description": "Build in random order, to find missing dependencies."
+   },
+   {
+    "flags": [
+     "--warn-undefined-variables"
+    ],
+    "description": "Warn about undefined variables."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "targets",
+    "type": "name",
+    "description": "Target to build, or a variable as `NAME=value`. The Makefile defines what it does.",
+    "variadic": true,
+    "optional": true,
+    "values": {
+     "all": "By convention: builds everything.",
+     "clean": {
+      "description": "By convention: deletes the files that the build created.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "distclean": {
+      "description": "By convention: also deletes the files that configuring created.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "install": {
+      "description": "By convention: copies the program to the system.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     "uninstall": {
+      "description": "By convention: removes the installed files.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     "check": "By convention: runs the tests.",
+     "test": "By convention: runs the tests.",
+     "dist": {
+      "description": "By convention: creates an archive for release.",
+      "risks": [
+       "file-modification"
+      ]
+     }
+    }
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "cmake",
+   "ninja",
+   "g++"
+  ],
+  "docs": "https://www.gnu.org/software/make/manual/html_node/Options-Summary.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU Make manual page",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "ninja",
+  "title": "Ninja build tool",
+  "description": "A small and fast build tool. It runs the commands in build.ninja, which CMake or Meson usually writes.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "cpp",
+  "options": [
+   {
+    "flags": [
+     "-C"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Go to this directory first."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this build file."
+   },
+   {
+    "flags": [
+     "-j"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Number of parallel jobs; 0 means no limit.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-k"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Continue until this many jobs fail; 0 means no limit.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "arg": "load",
+    "argType": "number",
+    "description": "Start no new jobs above this system load.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Show what would run, but run nothing."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Print the full commands."
+   },
+   {
+    "flags": [
+     "--quiet"
+    ],
+    "description": "Hide the progress."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "arg": "mode",
+    "description": "Debugging mode; `list` shows them, `explain` prints why something is built."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "tool",
+    "description": "Run a tool such as `clean`, `targets`, `deps` or `compdb`; `list` shows them."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "arg": "flag",
+    "description": "Change warnings; `list` shows them."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "targets",
+    "type": "name",
+    "description": "Target to build, or arguments for the `-t` tool.",
+    "variadic": true,
+    "optional": true,
+    "values": {
+     "clean": {
+      "description": "Deletes the files that the build created.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "all": "Builds everything, when the project defines it.",
+     "install": {
+      "description": "Installs the project, when it defines it.",
+      "risks": [
+       "system-modification"
+      ]
+     },
+     "test": "Runs the tests, when the project defines it."
+    }
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "cmake",
+   "make"
+  ],
+  "combinable": false,
+  "docs": "https://ninja-build.org/manual.html",
+  "verification": {
+   "status": "curated",
+   "source": "Ninja source (usage text)",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "gdb",
+  "title": "GNU debugger",
+  "description": "Runs a program step by step and shows its variables and call stack. Build with `-g` first.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "cpp",
+  "options": [
+   {
+    "flags": [
+     "-p",
+     "--pid",
+     "-pid"
+    ],
+    "arg": "pid",
+    "argType": "number",
+    "description": "Attach to this running program. It stops meanwhile."
+   },
+   {
+    "flags": [
+     "-c",
+     "--core",
+     "-core"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Open this core dump."
+   },
+   {
+    "flags": [
+     "-ex",
+     "--eval-command",
+     "-eval-command"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Run this GDB command after loading. Can be repeated."
+   },
+   {
+    "flags": [
+     "-iex",
+     "--init-eval-command",
+     "-init-eval-command"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Run this GDB command before loading."
+   },
+   {
+    "flags": [
+     "-x",
+     "--command",
+     "-command"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Run the GDB commands in this file."
+   },
+   {
+    "flags": [
+     "--batch",
+     "-batch"
+    ],
+    "description": "Exit when the commands are done."
+   },
+   {
+    "flags": [
+     "--batch-silent",
+     "-batch-silent"
+    ],
+    "description": "Like `--batch`, without output of GDB."
+   },
+   {
+    "flags": [
+     "--tui",
+     "-tui"
+    ],
+    "description": "Show source code in a text interface."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet",
+     "-quiet",
+     "--silent",
+     "-silent"
+    ],
+    "description": "Do not print the start message."
+   },
+   {
+    "flags": [
+     "-nx",
+     "--nx",
+     "-n"
+    ],
+    "description": "Do not read any .gdbinit file."
+   },
+   {
+    "flags": [
+     "-nh",
+     "--nh"
+    ],
+    "description": "Do not read ~/.gdbinit."
+   },
+   {
+    "flags": [
+     "-d",
+     "--directory",
+     "-directory"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for source files here."
+   },
+   {
+    "flags": [
+     "-s",
+     "--symbols",
+     "-symbols"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read symbols from this file."
+   },
+   {
+    "flags": [
+     "-e",
+     "--exec",
+     "-exec"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Program to debug."
+   },
+   {
+    "flags": [
+     "--se",
+     "-se"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Program and symbols in one file."
+   },
+   {
+    "flags": [
+     "--cd",
+     "-cd"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Go to this directory first."
+   },
+   {
+    "flags": [
+     "--tty",
+     "-tty"
+    ],
+    "arg": "device",
+    "description": "Terminal for the program."
+   },
+   {
+    "flags": [
+     "--readnow",
+     "-readnow"
+    ],
+    "description": "Read all symbols at once."
+   },
+   {
+    "flags": [
+     "--write",
+     "-write"
+    ],
+    "description": "Allow changes to the program file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version",
+     "-version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help",
+     "-help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "program",
+    "type": "file",
+    "description": "Program to debug.",
+    "optional": true
+   },
+   {
+    "name": "core-or-pid",
+    "type": "text",
+    "description": "Core dump or process ID.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "g++",
+   "valgrind"
+  ],
+  "subcommands": {
+   "--args": {
+    "description": "The next word is the program, and everything after it goes to the program.",
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Program with its arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "-args": {
+    "description": "The next word is the program, and everything after it goes to the program.",
+    "args": [
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Program with its arguments.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   }
+  },
+  "combinable": false,
+  "docs": "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Invoking-GDB.html",
+  "verification": {
+   "status": "curated",
+   "source": "GDB source (usage text)",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "valgrind",
+  "title": "Memory error detector",
+  "description": "Runs a program and reports memory errors and leaks. The program runs much slower.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "cpp",
+  "options": [
+   {
+    "flags": [
+     "--tool"
+    ],
+    "arg": "name",
+    "description": "Tool to use: `memcheck` (default), `cachegrind`, `callgrind`, `helgrind`, `drd` or `massif`."
+   },
+   {
+    "flags": [
+     "--leak-check"
+    ],
+    "arg": "mode",
+    "description": "Look for memory leaks: `no`, `summary` or `full`."
+   },
+   {
+    "flags": [
+     "--show-leak-kinds"
+    ],
+    "arg": "kinds",
+    "description": "Kinds of leaks to show, or `all`."
+   },
+   {
+    "flags": [
+     "--errors-for-leak-kinds"
+    ],
+    "arg": "kinds",
+    "description": "Kinds of leaks that count as errors."
+   },
+   {
+    "flags": [
+     "--track-origins"
+    ],
+    "arg": "yes|no",
+    "description": "Show where uninitialized values come from. Slower."
+   },
+   {
+    "flags": [
+     "--undef-value-errors"
+    ],
+    "arg": "yes|no",
+    "description": "Report uses of uninitialized values."
+   },
+   {
+    "flags": [
+     "--error-exitcode"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Return this exit code when errors are found. For CI."
+   },
+   {
+    "flags": [
+     "--exit-on-first-error"
+    ],
+    "arg": "yes|no",
+    "description": "Stop at the first error."
+   },
+   {
+    "flags": [
+     "--suppressions"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Ignore the errors in this file."
+   },
+   {
+    "flags": [
+     "--gen-suppressions"
+    ],
+    "arg": "mode",
+    "description": "Print suppressions for the errors."
+   },
+   {
+    "flags": [
+     "--log-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write messages to this file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--xml"
+    ],
+    "arg": "yes|no",
+    "description": "Write the errors as XML."
+   },
+   {
+    "flags": [
+     "--xml-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File for the XML output.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--trace-children"
+    ],
+    "arg": "yes|no",
+    "description": "Also check child processes."
+   },
+   {
+    "flags": [
+     "--child-silent-after-fork"
+    ],
+    "arg": "yes|no",
+    "description": "Hide output of child processes."
+   },
+   {
+    "flags": [
+     "--track-fds"
+    ],
+    "arg": "mode",
+    "description": "Report files that stay open."
+   },
+   {
+    "flags": [
+     "--num-callers"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Number of lines in a stack trace."
+   },
+   {
+    "flags": [
+     "--time-stamp"
+    ],
+    "arg": "yes|no",
+    "description": "Add times to messages."
+   },
+   {
+    "flags": [
+     "--vgdb"
+    ],
+    "arg": "mode",
+    "description": "Let GDB connect."
+   },
+   {
+    "flags": [
+     "--vgdb-error"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Wait for GDB after this many errors; 0 means at the start."
+   },
+   {
+    "flags": [
+     "--read-var-info"
+    ],
+    "arg": "yes|no",
+    "description": "Read more information about variables. Slower."
+   },
+   {
+    "flags": [
+     "--stacks"
+    ],
+    "arg": "yes|no",
+    "description": "For `massif`: measure the stack too."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Print only errors."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "command",
+    "type": "command",
+    "description": "Program to check, with its arguments.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "unknown"
+  ],
+  "related": [
+   "gdb",
+   "g++"
+  ],
+  "combinable": false,
+  "docs": "https://valgrind.org/docs/manual/manual-core.html",
+  "verification": {
+   "status": "curated",
+   "source": "Valgrind source (usage text)",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "clang-format",
+  "title": "C++ code formatter",
+  "description": "Formats C, C++ and similar code. Without `-i` it prints the result and changes no file.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "cpp",
+  "options": [
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Change the files in place.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-n",
+     "--dry-run",
+     "-dry-run"
+    ],
+    "description": "Change nothing; report what is not formatted."
+   },
+   {
+    "flags": [
+     "--Werror",
+     "-Werror"
+    ],
+    "description": "Return an error code when something is not formatted. Use it with `--dry-run`."
+   },
+   {
+    "flags": [
+     "--style",
+     "-style"
+    ],
+    "arg": "style",
+    "description": "Style: `file` reads .clang-format; or `LLVM`, `Google`, `Chromium`, `Mozilla`, `WebKit`, `Microsoft` or `GNU`."
+   },
+   {
+    "flags": [
+     "--fallback-style",
+     "-fallback-style"
+    ],
+    "arg": "style",
+    "description": "Style to use when no .clang-format is found."
+   },
+   {
+    "flags": [
+     "--dump-config",
+     "-dump-config"
+    ],
+    "description": "Print the settings, to create a .clang-format file."
+   },
+   {
+    "flags": [
+     "--files",
+     "-files"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with a list of files to format."
+   },
+   {
+    "flags": [
+     "--lines",
+     "-lines"
+    ],
+    "arg": "start",
+    "argType": "end",
+    "description": "Format only these lines."
+   },
+   {
+    "flags": [
+     "--offset",
+     "-offset"
+    ],
+    "arg": "byte",
+    "argType": "number",
+    "description": "Start at this byte."
+   },
+   {
+    "flags": [
+     "--length",
+     "-length"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "Format this many bytes."
+   },
+   {
+    "flags": [
+     "--assume-filename",
+     "-assume-filename"
+    ],
+    "arg": "name",
+    "description": "File name to assume for standard input."
+   },
+   {
+    "flags": [
+     "--sort-includes",
+     "-sort-includes"
+    ],
+    "description": "Sort the `#include` lines."
+   },
+   {
+    "flags": [
+     "--output-replacements-xml",
+     "-output-replacements-xml"
+    ],
+    "description": "Print the changes as XML."
+   },
+   {
+    "flags": [
+     "--verbose",
+     "-verbose"
+    ],
+    "description": "List the files."
+   },
+   {
+    "flags": [
+     "--version",
+     "-version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help",
+     "-help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Files to format; default is standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "clang-tidy",
+   "clang++"
+  ],
+  "combinable": false,
+  "docs": "https://clang.llvm.org/docs/ClangFormat.html",
+  "verification": {
+   "status": "curated",
+   "source": "LLVM 21 ClangFormat documentation",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "clang-tidy",
+  "title": "C++ linter",
+  "description": "Finds bugs and style problems in C++ code, and can fix some of them.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "cpp",
+  "options": [
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Build directory with compile_commands.json."
+   },
+   {
+    "flags": [
+     "--checks",
+     "-checks"
+    ],
+    "arg": "patterns",
+    "description": "Checks to use, separated by commas. `-` turns a check off, e.g. `-*,bugprone-*`."
+   },
+   {
+    "flags": [
+     "--fix",
+     "-fix"
+    ],
+    "description": "Apply the suggested fixes.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--fix-errors",
+     "-fix-errors"
+    ],
+    "description": "Apply fixes even when the code does not compile.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--fix-notes",
+     "-fix-notes"
+    ],
+    "description": "Also apply fixes from notes.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--header-filter",
+     "-header-filter"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Also report problems in matching headers."
+   },
+   {
+    "flags": [
+     "--exclude-header-filter",
+     "-exclude-header-filter"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Report no problems in matching headers."
+   },
+   {
+    "flags": [
+     "--warnings-as-errors",
+     "-warnings-as-errors"
+    ],
+    "arg": "patterns",
+    "description": "Checks that count as errors."
+   },
+   {
+    "flags": [
+     "--list-checks",
+     "-list-checks"
+    ],
+    "description": "List the active checks."
+   },
+   {
+    "flags": [
+     "--explain-config",
+     "-explain-config"
+    ],
+    "description": "Show which file turns on each check."
+   },
+   {
+    "flags": [
+     "--dump-config",
+     "-dump-config"
+    ],
+    "description": "Print the settings."
+   },
+   {
+    "flags": [
+     "--verify-config",
+     "-verify-config"
+    ],
+    "description": "Check the settings."
+   },
+   {
+    "flags": [
+     "--config",
+     "-config"
+    ],
+    "arg": "yaml",
+    "description": "Settings as YAML text."
+   },
+   {
+    "flags": [
+     "--config-file",
+     "-config-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Settings file."
+   },
+   {
+    "flags": [
+     "--format-style",
+     "-format-style"
+    ],
+    "arg": "style",
+    "description": "Style for the fixed code."
+   },
+   {
+    "flags": [
+     "--export-fixes",
+     "-export-fixes"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Save the fixes in this file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--extra-arg",
+     "-extra-arg"
+    ],
+    "arg": "option",
+    "description": "Add an option for the compiler."
+   },
+   {
+    "flags": [
+     "--extra-arg-before",
+     "-extra-arg-before"
+    ],
+    "arg": "option",
+    "description": "Add an option before the others."
+   },
+   {
+    "flags": [
+     "--line-filter",
+     "-line-filter"
+    ],
+    "arg": "json",
+    "description": "Report only these lines."
+   },
+   {
+    "flags": [
+     "--system-headers",
+     "-system-headers"
+    ],
+    "description": "Also report problems in system headers."
+   },
+   {
+    "flags": [
+     "--quiet",
+     "-quiet"
+    ],
+    "description": "Less output."
+   },
+   {
+    "flags": [
+     "--use-color",
+     "-use-color"
+    ],
+    "description": "Use colors."
+   },
+   {
+    "flags": [
+     "--version",
+     "-version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help",
+     "-help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Source files.",
+    "variadic": true,
+    "optional": true
+   },
+   {
+    "name": "compiler-options",
+    "type": "text",
+    "description": "Option for the compiler. After `--`, clang-tidy needs no compile_commands.json.",
+    "variadic": true,
+    "optional": true,
+    "afterDashes": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "clang-format",
+   "cppcheck"
+  ],
+  "combinable": false,
+  "docs": "https://clang.llvm.org/extra/clang-tidy/",
+  "verification": {
+   "status": "curated",
+   "source": "LLVM 21 clang-tidy documentation",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "cppcheck",
+  "title": "C++ static analyzer",
+  "description": "Looks for bugs in C and C++ code without compiling it.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "cpp",
+  "options": [
+   {
+    "flags": [
+     "--enable"
+    ],
+    "arg": "groups",
+    "description": "Turn on more checks: `warning`, `style`, `performance`, `portability`, `information`, `unusedFunction` or `all`."
+   },
+   {
+    "flags": [
+     "--disable"
+    ],
+    "arg": "groups",
+    "description": "Turn off a group of checks."
+   },
+   {
+    "flags": [
+     "--inconclusive"
+    ],
+    "description": "Also report uncertain results."
+   },
+   {
+    "flags": [
+     "--error-exitcode"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Return this exit code when errors are found. For CI."
+   },
+   {
+    "flags": [
+     "--suppress"
+    ],
+    "arg": "id",
+    "description": "Ignore this error, e.g. `memleak:file.cpp`."
+   },
+   {
+    "flags": [
+     "--suppressions-list"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Ignore the errors in this file."
+   },
+   {
+    "flags": [
+     "--inline-suppr"
+    ],
+    "description": "Obey suppressions in comments."
+   },
+   {
+    "flags": [
+     "--project"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read a project, e.g. compile_commands.json or a Visual Studio solution."
+   },
+   {
+    "flags": [
+     "--std"
+    ],
+    "arg": "standard",
+    "description": "Language standard, e.g. `c++20`."
+   },
+   {
+    "flags": [
+     "--language"
+    ],
+    "arg": "language",
+    "description": "Treat files as `c` or `c++`."
+   },
+   {
+    "flags": [
+     "--platform"
+    ],
+    "arg": "platform",
+    "description": "Sizes of types, e.g. `unix64` or `win64`."
+   },
+   {
+    "flags": [
+     "--library"
+    ],
+    "arg": "name",
+    "description": "Load knowledge about a library."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for headers here.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "arg": "name",
+    "description": "Define a macro.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "arg": "name",
+    "description": "Treat a macro as not defined.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Leave out this file or directory.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-j"
+    ],
+    "arg": "n",
+    "argType": "number",
+    "description": "Number of parallel jobs.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--force"
+    ],
+    "description": "Check every combination of macros. Can be slow."
+   },
+   {
+    "flags": [
+     "--check-level"
+    ],
+    "arg": "level",
+    "description": "`normal` or `exhaustive`."
+   },
+   {
+    "flags": [
+     "--cppcheck-build-dir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Save results here, so the next run is faster."
+   },
+   {
+    "flags": [
+     "--file-list"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with a list of files to check."
+   },
+   {
+    "flags": [
+     "--template"
+    ],
+    "arg": "format",
+    "description": "Format of the messages, e.g. `gcc`."
+   },
+   {
+    "flags": [
+     "--output-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the results to this file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--xml"
+    ],
+    "description": "Write the results as XML."
+   },
+   {
+    "flags": [
+     "--errorlist"
+    ],
+    "description": "List all error messages as XML."
+   },
+   {
+    "flags": [
+     "--doc"
+    ],
+    "description": "Describe the checks."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Hide the progress."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "More details."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Print the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "paths",
+    "type": "path",
+    "description": "Files or directories.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "clang-tidy"
+  ],
+  "combinable": false,
+  "docs": "https://cppcheck.sourceforge.io/manual.html",
+  "verification": {
+   "status": "curated",
+   "source": "Cppcheck source (command line parser)",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
   "name": "java",
   "title": "Java launcher",
   "description": "Runs a Java program: a class, a JAR file, a module or a single .java source file.",

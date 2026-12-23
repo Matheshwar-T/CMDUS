@@ -28,7 +28,7 @@ describe('PHP commands', () => {
     expect(explain('php artisan migrate', 'bash').risks).not.toContain('data-loss');
     expect(explain('composer show', 'bash').risks).toEqual(['read-only']);
   });
-  it('does not treat other paths as known tools', () => { expect(unknown('./phpunit')).toContain('./phpunit'); });
+  it('does not treat other paths as known tools', () => { expect(explain('./phpunit', 'bash').nodes[0].role).toBe('Local program'); });
 });
 
 describe('PHP serialize', () => {

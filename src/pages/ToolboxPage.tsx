@@ -7,12 +7,13 @@ import { dockerRunToCompose } from '../toolbox/compose';
 import { InlineMarkdown } from '../components/Markdown';
 import { jsonToPhp, jsonToPhpCode, phpToJson } from '../toolbox/php';
 import { jsonToProperties, propertiesToJson, propertiesToYaml } from '../toolbox/properties';
+import { cppToText, textToCpp, textToRaw } from '../toolbox/cppstring';
 import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../toolbox/tools';
 
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'Regex tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -305,6 +306,23 @@ function Properties() {
   );
 }
 
+const CPP_MODES = { cpp: ['Text → C++ string', textToCpp], raw: ['Text → C++ raw string', textToRaw], text: ['C++ string → text', cppToText] } as const;
+
+function Cpp() {
+  const [t, setT] = useState('{"path": "C:\\\\temp"}\n<a href="x">Zoë</a>');
+  const [mode, setMode] = useState<keyof typeof CPP_MODES>('cpp');
+  const [res, err] = attempt(() => CPP_MODES[mode][1](t));
+  return (
+    <div className="stack">
+      <textarea rows={6} aria-label={mode === 'text' ? 'C++ string literal' : 'Text'} value={t} spellCheck={false} onChange={e => setT(e.target.value)} />
+      <div className="row"><label htmlFor="c-dir">Convert</label><select id="c-dir" value={mode} onChange={e => setMode(e.target.value as keyof typeof CPP_MODES)}>{Object.entries(CPP_MODES).map(([k, [label]]) => <option key={k} value={k}>{label}</option>)}</select>{res !== null && <button onClick={() => navigator.clipboard?.writeText(res)}>Copy</button>}</div>
+      <p className="muted">Save the source file as UTF-8. Raw strings (<code>R"(...)"</code>) need C++11 and keep line breaks and backslashes as they are.</p>
+      <Err msg={err} />
+      {res !== null && <pre className="code out">{res}</pre>}
+    </div>
+  );
+}
+
 function Time() {
   const [t, setT] = useState(String(Math.floor(Date.now() / 1000)));
   const [d, setD] = useState(new Date().toISOString().slice(0, 16));
@@ -321,7 +339,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, css: Css, yaml: Yaml, toml: Toml, compose: Compose, php: Php, properties: Properties, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, css: Css, yaml: Yaml, toml: Toml, compose: Compose, php: Php, properties: Properties, cpp: Cpp, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

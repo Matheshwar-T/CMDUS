@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.14.0 — 2026-12-23
+
+- C++ everywhere: new specs for `g++`, `gcc`, `clang++`, `clang`, `cmake`, `ctest`, `make`, `ninja`, `gdb`, `valgrind`, `clang-format`, `clang-tidy` and `cppcheck`, with option names checked against the official manuals and sources. Versioned names such as `g++-14` work too.
+- C++ category, cheat sheet and a tip about warnings and sanitizers.
+- Toolbox: text to C++ string literal or raw string, and back.
+- Words after `--` are explained as options for the inner tool, for example in `clang-tidy a.cpp -- -Iinclude`.
+- `make -j test` no longer reads `test` as the number of jobs.
+- `./program` is described as a local program instead of an unrecognized command.
+
 ## 0.13.0 — 2026-12-23
 
 - Java everywhere: new specs for `java`, `javac`, `jar`, `jshell`, `javap`, `javadoc`, `jdeps`, `jlink`, `jps`, `jstack`, `jmap`, `jcmd`, `keytool`, Maven and Gradle (with `mvnw` and `gradlew`), checked against the JDK 25 manual pages, the Maven source and the Gradle user guide.

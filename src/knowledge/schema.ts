@@ -17,6 +17,8 @@ export interface OptionSpec {
   risks?: RiskTag[];
   /** The value is written directly after the flag (-Xmx2g). `also`: a separate word works too (mvn -D name). */
   attached?: 'only' | 'also';
+  /** The value may be left out; the next word is the value only if it is a number (make -j 8). */
+  optionalNumber?: boolean;
 }
 
 export interface ArgSpec {
@@ -27,6 +29,8 @@ export interface ArgSpec {
   optional?: boolean;
   /** Applies only when no subcommand was given, e.g. `yarn <script>`. */
   topLevel?: boolean;
+  /** Receives the words after `--`. */
+  afterDashes?: boolean;
   /** Known values, e.g. Maven phases. */
   values?: Record<string, string | { description: string; risks?: RiskTag[] }>;
 }

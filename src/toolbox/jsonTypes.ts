@@ -1,4 +1,4 @@
-/** Types for classes, taken from an example in JSON. Used by the Dart and C# converters. */
+/** Types for classes, taken from an example in JSON. Used by the Dart, C# and Rust converters. */
 export const MAX_JSON = 200_000;
 const MAX_DEPTH = 32;
 
@@ -8,7 +8,7 @@ export type T = { nullable: boolean } & (
   | { k: 'object'; fields: Map<string, T>; name: string });
 export type Obj = Extract<T, { k: 'object' }>;
 
-const words = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z])([A-Z][a-z])/g, '$1 $2').split(/[^A-Za-z0-9]+/).filter(Boolean);
+export const words = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z])([A-Z][a-z])/g, '$1 $2').split(/[^A-Za-z0-9]+/).filter(Boolean);
 export const pascal = (s: string) => words(s).map(w => w[0].toUpperCase() + w.slice(1).toLowerCase()).join('');
 /** Class for the items of a list: tags → Tag. */
 const singular = (s: string) => (/ies$/i.test(s) ? s.replace(/ies$/i, 'y') : /(ss|us|is)$/i.test(s) ? s : s.replace(/s$/i, ''));

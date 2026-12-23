@@ -29,6 +29,8 @@ export interface ArgSpec {
   optional?: boolean;
   /** Applies only when no subcommand was given, e.g. `yarn <script>`. */
   topLevel?: boolean;
+  /** For a leading argument: it is recognized by this start, e.g. + in `cargo +nightly`. */
+  startsWith?: string;
   /** Receives the words after `--`. */
   afterDashes?: boolean;
   /** Known values, e.g. Maven phases. */
@@ -36,6 +38,8 @@ export interface ArgSpec {
 }
 
 export interface CommandSpec {
+  /** Optional argument before the subcommand and options, as in `cargo +nightly build`. */
+  leadingArg?: ArgSpec;
   /** Options after the first argument belong to the program that is started, as in `dart run app.dart --name x`. */
   programArgs?: boolean;
   name: string;

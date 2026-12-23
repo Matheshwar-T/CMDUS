@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.19.0 — 2026-12-23
+
+- Rust everywhere: new specs for `cargo`, `rustc`, `rustup` and `rustfmt`, checked against the tools of Rust 1.100.
+- Rust category, cheat sheet (with `Cargo.toml`) and a tip about `cargo check` and `--release`.
+- Toolbox: JSON to Rust structs for serde.
+- `+nightly` in `cargo +nightly build` is explained.
+- PowerShell: options that differ only in case, such as `rustc -O` and `-o`, are no longer mixed up.
+
 ## 0.18.0 — 2026-12-23
 
 - C# everywhere: a new spec for `dotnet` with its subcommands, including `ef`, `tool`, `nuget`, `sln` and `workload`, checked against the official documentation.

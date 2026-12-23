@@ -256,7 +256,7 @@ function asLevel(s: CommandSpec | SubSpec, root?: CommandSpec): Level {
   return {
     options: s.options ?? [], args: s.args ?? [], subcommands: s.subcommands,
     combinable: root ? root.combinable !== false && !root.caseInsensitive : true,
-    ci: root?.caseInsensitive ?? false, docs: s.docs, programArgs: s.programArgs, leadingArg: 'leadingArg' in s ? s.leadingArg : undefined,
+    ci: root?.caseInsensitive ?? false, docs: s.docs, programArgs: s.programArgs, leadingArg: s.leadingArg,
   };
 }
 
@@ -326,7 +326,8 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
         continue;
       }
     }
-    if (level.leadingArg && !ended && !positionals.length && !raw.startsWith('-') && Object.hasOwn(level.subcommands ?? {}, words[i + 1]?.raw)) {
+    if (level.leadingArg && !ended && !positionals.length && !raw.startsWith('-')
+      && (level.leadingArg.startsWith ? raw.startsWith(level.leadingArg.startsWith) : Object.hasOwn(level.subcommands ?? {}, words[i + 1]?.raw))) {
       out.push(typedValue(ctx, w, level.leadingArg.type, level.leadingArg.description, parent, name));
       i++;
       continue;
@@ -479,7 +480,8 @@ function findOption(levels: Level[], flag: string, ci: boolean): OptionSpec | un
 
 /** PowerShell allows any unambiguous prefix of a parameter name. */
 function findPsParam(levels: Level[], flag: string): OptionSpec | undefined {
-  const exact = findOption(levels, flag, true);
+  // Other programs do care about case: rustc -O is not rustc -o.
+  const exact = findOption(levels, flag, false) ?? findOption(levels, flag, true);
   if (exact) return exact;
   const lower = flag.toLowerCase();
   const all = levels.flatMap(l => l.options).filter(o => o.flags.some(f => f.toLowerCase().startsWith(lower)));

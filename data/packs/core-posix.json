@@ -33211,6 +33211,6269 @@
   }
  },
  {
+  "name": "cargo",
+  "title": "Rust package manager",
+  "description": "Creates, builds, tests and publishes Rust projects, and manages their dependencies.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "rust",
+  "options": [
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "More output. Use it twice for even more."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "No progress output."
+   },
+   {
+    "flags": [
+     "--locked"
+    ],
+    "description": "Stop if Cargo.lock would have to change. For CI."
+   },
+   {
+    "flags": [
+     "--offline"
+    ],
+    "description": "Do not use the network."
+   },
+   {
+    "flags": [
+     "--frozen"
+    ],
+    "description": "Same as `--locked` and `--offline`."
+   },
+   {
+    "flags": [
+     "--color"
+    ],
+    "arg": "when",
+    "description": "`auto`, `always` or `never`."
+   },
+   {
+    "flags": [
+     "--config"
+    ],
+    "arg": "setting",
+    "description": "Setting as name=value, or a settings file."
+   },
+   {
+    "flags": [
+     "-Z"
+    ],
+    "arg": "flag",
+    "description": "Unstable feature; only with nightly.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--list"
+    ],
+    "description": "List all commands.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--explain"
+    ],
+    "arg": "code",
+    "description": "Explain a compiler error, e.g. `E0382`.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Change to this directory first (unstable).",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--ignore-rust-version"
+    ],
+    "description": "Ignore the `rust-version` of packages."
+   }
+  ],
+  "args": [],
+  "risks": [],
+  "related": [
+   "rustc",
+   "rustup"
+  ],
+  "subcommands": {
+   "build": {
+    "description": "Compiles the package and its dependencies.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--workspace"
+      ],
+      "description": "All packages of the workspace."
+     },
+     {
+      "flags": [
+       "--exclude"
+      ],
+      "arg": "package",
+      "description": "Leave out this package. Needs `--workspace`."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-r",
+       "--release"
+      ],
+      "description": "Build with optimizations. The build is slower, the program is faster."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "Build profile from Cargo.toml, e.g. `release`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--keep-going"
+      ],
+      "description": "Continue with other packages after an error."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "--message-format"
+      ],
+      "arg": "format",
+      "description": "Format of the messages, e.g. `json`."
+     },
+     {
+      "flags": [
+       "--timings"
+      ],
+      "description": "Write a report about how long each part took."
+     },
+     {
+      "flags": [
+       "--lib"
+      ],
+      "description": "Only the library."
+     },
+     {
+      "flags": [
+       "--bin"
+      ],
+      "arg": "name",
+      "description": "Only this program."
+     },
+     {
+      "flags": [
+       "--bins"
+      ],
+      "description": "All programs."
+     },
+     {
+      "flags": [
+       "--example"
+      ],
+      "arg": "name",
+      "description": "Only this example."
+     },
+     {
+      "flags": [
+       "--examples"
+      ],
+      "description": "All examples."
+     },
+     {
+      "flags": [
+       "--test"
+      ],
+      "arg": "name",
+      "description": "Only this test file from the tests directory."
+     },
+     {
+      "flags": [
+       "--tests"
+      ],
+      "description": "All tests."
+     },
+     {
+      "flags": [
+       "--bench"
+      ],
+      "arg": "name",
+      "description": "Only this benchmark."
+     },
+     {
+      "flags": [
+       "--benches"
+      ],
+      "description": "All benchmarks."
+     },
+     {
+      "flags": [
+       "--all-targets"
+      ],
+      "description": "Library, programs, tests, examples and benchmarks."
+     },
+     {
+      "flags": [
+       "--artifact-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Also copy the results here (unstable)."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification",
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-build.html"
+   },
+   "b": {
+    "description": "Compiles the package and its dependencies.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--workspace"
+      ],
+      "description": "All packages of the workspace."
+     },
+     {
+      "flags": [
+       "--exclude"
+      ],
+      "arg": "package",
+      "description": "Leave out this package. Needs `--workspace`."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-r",
+       "--release"
+      ],
+      "description": "Build with optimizations. The build is slower, the program is faster."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "Build profile from Cargo.toml, e.g. `release`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--keep-going"
+      ],
+      "description": "Continue with other packages after an error."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "--message-format"
+      ],
+      "arg": "format",
+      "description": "Format of the messages, e.g. `json`."
+     },
+     {
+      "flags": [
+       "--timings"
+      ],
+      "description": "Write a report about how long each part took."
+     },
+     {
+      "flags": [
+       "--lib"
+      ],
+      "description": "Only the library."
+     },
+     {
+      "flags": [
+       "--bin"
+      ],
+      "arg": "name",
+      "description": "Only this program."
+     },
+     {
+      "flags": [
+       "--bins"
+      ],
+      "description": "All programs."
+     },
+     {
+      "flags": [
+       "--example"
+      ],
+      "arg": "name",
+      "description": "Only this example."
+     },
+     {
+      "flags": [
+       "--examples"
+      ],
+      "description": "All examples."
+     },
+     {
+      "flags": [
+       "--test"
+      ],
+      "arg": "name",
+      "description": "Only this test file from the tests directory."
+     },
+     {
+      "flags": [
+       "--tests"
+      ],
+      "description": "All tests."
+     },
+     {
+      "flags": [
+       "--bench"
+      ],
+      "arg": "name",
+      "description": "Only this benchmark."
+     },
+     {
+      "flags": [
+       "--benches"
+      ],
+      "description": "All benchmarks."
+     },
+     {
+      "flags": [
+       "--all-targets"
+      ],
+      "description": "Library, programs, tests, examples and benchmarks."
+     },
+     {
+      "flags": [
+       "--artifact-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Also copy the results here (unstable)."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification",
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-build.html"
+   },
+   "check": {
+    "description": "Looks for errors without creating a program. Faster than build.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--workspace"
+      ],
+      "description": "All packages of the workspace."
+     },
+     {
+      "flags": [
+       "--exclude"
+      ],
+      "arg": "package",
+      "description": "Leave out this package. Needs `--workspace`."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-r",
+       "--release"
+      ],
+      "description": "Build with optimizations. The build is slower, the program is faster."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "Build profile from Cargo.toml, e.g. `release`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--keep-going"
+      ],
+      "description": "Continue with other packages after an error."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "--message-format"
+      ],
+      "arg": "format",
+      "description": "Format of the messages, e.g. `json`."
+     },
+     {
+      "flags": [
+       "--timings"
+      ],
+      "description": "Write a report about how long each part took."
+     },
+     {
+      "flags": [
+       "--lib"
+      ],
+      "description": "Only the library."
+     },
+     {
+      "flags": [
+       "--bin"
+      ],
+      "arg": "name",
+      "description": "Only this program."
+     },
+     {
+      "flags": [
+       "--bins"
+      ],
+      "description": "All programs."
+     },
+     {
+      "flags": [
+       "--example"
+      ],
+      "arg": "name",
+      "description": "Only this example."
+     },
+     {
+      "flags": [
+       "--examples"
+      ],
+      "description": "All examples."
+     },
+     {
+      "flags": [
+       "--test"
+      ],
+      "arg": "name",
+      "description": "Only this test file from the tests directory."
+     },
+     {
+      "flags": [
+       "--tests"
+      ],
+      "description": "All tests."
+     },
+     {
+      "flags": [
+       "--bench"
+      ],
+      "arg": "name",
+      "description": "Only this benchmark."
+     },
+     {
+      "flags": [
+       "--benches"
+      ],
+      "description": "All benchmarks."
+     },
+     {
+      "flags": [
+       "--all-targets"
+      ],
+      "description": "Library, programs, tests, examples and benchmarks."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification",
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-check.html"
+   },
+   "c": {
+    "description": "Looks for errors without creating a program. Faster than build.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--workspace"
+      ],
+      "description": "All packages of the workspace."
+     },
+     {
+      "flags": [
+       "--exclude"
+      ],
+      "arg": "package",
+      "description": "Leave out this package. Needs `--workspace`."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-r",
+       "--release"
+      ],
+      "description": "Build with optimizations. The build is slower, the program is faster."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "Build profile from Cargo.toml, e.g. `release`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--keep-going"
+      ],
+      "description": "Continue with other packages after an error."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "--message-format"
+      ],
+      "arg": "format",
+      "description": "Format of the messages, e.g. `json`."
+     },
+     {
+      "flags": [
+       "--timings"
+      ],
+      "description": "Write a report about how long each part took."
+     },
+     {
+      "flags": [
+       "--lib"
+      ],
+      "description": "Only the library."
+     },
+     {
+      "flags": [
+       "--bin"
+      ],
+      "arg": "name",
+      "description": "Only this program."
+     },
+     {
+      "flags": [
+       "--bins"
+      ],
+      "description": "All programs."
+     },
+     {
+      "flags": [
+       "--example"
+      ],
+      "arg": "name",
+      "description": "Only this example."
+     },
+     {
+      "flags": [
+       "--examples"
+      ],
+      "description": "All examples."
+     },
+     {
+      "flags": [
+       "--test"
+      ],
+      "arg": "name",
+      "description": "Only this test file from the tests directory."
+     },
+     {
+      "flags": [
+       "--tests"
+      ],
+      "description": "All tests."
+     },
+     {
+      "flags": [
+       "--bench"
+      ],
+      "arg": "name",
+      "description": "Only this benchmark."
+     },
+     {
+      "flags": [
+       "--benches"
+      ],
+      "description": "All benchmarks."
+     },
+     {
+      "flags": [
+       "--all-targets"
+      ],
+      "description": "Library, programs, tests, examples and benchmarks."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification",
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-check.html"
+   },
+   "run": {
+    "description": "Builds the program and starts it. Put arguments for the program after `--`.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--bin"
+      ],
+      "arg": "name",
+      "description": "Only this program."
+     },
+     {
+      "flags": [
+       "--example"
+      ],
+      "arg": "name",
+      "description": "Only this example."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-r",
+       "--release"
+      ],
+      "description": "Build with optimizations. The build is slower, the program is faster."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "Build profile from Cargo.toml, e.g. `release`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--keep-going"
+      ],
+      "description": "Continue with other packages after an error."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "--message-format"
+      ],
+      "arg": "format",
+      "description": "Format of the messages, e.g. `json`."
+     },
+     {
+      "flags": [
+       "--timings"
+      ],
+      "description": "Write a report about how long each part took."
+     }
+    ],
+    "args": [
+     {
+      "name": "args",
+      "type": "text",
+      "description": "Argument for the program.",
+      "variadic": true,
+      "optional": true
+     },
+     {
+      "name": "args-after",
+      "type": "text",
+      "description": "Argument for the program.",
+      "variadic": true,
+      "optional": true,
+      "afterDashes": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-run.html",
+    "programArgs": true
+   },
+   "r": {
+    "description": "Builds the program and starts it. Put arguments for the program after `--`.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--bin"
+      ],
+      "arg": "name",
+      "description": "Only this program."
+     },
+     {
+      "flags": [
+       "--example"
+      ],
+      "arg": "name",
+      "description": "Only this example."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-r",
+       "--release"
+      ],
+      "description": "Build with optimizations. The build is slower, the program is faster."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "Build profile from Cargo.toml, e.g. `release`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--keep-going"
+      ],
+      "description": "Continue with other packages after an error."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "--message-format"
+      ],
+      "arg": "format",
+      "description": "Format of the messages, e.g. `json`."
+     },
+     {
+      "flags": [
+       "--timings"
+      ],
+      "description": "Write a report about how long each part took."
+     }
+    ],
+    "args": [
+     {
+      "name": "args",
+      "type": "text",
+      "description": "Argument for the program.",
+      "variadic": true,
+      "optional": true
+     },
+     {
+      "name": "args-after",
+      "type": "text",
+      "description": "Argument for the program.",
+      "variadic": true,
+      "optional": true,
+      "afterDashes": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-run.html",
+    "programArgs": true
+   },
+   "test": {
+    "description": "Builds the tests and runs them.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--workspace"
+      ],
+      "description": "All packages of the workspace."
+     },
+     {
+      "flags": [
+       "--exclude"
+      ],
+      "arg": "package",
+      "description": "Leave out this package. Needs `--workspace`."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-r",
+       "--release"
+      ],
+      "description": "Build with optimizations. The build is slower, the program is faster."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "Build profile from Cargo.toml, e.g. `release`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "--message-format"
+      ],
+      "arg": "format",
+      "description": "Format of the messages, e.g. `json`."
+     },
+     {
+      "flags": [
+       "--timings"
+      ],
+      "description": "Write a report about how long each part took."
+     },
+     {
+      "flags": [
+       "--lib"
+      ],
+      "description": "Only the library."
+     },
+     {
+      "flags": [
+       "--bin"
+      ],
+      "arg": "name",
+      "description": "Only this program."
+     },
+     {
+      "flags": [
+       "--bins"
+      ],
+      "description": "All programs."
+     },
+     {
+      "flags": [
+       "--example"
+      ],
+      "arg": "name",
+      "description": "Only this example."
+     },
+     {
+      "flags": [
+       "--examples"
+      ],
+      "description": "All examples."
+     },
+     {
+      "flags": [
+       "--test"
+      ],
+      "arg": "name",
+      "description": "Only this test file from the tests directory."
+     },
+     {
+      "flags": [
+       "--tests"
+      ],
+      "description": "All tests."
+     },
+     {
+      "flags": [
+       "--bench"
+      ],
+      "arg": "name",
+      "description": "Only this benchmark."
+     },
+     {
+      "flags": [
+       "--benches"
+      ],
+      "description": "All benchmarks."
+     },
+     {
+      "flags": [
+       "--all-targets"
+      ],
+      "description": "Library, programs, tests, examples and benchmarks."
+     },
+     {
+      "flags": [
+       "--no-run"
+      ],
+      "description": "Build the tests, but do not run them."
+     },
+     {
+      "flags": [
+       "--no-fail-fast"
+      ],
+      "description": "Run all tests, even after one fails."
+     },
+     {
+      "flags": [
+       "--doc"
+      ],
+      "description": "Only the examples in the documentation."
+     }
+    ],
+    "args": [
+     {
+      "name": "name",
+      "type": "text",
+      "description": "Run only tests whose name contains this text.",
+      "optional": true
+     },
+     {
+      "name": "args",
+      "type": "text",
+      "description": "Passed to the test program.",
+      "variadic": true,
+      "optional": true,
+      "afterDashes": true,
+      "values": {
+       "--nocapture": "Show what the tests print. Passed to the test program.",
+       "--no-capture": "Show what the tests print. Passed to the test program.",
+       "--test-threads": "Number of tests at the same time; the number follows. Passed to the test program.",
+       "--ignored": "Run only tests marked with `#[ignore]`. Passed to the test program.",
+       "--include-ignored": "Also run tests marked with `#[ignore]`. Passed to the test program.",
+       "--exact": "The name must match exactly. Passed to the test program.",
+       "--list": "List the tests. Passed to the test program.",
+       "--skip": "Leave out tests whose name contains the next word. Passed to the test program.",
+       "--show-output": "Also show the output of tests that pass. Passed to the test program."
+      }
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-test.html"
+   },
+   "t": {
+    "description": "Builds the tests and runs them.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--workspace"
+      ],
+      "description": "All packages of the workspace."
+     },
+     {
+      "flags": [
+       "--exclude"
+      ],
+      "arg": "package",
+      "description": "Leave out this package. Needs `--workspace`."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-r",
+       "--release"
+      ],
+      "description": "Build with optimizations. The build is slower, the program is faster."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "Build profile from Cargo.toml, e.g. `release`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "--message-format"
+      ],
+      "arg": "format",
+      "description": "Format of the messages, e.g. `json`."
+     },
+     {
+      "flags": [
+       "--timings"
+      ],
+      "description": "Write a report about how long each part took."
+     },
+     {
+      "flags": [
+       "--lib"
+      ],
+      "description": "Only the library."
+     },
+     {
+      "flags": [
+       "--bin"
+      ],
+      "arg": "name",
+      "description": "Only this program."
+     },
+     {
+      "flags": [
+       "--bins"
+      ],
+      "description": "All programs."
+     },
+     {
+      "flags": [
+       "--example"
+      ],
+      "arg": "name",
+      "description": "Only this example."
+     },
+     {
+      "flags": [
+       "--examples"
+      ],
+      "description": "All examples."
+     },
+     {
+      "flags": [
+       "--test"
+      ],
+      "arg": "name",
+      "description": "Only this test file from the tests directory."
+     },
+     {
+      "flags": [
+       "--tests"
+      ],
+      "description": "All tests."
+     },
+     {
+      "flags": [
+       "--bench"
+      ],
+      "arg": "name",
+      "description": "Only this benchmark."
+     },
+     {
+      "flags": [
+       "--benches"
+      ],
+      "description": "All benchmarks."
+     },
+     {
+      "flags": [
+       "--all-targets"
+      ],
+      "description": "Library, programs, tests, examples and benchmarks."
+     },
+     {
+      "flags": [
+       "--no-run"
+      ],
+      "description": "Build the tests, but do not run them."
+     },
+     {
+      "flags": [
+       "--no-fail-fast"
+      ],
+      "description": "Run all tests, even after one fails."
+     },
+     {
+      "flags": [
+       "--doc"
+      ],
+      "description": "Only the examples in the documentation."
+     }
+    ],
+    "args": [
+     {
+      "name": "name",
+      "type": "text",
+      "description": "Run only tests whose name contains this text.",
+      "optional": true
+     },
+     {
+      "name": "args",
+      "type": "text",
+      "description": "Passed to the test program.",
+      "variadic": true,
+      "optional": true,
+      "afterDashes": true,
+      "values": {
+       "--nocapture": "Show what the tests print. Passed to the test program.",
+       "--no-capture": "Show what the tests print. Passed to the test program.",
+       "--test-threads": "Number of tests at the same time; the number follows. Passed to the test program.",
+       "--ignored": "Run only tests marked with `#[ignore]`. Passed to the test program.",
+       "--include-ignored": "Also run tests marked with `#[ignore]`. Passed to the test program.",
+       "--exact": "The name must match exactly. Passed to the test program.",
+       "--list": "List the tests. Passed to the test program.",
+       "--skip": "Leave out tests whose name contains the next word. Passed to the test program.",
+       "--show-output": "Also show the output of tests that pass. Passed to the test program."
+      }
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-test.html"
+   },
+   "bench": {
+    "description": "Builds the benchmarks and runs them.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--workspace"
+      ],
+      "description": "All packages of the workspace."
+     },
+     {
+      "flags": [
+       "--exclude"
+      ],
+      "arg": "package",
+      "description": "Leave out this package. Needs `--workspace`."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "Build profile from Cargo.toml, e.g. `release`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "--message-format"
+      ],
+      "arg": "format",
+      "description": "Format of the messages, e.g. `json`."
+     },
+     {
+      "flags": [
+       "--timings"
+      ],
+      "description": "Write a report about how long each part took."
+     },
+     {
+      "flags": [
+       "--lib"
+      ],
+      "description": "Only the library."
+     },
+     {
+      "flags": [
+       "--bin"
+      ],
+      "arg": "name",
+      "description": "Only this program."
+     },
+     {
+      "flags": [
+       "--bins"
+      ],
+      "description": "All programs."
+     },
+     {
+      "flags": [
+       "--example"
+      ],
+      "arg": "name",
+      "description": "Only this example."
+     },
+     {
+      "flags": [
+       "--examples"
+      ],
+      "description": "All examples."
+     },
+     {
+      "flags": [
+       "--test"
+      ],
+      "arg": "name",
+      "description": "Only this test file from the tests directory."
+     },
+     {
+      "flags": [
+       "--tests"
+      ],
+      "description": "All tests."
+     },
+     {
+      "flags": [
+       "--bench"
+      ],
+      "arg": "name",
+      "description": "Only this benchmark."
+     },
+     {
+      "flags": [
+       "--benches"
+      ],
+      "description": "All benchmarks."
+     },
+     {
+      "flags": [
+       "--all-targets"
+      ],
+      "description": "Library, programs, tests, examples and benchmarks."
+     },
+     {
+      "flags": [
+       "--no-run"
+      ],
+      "description": "Build the benchmarks, but do not run them."
+     },
+     {
+      "flags": [
+       "--no-fail-fast"
+      ],
+      "description": "Run all benchmarks, even after one fails."
+     }
+    ],
+    "args": [
+     {
+      "name": "name",
+      "type": "text",
+      "description": "Run only benchmarks whose name contains this text.",
+      "optional": true
+     },
+     {
+      "name": "args",
+      "type": "text",
+      "description": "Passed to the benchmark program.",
+      "variadic": true,
+      "optional": true,
+      "afterDashes": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-bench.html"
+   },
+   "doc": {
+    "description": "Creates the documentation of the package and its dependencies.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--workspace"
+      ],
+      "description": "All packages of the workspace."
+     },
+     {
+      "flags": [
+       "--exclude"
+      ],
+      "arg": "package",
+      "description": "Leave out this package. Needs `--workspace`."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-r",
+       "--release"
+      ],
+      "description": "Build with optimizations. The build is slower, the program is faster."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "Build profile from Cargo.toml, e.g. `release`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--keep-going"
+      ],
+      "description": "Continue with other packages after an error."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "--message-format"
+      ],
+      "arg": "format",
+      "description": "Format of the messages, e.g. `json`."
+     },
+     {
+      "flags": [
+       "--timings"
+      ],
+      "description": "Write a report about how long each part took."
+     },
+     {
+      "flags": [
+       "--lib"
+      ],
+      "description": "Only the library."
+     },
+     {
+      "flags": [
+       "--bin"
+      ],
+      "arg": "name",
+      "description": "Only this program."
+     },
+     {
+      "flags": [
+       "--bins"
+      ],
+      "description": "All programs."
+     },
+     {
+      "flags": [
+       "--example"
+      ],
+      "arg": "name",
+      "description": "Only this example."
+     },
+     {
+      "flags": [
+       "--examples"
+      ],
+      "description": "All examples."
+     },
+     {
+      "flags": [
+       "--open"
+      ],
+      "description": "Open the documentation in the browser."
+     },
+     {
+      "flags": [
+       "--no-deps"
+      ],
+      "description": "Leave out the dependencies."
+     },
+     {
+      "flags": [
+       "--document-private-items"
+      ],
+      "description": "Also document private items."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification",
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-doc.html"
+   },
+   "d": {
+    "description": "Creates the documentation of the package and its dependencies.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--workspace"
+      ],
+      "description": "All packages of the workspace."
+     },
+     {
+      "flags": [
+       "--exclude"
+      ],
+      "arg": "package",
+      "description": "Leave out this package. Needs `--workspace`."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-r",
+       "--release"
+      ],
+      "description": "Build with optimizations. The build is slower, the program is faster."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "Build profile from Cargo.toml, e.g. `release`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--keep-going"
+      ],
+      "description": "Continue with other packages after an error."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "--message-format"
+      ],
+      "arg": "format",
+      "description": "Format of the messages, e.g. `json`."
+     },
+     {
+      "flags": [
+       "--timings"
+      ],
+      "description": "Write a report about how long each part took."
+     },
+     {
+      "flags": [
+       "--lib"
+      ],
+      "description": "Only the library."
+     },
+     {
+      "flags": [
+       "--bin"
+      ],
+      "arg": "name",
+      "description": "Only this program."
+     },
+     {
+      "flags": [
+       "--bins"
+      ],
+      "description": "All programs."
+     },
+     {
+      "flags": [
+       "--example"
+      ],
+      "arg": "name",
+      "description": "Only this example."
+     },
+     {
+      "flags": [
+       "--examples"
+      ],
+      "description": "All examples."
+     },
+     {
+      "flags": [
+       "--open"
+      ],
+      "description": "Open the documentation in the browser."
+     },
+     {
+      "flags": [
+       "--no-deps"
+      ],
+      "description": "Leave out the dependencies."
+     },
+     {
+      "flags": [
+       "--document-private-items"
+      ],
+      "description": "Also document private items."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification",
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-doc.html"
+   },
+   "clean": {
+    "description": "Deletes the build results in the target directory.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--workspace"
+      ],
+      "description": "All packages of the workspace."
+     },
+     {
+      "flags": [
+       "-r",
+       "--release"
+      ],
+      "description": "Build with optimizations. The build is slower, the program is faster."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "Build profile from Cargo.toml, e.g. `release`."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "-n",
+       "--dry-run"
+      ],
+      "description": "Only show what would happen."
+     },
+     {
+      "flags": [
+       "--doc"
+      ],
+      "description": "Only delete the documentation."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-clean.html"
+   },
+   "new": {
+    "description": "Creates a new package in a new directory.",
+    "options": [
+     {
+      "flags": [
+       "--bin"
+      ],
+      "description": "Create a program (default)."
+     },
+     {
+      "flags": [
+       "--lib"
+      ],
+      "description": "Create a library."
+     },
+     {
+      "flags": [
+       "--name"
+      ],
+      "arg": "name",
+      "description": "Name of the package; default is the directory name."
+     },
+     {
+      "flags": [
+       "--edition"
+      ],
+      "arg": "year",
+      "description": "Rust edition, e.g. `2024`."
+     },
+     {
+      "flags": [
+       "--vcs"
+      ],
+      "arg": "system",
+      "description": "Version control: `git`, `hg`, `pijul`, `fossil` or `none`."
+     },
+     {
+      "flags": [
+       "--registry"
+      ],
+      "arg": "name",
+      "description": "Registry to use instead of crates.io."
+     }
+    ],
+    "args": [
+     {
+      "name": "path",
+      "type": "directory",
+      "description": "Directory to create."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-new.html"
+   },
+   "init": {
+    "description": "Creates a package in an existing directory.",
+    "options": [
+     {
+      "flags": [
+       "--bin"
+      ],
+      "description": "Create a program (default)."
+     },
+     {
+      "flags": [
+       "--lib"
+      ],
+      "description": "Create a library."
+     },
+     {
+      "flags": [
+       "--name"
+      ],
+      "arg": "name",
+      "description": "Name of the package; default is the directory name."
+     },
+     {
+      "flags": [
+       "--edition"
+      ],
+      "arg": "year",
+      "description": "Rust edition, e.g. `2024`."
+     },
+     {
+      "flags": [
+       "--vcs"
+      ],
+      "arg": "system",
+      "description": "Version control: `git`, `hg`, `pijul`, `fossil` or `none`."
+     },
+     {
+      "flags": [
+       "--registry"
+      ],
+      "arg": "name",
+      "description": "Registry to use instead of crates.io."
+     }
+    ],
+    "args": [
+     {
+      "name": "path",
+      "type": "directory",
+      "description": "Directory; default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-init.html"
+   },
+   "add": {
+    "description": "Adds dependencies to Cargo.toml.",
+    "options": [
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "--dev"
+      ],
+      "description": "For tests, examples and benchmarks only."
+     },
+     {
+      "flags": [
+       "--build"
+      ],
+      "description": "For the build script only."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "Only for this system."
+     },
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "-n",
+       "--dry-run"
+      ],
+      "description": "Only show what would happen."
+     },
+     {
+      "flags": [
+       "--default-features"
+      ],
+      "description": "Turn the default features on again."
+     },
+     {
+      "flags": [
+       "--optional"
+      ],
+      "description": "The dependency becomes a feature that can be turned on."
+     },
+     {
+      "flags": [
+       "--no-optional"
+      ],
+      "description": "The dependency is always used."
+     },
+     {
+      "flags": [
+       "--rename"
+      ],
+      "arg": "name",
+      "description": "Use it under another name."
+     },
+     {
+      "flags": [
+       "--path"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Use a package from this directory."
+     },
+     {
+      "flags": [
+       "--git"
+      ],
+      "arg": "address",
+      "argType": "url",
+      "description": "Use a package from this Git repository."
+     },
+     {
+      "flags": [
+       "--branch"
+      ],
+      "arg": "name",
+      "description": "Branch of the repository."
+     },
+     {
+      "flags": [
+       "--tag"
+      ],
+      "arg": "name",
+      "description": "Tag of the repository."
+     },
+     {
+      "flags": [
+       "--rev"
+      ],
+      "arg": "commit",
+      "description": "Commit of the repository."
+     },
+     {
+      "flags": [
+       "--registry"
+      ],
+      "arg": "name",
+      "description": "Registry to use instead of crates.io."
+     }
+    ],
+    "args": [
+     {
+      "name": "crates",
+      "type": "name",
+      "description": "Package name; `name@1.2` sets the version.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "network"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-add.html"
+   },
+   "remove": {
+    "description": "Removes dependencies from Cargo.toml.",
+    "options": [
+     {
+      "flags": [
+       "--dev"
+      ],
+      "description": "For tests, examples and benchmarks only."
+     },
+     {
+      "flags": [
+       "--build"
+      ],
+      "description": "For the build script only."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "Only for this system."
+     },
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "-n",
+       "--dry-run"
+      ],
+      "description": "Only show what would happen."
+     }
+    ],
+    "args": [
+     {
+      "name": "crates",
+      "type": "name",
+      "description": "Package name.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-remove.html"
+   },
+   "rm": {
+    "description": "Removes dependencies from Cargo.toml.",
+    "options": [
+     {
+      "flags": [
+       "--dev"
+      ],
+      "description": "For tests, examples and benchmarks only."
+     },
+     {
+      "flags": [
+       "--build"
+      ],
+      "description": "For the build script only."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "Only for this system."
+     },
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "-n",
+       "--dry-run"
+      ],
+      "description": "Only show what would happen."
+     }
+    ],
+    "args": [
+     {
+      "name": "crates",
+      "type": "name",
+      "description": "Package name.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-remove.html"
+   },
+   "update": {
+    "description": "Updates Cargo.lock to the newest versions that Cargo.toml allows.",
+    "options": [
+     {
+      "flags": [
+       "-n",
+       "--dry-run"
+      ],
+      "description": "Only show what would happen."
+     },
+     {
+      "flags": [
+       "--precise"
+      ],
+      "arg": "version",
+      "description": "Use exactly this version. Needs one package."
+     },
+     {
+      "flags": [
+       "--recursive"
+      ],
+      "description": "Also update what these packages need."
+     },
+     {
+      "flags": [
+       "-w",
+       "--workspace"
+      ],
+      "description": "Only the packages of the workspace."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package. Older form of naming it directly."
+     }
+    ],
+    "args": [
+     {
+      "name": "crates",
+      "type": "name",
+      "description": "Only these packages.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-update.html"
+   },
+   "tree": {
+    "description": "Shows the dependencies as a tree.",
+    "options": [
+     {
+      "flags": [
+       "-i",
+       "--invert"
+      ],
+      "arg": "package",
+      "description": "Show which packages need this one.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-d",
+       "--duplicates"
+      ],
+      "description": "Show packages that are used in several versions."
+     },
+     {
+      "flags": [
+       "-e",
+       "--edges"
+      ],
+      "arg": "kinds",
+      "description": "Kinds to show, e.g. `normal`, `build`, `dev` or `features`.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--depth"
+      ],
+      "arg": "n",
+      "description": "How many levels to show."
+     },
+     {
+      "flags": [
+       "--prune"
+      ],
+      "arg": "package",
+      "description": "Leave out this package."
+     },
+     {
+      "flags": [
+       "--prefix"
+      ],
+      "arg": "kind",
+      "description": "`indent`, `depth` or `none`."
+     },
+     {
+      "flags": [
+       "--no-dedupe"
+      ],
+      "description": "Repeat parts that were already shown."
+     },
+     {
+      "flags": [
+       "-f",
+       "--format"
+      ],
+      "arg": "format",
+      "description": "Format of each line, e.g. `\"{p} {l}\"`.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--charset"
+      ],
+      "arg": "name",
+      "description": "`utf8` or `ascii`."
+     },
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--workspace"
+      ],
+      "description": "All packages of the workspace."
+     },
+     {
+      "flags": [
+       "--exclude"
+      ],
+      "arg": "package",
+      "description": "Leave out this package. Needs `--workspace`."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-tree.html"
+   },
+   "install": {
+    "description": "Builds and installs programs from crates.io or another source.",
+    "options": [
+     {
+      "flags": [
+       "--version"
+      ],
+      "arg": "version",
+      "description": "Version to install."
+     },
+     {
+      "flags": [
+       "--git"
+      ],
+      "arg": "address",
+      "argType": "url",
+      "description": "Install from this Git repository."
+     },
+     {
+      "flags": [
+       "--branch"
+      ],
+      "arg": "name",
+      "description": "Branch of the repository."
+     },
+     {
+      "flags": [
+       "--tag"
+      ],
+      "arg": "name",
+      "description": "Tag of the repository."
+     },
+     {
+      "flags": [
+       "--rev"
+      ],
+      "arg": "commit",
+      "description": "Commit of the repository."
+     },
+     {
+      "flags": [
+       "--path"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Install the package in this directory."
+     },
+     {
+      "flags": [
+       "--root"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Install into this directory."
+     },
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Replace installed programs."
+     },
+     {
+      "flags": [
+       "-n",
+       "--dry-run"
+      ],
+      "description": "Only show what would happen."
+     },
+     {
+      "flags": [
+       "--list"
+      ],
+      "description": "List installed programs.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--no-track"
+      ],
+      "description": "Do not remember what was installed."
+     },
+     {
+      "flags": [
+       "--bin"
+      ],
+      "arg": "name",
+      "description": "Only this program."
+     },
+     {
+      "flags": [
+       "--bins"
+      ],
+      "description": "All programs."
+     },
+     {
+      "flags": [
+       "--example"
+      ],
+      "arg": "name",
+      "description": "Only this example."
+     },
+     {
+      "flags": [
+       "--examples"
+      ],
+      "description": "All examples."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--keep-going"
+      ],
+      "description": "Continue with other packages after an error."
+     },
+     {
+      "flags": [
+       "--debug"
+      ],
+      "description": "Build without optimizations."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "Build profile from Cargo.toml, e.g. `release`."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "--registry"
+      ],
+      "arg": "name",
+      "description": "Registry to use instead of crates.io."
+     }
+    ],
+    "args": [
+     {
+      "name": "crates",
+      "type": "name",
+      "description": "Package name; `name@1.2.3` sets the version.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "system-modification",
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-install.html"
+   },
+   "uninstall": {
+    "description": "Removes installed programs.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--bin"
+      ],
+      "arg": "name",
+      "description": "Remove only this program."
+     },
+     {
+      "flags": [
+       "--root"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Remove from this directory."
+     }
+    ],
+    "args": [
+     {
+      "name": "crates",
+      "type": "name",
+      "description": "Package name.",
+      "variadic": true,
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-uninstall.html"
+   },
+   "search": {
+    "description": "Searches crates.io.",
+    "options": [
+     {
+      "flags": [
+       "--limit"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of results, at most 100."
+     },
+     {
+      "flags": [
+       "--registry"
+      ],
+      "arg": "name",
+      "description": "Registry to use instead of crates.io."
+     }
+    ],
+    "args": [
+     {
+      "name": "words",
+      "type": "text",
+      "description": "Words to search for.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-search.html"
+   },
+   "info": {
+    "description": "Shows information about a package.",
+    "options": [
+     {
+      "flags": [
+       "--registry"
+      ],
+      "arg": "name",
+      "description": "Registry to use instead of crates.io."
+     }
+    ],
+    "args": [
+     {
+      "name": "crate",
+      "type": "name",
+      "description": "Package name, with an optional `@version`."
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-info.html"
+   },
+   "publish": {
+    "description": "Publishes the package on crates.io. A version can never be deleted or replaced.",
+    "options": [
+     {
+      "flags": [
+       "-n",
+       "--dry-run"
+      ],
+      "description": "Only show what would happen."
+     },
+     {
+      "flags": [
+       "--allow-dirty"
+      ],
+      "description": "Allow changes that are not committed."
+     },
+     {
+      "flags": [
+       "--no-verify"
+      ],
+      "description": "Do not test whether the package can be built."
+     },
+     {
+      "flags": [
+       "--registry"
+      ],
+      "arg": "name",
+      "description": "Registry to use instead of crates.io."
+     },
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--workspace"
+      ],
+      "description": "All packages of the workspace."
+     },
+     {
+      "flags": [
+       "--exclude"
+      ],
+      "arg": "package",
+      "description": "Leave out this package. Needs `--workspace`."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--keep-going"
+      ],
+      "description": "Continue with other packages after an error."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network",
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-publish.html"
+   },
+   "package": {
+    "description": "Creates the file that `cargo publish` would upload.",
+    "options": [
+     {
+      "flags": [
+       "-l",
+       "--list"
+      ],
+      "description": "Only list the files.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--allow-dirty"
+      ],
+      "description": "Allow changes that are not committed."
+     },
+     {
+      "flags": [
+       "--no-verify"
+      ],
+      "description": "Do not test whether the package can be built."
+     },
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--workspace"
+      ],
+      "description": "All packages of the workspace."
+     },
+     {
+      "flags": [
+       "--exclude"
+      ],
+      "arg": "package",
+      "description": "Leave out this package. Needs `--workspace`."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--keep-going"
+      ],
+      "description": "Continue with other packages after an error."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification",
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-package.html"
+   },
+   "yank": {
+    "description": "Marks a published version as not to be used in new projects. It does not delete it.",
+    "options": [
+     {
+      "flags": [
+       "--version"
+      ],
+      "arg": "version",
+      "description": "Version to mark."
+     },
+     {
+      "flags": [
+       "--undo"
+      ],
+      "description": "Allow the version again."
+     },
+     {
+      "flags": [
+       "--registry"
+      ],
+      "arg": "name",
+      "description": "Registry to use instead of crates.io."
+     },
+     {
+      "flags": [
+       "--token"
+      ],
+      "arg": "token",
+      "argType": "text",
+      "description": "API token. It stays in the shell history.",
+      "risks": [
+       "privacy"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "crate",
+      "type": "name",
+      "description": "Package name; `name@1.2.3` sets the version.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-yank.html"
+   },
+   "owner": {
+    "description": "Shows or changes who may publish the package.",
+    "options": [
+     {
+      "flags": [
+       "-a",
+       "--add"
+      ],
+      "arg": "user",
+      "description": "Add this user or team.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-r",
+       "--remove"
+      ],
+      "arg": "user",
+      "description": "Remove this user or team.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-l",
+       "--list"
+      ],
+      "description": "List the owners."
+     },
+     {
+      "flags": [
+       "--registry"
+      ],
+      "arg": "name",
+      "description": "Registry to use instead of crates.io."
+     },
+     {
+      "flags": [
+       "--token"
+      ],
+      "arg": "token",
+      "argType": "text",
+      "description": "API token. It stays in the shell history.",
+      "risks": [
+       "privacy"
+      ]
+     }
+    ],
+    "args": [
+     {
+      "name": "crate",
+      "type": "name",
+      "description": "Package name.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-owner.html"
+   },
+   "login": {
+    "description": "Saves an API token for crates.io on this computer.",
+    "options": [
+     {
+      "flags": [
+       "--registry"
+      ],
+      "arg": "name",
+      "description": "Registry to use instead of crates.io."
+     }
+    ],
+    "args": [
+     {
+      "name": "token",
+      "type": "text",
+      "description": "API token. Leave it out and type it when asked; on the command line it stays in the shell history.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification",
+     "privacy"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-login.html"
+   },
+   "logout": {
+    "description": "Removes the saved API token.",
+    "options": [
+     {
+      "flags": [
+       "--registry"
+      ],
+      "arg": "name",
+      "description": "Registry to use instead of crates.io."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-logout.html"
+   },
+   "fetch": {
+    "description": "Downloads the dependencies, so that later builds work offline.",
+    "options": [
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-fetch.html"
+   },
+   "fix": {
+    "description": "Repairs compiler warnings in the source code automatically.",
+    "options": [
+     {
+      "flags": [
+       "--edition"
+      ],
+      "description": "Prepare the code for the next Rust edition."
+     },
+     {
+      "flags": [
+       "--edition-idioms"
+      ],
+      "description": "Also use the style of the new edition."
+     },
+     {
+      "flags": [
+       "--broken-code"
+      ],
+      "description": "Keep changes even if the code no longer compiles."
+     },
+     {
+      "flags": [
+       "--allow-dirty"
+      ],
+      "description": "Allow changes that are not committed."
+     },
+     {
+      "flags": [
+       "--allow-staged"
+      ],
+      "description": "Allow changes that are staged in Git."
+     },
+     {
+      "flags": [
+       "--allow-no-vcs"
+      ],
+      "description": "Allow this without version control."
+     },
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--workspace"
+      ],
+      "description": "All packages of the workspace."
+     },
+     {
+      "flags": [
+       "--exclude"
+      ],
+      "arg": "package",
+      "description": "Leave out this package. Needs `--workspace`."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-r",
+       "--release"
+      ],
+      "description": "Build with optimizations. The build is slower, the program is faster."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "Build profile from Cargo.toml, e.g. `release`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--keep-going"
+      ],
+      "description": "Continue with other packages after an error."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "--message-format"
+      ],
+      "arg": "format",
+      "description": "Format of the messages, e.g. `json`."
+     },
+     {
+      "flags": [
+       "--timings"
+      ],
+      "description": "Write a report about how long each part took."
+     },
+     {
+      "flags": [
+       "--lib"
+      ],
+      "description": "Only the library."
+     },
+     {
+      "flags": [
+       "--bin"
+      ],
+      "arg": "name",
+      "description": "Only this program."
+     },
+     {
+      "flags": [
+       "--bins"
+      ],
+      "description": "All programs."
+     },
+     {
+      "flags": [
+       "--example"
+      ],
+      "arg": "name",
+      "description": "Only this example."
+     },
+     {
+      "flags": [
+       "--examples"
+      ],
+      "description": "All examples."
+     },
+     {
+      "flags": [
+       "--test"
+      ],
+      "arg": "name",
+      "description": "Only this test file from the tests directory."
+     },
+     {
+      "flags": [
+       "--tests"
+      ],
+      "description": "All tests."
+     },
+     {
+      "flags": [
+       "--bench"
+      ],
+      "arg": "name",
+      "description": "Only this benchmark."
+     },
+     {
+      "flags": [
+       "--benches"
+      ],
+      "description": "All benchmarks."
+     },
+     {
+      "flags": [
+       "--all-targets"
+      ],
+      "description": "Library, programs, tests, examples and benchmarks."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "file-modification",
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-fix.html"
+   },
+   "metadata": {
+    "description": "Prints details about the package and its dependencies as JSON.",
+    "options": [
+     {
+      "flags": [
+       "--no-deps"
+      ],
+      "description": "Leave out the dependencies."
+     },
+     {
+      "flags": [
+       "--format-version"
+      ],
+      "arg": "version",
+      "description": "Version of the format; use `1`."
+     },
+     {
+      "flags": [
+       "--filter-platform"
+      ],
+      "arg": "target",
+      "description": "Only dependencies for this system."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-metadata.html"
+   },
+   "vendor": {
+    "description": "Copies all dependencies into a directory. It prints settings for .cargo/config.toml.",
+    "options": [
+     {
+      "flags": [
+       "--no-delete"
+      ],
+      "description": "Keep old packages in the directory."
+     },
+     {
+      "flags": [
+       "-s",
+       "--sync"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Also use this Cargo.toml.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--versioned-dirs"
+      ],
+      "description": "Always put the version in the directory name."
+     },
+     {
+      "flags": [
+       "--respect-source-config"
+      ],
+      "description": "Use the sources from the settings."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     }
+    ],
+    "args": [
+     {
+      "name": "path",
+      "type": "directory",
+      "description": "Directory; default is `vendor`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-vendor.html"
+   },
+   "clippy": {
+    "description": "Checks the code for common mistakes and better ways to write it.",
+    "options": [
+     {
+      "flags": [
+       "--fix"
+      ],
+      "description": "Repair what can be repaired, in the source code.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--no-deps"
+      ],
+      "description": "Check only this package, not the dependencies in the workspace."
+     },
+     {
+      "flags": [
+       "--explain"
+      ],
+      "arg": "lint",
+      "description": "Explain a lint."
+     },
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--workspace"
+      ],
+      "description": "All packages of the workspace."
+     },
+     {
+      "flags": [
+       "--exclude"
+      ],
+      "arg": "package",
+      "description": "Leave out this package. Needs `--workspace`."
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-r",
+       "--release"
+      ],
+      "description": "Build with optimizations. The build is slower, the program is faster."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "Build profile from Cargo.toml, e.g. `release`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--keep-going"
+      ],
+      "description": "Continue with other packages after an error."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "--message-format"
+      ],
+      "arg": "format",
+      "description": "Format of the messages, e.g. `json`."
+     },
+     {
+      "flags": [
+       "--timings"
+      ],
+      "description": "Write a report about how long each part took."
+     },
+     {
+      "flags": [
+       "--lib"
+      ],
+      "description": "Only the library."
+     },
+     {
+      "flags": [
+       "--bin"
+      ],
+      "arg": "name",
+      "description": "Only this program."
+     },
+     {
+      "flags": [
+       "--bins"
+      ],
+      "description": "All programs."
+     },
+     {
+      "flags": [
+       "--example"
+      ],
+      "arg": "name",
+      "description": "Only this example."
+     },
+     {
+      "flags": [
+       "--examples"
+      ],
+      "description": "All examples."
+     },
+     {
+      "flags": [
+       "--test"
+      ],
+      "arg": "name",
+      "description": "Only this test file from the tests directory."
+     },
+     {
+      "flags": [
+       "--tests"
+      ],
+      "description": "All tests."
+     },
+     {
+      "flags": [
+       "--bench"
+      ],
+      "arg": "name",
+      "description": "Only this benchmark."
+     },
+     {
+      "flags": [
+       "--benches"
+      ],
+      "description": "All benchmarks."
+     },
+     {
+      "flags": [
+       "--all-targets"
+      ],
+      "description": "Library, programs, tests, examples and benchmarks."
+     },
+     {
+      "flags": [
+       "--allow-dirty"
+      ],
+      "description": "Allow changes that are not committed."
+     },
+     {
+      "flags": [
+       "--allow-staged"
+      ],
+      "description": "Allow changes that are staged in Git."
+     },
+     {
+      "flags": [
+       "--allow-no-vcs"
+      ],
+      "description": "Allow this without version control."
+     }
+    ],
+    "args": [
+     {
+      "name": "lints",
+      "type": "text",
+      "description": "Passed to the compiler, e.g. the name of a lint.",
+      "variadic": true,
+      "optional": true,
+      "afterDashes": true,
+      "values": {
+       "-D": "Treat the next lint as an error.",
+       "-W": "Show a warning for the next lint.",
+       "-A": "Allow the next lint, without a warning.",
+       "-F": "Treat the next lint as an error that code cannot turn off.",
+       "warnings": "All warnings.",
+       "--deny": "Treat the next lint as an error.",
+       "--warn": "Show a warning for the next lint.",
+       "--allow": "Allow the next lint, without a warning.",
+       "clippy::all": "The normal Clippy lints.",
+       "clippy::pedantic": "Strict lints, sometimes wrong.",
+       "clippy::nursery": "New lints that are still being developed.",
+       "clippy::unwrap_used": "Calls of `unwrap()`, which stop the program on an error."
+      }
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/clippy/usage.html"
+   },
+   "fmt": {
+    "description": "Formats the source code. It changes the files in place.",
+    "options": [
+     {
+      "flags": [
+       "--check"
+      ],
+      "description": "Change nothing; return an error code when something is not formatted. For CI.",
+      "risks": [
+       "read-only"
+      ]
+     },
+     {
+      "flags": [
+       "--all"
+      ],
+      "description": "Also format local dependencies."
+     },
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package."
+     },
+     {
+      "flags": [
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "--message-format"
+      ],
+      "arg": "format",
+      "description": "Format of the messages."
+     }
+    ],
+    "args": [
+     {
+      "name": "args",
+      "type": "text",
+      "description": "Passed to rustfmt.",
+      "variadic": true,
+      "optional": true,
+      "afterDashes": true,
+      "values": {
+       "--check": "Change nothing; only check. Passed to rustfmt.",
+       "--config": "Setting for rustfmt; it follows as name=value."
+      }
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "docs": "https://rust-lang.github.io/rustfmt/"
+   },
+   "rustc": {
+    "description": "Builds one part of the package with extra options for the compiler.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-r",
+       "--release"
+      ],
+      "description": "Build with optimizations. The build is slower, the program is faster."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "Build profile from Cargo.toml, e.g. `release`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--keep-going"
+      ],
+      "description": "Continue with other packages after an error."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "--message-format"
+      ],
+      "arg": "format",
+      "description": "Format of the messages, e.g. `json`."
+     },
+     {
+      "flags": [
+       "--timings"
+      ],
+      "description": "Write a report about how long each part took."
+     },
+     {
+      "flags": [
+       "--lib"
+      ],
+      "description": "Only the library."
+     },
+     {
+      "flags": [
+       "--bin"
+      ],
+      "arg": "name",
+      "description": "Only this program."
+     },
+     {
+      "flags": [
+       "--bins"
+      ],
+      "description": "All programs."
+     },
+     {
+      "flags": [
+       "--example"
+      ],
+      "arg": "name",
+      "description": "Only this example."
+     },
+     {
+      "flags": [
+       "--examples"
+      ],
+      "description": "All examples."
+     },
+     {
+      "flags": [
+       "--test"
+      ],
+      "arg": "name",
+      "description": "Only this test file from the tests directory."
+     },
+     {
+      "flags": [
+       "--tests"
+      ],
+      "description": "All tests."
+     },
+     {
+      "flags": [
+       "--bench"
+      ],
+      "arg": "name",
+      "description": "Only this benchmark."
+     },
+     {
+      "flags": [
+       "--benches"
+      ],
+      "description": "All benchmarks."
+     },
+     {
+      "flags": [
+       "--all-targets"
+      ],
+      "description": "Library, programs, tests, examples and benchmarks."
+     },
+     {
+      "flags": [
+       "--crate-type"
+      ],
+      "arg": "type",
+      "description": "Type to build, e.g. `cdylib`."
+     },
+     {
+      "flags": [
+       "--print"
+      ],
+      "arg": "info",
+      "description": "Print compiler information, e.g. `cfg`."
+     }
+    ],
+    "args": [
+     {
+      "name": "args",
+      "type": "text",
+      "description": "Passed to rustc.",
+      "variadic": true,
+      "optional": true,
+      "afterDashes": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-rustc.html"
+   },
+   "rustdoc": {
+    "description": "Creates the documentation with extra options for rustdoc.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-F",
+       "--features"
+      ],
+      "arg": "features",
+      "description": "Turn on these features, separated by commas.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all-features"
+      ],
+      "description": "Turn on all features."
+     },
+     {
+      "flags": [
+       "--no-default-features"
+      ],
+      "description": "Turn off the default features."
+     },
+     {
+      "flags": [
+       "-r",
+       "--release"
+      ],
+      "description": "Build with optimizations. The build is slower, the program is faster."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "Build profile from Cargo.toml, e.g. `release`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "n",
+      "argType": "number",
+      "description": "Number of parallel jobs.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--keep-going"
+      ],
+      "description": "Continue with other packages after an error."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "description": "System to build for, e.g. `x86_64-unknown-linux-gnu`."
+     },
+     {
+      "flags": [
+       "--target-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build results."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     },
+     {
+      "flags": [
+       "--message-format"
+      ],
+      "arg": "format",
+      "description": "Format of the messages, e.g. `json`."
+     },
+     {
+      "flags": [
+       "--timings"
+      ],
+      "description": "Write a report about how long each part took."
+     },
+     {
+      "flags": [
+       "--lib"
+      ],
+      "description": "Only the library."
+     },
+     {
+      "flags": [
+       "--bin"
+      ],
+      "arg": "name",
+      "description": "Only this program."
+     },
+     {
+      "flags": [
+       "--bins"
+      ],
+      "description": "All programs."
+     },
+     {
+      "flags": [
+       "--example"
+      ],
+      "arg": "name",
+      "description": "Only this example."
+     },
+     {
+      "flags": [
+       "--examples"
+      ],
+      "description": "All examples."
+     },
+     {
+      "flags": [
+       "--test"
+      ],
+      "arg": "name",
+      "description": "Only this test file from the tests directory."
+     },
+     {
+      "flags": [
+       "--tests"
+      ],
+      "description": "All tests."
+     },
+     {
+      "flags": [
+       "--bench"
+      ],
+      "arg": "name",
+      "description": "Only this benchmark."
+     },
+     {
+      "flags": [
+       "--benches"
+      ],
+      "description": "All benchmarks."
+     },
+     {
+      "flags": [
+       "--all-targets"
+      ],
+      "description": "Library, programs, tests, examples and benchmarks."
+     },
+     {
+      "flags": [
+       "--open"
+      ],
+      "description": "Open the documentation in the browser."
+     }
+    ],
+    "args": [
+     {
+      "name": "args",
+      "type": "text",
+      "description": "Passed to rustdoc.",
+      "variadic": true,
+      "optional": true,
+      "afterDashes": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "unknown"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-rustdoc.html"
+   },
+   "generate-lockfile": {
+    "description": "Creates Cargo.lock again, with the newest allowed versions.",
+    "options": [
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "network",
+     "file-modification"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-generate-lockfile.html"
+   },
+   "locate-project": {
+    "description": "Prints where Cargo.toml is.",
+    "options": [
+     {
+      "flags": [
+       "--workspace"
+      ],
+      "description": "The Cargo.toml of the workspace."
+     },
+     {
+      "flags": [
+       "--message-format"
+      ],
+      "arg": "format",
+      "description": "Format of the messages, e.g. `json`."
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-locate-project.html"
+   },
+   "pkgid": {
+    "description": "Prints the full ID of a package.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--package"
+      ],
+      "arg": "package",
+      "description": "Only this package of the workspace.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     }
+    ],
+    "args": [
+     {
+      "name": "package",
+      "type": "name",
+      "description": "Package name.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-pkgid.html"
+   },
+   "verify-project": {
+    "description": "Checks whether Cargo.toml is valid. Removed from new versions; use `cargo metadata`.",
+    "options": [
+     {
+      "flags": [
+       "-m",
+       "--manifest-path"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Cargo.toml to use."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "report": {
+    "description": "Shows reports.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-report.html",
+    "subcommands": {
+     "future-incompatibilities": {
+      "description": "Shows code in dependencies that future Rust versions will refuse.",
+      "options": [
+       {
+        "flags": [
+         "--id"
+        ],
+        "arg": "id",
+        "description": "Report to show."
+       },
+       {
+        "flags": [
+         "-p",
+         "--package"
+        ],
+        "arg": "package",
+        "description": "Only this package of the workspace.",
+        "attached": "also"
+       }
+      ],
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://doc.rust-lang.org/cargo/commands/cargo-report-future-incompatibilities.html"
+     }
+    }
+   },
+   "version": {
+    "description": "Prints the version of Cargo.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-version.html"
+   },
+   "help": {
+    "description": "Shows help for a command.",
+    "options": [],
+    "args": [
+     {
+      "name": "command",
+      "type": "name",
+      "description": "Command.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-help.html"
+   }
+  },
+  "leadingArg": {
+   "name": "toolchain",
+   "type": "name",
+   "description": "Rust version for this command, e.g. `+nightly`.",
+   "optional": true,
+   "startsWith": "+"
+  },
+  "mistakes": [
+   "Measuring speed with `cargo run`. It builds without optimizations; use `cargo run --release`.",
+   "Leaving out `--` in `cargo test -- --nocapture`. Options for the test program go after `--`."
+  ],
+  "docs": "https://doc.rust-lang.org/cargo/",
+  "verification": {
+   "status": "curated",
+   "source": "The Cargo Book",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "rustc",
+  "title": "Rust compiler",
+  "description": "Compiles one Rust crate. Projects normally use Cargo, which starts rustc.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "rust",
+  "options": [
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Name of the result."
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "description": "Optimize (same as `-C opt-level=3`)."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "description": "Add information for debuggers."
+   },
+   {
+    "flags": [
+     "-C",
+     "--codegen"
+    ],
+    "arg": "option",
+    "description": "Setting for the result, e.g. `opt-level=3`, `lto` or `target-cpu=native`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--edition"
+    ],
+    "arg": "year",
+    "description": "Rust edition, e.g. `2024`. The default is 2015."
+   },
+   {
+    "flags": [
+     "--crate-type"
+    ],
+    "arg": "type",
+    "description": "`bin`, `lib`, `cdylib`, `staticlib` and others."
+   },
+   {
+    "flags": [
+     "--crate-name"
+    ],
+    "arg": "name",
+    "description": "Name of the crate."
+   },
+   {
+    "flags": [
+     "--out-dir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for the results."
+   },
+   {
+    "flags": [
+     "--emit"
+    ],
+    "arg": "types",
+    "description": "What to create, e.g. `asm`, `llvm-ir` or `metadata`."
+   },
+   {
+    "flags": [
+     "--print"
+    ],
+    "arg": "info",
+    "description": "Print compiler information, e.g. `target-list` or `cfg`."
+   },
+   {
+    "flags": [
+     "--target"
+    ],
+    "arg": "target",
+    "description": "System to build for."
+   },
+   {
+    "flags": [
+     "--test"
+    ],
+    "description": "Build a program that runs the tests."
+   },
+   {
+    "flags": [
+     "--explain"
+    ],
+    "arg": "code",
+    "description": "Explain an error, e.g. `E0382`.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--cfg"
+    ],
+    "arg": "setting",
+    "description": "Turn on a setting for `#[cfg(...)]`."
+   },
+   {
+    "flags": [
+     "--check-cfg"
+    ],
+    "arg": "setting",
+    "description": "Declare settings that `#[cfg(...)]` may use."
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Look for libraries here.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "arg": "library",
+    "description": "Link this native library.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--extern"
+    ],
+    "arg": "name=file",
+    "description": "Where a library is."
+   },
+   {
+    "flags": [
+     "-W",
+     "--warn"
+    ],
+    "arg": "lint",
+    "description": "Show a warning for this lint.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-A",
+     "--allow"
+    ],
+    "arg": "lint",
+    "description": "Allow this lint.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-D",
+     "--deny"
+    ],
+    "arg": "lint",
+    "description": "Treat this lint as an error, e.g. `warnings`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-F",
+     "--forbid"
+    ],
+    "arg": "lint",
+    "description": "Treat this lint as an error that code cannot turn off.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--cap-lints"
+    ],
+    "arg": "level",
+    "description": "Highest level for lints."
+   },
+   {
+    "flags": [
+     "--error-format"
+    ],
+    "arg": "format",
+    "description": "`human`, `json` or `short`."
+   },
+   {
+    "flags": [
+     "--color"
+    ],
+    "arg": "when",
+    "description": "`auto`, `always` or `never`."
+   },
+   {
+    "flags": [
+     "--sysroot"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Use the standard library from here."
+   },
+   {
+    "flags": [
+     "--remap-path-prefix"
+    ],
+    "arg": "from=to",
+    "argType": "text",
+    "description": "Replace the start of paths in the result."
+   },
+   {
+    "flags": [
+     "-Z"
+    ],
+    "arg": "option",
+    "description": "Unstable option; only with nightly.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the version. With `-v`, also details.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "Main source file, e.g. `main.rs`.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "cargo",
+   "rustup"
+  ],
+  "leadingArg": {
+   "name": "toolchain",
+   "type": "name",
+   "description": "Rust version for this command, e.g. `+nightly`.",
+   "optional": true,
+   "startsWith": "+"
+  },
+  "mistakes": [
+   "Leaving out `--edition 2024`. Without it, rustc uses Rust 2015."
+  ],
+  "docs": "https://doc.rust-lang.org/rustc/",
+  "verification": {
+   "status": "curated",
+   "source": "The rustc book",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "rustup",
+  "title": "Rust installer",
+  "description": "Installs and updates Rust, and switches between versions.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "rust",
+  "options": [
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "No progress output."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [],
+  "risks": [],
+  "related": [
+   "cargo",
+   "rustc"
+  ],
+  "subcommands": {
+   "install": {
+    "description": "Installs or updates Rust versions.",
+    "options": [
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "name",
+      "description": "`minimal`, `default` or `complete`."
+     },
+     {
+      "flags": [
+       "-c",
+       "--component"
+      ],
+      "arg": "name",
+      "description": "Also install this component.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-t",
+       "--target"
+      ],
+      "arg": "target",
+      "description": "Also install this target.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--no-self-update"
+      ],
+      "description": "Do not update rustup itself."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Update even if components are missing."
+     },
+     {
+      "flags": [
+       "--allow-downgrade"
+      ],
+      "description": "Allow an older nightly if components are missing."
+     },
+     {
+      "flags": [
+       "--no-update"
+      ],
+      "description": "Do not update an installed version."
+     },
+     {
+      "flags": [
+       "--default"
+      ],
+      "description": "Make it the default."
+     },
+     {
+      "flags": [
+       "--override"
+      ],
+      "description": "Use it in the current directory."
+     }
+    ],
+    "args": [
+     {
+      "name": "toolchains",
+      "type": "name",
+      "description": "Rust versions, e.g. `stable`, `nightly` or `1.80.0`.",
+      "variadic": true,
+      "optional": true,
+      "values": {
+       "stable": "Newest finished version. The normal choice.",
+       "beta": "Next stable version, for testing.",
+       "nightly": "Daily build with unstable features."
+      }
+     }
+    ],
+    "risks": [
+     "network",
+     "system-modification"
+    ],
+    "docs": "https://rust-lang.github.io/rustup/"
+   },
+   "uninstall": {
+    "description": "Removes Rust versions.",
+    "options": [],
+    "args": [
+     {
+      "name": "toolchains",
+      "type": "name",
+      "description": "Rust versions, e.g. `stable`, `nightly` or `1.80.0`.",
+      "variadic": true,
+      "values": {
+       "stable": "Newest finished version. The normal choice.",
+       "beta": "Next stable version, for testing.",
+       "nightly": "Daily build with unstable features."
+      }
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://rust-lang.github.io/rustup/"
+   },
+   "toolchain": {
+    "description": "Works with installed Rust versions.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://rust-lang.github.io/rustup/",
+    "subcommands": {
+     "install": {
+      "description": "Installs or updates Rust versions.",
+      "options": [
+       {
+        "flags": [
+         "--profile"
+        ],
+        "arg": "name",
+        "description": "`minimal`, `default` or `complete`."
+       },
+       {
+        "flags": [
+         "-c",
+         "--component"
+        ],
+        "arg": "name",
+        "description": "Also install this component.",
+        "attached": "also"
+       },
+       {
+        "flags": [
+         "-t",
+         "--target"
+        ],
+        "arg": "target",
+        "description": "Also install this target.",
+        "attached": "also"
+       },
+       {
+        "flags": [
+         "--no-self-update"
+        ],
+        "description": "Do not update rustup itself."
+       },
+       {
+        "flags": [
+         "--force"
+        ],
+        "description": "Update even if components are missing."
+       },
+       {
+        "flags": [
+         "--allow-downgrade"
+        ],
+        "description": "Allow an older nightly if components are missing."
+       },
+       {
+        "flags": [
+         "--no-update"
+        ],
+        "description": "Do not update an installed version."
+       },
+       {
+        "flags": [
+         "--default"
+        ],
+        "description": "Make it the default."
+       },
+       {
+        "flags": [
+         "--override"
+        ],
+        "description": "Use it in the current directory."
+       }
+      ],
+      "args": [
+       {
+        "name": "toolchains",
+        "type": "name",
+        "description": "Rust versions, e.g. `stable`, `nightly` or `1.80.0`.",
+        "variadic": true,
+        "optional": true,
+        "values": {
+         "stable": "Newest finished version. The normal choice.",
+         "beta": "Next stable version, for testing.",
+         "nightly": "Daily build with unstable features."
+        }
+       }
+      ],
+      "risks": [
+       "network",
+       "system-modification"
+      ],
+      "docs": "https://rust-lang.github.io/rustup/"
+     },
+     "add": {
+      "description": "Installs or updates Rust versions.",
+      "options": [
+       {
+        "flags": [
+         "--profile"
+        ],
+        "arg": "name",
+        "description": "`minimal`, `default` or `complete`."
+       },
+       {
+        "flags": [
+         "-c",
+         "--component"
+        ],
+        "arg": "name",
+        "description": "Also install this component.",
+        "attached": "also"
+       },
+       {
+        "flags": [
+         "-t",
+         "--target"
+        ],
+        "arg": "target",
+        "description": "Also install this target.",
+        "attached": "also"
+       },
+       {
+        "flags": [
+         "--no-self-update"
+        ],
+        "description": "Do not update rustup itself."
+       },
+       {
+        "flags": [
+         "--force"
+        ],
+        "description": "Update even if components are missing."
+       },
+       {
+        "flags": [
+         "--allow-downgrade"
+        ],
+        "description": "Allow an older nightly if components are missing."
+       },
+       {
+        "flags": [
+         "--no-update"
+        ],
+        "description": "Do not update an installed version."
+       },
+       {
+        "flags": [
+         "--default"
+        ],
+        "description": "Make it the default."
+       },
+       {
+        "flags": [
+         "--override"
+        ],
+        "description": "Use it in the current directory."
+       }
+      ],
+      "args": [
+       {
+        "name": "toolchains",
+        "type": "name",
+        "description": "Rust versions, e.g. `stable`, `nightly` or `1.80.0`.",
+        "variadic": true,
+        "optional": true,
+        "values": {
+         "stable": "Newest finished version. The normal choice.",
+         "beta": "Next stable version, for testing.",
+         "nightly": "Daily build with unstable features."
+        }
+       }
+      ],
+      "risks": [
+       "network",
+       "system-modification"
+      ],
+      "docs": "https://rust-lang.github.io/rustup/"
+     },
+     "uninstall": {
+      "description": "Removes Rust versions.",
+      "options": [],
+      "args": [
+       {
+        "name": "toolchains",
+        "type": "name",
+        "description": "Rust versions, e.g. `stable`, `nightly` or `1.80.0`.",
+        "variadic": true,
+        "values": {
+         "stable": "Newest finished version. The normal choice.",
+         "beta": "Next stable version, for testing.",
+         "nightly": "Daily build with unstable features."
+        }
+       }
+      ],
+      "risks": [
+       "system-modification"
+      ],
+      "docs": "https://rust-lang.github.io/rustup/"
+     },
+     "remove": {
+      "description": "Removes Rust versions.",
+      "options": [],
+      "args": [
+       {
+        "name": "toolchains",
+        "type": "name",
+        "description": "Rust versions, e.g. `stable`, `nightly` or `1.80.0`.",
+        "variadic": true,
+        "values": {
+         "stable": "Newest finished version. The normal choice.",
+         "beta": "Next stable version, for testing.",
+         "nightly": "Daily build with unstable features."
+        }
+       }
+      ],
+      "risks": [
+       "system-modification"
+      ],
+      "docs": "https://rust-lang.github.io/rustup/"
+     },
+     "list": {
+      "description": "Lists installed Rust versions.",
+      "options": [
+       {
+        "flags": [
+         "-v",
+         "--verbose"
+        ],
+        "description": "Also show directories."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://rust-lang.github.io/rustup/"
+     },
+     "link": {
+      "description": "Gives a name to your own build of Rust.",
+      "options": [],
+      "args": [
+       {
+        "name": "name",
+        "type": "name",
+        "description": "Name to use."
+       },
+       {
+        "name": "path",
+        "type": "directory",
+        "description": "Directory of the build."
+       }
+      ],
+      "risks": [
+       "system-modification"
+      ],
+      "docs": "https://rust-lang.github.io/rustup/"
+     }
+    }
+   },
+   "default": {
+    "description": "Shows or sets the Rust version that is normally used.",
+    "options": [],
+    "args": [
+     {
+      "name": "toolchain",
+      "type": "name",
+      "description": "Rust versions, e.g. `stable`, `nightly` or `1.80.0`.",
+      "variadic": false,
+      "values": {
+       "stable": "Newest finished version. The normal choice.",
+       "beta": "Next stable version, for testing.",
+       "nightly": "Daily build with unstable features."
+      },
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ],
+    "docs": "https://rust-lang.github.io/rustup/"
+   },
+   "update": {
+    "description": "Updates installed Rust versions and rustup itself.",
+    "options": [
+     {
+      "flags": [
+       "--no-self-update"
+      ],
+      "description": "Do not update rustup itself."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Update even if components are missing."
+     }
+    ],
+    "args": [
+     {
+      "name": "toolchains",
+      "type": "name",
+      "description": "Rust versions, e.g. `stable`, `nightly` or `1.80.0`.",
+      "variadic": true,
+      "optional": true,
+      "values": {
+       "stable": "Newest finished version. The normal choice.",
+       "beta": "Next stable version, for testing.",
+       "nightly": "Daily build with unstable features."
+      }
+     }
+    ],
+    "risks": [
+     "network",
+     "system-modification"
+    ],
+    "docs": "https://rust-lang.github.io/rustup/"
+   },
+   "check": {
+    "description": "Shows whether updates exist, but installs nothing.",
+    "options": [],
+    "args": [],
+    "risks": [
+     "network"
+    ],
+    "docs": "https://rust-lang.github.io/rustup/"
+   },
+   "show": {
+    "description": "Shows installed and active Rust versions.",
+    "options": [
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "More output."
+     }
+    ],
+    "args": [],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://rust-lang.github.io/rustup/",
+    "subcommands": {
+     "active-toolchain": {
+      "description": "Shows the active Rust version.",
+      "options": [],
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "home": {
+      "description": "Shows the directory of rustup.",
+      "options": [],
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     },
+     "profile": {
+      "description": "Shows the default profile.",
+      "options": [],
+      "args": [],
+      "risks": [
+       "read-only"
+      ]
+     }
+    }
+   },
+   "target": {
+    "description": "Works with other systems to build for.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://rust-lang.github.io/rustup/",
+    "subcommands": {
+     "add": {
+      "description": "Installs the standard library for another system. A linker may still be needed.",
+      "options": [
+       {
+        "flags": [
+         "--toolchain"
+        ],
+        "arg": "toolchain",
+        "description": "Use this Rust version instead of the active one."
+       }
+      ],
+      "args": [
+       {
+        "name": "targets",
+        "type": "name",
+        "description": "System, e.g. `wasm32-unknown-unknown`, or `all`.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "network",
+       "system-modification"
+      ],
+      "docs": "https://rust-lang.github.io/rustup/"
+     },
+     "remove": {
+      "description": "Removes systems.",
+      "options": [
+       {
+        "flags": [
+         "--toolchain"
+        ],
+        "arg": "toolchain",
+        "description": "Use this Rust version instead of the active one."
+       }
+      ],
+      "args": [
+       {
+        "name": "targets",
+        "type": "name",
+        "description": "System.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "system-modification"
+      ],
+      "docs": "https://rust-lang.github.io/rustup/"
+     },
+     "list": {
+      "description": "Lists systems.",
+      "options": [
+       {
+        "flags": [
+         "--toolchain"
+        ],
+        "arg": "toolchain",
+        "description": "Use this Rust version instead of the active one."
+       },
+       {
+        "flags": [
+         "--installed"
+        ],
+        "description": "Only installed ones."
+       },
+       {
+        "flags": [
+         "-q",
+         "--quiet"
+        ],
+        "description": "Show only names."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://rust-lang.github.io/rustup/"
+     }
+    }
+   },
+   "component": {
+    "description": "Works with parts of Rust, such as clippy.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://rust-lang.github.io/rustup/",
+    "subcommands": {
+     "add": {
+      "description": "Installs components.",
+      "options": [
+       {
+        "flags": [
+         "--toolchain"
+        ],
+        "arg": "toolchain",
+        "description": "Use this Rust version instead of the active one."
+       },
+       {
+        "flags": [
+         "--target"
+        ],
+        "arg": "target",
+        "description": "For this system."
+       }
+      ],
+      "args": [
+       {
+        "name": "components",
+        "type": "name",
+        "description": "Component.",
+        "variadic": true,
+        "values": {
+         "clippy": "Checks code for common mistakes.",
+         "rustfmt": "Formats code.",
+         "rust-src": "Source code of the standard library.",
+         "rust-analyzer": "Help for editors.",
+         "rust-docs": "Documentation for offline use.",
+         "llvm-tools": "Tools for coverage and binaries.",
+         "miri": "Finds undefined behavior. Only with nightly."
+        }
+       }
+      ],
+      "risks": [
+       "network",
+       "system-modification"
+      ],
+      "docs": "https://rust-lang.github.io/rustup/"
+     },
+     "remove": {
+      "description": "Removes components.",
+      "options": [
+       {
+        "flags": [
+         "--toolchain"
+        ],
+        "arg": "toolchain",
+        "description": "Use this Rust version instead of the active one."
+       },
+       {
+        "flags": [
+         "--target"
+        ],
+        "arg": "target",
+        "description": "For this system."
+       }
+      ],
+      "args": [
+       {
+        "name": "components",
+        "type": "name",
+        "description": "Component.",
+        "variadic": true,
+        "values": {
+         "clippy": "Checks code for common mistakes.",
+         "rustfmt": "Formats code.",
+         "rust-src": "Source code of the standard library.",
+         "rust-analyzer": "Help for editors.",
+         "rust-docs": "Documentation for offline use.",
+         "llvm-tools": "Tools for coverage and binaries.",
+         "miri": "Finds undefined behavior. Only with nightly."
+        }
+       }
+      ],
+      "risks": [
+       "system-modification"
+      ],
+      "docs": "https://rust-lang.github.io/rustup/"
+     },
+     "list": {
+      "description": "Lists components.",
+      "options": [
+       {
+        "flags": [
+         "--toolchain"
+        ],
+        "arg": "toolchain",
+        "description": "Use this Rust version instead of the active one."
+       },
+       {
+        "flags": [
+         "--installed"
+        ],
+        "description": "Only installed ones."
+       },
+       {
+        "flags": [
+         "-q",
+         "--quiet"
+        ],
+        "description": "Show only names."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://rust-lang.github.io/rustup/"
+     }
+    }
+   },
+   "override": {
+    "description": "Sets the Rust version for a directory.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://rust-lang.github.io/rustup/",
+    "subcommands": {
+     "set": {
+      "description": "Uses this Rust version in the current directory.",
+      "options": [
+       {
+        "flags": [
+         "--path"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use this directory instead."
+       }
+      ],
+      "args": [
+       {
+        "name": "toolchain",
+        "type": "name",
+        "description": "Rust versions, e.g. `stable`, `nightly` or `1.80.0`.",
+        "variadic": false,
+        "values": {
+         "stable": "Newest finished version. The normal choice.",
+         "beta": "Next stable version, for testing.",
+         "nightly": "Daily build with unstable features."
+        }
+       }
+      ],
+      "risks": [
+       "system-modification"
+      ],
+      "docs": "https://rust-lang.github.io/rustup/"
+     },
+     "unset": {
+      "description": "Removes the setting.",
+      "options": [
+       {
+        "flags": [
+         "--path"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Use this directory instead."
+       },
+       {
+        "flags": [
+         "--nonexistent"
+        ],
+        "description": "Remove settings of directories that no longer exist."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "system-modification"
+      ],
+      "docs": "https://rust-lang.github.io/rustup/"
+     },
+     "list": {
+      "description": "Lists the settings.",
+      "options": [],
+      "args": [],
+      "risks": [
+       "read-only"
+      ],
+      "docs": "https://rust-lang.github.io/rustup/"
+     }
+    }
+   },
+   "run": {
+    "description": "Runs a command with this Rust version.",
+    "options": [
+     {
+      "flags": [
+       "--install"
+      ],
+      "description": "Install the version if it is missing."
+     }
+    ],
+    "args": [
+     {
+      "name": "toolchain",
+      "type": "name",
+      "description": "Rust version, e.g. `stable`, `nightly` or `1.80.0`."
+     },
+     {
+      "name": "command",
+      "type": "command",
+      "description": "Command to run.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ],
+    "docs": "https://rust-lang.github.io/rustup/"
+   },
+   "which": {
+    "description": "Shows which file a command starts.",
+    "options": [
+     {
+      "flags": [
+       "--toolchain"
+      ],
+      "arg": "toolchain",
+      "description": "Use this Rust version instead of the active one."
+     }
+    ],
+    "args": [
+     {
+      "name": "command",
+      "type": "name",
+      "description": "Command, e.g. `cargo`."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://rust-lang.github.io/rustup/"
+   },
+   "doc": {
+    "description": "Opens the offline documentation.",
+    "options": [
+     {
+      "flags": [
+       "--path"
+      ],
+      "description": "Print only where it is."
+     },
+     {
+      "flags": [
+       "--book"
+      ],
+      "description": "The Rust Programming Language."
+     },
+     {
+      "flags": [
+       "--std"
+      ],
+      "description": "Standard library."
+     },
+     {
+      "flags": [
+       "--cargo"
+      ],
+      "description": "The Cargo Book."
+     },
+     {
+      "flags": [
+       "--reference"
+      ],
+      "description": "The Rust Reference."
+     },
+     {
+      "flags": [
+       "--rust-by-example"
+      ],
+      "description": "Rust by Example."
+     },
+     {
+      "flags": [
+       "--error-codes"
+      ],
+      "description": "Compiler errors."
+     },
+     {
+      "flags": [
+       "--nomicon"
+      ],
+      "description": "Unsafe Rust."
+     },
+     {
+      "flags": [
+       "--clippy"
+      ],
+      "description": "Clippy."
+     },
+     {
+      "flags": [
+       "--toolchain"
+      ],
+      "arg": "toolchain",
+      "description": "Use this Rust version instead of the active one."
+     }
+    ],
+    "args": [
+     {
+      "name": "topic",
+      "type": "text",
+      "description": "Topic, e.g. `std::fs`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://rust-lang.github.io/rustup/"
+   },
+   "self": {
+    "description": "Works with rustup itself.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://rust-lang.github.io/rustup/",
+    "subcommands": {
+     "update": {
+      "description": "Updates rustup.",
+      "options": [],
+      "args": [],
+      "risks": [
+       "network",
+       "system-modification"
+      ]
+     },
+     "uninstall": {
+      "description": "Removes rustup and all Rust versions.",
+      "options": [
+       {
+        "flags": [
+         "-y"
+        ],
+        "description": "Do not ask."
+       }
+      ],
+      "args": [],
+      "risks": [
+       "system-modification",
+       "data-loss"
+      ]
+     }
+    }
+   },
+   "set": {
+    "description": "Changes settings of rustup.",
+    "options": [],
+    "args": [],
+    "risks": [],
+    "docs": "https://rust-lang.github.io/rustup/",
+    "subcommands": {
+     "profile": {
+      "description": "Sets what is installed by default.",
+      "options": [],
+      "args": [
+       {
+        "name": "profile",
+        "type": "name",
+        "description": "`minimal`, `default` or `complete`."
+       }
+      ],
+      "risks": [
+       "system-modification"
+      ]
+     },
+     "default-host": {
+      "description": "Sets the system of this computer.",
+      "options": [],
+      "args": [
+       {
+        "name": "host",
+        "type": "name",
+        "description": "System."
+       }
+      ],
+      "risks": [
+       "system-modification"
+      ]
+     },
+     "auto-self-update": {
+      "description": "Sets whether rustup updates itself.",
+      "options": [],
+      "args": [
+       {
+        "name": "mode",
+        "type": "name",
+        "description": "`enable`, `disable` or `check-only`."
+       }
+      ],
+      "risks": [
+       "system-modification"
+      ]
+     }
+    }
+   },
+   "man": {
+    "description": "Shows the manual page of a command.",
+    "options": [
+     {
+      "flags": [
+       "--toolchain"
+      ],
+      "arg": "toolchain",
+      "description": "Use this Rust version instead of the active one."
+     }
+    ],
+    "args": [
+     {
+      "name": "command",
+      "type": "name",
+      "description": "Command."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://rust-lang.github.io/rustup/"
+   },
+   "completions": {
+    "description": "Prints a completion script for a shell.",
+    "options": [],
+    "args": [
+     {
+      "name": "shell",
+      "type": "name",
+      "description": "`bash`, `zsh`, `fish`, `powershell` or `elvish`."
+     },
+     {
+      "name": "command",
+      "type": "name",
+      "description": "`rustup` or `cargo`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://rust-lang.github.io/rustup/"
+   },
+   "help": {
+    "description": "Shows help.",
+    "options": [],
+    "args": [
+     {
+      "name": "command",
+      "type": "name",
+      "description": "Command.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ],
+    "docs": "https://rust-lang.github.io/rustup/"
+   }
+  },
+  "leadingArg": {
+   "name": "toolchain",
+   "type": "name",
+   "description": "Rust version for this command, e.g. `+nightly`.",
+   "optional": true,
+   "startsWith": "+"
+  },
+  "docs": "https://rust-lang.github.io/rustup/",
+  "verification": {
+   "status": "curated",
+   "source": "The rustup book",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
+  "name": "rustfmt",
+  "title": "Rust formatter",
+  "description": "Formats Rust files. It changes them in place. For a whole project, use `cargo fmt`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "rust",
+  "options": [
+   {
+    "flags": [
+     "--check"
+    ],
+    "description": "Change nothing; return an error code when something is not formatted.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--edition"
+    ],
+    "arg": "year",
+    "description": "Rust edition of the code, e.g. `2024`."
+   },
+   {
+    "flags": [
+     "--style-edition"
+    ],
+    "arg": "year",
+    "description": "Edition of the style rules."
+   },
+   {
+    "flags": [
+     "--backup"
+    ],
+    "description": "Keep a copy of changed files."
+   },
+   {
+    "flags": [
+     "--emit"
+    ],
+    "arg": "what",
+    "description": "`files` or `stdout`."
+   },
+   {
+    "flags": [
+     "--config"
+    ],
+    "arg": "settings",
+    "description": "Settings as name=value, separated by commas."
+   },
+   {
+    "flags": [
+     "--config-path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Where rustfmt.toml is."
+   },
+   {
+    "flags": [
+     "--print-config"
+    ],
+    "arg": "what",
+    "description": "Print settings: `default`, `minimal` or `current`."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-diff"
+    ],
+    "description": "Print only the names of changed files."
+   },
+   {
+    "flags": [
+     "--color"
+    ],
+    "arg": "when",
+    "description": "`always`, `never` or `auto`."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "More output."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Less output."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Print the version.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Rust files.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "cargo"
+  ],
+  "leadingArg": {
+   "name": "toolchain",
+   "type": "name",
+   "description": "Rust version for this command, e.g. `+nightly`.",
+   "optional": true,
+   "startsWith": "+"
+  },
+  "docs": "https://rust-lang.github.io/rustfmt/",
+  "verification": {
+   "status": "curated",
+   "source": "rustfmt documentation",
+   "lastVerified": "2026-12-23"
+  }
+ },
+ {
   "name": "dotnet",
   "title": ".NET command line",
   "description": "Creates, builds, tests, runs and publishes programs in C#, F# and Visual Basic, and manages their packages.",

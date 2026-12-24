@@ -78,7 +78,7 @@ label { font-size: 13px; color: var(--muted); }
 /* Explainer */
 .viz { position: relative; margin-top: 18px; }
 .source { font-family: var(--font-code); font-size: 17px; line-height: 2.1; white-space: pre-wrap; word-break: break-word; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
-.tok { border: 0; background: none; padding: 1px 0; font: inherit; color: inherit; border-bottom: 2px solid currentColor; cursor: pointer; border-radius: 2px; }
+.tok { border: 0; background: none; padding: 1px 0; font: inherit; text-align: left; color: inherit; border-bottom: 2px solid currentColor; cursor: pointer; border-radius: 2px; }
 .tok:hover, .tok.active { background: color-mix(in srgb, currentColor 18%, transparent); }
 .tok.dim { opacity: 0.45; }
 .k-program { color: var(--k-program); } .k-subcommand { color: var(--k-sub); } .k-option { color: var(--k-option); }

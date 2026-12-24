@@ -124696,5 +124696,6552 @@
    "source": "markdownlint-cli README",
    "lastVerified": "2026-12-23"
   }
+ },
+ {
+  "name": "arduino-cli",
+  "title": "Arduino command line",
+  "description": "Compiles sketches, uploads them to boards and manages boards and libraries without the Arduino IDE.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "arduino",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Print the log on the screen."
+   },
+   {
+    "flags": [
+     "--log"
+    ],
+    "description": "Print the log on the screen."
+   },
+   {
+    "flags": [
+     "--log-level"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Lowest level to log: `trace`, `debug`, `info`, `warn`, `error`, `fatal` or `panic`."
+   },
+   {
+    "flags": [
+     "--log-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the log to this file."
+   },
+   {
+    "flags": [
+     "--log-format"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "Format of the log: `text` or `json`."
+   },
+   {
+    "flags": [
+     "--format"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "Output format of the command: `text`, `json` or `jsonmini`."
+   },
+   {
+    "flags": [
+     "--json"
+    ],
+    "description": "Print the result as JSON."
+   },
+   {
+    "flags": [
+     "--additional-urls"
+    ],
+    "arg": "urls",
+    "argType": "url",
+    "description": "More package index addresses for boards of other makers, separated by commas."
+   },
+   {
+    "flags": [
+     "--config-dir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory with the configuration file."
+   },
+   {
+    "flags": [
+     "--config-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this configuration file."
+   },
+   {
+    "flags": [
+     "--no-color"
+    ],
+    "description": "Print without colors."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "related": [
+   "avrdude",
+   "pio",
+   "esptool"
+  ],
+  "subcommands": {
+   "board": {
+    "description": "Find boards and show details.",
+    "subcommands": {
+     "attach": {
+      "description": "Save the board and port as default in the `sketch.yaml` file of the sketch.",
+      "options": [
+       {
+        "flags": [
+         "-b",
+         "--fqbn"
+        ],
+        "arg": "board",
+        "argType": "text",
+        "description": "Board name in the form `package:architecture:board`, e.g. `arduino:avr:uno`."
+       },
+       {
+        "flags": [
+         "--board-options"
+        ],
+        "arg": "options",
+        "argType": "text",
+        "description": "Board menu options, separated by commas, e.g. `cpu=atmega328old`."
+       },
+       {
+        "flags": [
+         "-p",
+         "--port"
+        ],
+        "arg": "port",
+        "argType": "text",
+        "description": "Port of the board, e.g. `COM3` or `/dev/ttyACM0`."
+       },
+       {
+        "flags": [
+         "-l",
+         "--protocol"
+        ],
+        "arg": "protocol",
+        "argType": "text",
+        "description": "Protocol of the port, e.g. `serial` or `network`."
+       },
+       {
+        "flags": [
+         "--discovery-timeout"
+        ],
+        "arg": "time",
+        "argType": "text",
+        "description": "How long to look for ports, e.g. `30s` or `1m`."
+       },
+       {
+        "flags": [
+         "-P",
+         "--programmer"
+        ],
+        "arg": "programmer",
+        "argType": "text",
+        "description": "Use this programmer instead of the bootloader, e.g. `atmel_ice`."
+       }
+      ],
+      "args": [
+       {
+        "name": "sketch",
+        "type": "path",
+        "description": "Folder of the sketch. The default is the current folder.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "details": {
+      "description": "Show details of a board, with its options.",
+      "options": [
+       {
+        "flags": [
+         "-f",
+         "--full"
+        ],
+        "description": "Show all details."
+       },
+       {
+        "flags": [
+         "--list-programmers"
+        ],
+        "description": "List the programmers for the board."
+       },
+       {
+        "flags": [
+         "--show-properties"
+        ],
+        "description": "Show the build properties. `=unexpanded` shows them as they are defined."
+       },
+       {
+        "flags": [
+         "-b",
+         "--fqbn"
+        ],
+        "arg": "board",
+        "argType": "text",
+        "description": "Board name in the form `package:architecture:board`, e.g. `arduino:avr:uno`."
+       },
+       {
+        "flags": [
+         "--board-options"
+        ],
+        "arg": "options",
+        "argType": "text",
+        "description": "Board menu options, separated by commas, e.g. `cpu=atmega328old`."
+       }
+      ]
+     },
+     "list": {
+      "description": "List the boards that are connected now.",
+      "options": [
+       {
+        "flags": [
+         "-w",
+         "--watch"
+        ],
+        "description": "Keep running and report each board that is connected or removed."
+       },
+       {
+        "flags": [
+         "--discovery-timeout"
+        ],
+        "arg": "time",
+        "argType": "text",
+        "description": "How long to look for ports, e.g. `30s` or `1m`."
+       },
+       {
+        "flags": [
+         "-b",
+         "--fqbn"
+        ],
+        "arg": "board",
+        "argType": "text",
+        "description": "Board name in the form `package:architecture:board`, e.g. `arduino:avr:uno`."
+       },
+       {
+        "flags": [
+         "--board-options"
+        ],
+        "arg": "options",
+        "argType": "text",
+        "description": "Board menu options, separated by commas, e.g. `cpu=atmega328old`."
+       }
+      ]
+     },
+     "listall": {
+      "description": "List all boards of the installed platforms with their board names (FQBN).",
+      "options": [
+       {
+        "flags": [
+         "-a",
+         "--show-hidden"
+        ],
+        "description": "Also show boards that the platform hides."
+       }
+      ],
+      "args": [
+       {
+        "name": "name",
+        "type": "text",
+        "description": "Words that the board name must contain.",
+        "variadic": true,
+        "optional": true
+       }
+      ]
+     },
+     "search": {
+      "description": "Search for a board in all platforms, also in those that are not installed.",
+      "options": [
+       {
+        "flags": [
+         "-a",
+         "--show-hidden"
+        ],
+        "description": "Also show boards that the platform hides."
+       }
+      ],
+      "args": [
+       {
+        "name": "name",
+        "type": "text",
+        "description": "Words that the board name must contain.",
+        "variadic": true,
+        "optional": true
+       }
+      ]
+     }
+    }
+   },
+   "burn-bootloader": {
+    "description": "Write the bootloader to the board with a programmer. The program on the board is erased.",
+    "options": [
+     {
+      "flags": [
+       "-b",
+       "--fqbn"
+      ],
+      "arg": "board",
+      "argType": "text",
+      "description": "Board name in the form `package:architecture:board`, e.g. `arduino:avr:uno`."
+     },
+     {
+      "flags": [
+       "--board-options"
+      ],
+      "arg": "options",
+      "argType": "text",
+      "description": "Board menu options, separated by commas, e.g. `cpu=atmega328old`."
+     },
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "text",
+      "description": "Port of the board, e.g. `COM3` or `/dev/ttyACM0`."
+     },
+     {
+      "flags": [
+       "-l",
+       "--protocol"
+      ],
+      "arg": "protocol",
+      "argType": "text",
+      "description": "Protocol of the port, e.g. `serial` or `network`."
+     },
+     {
+      "flags": [
+       "--discovery-timeout"
+      ],
+      "arg": "time",
+      "argType": "text",
+      "description": "How long to look for ports, e.g. `30s` or `1m`."
+     },
+     {
+      "flags": [
+       "-P",
+       "--programmer"
+      ],
+      "arg": "programmer",
+      "argType": "text",
+      "description": "Use this programmer instead of the bootloader, e.g. `atmel_ice`."
+     },
+     {
+      "flags": [
+       "--upload-property"
+      ],
+      "arg": "name=value",
+      "argType": "text",
+      "description": "Replace an upload property. Repeat it for more."
+     },
+     {
+      "flags": [
+       "-t",
+       "--verify"
+      ],
+      "description": "Read the program back after the upload and compare it."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Show each step."
+     },
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Show what would happen, but do not upload."
+     }
+    ],
+    "risks": [
+     "data-loss"
+    ]
+   },
+   "cache": {
+    "description": "Manage downloaded files.",
+    "subcommands": {
+     "clean": {
+      "description": "Delete the downloaded archives of boards and libraries. Installed ones stay.",
+      "risks": [
+       "file-modification"
+      ]
+     }
+    }
+   },
+   "compile": {
+    "description": "Compile a sketch.",
+    "options": [
+     {
+      "flags": [
+       "-b",
+       "--fqbn"
+      ],
+      "arg": "board",
+      "argType": "text",
+      "description": "Board name in the form `package:architecture:board`, e.g. `arduino:avr:uno`."
+     },
+     {
+      "flags": [
+       "--board-options"
+      ],
+      "arg": "options",
+      "argType": "text",
+      "description": "Board menu options, separated by commas, e.g. `cpu=atmega328old`."
+     },
+     {
+      "flags": [
+       "-m",
+       "--profile"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Use this profile of the `sketch.yaml` file."
+     },
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "text",
+      "description": "Port of the board, e.g. `COM3` or `/dev/ttyACM0`."
+     },
+     {
+      "flags": [
+       "-l",
+       "--protocol"
+      ],
+      "arg": "protocol",
+      "argType": "text",
+      "description": "Protocol of the port, e.g. `serial` or `network`."
+     },
+     {
+      "flags": [
+       "--discovery-timeout"
+      ],
+      "arg": "time",
+      "argType": "text",
+      "description": "How long to look for ports, e.g. `30s` or `1m`."
+     },
+     {
+      "flags": [
+       "-P",
+       "--programmer"
+      ],
+      "arg": "programmer",
+      "argType": "text",
+      "description": "Use this programmer instead of the bootloader, e.g. `atmel_ice`."
+     },
+     {
+      "flags": [
+       "--show-properties"
+      ],
+      "description": "Show the build properties and stop. `=unexpanded` shows them as they are defined."
+     },
+     {
+      "flags": [
+       "--dump-profile"
+      ],
+      "description": "Print a build profile for `sketch.yaml` with the versions in use."
+     },
+     {
+      "flags": [
+       "--preprocess"
+      ],
+      "description": "Print the code after the preprocessor and stop."
+     },
+     {
+      "flags": [
+       "--build-cache-path"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the cache of compiled cores."
+     },
+     {
+      "flags": [
+       "--output-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Save the compiled files in this directory.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--build-path"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the files of the build."
+     },
+     {
+      "flags": [
+       "--build-properties"
+      ],
+      "arg": "name=value",
+      "argType": "text",
+      "description": "Replace build properties, separated by commas. Old form of `--build-property`."
+     },
+     {
+      "flags": [
+       "--build-property"
+      ],
+      "arg": "name=value",
+      "argType": "text",
+      "description": "Replace a build property, e.g. `compiler.cpp.extra_flags=-DDEBUG`. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--keys-keychain"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory with your own keys for signing and encryption."
+     },
+     {
+      "flags": [
+       "--sign-key"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Key that signs the program."
+     },
+     {
+      "flags": [
+       "--encrypt-key"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Key that encrypts the program."
+     },
+     {
+      "flags": [
+       "--warnings"
+      ],
+      "arg": "level",
+      "argType": "text",
+      "description": "Compiler warnings to show: `none`, `default`, `more` or `all`."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Show each compiler command."
+     },
+     {
+      "flags": [
+       "-q",
+       "--quiet"
+      ],
+      "description": "Print almost nothing."
+     },
+     {
+      "flags": [
+       "-u",
+       "--upload"
+      ],
+      "description": "Upload the program after compiling. Replaces the program on the board."
+     },
+     {
+      "flags": [
+       "-t",
+       "--verify"
+      ],
+      "description": "Read the program back after the upload and compare it."
+     },
+     {
+      "flags": [
+       "--library"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Use this one library folder. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--libraries"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Use this folder with several libraries. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--optimize-for-debug"
+      ],
+      "description": "Compile for debugging, not for a small size."
+     },
+     {
+      "flags": [
+       "--only-compilation-database"
+      ],
+      "description": "Write only `compile_commands.json`, without compiling."
+     },
+     {
+      "flags": [
+       "--clean"
+      ],
+      "description": "Empty the build folder first and use no cache."
+     },
+     {
+      "flags": [
+       "-e",
+       "--export-binaries"
+      ],
+      "description": "Save the compiled files in the `build` folder of the sketch.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--source-override"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "JSON file with source code that replaces files of the sketch."
+     },
+     {
+      "flags": [
+       "--skip-libraries-discovery"
+      ],
+      "description": "Do not search for libraries. Only for editors and special cases."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "number",
+      "argType": "number",
+      "description": "How many files to compile at the same time. `0` uses all processor cores."
+     }
+    ],
+    "args": [
+     {
+      "name": "sketch",
+      "type": "path",
+      "description": "Folder of the sketch. The default is the current folder.",
+      "optional": true
+     }
+    ]
+   },
+   "completion": {
+    "description": "Print a completion script for a shell.",
+    "options": [
+     {
+      "flags": [
+       "--no-descriptions"
+      ],
+      "description": "Leave out the descriptions."
+     }
+    ],
+    "args": [
+     {
+      "name": "shell",
+      "type": "name",
+      "description": "`bash`, `zsh`, `fish` or `powershell`."
+     }
+    ]
+   },
+   "config": {
+    "description": "Read and change the settings of Arduino CLI.",
+    "subcommands": {
+     "add": {
+      "description": "Add values to a setting that is a list.",
+      "args": [
+       {
+        "name": "key",
+        "type": "name",
+        "description": "Setting, e.g. `board_manager.additional_urls`."
+       },
+       {
+        "name": "value",
+        "type": "text",
+        "description": "Values to add.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "delete": {
+      "description": "Delete a setting and everything below it.",
+      "args": [
+       {
+        "name": "key",
+        "type": "name",
+        "description": "Setting, e.g. `board_manager.additional_urls`."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "dump": {
+      "description": "Print the current settings."
+     },
+     "get": {
+      "description": "Print the value of a setting.",
+      "args": [
+       {
+        "name": "key",
+        "type": "name",
+        "description": "Setting, e.g. `directories.user`.",
+        "variadic": true
+       }
+      ]
+     },
+     "init": {
+      "description": "Write the current settings to a configuration file.",
+      "options": [
+       {
+        "flags": [
+         "--dest-dir"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory for the file."
+       },
+       {
+        "flags": [
+         "--dest-file"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Name and place of the file."
+       },
+       {
+        "flags": [
+         "--overwrite"
+        ],
+        "description": "Replace an existing file.",
+        "risks": [
+         "file-modification"
+        ]
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "remove": {
+      "description": "Remove values from a setting that is a list.",
+      "args": [
+       {
+        "name": "key",
+        "type": "name",
+        "description": "Setting, e.g. `board_manager.additional_urls`."
+       },
+       {
+        "name": "value",
+        "type": "text",
+        "description": "Values to remove.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "set": {
+      "description": "Set the value of a setting.",
+      "args": [
+       {
+        "name": "key",
+        "type": "name",
+        "description": "Setting, e.g. `board_manager.additional_urls`."
+       },
+       {
+        "name": "value",
+        "type": "text",
+        "description": "New value.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     }
+    }
+   },
+   "core": {
+    "description": "Manage platforms: the compilers and files for a family of boards.",
+    "subcommands": {
+     "download": {
+      "description": "Download platforms without installing them.",
+      "args": [
+       {
+        "name": "core",
+        "type": "name",
+        "description": "Platform as `package:architecture`, e.g. `arduino:avr`. Add `@1.8.6` for a version.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "install": {
+      "description": "Install platforms.",
+      "options": [
+       {
+        "flags": [
+         "--run-post-install"
+        ],
+        "description": "Always run the scripts that a platform brings for after the installation.",
+        "risks": [
+         "unknown"
+        ]
+       },
+       {
+        "flags": [
+         "--skip-post-install"
+        ],
+        "description": "Do not run the scripts for after the installation."
+       },
+       {
+        "flags": [
+         "--run-pre-uninstall"
+        ],
+        "description": "Always run the scripts for before the removal.",
+        "risks": [
+         "unknown"
+        ]
+       },
+       {
+        "flags": [
+         "--skip-pre-uninstall"
+        ],
+        "description": "Do not run the scripts for before the removal."
+       },
+       {
+        "flags": [
+         "--no-overwrite"
+        ],
+        "description": "Do not replace platforms that are installed."
+       }
+      ],
+      "args": [
+       {
+        "name": "core",
+        "type": "name",
+        "description": "Platform as `package:architecture`, e.g. `arduino:avr`. Add `@1.8.6` for a version.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "list": {
+      "description": "List the installed platforms.",
+      "options": [
+       {
+        "flags": [
+         "--updatable"
+        ],
+        "description": "Only those with a newer version."
+       },
+       {
+        "flags": [
+         "--all"
+        ],
+        "description": "Also platforms that can be installed."
+       }
+      ]
+     },
+     "search": {
+      "description": "Search for platforms.",
+      "options": [
+       {
+        "flags": [
+         "-a",
+         "--all"
+        ],
+        "description": "Show all versions."
+       }
+      ],
+      "args": [
+       {
+        "name": "words",
+        "type": "text",
+        "description": "Words to search for.",
+        "variadic": true,
+        "optional": true
+       }
+      ]
+     },
+     "uninstall": {
+      "description": "Remove platforms.",
+      "options": [
+       {
+        "flags": [
+         "--run-pre-uninstall"
+        ],
+        "description": "Always run the scripts for before the removal.",
+        "risks": [
+         "unknown"
+        ]
+       },
+       {
+        "flags": [
+         "--skip-pre-uninstall"
+        ],
+        "description": "Do not run the scripts for before the removal."
+       }
+      ],
+      "args": [
+       {
+        "name": "core",
+        "type": "name",
+        "description": "Platform as `package:architecture`, e.g. `arduino:avr`. Add `@1.8.6` for a version.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "update-index": {
+      "description": "Download the newest list of platforms.",
+      "risks": [
+       "network"
+      ]
+     },
+     "upgrade": {
+      "description": "Update one platform, or all.",
+      "options": [
+       {
+        "flags": [
+         "--run-post-install"
+        ],
+        "description": "Always run the scripts that a platform brings for after the installation.",
+        "risks": [
+         "unknown"
+        ]
+       },
+       {
+        "flags": [
+         "--skip-post-install"
+        ],
+        "description": "Do not run the scripts for after the installation."
+       },
+       {
+        "flags": [
+         "--run-pre-uninstall"
+        ],
+        "description": "Always run the scripts for before the removal.",
+        "risks": [
+         "unknown"
+        ]
+       },
+       {
+        "flags": [
+         "--skip-pre-uninstall"
+        ],
+        "description": "Do not run the scripts for before the removal."
+       }
+      ],
+      "args": [
+       {
+        "name": "core",
+        "type": "name",
+        "description": "Platform to update. Without it: all.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     }
+    }
+   },
+   "daemon": {
+    "description": "Run Arduino CLI as a service for other programs (gRPC).",
+    "options": [
+     {
+      "flags": [
+       "--port"
+      ],
+      "arg": "number",
+      "argType": "port",
+      "description": "TCP port of the service."
+     },
+     {
+      "flags": [
+       "--daemonize"
+      ],
+      "description": "Keep running when the program that started it ends."
+     },
+     {
+      "flags": [
+       "--debug"
+      ],
+      "description": "Log the calls."
+     },
+     {
+      "flags": [
+       "--debug-file"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Append the log of the calls to this file."
+     },
+     {
+      "flags": [
+       "--debug-filter"
+      ],
+      "arg": "names",
+      "argType": "text",
+      "description": "Log only these calls."
+     },
+     {
+      "flags": [
+       "--max-grpc-recv-message-size"
+      ],
+      "arg": "bytes",
+      "argType": "number",
+      "description": "Largest message to accept."
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "debug": {
+    "description": "Debug a sketch on the board. The board or programmer must support it.",
+    "options": [
+     {
+      "flags": [
+       "-b",
+       "--fqbn"
+      ],
+      "arg": "board",
+      "argType": "text",
+      "description": "Board name in the form `package:architecture:board`, e.g. `arduino:avr:uno`."
+     },
+     {
+      "flags": [
+       "--board-options"
+      ],
+      "arg": "options",
+      "argType": "text",
+      "description": "Board menu options, separated by commas, e.g. `cpu=atmega328old`."
+     },
+     {
+      "flags": [
+       "-m",
+       "--profile"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Use this profile of the `sketch.yaml` file."
+     },
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "text",
+      "description": "Port of the board, e.g. `COM3` or `/dev/ttyACM0`."
+     },
+     {
+      "flags": [
+       "-l",
+       "--protocol"
+      ],
+      "arg": "protocol",
+      "argType": "text",
+      "description": "Protocol of the port, e.g. `serial` or `network`."
+     },
+     {
+      "flags": [
+       "--discovery-timeout"
+      ],
+      "arg": "time",
+      "argType": "text",
+      "description": "How long to look for ports, e.g. `30s` or `1m`."
+     },
+     {
+      "flags": [
+       "-P",
+       "--programmer"
+      ],
+      "arg": "programmer",
+      "argType": "text",
+      "description": "Use this programmer instead of the bootloader, e.g. `atmel_ice`."
+     },
+     {
+      "flags": [
+       "--interpreter"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Debugger interface: `console`, `mi`, `mi1`, `mi2` or `mi3`."
+     },
+     {
+      "flags": [
+       "--build-path"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory with the compiled files."
+     },
+     {
+      "flags": [
+       "--input-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory with the compiled files."
+     },
+     {
+      "flags": [
+       "-I",
+       "--info"
+      ],
+      "description": "Show the debug settings and do not start the debugger."
+     },
+     {
+      "flags": [
+       "--debug-property"
+      ],
+      "arg": "name=value",
+      "argType": "text",
+      "description": "Replace a debug property. Repeat it for more."
+     }
+    ],
+    "args": [
+     {
+      "name": "sketch",
+      "type": "path",
+      "description": "Folder of the sketch. The default is the current folder.",
+      "optional": true
+     }
+    ],
+    "subcommands": {
+     "check": {
+      "description": "Check whether this board and programmer can debug.",
+      "options": [
+       {
+        "flags": [
+         "-b",
+         "--fqbn"
+        ],
+        "arg": "board",
+        "argType": "text",
+        "description": "Board name in the form `package:architecture:board`, e.g. `arduino:avr:uno`."
+       },
+       {
+        "flags": [
+         "--board-options"
+        ],
+        "arg": "options",
+        "argType": "text",
+        "description": "Board menu options, separated by commas, e.g. `cpu=atmega328old`."
+       },
+       {
+        "flags": [
+         "-p",
+         "--port"
+        ],
+        "arg": "port",
+        "argType": "text",
+        "description": "Port of the board, e.g. `COM3` or `/dev/ttyACM0`."
+       },
+       {
+        "flags": [
+         "-l",
+         "--protocol"
+        ],
+        "arg": "protocol",
+        "argType": "text",
+        "description": "Protocol of the port, e.g. `serial` or `network`."
+       },
+       {
+        "flags": [
+         "--discovery-timeout"
+        ],
+        "arg": "time",
+        "argType": "text",
+        "description": "How long to look for ports, e.g. `30s` or `1m`."
+       },
+       {
+        "flags": [
+         "-P",
+         "--programmer"
+        ],
+        "arg": "programmer",
+        "argType": "text",
+        "description": "Use this programmer instead of the bootloader, e.g. `atmel_ice`."
+       },
+       {
+        "flags": [
+         "--interpreter"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Debugger interface: `console`, `mi`, `mi1`, `mi2` or `mi3`."
+       },
+       {
+        "flags": [
+         "--debug-property"
+        ],
+        "arg": "name=value",
+        "argType": "text",
+        "description": "Replace a debug property. Repeat it for more."
+       }
+      ]
+     }
+    }
+   },
+   "lib": {
+    "description": "Manage libraries.",
+    "subcommands": {
+     "deps": {
+      "description": "Show which other libraries a library needs.",
+      "options": [
+       {
+        "flags": [
+         "--no-overwrite"
+        ],
+        "description": "Do not plan updates of installed libraries."
+       }
+      ],
+      "args": [
+       {
+        "name": "library",
+        "type": "name",
+        "description": "Library name, with `@version` if needed."
+       }
+      ]
+     },
+     "download": {
+      "description": "Download libraries without installing them.",
+      "args": [
+       {
+        "name": "library",
+        "type": "name",
+        "description": "Library name, e.g. `Servo`. Add `@1.2.0` for a version. Quote names with spaces.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "examples": {
+      "description": "List the example sketches of the installed libraries.",
+      "options": [
+       {
+        "flags": [
+         "-b",
+         "--fqbn"
+        ],
+        "arg": "board",
+        "argType": "text",
+        "description": "Board name in the form `package:architecture:board`, e.g. `arduino:avr:uno`."
+       },
+       {
+        "flags": [
+         "--board-options"
+        ],
+        "arg": "options",
+        "argType": "text",
+        "description": "Board menu options, separated by commas, e.g. `cpu=atmega328old`."
+       }
+      ],
+      "args": [
+       {
+        "name": "library",
+        "type": "name",
+        "description": "Show only this library.",
+        "optional": true
+       }
+      ]
+     },
+     "install": {
+      "description": "Install libraries with the libraries that they need.",
+      "options": [
+       {
+        "flags": [
+         "--no-deps"
+        ],
+        "description": "Do not install the libraries that it needs."
+       },
+       {
+        "flags": [
+         "--no-overwrite"
+        ],
+        "description": "Do not replace installed libraries."
+       },
+       {
+        "flags": [
+         "--git-url"
+        ],
+        "description": "The argument is a Git address. Must be allowed in the settings (`library.enable_unsafe_install`).",
+        "risks": [
+         "network"
+        ]
+       },
+       {
+        "flags": [
+         "--zip-path"
+        ],
+        "description": "The argument is a zip file. Must be allowed in the settings (`library.enable_unsafe_install`)."
+       },
+       {
+        "flags": [
+         "--install-in-builtin-dir"
+        ],
+        "description": "Install into the folder of the libraries that come with the IDE."
+       }
+      ],
+      "args": [
+       {
+        "name": "library",
+        "type": "name",
+        "description": "Library name, e.g. `Servo`. Add `@1.2.0` for a version. Quote names with spaces.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "list": {
+      "description": "List the installed libraries.",
+      "options": [
+       {
+        "flags": [
+         "--all"
+        ],
+        "description": "Also those that come with the platforms and the IDE."
+       },
+       {
+        "flags": [
+         "--updatable"
+        ],
+        "description": "Only those with a newer version."
+       },
+       {
+        "flags": [
+         "-b",
+         "--fqbn"
+        ],
+        "arg": "board",
+        "argType": "text",
+        "description": "Board name in the form `package:architecture:board`, e.g. `arduino:avr:uno`."
+       },
+       {
+        "flags": [
+         "--board-options"
+        ],
+        "arg": "options",
+        "argType": "text",
+        "description": "Board menu options, separated by commas, e.g. `cpu=atmega328old`."
+       }
+      ],
+      "args": [
+       {
+        "name": "library",
+        "type": "name",
+        "description": "Show only this library.",
+        "optional": true
+       }
+      ]
+     },
+     "search": {
+      "description": "Search for libraries.",
+      "options": [
+       {
+        "flags": [
+         "--names"
+        ],
+        "description": "Print only the names."
+       },
+       {
+        "flags": [
+         "--omit-releases-details"
+        ],
+        "description": "Give details only for the newest version."
+       }
+      ],
+      "args": [
+       {
+        "name": "words",
+        "type": "text",
+        "description": "Words to search for, e.g. `author:adafruit`.",
+        "variadic": true,
+        "optional": true
+       }
+      ]
+     },
+     "uninstall": {
+      "description": "Remove libraries.",
+      "args": [
+       {
+        "name": "library",
+        "type": "name",
+        "description": "Library name, e.g. `Servo`. Add `@1.2.0` for a version. Quote names with spaces.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "update-index": {
+      "description": "Download the newest list of libraries.",
+      "risks": [
+       "network"
+      ]
+     },
+     "upgrade": {
+      "description": "Update libraries. Without a name: all.",
+      "args": [
+       {
+        "name": "library",
+        "type": "name",
+        "description": "Library to update.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     }
+    }
+   },
+   "monitor": {
+    "description": "Open the serial monitor: read from the board and write to it.",
+    "options": [
+     {
+      "flags": [
+       "-b",
+       "--fqbn"
+      ],
+      "arg": "board",
+      "argType": "text",
+      "description": "Board name in the form `package:architecture:board`, e.g. `arduino:avr:uno`."
+     },
+     {
+      "flags": [
+       "--board-options"
+      ],
+      "arg": "options",
+      "argType": "text",
+      "description": "Board menu options, separated by commas, e.g. `cpu=atmega328old`."
+     },
+     {
+      "flags": [
+       "-m",
+       "--profile"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Use this profile of the `sketch.yaml` file."
+     },
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "text",
+      "description": "Port of the board, e.g. `COM3` or `/dev/ttyACM0`."
+     },
+     {
+      "flags": [
+       "-l",
+       "--protocol"
+      ],
+      "arg": "protocol",
+      "argType": "text",
+      "description": "Protocol of the port, e.g. `serial` or `network`."
+     },
+     {
+      "flags": [
+       "--discovery-timeout"
+      ],
+      "arg": "time",
+      "argType": "text",
+      "description": "How long to look for ports, e.g. `30s` or `1m`."
+     },
+     {
+      "flags": [
+       "-c",
+       "--config"
+      ],
+      "arg": "settings",
+      "argType": "text",
+      "description": "Port settings, e.g. `baudrate=115200`. Separate several with commas."
+     },
+     {
+      "flags": [
+       "--raw"
+      ],
+      "description": "Send every key at once, not line by line."
+     },
+     {
+      "flags": [
+       "--describe"
+      ],
+      "description": "Show all settings of the port and stop."
+     },
+     {
+      "flags": [
+       "-q",
+       "--quiet"
+      ],
+      "description": "Show only the data."
+     },
+     {
+      "flags": [
+       "--timestamp"
+      ],
+      "description": "Put the time in front of each line."
+     }
+    ],
+    "args": [
+     {
+      "name": "sketch",
+      "type": "path",
+      "description": "Folder of the sketch. The default is the current folder.",
+      "optional": true
+     }
+    ]
+   },
+   "outdated": {
+    "description": "List platforms and libraries that have a newer version."
+   },
+   "profile": {
+    "description": "Manage build profiles in `sketch.yaml`: fixed versions of platform and libraries.",
+    "subcommands": {
+     "create": {
+      "description": "Create or change a profile.",
+      "options": [
+       {
+        "flags": [
+         "-m",
+         "--profile"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Use this profile of the `sketch.yaml` file."
+       },
+       {
+        "flags": [
+         "-b",
+         "--fqbn"
+        ],
+        "arg": "board",
+        "argType": "text",
+        "description": "Board name in the form `package:architecture:board`, e.g. `arduino:avr:uno`."
+       },
+       {
+        "flags": [
+         "--board-options"
+        ],
+        "arg": "options",
+        "argType": "text",
+        "description": "Board menu options, separated by commas, e.g. `cpu=atmega328old`."
+       },
+       {
+        "flags": [
+         "--set-default"
+        ],
+        "description": "Make it the default profile."
+       }
+      ],
+      "args": [
+       {
+        "name": "sketch",
+        "type": "path",
+        "description": "Folder of the sketch. The default is the current folder.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "lib": {
+      "description": "Manage the libraries of a profile.",
+      "subcommands": {
+       "add": {
+        "description": "Add libraries to a profile.",
+        "options": [
+         {
+          "flags": [
+           "-m",
+           "--profile"
+          ],
+          "arg": "name",
+          "argType": "text",
+          "description": "Use this profile of the `sketch.yaml` file."
+         },
+         {
+          "flags": [
+           "--sketch-path"
+          ],
+          "arg": "directory",
+          "argType": "directory",
+          "description": "Folder of the sketch."
+         },
+         {
+          "flags": [
+           "--no-deps"
+          ],
+          "description": "Do not add the libraries that it needs."
+         },
+         {
+          "flags": [
+           "--no-overwrite"
+          ],
+          "description": "Do not replace libraries in the profile."
+         }
+        ],
+        "args": [
+         {
+          "name": "library",
+          "type": "name",
+          "description": "Library name, e.g. `Servo`. Add `@1.2.0` for a version. Quote names with spaces.",
+          "variadic": true
+         }
+        ],
+        "risks": [
+         "file-modification"
+        ]
+       },
+       "remove": {
+        "description": "Remove libraries from a profile.",
+        "options": [
+         {
+          "flags": [
+           "-m",
+           "--profile"
+          ],
+          "arg": "name",
+          "argType": "text",
+          "description": "Use this profile of the `sketch.yaml` file."
+         },
+         {
+          "flags": [
+           "--sketch-path"
+          ],
+          "arg": "directory",
+          "argType": "directory",
+          "description": "Folder of the sketch."
+         },
+         {
+          "flags": [
+           "--no-deps"
+          ],
+          "description": "Keep the libraries that it needed."
+         }
+        ],
+        "args": [
+         {
+          "name": "library",
+          "type": "name",
+          "description": "Library name, e.g. `Servo`. Add `@1.2.0` for a version. Quote names with spaces.",
+          "variadic": true
+         }
+        ],
+        "risks": [
+         "file-modification"
+        ]
+       }
+      }
+     },
+     "set-default": {
+      "description": "Choose the default profile.",
+      "options": [
+       {
+        "flags": [
+         "--sketch-path"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Folder of the sketch."
+       }
+      ],
+      "args": [
+       {
+        "name": "profile",
+        "type": "name",
+        "description": "Name of the profile."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     }
+    }
+   },
+   "sketch": {
+    "description": "Create and pack sketches.",
+    "subcommands": {
+     "archive": {
+      "description": "Put a sketch into a zip file.",
+      "options": [
+       {
+        "flags": [
+         "--include-build-dir"
+        ],
+        "description": "Also pack the `build` folder."
+       },
+       {
+        "flags": [
+         "-f",
+         "--overwrite"
+        ],
+        "description": "Replace an existing zip file.",
+        "risks": [
+         "file-modification"
+        ]
+       }
+      ],
+      "args": [
+       {
+        "name": "sketch",
+        "type": "path",
+        "description": "Folder of the sketch. The default is the current folder.",
+        "optional": true
+       },
+       {
+        "name": "archive",
+        "type": "file",
+        "description": "Name of the zip file.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "new": {
+      "description": "Create a folder with an empty sketch.",
+      "options": [
+       {
+        "flags": [
+         "-f",
+         "--overwrite"
+        ],
+        "description": "Replace an existing sketch.",
+        "risks": [
+         "file-modification"
+        ]
+       }
+      ],
+      "args": [
+       {
+        "name": "name",
+        "type": "path",
+        "description": "Name of the sketch."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     }
+    }
+   },
+   "update": {
+    "description": "Download the newest lists of platforms and libraries.",
+    "options": [
+     {
+      "flags": [
+       "--show-outdated"
+      ],
+      "description": "Then list what has a newer version."
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "upgrade": {
+    "description": "Update all platforms and libraries.",
+    "options": [
+     {
+      "flags": [
+       "--run-post-install"
+      ],
+      "description": "Always run the scripts that a platform brings for after the installation.",
+      "risks": [
+       "unknown"
+      ]
+     },
+     {
+      "flags": [
+       "--skip-post-install"
+      ],
+      "description": "Do not run the scripts for after the installation."
+     },
+     {
+      "flags": [
+       "--run-pre-uninstall"
+      ],
+      "description": "Always run the scripts for before the removal.",
+      "risks": [
+       "unknown"
+      ]
+     },
+     {
+      "flags": [
+       "--skip-pre-uninstall"
+      ],
+      "description": "Do not run the scripts for before the removal."
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "upload": {
+    "description": "Upload a compiled sketch to the board. Replaces the program on the board. It does not compile: run `compile` first.",
+    "options": [
+     {
+      "flags": [
+       "-b",
+       "--fqbn"
+      ],
+      "arg": "board",
+      "argType": "text",
+      "description": "Board name in the form `package:architecture:board`, e.g. `arduino:avr:uno`."
+     },
+     {
+      "flags": [
+       "--board-options"
+      ],
+      "arg": "options",
+      "argType": "text",
+      "description": "Board menu options, separated by commas, e.g. `cpu=atmega328old`."
+     },
+     {
+      "flags": [
+       "-m",
+       "--profile"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Use this profile of the `sketch.yaml` file."
+     },
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "text",
+      "description": "Port of the board, e.g. `COM3` or `/dev/ttyACM0`."
+     },
+     {
+      "flags": [
+       "-l",
+       "--protocol"
+      ],
+      "arg": "protocol",
+      "argType": "text",
+      "description": "Protocol of the port, e.g. `serial` or `network`."
+     },
+     {
+      "flags": [
+       "--discovery-timeout"
+      ],
+      "arg": "time",
+      "argType": "text",
+      "description": "How long to look for ports, e.g. `30s` or `1m`."
+     },
+     {
+      "flags": [
+       "-P",
+       "--programmer"
+      ],
+      "arg": "programmer",
+      "argType": "text",
+      "description": "Use this programmer instead of the bootloader, e.g. `atmel_ice`."
+     },
+     {
+      "flags": [
+       "--build-path"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory with the compiled files."
+     },
+     {
+      "flags": [
+       "--input-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory with the compiled files."
+     },
+     {
+      "flags": [
+       "-i",
+       "--input-file"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Compiled file to upload, e.g. a `.hex` or `.bin` file."
+     },
+     {
+      "flags": [
+       "--upload-property"
+      ],
+      "arg": "name=value",
+      "argType": "text",
+      "description": "Replace an upload property. Repeat it for more."
+     },
+     {
+      "flags": [
+       "-t",
+       "--verify"
+      ],
+      "description": "Read the program back after the upload and compare it."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Show each step."
+     },
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Show what would happen, but do not upload."
+     }
+    ],
+    "args": [
+     {
+      "name": "sketch",
+      "type": "path",
+      "description": "Folder of the sketch. The default is the current folder.",
+      "optional": true
+     }
+    ]
+   },
+   "version": {
+    "description": "Show the version."
+   }
+  },
+  "docs": "https://docs.arduino.cc/arduino-cli/",
+  "verification": {
+   "status": "curated",
+   "source": "arduino-cli source (internal/cli)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "avrdude",
+  "title": "Write programs to AVR chips",
+  "description": "Reads and writes the memory of AVR microcontrollers, e.g. of an Arduino Uno. The Arduino IDE uses it for the upload.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "arduino",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-p",
+     "--part"
+    ],
+    "arg": "chip",
+    "argType": "text",
+    "description": "Type of the chip, e.g. `m328p` or `atmega328p`. `?` lists all."
+   },
+   {
+    "flags": [
+     "-b",
+     "--baud"
+    ],
+    "arg": "speed",
+    "argType": "number",
+    "description": "Speed of the serial connection, e.g. `115200`."
+   },
+   {
+    "flags": [
+     "-B",
+     "--bitclock"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Time of one clock bit in microseconds. A larger value is slower and helps with slow chips."
+   },
+   {
+    "flags": [
+     "-C",
+     "--config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this configuration file. `+file` adds one."
+   },
+   {
+    "flags": [
+     "-N",
+     "--noconfig"
+    ],
+    "description": "Do not read your own configuration file."
+   },
+   {
+    "flags": [
+     "-c",
+     "--programmer"
+    ],
+    "arg": "programmer",
+    "argType": "text",
+    "description": "Programmer, e.g. `arduino`, `usbasp` or `avrisp2`. `?` lists all."
+   },
+   {
+    "flags": [
+     "-A",
+     "--keep-trailing-0xff"
+    ],
+    "description": "Keep empty bytes (0xff) at the end of the memory."
+   },
+   {
+    "flags": [
+     "-D",
+     "--noerase"
+    ],
+    "description": "Do not erase the flash memory first. Bootloaders erase it on their own."
+   },
+   {
+    "flags": [
+     "-i",
+     "--isp-clock-delay"
+    ],
+    "arg": "time",
+    "argType": "number",
+    "description": "Delay between bits in microseconds, for simple programmers."
+   },
+   {
+    "flags": [
+     "-P",
+     "--port"
+    ],
+    "arg": "port",
+    "argType": "text",
+    "description": "Port of the programmer, e.g. `COM3`, `/dev/ttyACM0` or `usb`. `?s` lists serial ports."
+   },
+   {
+    "flags": [
+     "-r",
+     "--reconnect"
+    ],
+    "description": "Open the port, wait and connect again. Some USB boards need it."
+   },
+   {
+    "flags": [
+     "-F",
+     "--force"
+    ],
+    "description": "Continue when the chip signature is wrong or a first check fails."
+   },
+   {
+    "flags": [
+     "-e",
+     "--erase"
+    ],
+    "description": "Erase the whole chip first: flash memory and, unless a fuse protects it, EEPROM.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "-O",
+     "--osccal"
+    ],
+    "description": "Calibrate the internal clock of the chip."
+   },
+   {
+    "flags": [
+     "-t",
+     "--terminal"
+    ],
+    "description": "Open a prompt to look at the memory and change it."
+   },
+   {
+    "flags": [
+     "-T",
+     "--command"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Run one command of the prompt, e.g. `-T \"dump eeprom\"`."
+   },
+   {
+    "flags": [
+     "-U",
+     "--memory"
+    ],
+    "arg": "memory:action:file:format",
+    "argType": "text",
+    "description": "Read (`r`), write (`w`) or verify (`v`) a memory, e.g. `flash:w:app.hex:i`. Wrong `lfuse`, `hfuse` or `lock` values can lock you out of the chip.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "-n",
+     "--test-memory"
+    ],
+    "description": "Test only: do not write to the chip."
+   },
+   {
+    "flags": [
+     "-V",
+     "--noverify-memory"
+    ],
+    "description": "Do not compare the memory after writing."
+   },
+   {
+    "flags": [
+     "-E",
+     "--exitspecs"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "State of the pins at the end, e.g. `reset` or `noreset`."
+   },
+   {
+    "flags": [
+     "-x",
+     "--extended"
+    ],
+    "arg": "option",
+    "argType": "text",
+    "description": "Option for the programmer. `-x help` lists them."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Show more. Repeat it for even more."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quell"
+    ],
+    "description": "Show less. Repeat it for even less."
+   },
+   {
+    "flags": [
+     "-l",
+     "--logfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write messages to this file."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "-?",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "related": [
+   "arduino-cli",
+   "pio",
+   "avr-objcopy"
+  ],
+  "docs": "https://avrdudes.github.io/avrdude/",
+  "verification": {
+   "status": "curated",
+   "source": "AVRDUDE source (src/main.c)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "esptool",
+  "title": "Write programs to ESP chips",
+  "description": "Writes programs to ESP32 and ESP8266 chips, reads and erases their flash memory.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "arduino",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-c",
+     "--chip"
+    ],
+    "arg": "chip",
+    "argType": "text",
+    "description": "Type of the chip, e.g. `esp32`, `esp32s3` or `esp8266`. The default `auto` finds it."
+   },
+   {
+    "flags": [
+     "-p",
+     "--port"
+    ],
+    "arg": "port",
+    "argType": "text",
+    "description": "Port of the board, e.g. `COM3` or `/dev/ttyUSB0`."
+   },
+   {
+    "flags": [
+     "-b",
+     "--baud"
+    ],
+    "arg": "speed",
+    "argType": "number",
+    "description": "Speed of the connection, e.g. `460800`."
+   },
+   {
+    "flags": [
+     "--port-filter",
+     "--port_filter"
+    ],
+    "arg": "filter",
+    "argType": "text",
+    "description": "Use only ports that fit, e.g. `vid=0x303A` or `name=USB`."
+   },
+   {
+    "flags": [
+     "--before"
+    ],
+    "arg": "reset",
+    "argType": "text",
+    "description": "Reset before connecting: `default-reset`, `usb-reset`, `no-reset` or `no-reset-no-sync`."
+   },
+   {
+    "flags": [
+     "-a",
+     "--after"
+    ],
+    "arg": "reset",
+    "argType": "text",
+    "description": "Reset at the end: `hard-reset`, `soft-reset`, `no-reset`, `no-reset-stub` or `watchdog-reset`."
+   },
+   {
+    "flags": [
+     "--no-stub",
+     "--no_stub"
+    ],
+    "description": "Use only the bootloader in the chip. Slower, with fewer functions."
+   },
+   {
+    "flags": [
+     "-t",
+     "--trace"
+    ],
+    "description": "Show all data that is sent and received."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Show all output."
+   },
+   {
+    "flags": [
+     "-s",
+     "--silent"
+    ],
+    "description": "Show only errors."
+   },
+   {
+    "flags": [
+     "--override-vddsdio",
+     "--override_vddsdio"
+    ],
+    "arg": "voltage",
+    "argType": "text",
+    "description": "Set the voltage for the flash memory of an ESP32: `1.8V`, `1.9V` or `OFF`. A wrong value can damage it."
+   },
+   {
+    "flags": [
+     "--connect-attempts",
+     "--connect_attempts"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How often to try to connect. `0` means without end."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "aliases": [
+   "esptool.py"
+  ],
+  "subcommands": {
+   "load-ram": {
+    "description": "Load a program into the RAM and run it. The flash memory stays as it is.",
+    "args": [
+     {
+      "name": "file",
+      "type": "file",
+      "description": "Program file."
+     }
+    ],
+    "aliases": [
+     "load_ram"
+    ]
+   },
+   "dump-mem": {
+    "description": "Save memory of the chip to a file.",
+    "args": [
+     {
+      "name": "address",
+      "type": "number",
+      "description": "Start address, e.g. `0x10000`."
+     },
+     {
+      "name": "size",
+      "type": "text",
+      "description": "Number of bytes."
+     },
+     {
+      "name": "file",
+      "type": "file",
+      "description": "File to write."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "aliases": [
+     "dump_mem"
+    ]
+   },
+   "read-mem": {
+    "description": "Read 4 bytes at an address.",
+    "args": [
+     {
+      "name": "address",
+      "type": "number",
+      "description": "Start address, e.g. `0x10000`."
+     }
+    ],
+    "aliases": [
+     "read_mem"
+    ]
+   },
+   "write-mem": {
+    "description": "Write 4 bytes to an address in the memory.",
+    "args": [
+     {
+      "name": "address",
+      "type": "number",
+      "description": "Start address, e.g. `0x10000`."
+     },
+     {
+      "name": "value",
+      "type": "number",
+      "description": "New value."
+     },
+     {
+      "name": "mask",
+      "type": "number",
+      "description": "Bits that may change.",
+      "optional": true
+     }
+    ],
+    "aliases": [
+     "write_mem"
+    ]
+   },
+   "write-flash": {
+    "description": "Write files to the flash memory. The parts that are written lose their old content.",
+    "options": [
+     {
+      "flags": [
+       "-e",
+       "--erase-all",
+       "--erase_all"
+      ],
+      "description": "Erase the whole flash memory first, also saved settings.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "-p",
+       "--no-progress",
+       "--no_progress"
+      ],
+      "description": "Do not show the progress."
+     },
+     {
+      "flags": [
+       "--encrypt"
+      ],
+      "description": "Encrypt the data while writing. The chip must be set up for it."
+     },
+     {
+      "flags": [
+       "--encrypt-files",
+       "--encrypt_files"
+      ],
+      "arg": "address-and-file",
+      "argType": "text",
+      "description": "Pairs of address and file to write encrypted."
+     },
+     {
+      "flags": [
+       "--ignore-flash-enc-efuse",
+       "--ignore_flash_enc_efuse"
+      ],
+      "description": "Ignore the encryption setting of the chip."
+     },
+     {
+      "flags": [
+       "--diff-with",
+       "--diff_with"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "File that was written before. Only the differences are written."
+     },
+     {
+      "flags": [
+       "--trust-flash-content",
+       "--trust_flash_content"
+      ],
+      "description": "With `--diff-with`: do not check the parts that did not change."
+     },
+     {
+      "flags": [
+       "-s",
+       "--skip-flashed",
+       "--skip_flashed"
+      ],
+      "description": "Skip files that are already in the flash memory."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Skip the safety checks. The chip can become unusable."
+     },
+     {
+      "flags": [
+       "-z",
+       "--compress"
+      ],
+      "description": "Send compressed data. This is the default."
+     },
+     {
+      "flags": [
+       "-u",
+       "--no-compress",
+       "--no_compress"
+      ],
+      "description": "Send data without compression."
+     },
+     {
+      "flags": [
+       "-ff",
+       "--flash-freq",
+       "--flash_freq"
+      ],
+      "arg": "speed",
+      "argType": "text",
+      "description": "Speed of the flash memory, e.g. `40m`, `80m` or `keep`."
+     },
+     {
+      "flags": [
+       "-fm",
+       "--flash-mode",
+       "--flash_mode"
+      ],
+      "arg": "mode",
+      "argType": "text",
+      "description": "Flash mode: `qio`, `qout`, `dio`, `dout` or `keep`."
+     },
+     {
+      "flags": [
+       "-fs",
+       "--flash-size",
+       "--flash_size"
+      ],
+      "arg": "size",
+      "argType": "text",
+      "description": "Size of the flash memory, e.g. `4MB`, `detect` or `keep`."
+     },
+     {
+      "flags": [
+       "-ft",
+       "--flash-type",
+       "--flash_type"
+      ],
+      "arg": "type",
+      "argType": "text",
+      "description": "Type of the flash memory: `nor` or `nand`."
+     },
+     {
+      "flags": [
+       "-sc",
+       "--spi-connection",
+       "--spi_connection"
+      ],
+      "arg": "pins",
+      "argType": "text",
+      "description": "Pins of the flash memory, when they are not the usual ones."
+     }
+    ],
+    "args": [
+     {
+      "name": "address-and-file",
+      "type": "text",
+      "description": "Pairs of address and file, e.g. `0x0 boot.bin 0x10000 app.bin`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "data-loss"
+    ],
+    "aliases": [
+     "write_flash"
+    ]
+   },
+   "run": {
+    "description": "Start the program in the flash memory."
+   },
+   "image-info": {
+    "description": "Show information about a program file.",
+    "args": [
+     {
+      "name": "file",
+      "type": "file",
+      "description": "Program file."
+     }
+    ],
+    "aliases": [
+     "image_info"
+    ]
+   },
+   "elf2image": {
+    "description": "Make a program file for the flash memory from an ELF file.",
+    "options": [
+     {
+      "flags": [
+       "-o",
+       "--output"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Name of the new file."
+     },
+     {
+      "flags": [
+       "-e",
+       "--version"
+      ],
+      "arg": "number",
+      "argType": "number",
+      "description": "Version of the file format: `1`, `2` or `3`."
+     },
+     {
+      "flags": [
+       "--min-rev-full",
+       "--min_rev_full"
+      ],
+      "arg": "number",
+      "argType": "number",
+      "description": "Oldest chip revision, e.g. `100` for 1.0."
+     },
+     {
+      "flags": [
+       "--max-rev-full",
+       "--max_rev_full"
+      ],
+      "arg": "number",
+      "argType": "number",
+      "description": "Newest chip revision, e.g. `399` for 3.99."
+     },
+     {
+      "flags": [
+       "--secure-pad",
+       "--secure_pad"
+      ],
+      "description": "Fill the file up for Secure Boot version 1."
+     },
+     {
+      "flags": [
+       "--secure-pad-v2",
+       "--secure_pad_v2"
+      ],
+      "description": "Fill the file up for Secure Boot version 2."
+     },
+     {
+      "flags": [
+       "--elf-sha256-offset",
+       "--elf_sha256_offset"
+      ],
+      "arg": "number",
+      "argType": "number",
+      "description": "Place for the checksum of the ELF file."
+     },
+     {
+      "flags": [
+       "--dont-append-digest",
+       "--dont_append_digest"
+      ],
+      "description": "Do not add a checksum at the end."
+     },
+     {
+      "flags": [
+       "--use-segments",
+       "--use_segments"
+      ],
+      "description": "Use the ELF segments, not the sections."
+     },
+     {
+      "flags": [
+       "--flash-mmu-page-size",
+       "--flash_mmu_page_size"
+      ],
+      "arg": "size",
+      "argType": "text",
+      "description": "Page size of the flash memory: `64KB`, `32KB`, `16KB` or `8KB`."
+     },
+     {
+      "flags": [
+       "--pad-to-size",
+       "--pad_to_size"
+      ],
+      "arg": "size",
+      "argType": "text",
+      "description": "Fill the file up to a multiple of this size."
+     },
+     {
+      "flags": [
+       "--ram-only-header",
+       "--ram_only_header"
+      ],
+      "description": "Show only the RAM parts to the first boot stage."
+     },
+     {
+      "flags": [
+       "-ff",
+       "--flash-freq",
+       "--flash_freq"
+      ],
+      "arg": "speed",
+      "argType": "text",
+      "description": "Speed of the flash memory, e.g. `40m`, `80m` or `keep`."
+     },
+     {
+      "flags": [
+       "-fm",
+       "--flash-mode",
+       "--flash_mode"
+      ],
+      "arg": "mode",
+      "argType": "text",
+      "description": "Flash mode: `qio`, `qout`, `dio`, `dout` or `keep`."
+     },
+     {
+      "flags": [
+       "-fs",
+       "--flash-size",
+       "--flash_size"
+      ],
+      "arg": "size",
+      "argType": "text",
+      "description": "Size of the flash memory, e.g. `4MB`, `detect` or `keep`."
+     }
+    ],
+    "args": [
+     {
+      "name": "file",
+      "type": "file",
+      "description": "ELF file."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "read-mac": {
+    "description": "Show the MAC address of the chip.",
+    "aliases": [
+     "read_mac"
+    ]
+   },
+   "chip-id": {
+    "description": "Show the ID of the chip.",
+    "aliases": [
+     "chip_id"
+    ]
+   },
+   "flash-id": {
+    "description": "Show maker, type and size of the flash memory.",
+    "options": [
+     {
+      "flags": [
+       "-sc",
+       "--spi-connection",
+       "--spi_connection"
+      ],
+      "arg": "pins",
+      "argType": "text",
+      "description": "Pins of the flash memory, when they are not the usual ones."
+     }
+    ],
+    "aliases": [
+     "flash_id"
+    ]
+   },
+   "read-flash-status": {
+    "description": "Read the status register of the flash memory.",
+    "options": [
+     {
+      "flags": [
+       "--bytes"
+      ],
+      "arg": "number",
+      "argType": "number",
+      "description": "Bytes to read: 1 to 3."
+     },
+     {
+      "flags": [
+       "-sc",
+       "--spi-connection",
+       "--spi_connection"
+      ],
+      "arg": "pins",
+      "argType": "text",
+      "description": "Pins of the flash memory, when they are not the usual ones."
+     }
+    ],
+    "aliases": [
+     "read_flash_status"
+    ]
+   },
+   "write-flash-status": {
+    "description": "Write the status register of the flash memory.",
+    "options": [
+     {
+      "flags": [
+       "--non-volatile",
+       "--non_volatile"
+      ],
+      "description": "Keep the change without power. Use it with care."
+     },
+     {
+      "flags": [
+       "--bytes"
+      ],
+      "arg": "number",
+      "argType": "number",
+      "description": "Bytes to write: 1 to 3."
+     },
+     {
+      "flags": [
+       "-sc",
+       "--spi-connection",
+       "--spi_connection"
+      ],
+      "arg": "pins",
+      "argType": "text",
+      "description": "Pins of the flash memory, when they are not the usual ones."
+     }
+    ],
+    "args": [
+     {
+      "name": "value",
+      "type": "number",
+      "description": "New value."
+     }
+    ],
+    "aliases": [
+     "write_flash_status"
+    ]
+   },
+   "read-flash": {
+    "description": "Save the flash memory to a file, e.g. as a backup.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--no-progress",
+       "--no_progress"
+      ],
+      "description": "Do not show the progress."
+     },
+     {
+      "flags": [
+       "-fs",
+       "--flash-size",
+       "--flash_size"
+      ],
+      "arg": "size",
+      "argType": "text",
+      "description": "Size of the flash memory, e.g. `4MB`, `detect` or `keep`."
+     },
+     {
+      "flags": [
+       "-ft",
+       "--flash-type",
+       "--flash_type"
+      ],
+      "arg": "type",
+      "argType": "text",
+      "description": "Type of the flash memory: `nor` or `nand`."
+     },
+     {
+      "flags": [
+       "-sc",
+       "--spi-connection",
+       "--spi_connection"
+      ],
+      "arg": "pins",
+      "argType": "text",
+      "description": "Pins of the flash memory, when they are not the usual ones."
+     }
+    ],
+    "args": [
+     {
+      "name": "address",
+      "type": "number",
+      "description": "Start address, e.g. `0x10000`."
+     },
+     {
+      "name": "size",
+      "type": "text",
+      "description": "Number of bytes, e.g. `0x4000` or `4MB`. `ALL` means up to the end."
+     },
+     {
+      "name": "file",
+      "type": "file",
+      "description": "File to write."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "aliases": [
+     "read_flash"
+    ]
+   },
+   "verify-flash": {
+    "description": "Compare files with the flash memory.",
+    "options": [
+     {
+      "flags": [
+       "-d",
+       "--diff"
+      ],
+      "description": "Show the differences."
+     },
+     {
+      "flags": [
+       "-ff",
+       "--flash-freq",
+       "--flash_freq"
+      ],
+      "arg": "speed",
+      "argType": "text",
+      "description": "Speed of the flash memory, e.g. `40m`, `80m` or `keep`."
+     },
+     {
+      "flags": [
+       "-fm",
+       "--flash-mode",
+       "--flash_mode"
+      ],
+      "arg": "mode",
+      "argType": "text",
+      "description": "Flash mode: `qio`, `qout`, `dio`, `dout` or `keep`."
+     },
+     {
+      "flags": [
+       "-fs",
+       "--flash-size",
+       "--flash_size"
+      ],
+      "arg": "size",
+      "argType": "text",
+      "description": "Size of the flash memory, e.g. `4MB`, `detect` or `keep`."
+     },
+     {
+      "flags": [
+       "-ft",
+       "--flash-type",
+       "--flash_type"
+      ],
+      "arg": "type",
+      "argType": "text",
+      "description": "Type of the flash memory: `nor` or `nand`."
+     },
+     {
+      "flags": [
+       "-sc",
+       "--spi-connection",
+       "--spi_connection"
+      ],
+      "arg": "pins",
+      "argType": "text",
+      "description": "Pins of the flash memory, when they are not the usual ones."
+     }
+    ],
+    "args": [
+     {
+      "name": "address-and-file",
+      "type": "text",
+      "description": "Pairs of address and file, e.g. `0x0 boot.bin 0x10000 app.bin`.",
+      "variadic": true
+     }
+    ],
+    "aliases": [
+     "verify_flash"
+    ]
+   },
+   "erase-flash": {
+    "description": "Erase the whole flash memory: program, settings and files.",
+    "options": [
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Also erase when security features are on. The chip can become unusable."
+     },
+     {
+      "flags": [
+       "-ft",
+       "--flash-type",
+       "--flash_type"
+      ],
+      "arg": "type",
+      "argType": "text",
+      "description": "Type of the flash memory: `nor` or `nand`."
+     },
+     {
+      "flags": [
+       "-sc",
+       "--spi-connection",
+       "--spi_connection"
+      ],
+      "arg": "pins",
+      "argType": "text",
+      "description": "Pins of the flash memory, when they are not the usual ones."
+     }
+    ],
+    "risks": [
+     "data-loss"
+    ],
+    "aliases": [
+     "erase_flash"
+    ]
+   },
+   "erase-region": {
+    "description": "Erase a part of the flash memory.",
+    "options": [
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Also erase when security features are on. The chip can become unusable."
+     },
+     {
+      "flags": [
+       "-ft",
+       "--flash-type",
+       "--flash_type"
+      ],
+      "arg": "type",
+      "argType": "text",
+      "description": "Type of the flash memory: `nor` or `nand`."
+     },
+     {
+      "flags": [
+       "-sc",
+       "--spi-connection",
+       "--spi_connection"
+      ],
+      "arg": "pins",
+      "argType": "text",
+      "description": "Pins of the flash memory, when they are not the usual ones."
+     }
+    ],
+    "args": [
+     {
+      "name": "address",
+      "type": "number",
+      "description": "Start address, e.g. `0x10000`."
+     },
+     {
+      "name": "size",
+      "type": "text",
+      "description": "Number of bytes, e.g. `0x4000` or `4MB`. `ALL` means up to the end."
+     }
+    ],
+    "risks": [
+     "data-loss"
+    ],
+    "aliases": [
+     "erase_region"
+    ]
+   },
+   "read-flash-sfdp": {
+    "description": "Read the data that the flash memory gives about itself.",
+    "options": [
+     {
+      "flags": [
+       "-ff",
+       "--flash-freq",
+       "--flash_freq"
+      ],
+      "arg": "speed",
+      "argType": "text",
+      "description": "Speed of the flash memory, e.g. `40m`, `80m` or `keep`."
+     },
+     {
+      "flags": [
+       "-fm",
+       "--flash-mode",
+       "--flash_mode"
+      ],
+      "arg": "mode",
+      "argType": "text",
+      "description": "Flash mode: `qio`, `qout`, `dio`, `dout` or `keep`."
+     },
+     {
+      "flags": [
+       "-fs",
+       "--flash-size",
+       "--flash_size"
+      ],
+      "arg": "size",
+      "argType": "text",
+      "description": "Size of the flash memory, e.g. `4MB`, `detect` or `keep`."
+     },
+     {
+      "flags": [
+       "-sc",
+       "--spi-connection",
+       "--spi_connection"
+      ],
+      "arg": "pins",
+      "argType": "text",
+      "description": "Pins of the flash memory, when they are not the usual ones."
+     }
+    ],
+    "args": [
+     {
+      "name": "address",
+      "type": "number",
+      "description": "Start address, e.g. `0x10000`."
+     },
+     {
+      "name": "bytes",
+      "type": "number",
+      "description": "Number of bytes."
+     }
+    ],
+    "aliases": [
+     "read_flash_sfdp"
+    ]
+   },
+   "merge-bin": {
+    "description": "Put several files together into one file for the flash memory.",
+    "options": [
+     {
+      "flags": [
+       "-o",
+       "--output"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Name of the new file.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-f",
+       "--format"
+      ],
+      "arg": "format",
+      "argType": "text",
+      "description": "Format: `raw`, `uf2` or `hex`."
+     },
+     {
+      "flags": [
+       "--chunk-size",
+       "--chunk_size"
+      ],
+      "arg": "bytes",
+      "argType": "text",
+      "description": "Data in each UF2 block, e.g. `256`."
+     },
+     {
+      "flags": [
+       "--md5-disable",
+       "--md5_disable"
+      ],
+      "description": "Leave out the checksums of a UF2 file."
+     },
+     {
+      "flags": [
+       "-t",
+       "--target-offset",
+       "--target_offset"
+      ],
+      "arg": "address",
+      "argType": "number",
+      "description": "Address where the file will be written later."
+     },
+     {
+      "flags": [
+       "--pad-to-size",
+       "--pad_to_size"
+      ],
+      "arg": "size",
+      "argType": "text",
+      "description": "Fill the file up to this size, e.g. `4MB`."
+     },
+     {
+      "flags": [
+       "-ff",
+       "--flash-freq",
+       "--flash_freq"
+      ],
+      "arg": "speed",
+      "argType": "text",
+      "description": "Speed of the flash memory, e.g. `40m`, `80m` or `keep`."
+     },
+     {
+      "flags": [
+       "-fm",
+       "--flash-mode",
+       "--flash_mode"
+      ],
+      "arg": "mode",
+      "argType": "text",
+      "description": "Flash mode: `qio`, `qout`, `dio`, `dout` or `keep`."
+     },
+     {
+      "flags": [
+       "-fs",
+       "--flash-size",
+       "--flash_size"
+      ],
+      "arg": "size",
+      "argType": "text",
+      "description": "Size of the flash memory, e.g. `4MB`, `detect` or `keep`."
+     }
+    ],
+    "args": [
+     {
+      "name": "address-and-file",
+      "type": "text",
+      "description": "Pairs of address and file, e.g. `0x0 boot.bin 0x10000 app.bin`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ],
+    "aliases": [
+     "merge_bin"
+    ]
+   },
+   "get-security-info": {
+    "description": "Show which security features are on.",
+    "aliases": [
+     "get_security_info"
+    ]
+   },
+   "verify-sdc-certificate": {
+    "description": "Check a certificate for secure debugging on the chip.",
+    "args": [
+     {
+      "name": "file",
+      "type": "file",
+      "description": "Certificate file."
+     }
+    ],
+    "aliases": [
+     "verify_sdc_certificate"
+    ]
+   },
+   "read-sdc-chip-info": {
+    "description": "Save the chip information for secure debugging.",
+    "options": [
+     {
+      "flags": [
+       "-o",
+       "--output"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Name of the new file.",
+      "risks": [
+       "file-modification"
+      ]
+     }
+    ],
+    "aliases": [
+     "read_sdc_chip_info"
+    ]
+   },
+   "version": {
+    "description": "Show the version."
+   }
+  },
+  "related": [
+   "arduino-cli",
+   "pio"
+  ],
+  "docs": "https://docs.espressif.com/projects/esptool/",
+  "verification": {
+   "status": "curated",
+   "source": "esptool source (esptool/__init__.py)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "pio",
+  "title": "PlatformIO",
+  "description": "Compiles and uploads projects for Arduino, ESP32, STM32 and many other boards. The settings are in `platformio.ini`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "arduino",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-c",
+     "--caller"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name of the program that starts PlatformIO."
+   },
+   {
+    "flags": [
+     "--no-ansi"
+    ],
+    "description": "Print without colors."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "aliases": [
+   "platformio"
+  ],
+  "related": [
+   "arduino-cli",
+   "esptool",
+   "avrdude"
+  ],
+  "subcommands": {
+   "run": {
+    "description": "Compile the project. With `-t upload`, also write it to the board.",
+    "options": [
+     {
+      "flags": [
+       "-e",
+       "--environment"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Use only this environment of `platformio.ini`. Repeat it for more."
+     },
+     {
+      "flags": [
+       "-t",
+       "--target"
+      ],
+      "arg": "target",
+      "argType": "text",
+      "description": "What to do: `upload`, `clean`, `monitor`, `size` and others. Without it: compile. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--upload-port"
+      ],
+      "arg": "port",
+      "argType": "text",
+      "description": "Port for the upload."
+     },
+     {
+      "flags": [
+       "--monitor-port"
+      ],
+      "arg": "port",
+      "argType": "text",
+      "description": "Port for the serial monitor."
+     },
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "text",
+      "description": "Port for the upload and the monitor."
+     },
+     {
+      "flags": [
+       "-d",
+       "--project-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Project directory. The default is the current one."
+     },
+     {
+      "flags": [
+       "-c",
+       "--project-conf"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Use this file instead of `platformio.ini`."
+     },
+     {
+      "flags": [
+       "-j",
+       "--jobs"
+      ],
+      "arg": "number",
+      "argType": "number",
+      "description": "How many files to compile at the same time."
+     },
+     {
+      "flags": [
+       "-a",
+       "--program-arg"
+      ],
+      "arg": "text",
+      "argType": "text",
+      "description": "Argument for the program. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--disable-auto-clean"
+      ],
+      "description": "Keep old build files when the settings change."
+     },
+     {
+      "flags": [
+       "--list-targets"
+      ],
+      "description": "List the possible targets."
+     },
+     {
+      "flags": [
+       "-s",
+       "--silent"
+      ],
+      "description": "Show less."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Show all steps."
+     }
+    ]
+   },
+   "device": {
+    "description": "Find boards and talk to them.",
+    "subcommands": {
+     "list": {
+      "description": "List the connected devices.",
+      "options": [
+       {
+        "flags": [
+         "--serial"
+        ],
+        "description": "List serial ports. This is the default."
+       },
+       {
+        "flags": [
+         "--logical"
+        ],
+        "description": "List drives."
+       },
+       {
+        "flags": [
+         "--mdns"
+        ],
+        "description": "List devices in the network."
+       },
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       }
+      ]
+     },
+     "monitor": {
+      "description": "Open the serial monitor.",
+      "options": [
+       {
+        "flags": [
+         "-p",
+         "--port"
+        ],
+        "arg": "port",
+        "argType": "text",
+        "description": "Port, e.g. `COM3` or `/dev/ttyUSB0`."
+       },
+       {
+        "flags": [
+         "-b",
+         "--baud"
+        ],
+        "arg": "speed",
+        "argType": "number",
+        "description": "Speed, the same as in `Serial.begin`. The default is 9600."
+       },
+       {
+        "flags": [
+         "--parity"
+        ],
+        "arg": "parity",
+        "argType": "text",
+        "description": "Parity check: `N` (none), `E` (even), `O` (odd), `S` (space) or `M` (mark)."
+       },
+       {
+        "flags": [
+         "--rtscts"
+        ],
+        "description": "Use RTS/CTS flow control."
+       },
+       {
+        "flags": [
+         "--xonxoff"
+        ],
+        "description": "Use software flow control."
+       },
+       {
+        "flags": [
+         "--rts"
+        ],
+        "arg": "state",
+        "argType": "text",
+        "description": "First state of the RTS line: `0` or `1`."
+       },
+       {
+        "flags": [
+         "--dtr"
+        ],
+        "arg": "state",
+        "argType": "text",
+        "description": "First state of the DTR line: `0` or `1`."
+       },
+       {
+        "flags": [
+         "--echo"
+        ],
+        "description": "Show what you type."
+       },
+       {
+        "flags": [
+         "--encoding"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Character encoding, e.g. `UTF-8` or `hexlify`."
+       },
+       {
+        "flags": [
+         "-f",
+         "--filter"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Change the text before it is shown, e.g. `time`, `colorize` or `esp32_exception_decoder`. Repeat it for more."
+       },
+       {
+        "flags": [
+         "--eol"
+        ],
+        "arg": "ending",
+        "argType": "text",
+        "description": "Line ending to send: `CR`, `LF` or `CRLF`."
+       },
+       {
+        "flags": [
+         "--raw"
+        ],
+        "description": "Show the data without any change."
+       },
+       {
+        "flags": [
+         "--exit-char"
+        ],
+        "arg": "code",
+        "argType": "number",
+        "description": "ASCII code of the key that ends the monitor. The default is 3 (Ctrl+C)."
+       },
+       {
+        "flags": [
+         "--menu-char"
+        ],
+        "arg": "code",
+        "argType": "number",
+        "description": "ASCII code of the key that opens the menu. The default is 20 (Ctrl+T)."
+       },
+       {
+        "flags": [
+         "--quiet"
+        ],
+        "description": "Show only errors and data."
+       },
+       {
+        "flags": [
+         "--no-reconnect"
+        ],
+        "description": "Do not connect again when the connection is lost."
+       },
+       {
+        "flags": [
+         "-d",
+         "--project-dir"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Project directory. The default is the current one."
+       },
+       {
+        "flags": [
+         "-e",
+         "--environment"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Use the monitor settings of this environment."
+       }
+      ]
+     }
+    }
+   },
+   "project": {
+    "description": "Create a project and show its settings.",
+    "subcommands": {
+     "init": {
+      "description": "Create a project, or update the files for your editor.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--project-dir"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Project directory. The default is the current one."
+       },
+       {
+        "flags": [
+         "-b",
+         "--board"
+        ],
+        "arg": "board",
+        "argType": "text",
+        "description": "Board ID, e.g. `uno` or `esp32dev`. Repeat it for more."
+       },
+       {
+        "flags": [
+         "--ide"
+        ],
+        "arg": "editor",
+        "argType": "text",
+        "description": "Write the project files for this editor, e.g. `vscode` or `clion`."
+       },
+       {
+        "flags": [
+         "-e",
+         "--environment"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Change this environment."
+       },
+       {
+        "flags": [
+         "-O",
+         "--project-option"
+        ],
+        "arg": "name=value",
+        "argType": "text",
+        "description": "Setting for `platformio.ini`, e.g. `framework=arduino`."
+       },
+       {
+        "flags": [
+         "--sample-code"
+        ],
+        "description": "Add an example program."
+       },
+       {
+        "flags": [
+         "--no-install-dependencies"
+        ],
+        "description": "Do not install packages."
+       },
+       {
+        "flags": [
+         "--env-prefix"
+        ],
+        "arg": "text",
+        "argType": "text",
+        "description": "Text in front of the environment names."
+       },
+       {
+        "flags": [
+         "-s",
+         "--silent"
+        ],
+        "description": "Show less."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "config": {
+      "description": "Show the settings of the project after all parts are put together.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--project-dir"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Project directory. The default is the current one."
+       },
+       {
+        "flags": [
+         "--lint"
+        ],
+        "description": "Check the settings for mistakes."
+       },
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       }
+      ]
+     },
+     "metadata": {
+      "description": "Print data for editors: include paths, flags and more.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--project-dir"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Project directory. The default is the current one."
+       },
+       {
+        "flags": [
+         "-e",
+         "--environment"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Use only this environment of `platformio.ini`. Repeat it for more."
+       },
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       },
+       {
+        "flags": [
+         "--json-output-path"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Write the JSON to this file.",
+        "risks": [
+         "file-modification"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "pkg": {
+    "description": "Manage platforms, tools and libraries.",
+    "subcommands": {
+     "install": {
+      "description": "Install the packages of the project, or the ones that you name.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--project-dir"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Project directory. The default is the current one."
+       },
+       {
+        "flags": [
+         "-e",
+         "--environment"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Use only this environment of `platformio.ini`. Repeat it for more."
+       },
+       {
+        "flags": [
+         "-p",
+         "--platform"
+        ],
+        "arg": "package",
+        "argType": "text",
+        "description": "Platform, e.g. `atmelavr` or `espressif32@6.5.0`."
+       },
+       {
+        "flags": [
+         "-t",
+         "--tool"
+        ],
+        "arg": "package",
+        "argType": "text",
+        "description": "Tool package."
+       },
+       {
+        "flags": [
+         "-l",
+         "--library"
+        ],
+        "arg": "package",
+        "argType": "text",
+        "description": "Library, e.g. `bblanchon/ArduinoJson@^7`."
+       },
+       {
+        "flags": [
+         "--no-save"
+        ],
+        "description": "Do not write the packages to `platformio.ini`."
+       },
+       {
+        "flags": [
+         "--skip-dependencies"
+        ],
+        "description": "Do not install the packages that they need."
+       },
+       {
+        "flags": [
+         "-g",
+         "--global"
+        ],
+        "description": "Work with the packages of the user, not of the project."
+       },
+       {
+        "flags": [
+         "--storage-dir"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the packages."
+       },
+       {
+        "flags": [
+         "-f",
+         "--force"
+        ],
+        "description": "Install again."
+       },
+       {
+        "flags": [
+         "-s",
+         "--silent"
+        ],
+        "description": "Show less."
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "uninstall": {
+      "description": "Remove packages.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--project-dir"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Project directory. The default is the current one."
+       },
+       {
+        "flags": [
+         "-e",
+         "--environment"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Use only this environment of `platformio.ini`. Repeat it for more."
+       },
+       {
+        "flags": [
+         "-p",
+         "--platform"
+        ],
+        "arg": "package",
+        "argType": "text",
+        "description": "Platform, e.g. `atmelavr` or `espressif32@6.5.0`."
+       },
+       {
+        "flags": [
+         "-t",
+         "--tool"
+        ],
+        "arg": "package",
+        "argType": "text",
+        "description": "Tool package."
+       },
+       {
+        "flags": [
+         "-l",
+         "--library"
+        ],
+        "arg": "package",
+        "argType": "text",
+        "description": "Library, e.g. `bblanchon/ArduinoJson@^7`."
+       },
+       {
+        "flags": [
+         "--no-save"
+        ],
+        "description": "Do not change `platformio.ini`."
+       },
+       {
+        "flags": [
+         "--skip-dependencies"
+        ],
+        "description": "Keep the packages that they need."
+       },
+       {
+        "flags": [
+         "-g",
+         "--global"
+        ],
+        "description": "Work with the packages of the user, not of the project."
+       },
+       {
+        "flags": [
+         "--storage-dir"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the packages."
+       },
+       {
+        "flags": [
+         "-s",
+         "--silent"
+        ],
+        "description": "Show less."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "update": {
+      "description": "Update packages.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--project-dir"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Project directory. The default is the current one."
+       },
+       {
+        "flags": [
+         "-e",
+         "--environment"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Use only this environment of `platformio.ini`. Repeat it for more."
+       },
+       {
+        "flags": [
+         "-p",
+         "--platform"
+        ],
+        "arg": "package",
+        "argType": "text",
+        "description": "Platform, e.g. `atmelavr` or `espressif32@6.5.0`."
+       },
+       {
+        "flags": [
+         "-t",
+         "--tool"
+        ],
+        "arg": "package",
+        "argType": "text",
+        "description": "Tool package."
+       },
+       {
+        "flags": [
+         "-l",
+         "--library"
+        ],
+        "arg": "package",
+        "argType": "text",
+        "description": "Library, e.g. `bblanchon/ArduinoJson@^7`."
+       },
+       {
+        "flags": [
+         "--no-save"
+        ],
+        "description": "Do not change `platformio.ini`."
+       },
+       {
+        "flags": [
+         "--skip-dependencies"
+        ],
+        "description": "Do not update the packages that they need."
+       },
+       {
+        "flags": [
+         "-g",
+         "--global"
+        ],
+        "description": "Work with the packages of the user, not of the project."
+       },
+       {
+        "flags": [
+         "--storage-dir"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the packages."
+       },
+       {
+        "flags": [
+         "-s",
+         "--silent"
+        ],
+        "description": "Show less."
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "list": {
+      "description": "List the installed packages.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--project-dir"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Project directory. The default is the current one."
+       },
+       {
+        "flags": [
+         "-e",
+         "--environment"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Use only this environment of `platformio.ini`. Repeat it for more."
+       },
+       {
+        "flags": [
+         "-p",
+         "--platform"
+        ],
+        "arg": "package",
+        "argType": "text",
+        "description": "Platform, e.g. `atmelavr` or `espressif32@6.5.0`."
+       },
+       {
+        "flags": [
+         "-t",
+         "--tool"
+        ],
+        "arg": "package",
+        "argType": "text",
+        "description": "Tool package."
+       },
+       {
+        "flags": [
+         "-l",
+         "--library"
+        ],
+        "arg": "package",
+        "argType": "text",
+        "description": "Library, e.g. `bblanchon/ArduinoJson@^7`."
+       },
+       {
+        "flags": [
+         "-g",
+         "--global"
+        ],
+        "description": "Work with the packages of the user, not of the project."
+       },
+       {
+        "flags": [
+         "--storage-dir"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the packages."
+       },
+       {
+        "flags": [
+         "--only-platforms"
+        ],
+        "description": "List only platforms."
+       },
+       {
+        "flags": [
+         "--only-tools"
+        ],
+        "description": "List only tools."
+       },
+       {
+        "flags": [
+         "--only-libraries"
+        ],
+        "description": "List only libraries."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbose"
+        ],
+        "description": "Show all steps."
+       }
+      ]
+     },
+     "outdated": {
+      "description": "List packages that have a newer version.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--project-dir"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Project directory. The default is the current one."
+       },
+       {
+        "flags": [
+         "-e",
+         "--environment"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Use only this environment of `platformio.ini`. Repeat it for more."
+       }
+      ]
+     },
+     "search": {
+      "description": "Search for packages.",
+      "options": [
+       {
+        "flags": [
+         "-p",
+         "--page"
+        ],
+        "arg": "number",
+        "argType": "number",
+        "description": "Page of the results."
+       },
+       {
+        "flags": [
+         "-s",
+         "--sort"
+        ],
+        "arg": "order",
+        "argType": "text",
+        "description": "Order of the results: `relevance`, `popularity`, `trending`, `added` or `updated`."
+       }
+      ],
+      "args": [
+       {
+        "name": "words",
+        "type": "text",
+        "description": "Words to search for.",
+        "variadic": true
+       }
+      ]
+     },
+     "show": {
+      "description": "Show information about a package.",
+      "options": [
+       {
+        "flags": [
+         "-t",
+         "--type"
+        ],
+        "arg": "type",
+        "argType": "text",
+        "description": "Type of the package: `library`, `platform` or `tool`."
+       }
+      ],
+      "args": [
+       {
+        "name": "package",
+        "type": "name",
+        "description": "Package, e.g. `bblanchon/ArduinoJson`."
+       }
+      ]
+     },
+     "exec": {
+      "description": "Run a program that comes with a tool package.",
+      "options": [
+       {
+        "flags": [
+         "-p",
+         "--package"
+        ],
+        "arg": "package",
+        "argType": "text",
+        "description": "Tool package with the program."
+       },
+       {
+        "flags": [
+         "-c",
+         "--call"
+        ],
+        "arg": "command",
+        "argType": "text",
+        "description": "Command to run.",
+        "risks": [
+         "unknown"
+        ]
+       }
+      ],
+      "args": [
+       {
+        "name": "command",
+        "type": "command",
+        "description": "Program and its arguments.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "unknown"
+      ]
+     },
+     "pack": {
+      "description": "Put a package into an archive.",
+      "options": [
+       {
+        "flags": [
+         "-o",
+         "--output"
+        ],
+        "arg": "file",
+        "argType": "file",
+        "description": "Name and place of the archive."
+       }
+      ],
+      "args": [
+       {
+        "name": "source",
+        "type": "path",
+        "description": "Directory or archive of the package.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "publish": {
+      "description": "Publish a package for everyone in the PlatformIO registry.",
+      "options": [
+       {
+        "flags": [
+         "--owner"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "User or organization that owns the package."
+       },
+       {
+        "flags": [
+         "--type"
+        ],
+        "arg": "type",
+        "argType": "text",
+        "description": "Type of the package: `library`, `platform` or `tool`."
+       },
+       {
+        "flags": [
+         "--released-at"
+        ],
+        "arg": "time",
+        "argType": "text",
+        "description": "Date and time of the release in UTC."
+       },
+       {
+        "flags": [
+         "--private"
+        ],
+        "description": "Do not make it public."
+       },
+       {
+        "flags": [
+         "--notify"
+        ],
+        "description": "Send an e-mail when it is ready. This is the default."
+       },
+       {
+        "flags": [
+         "--no-notify"
+        ],
+        "description": "Do not send an e-mail."
+       },
+       {
+        "flags": [
+         "--no-interactive",
+         "--non-interactive"
+        ],
+        "description": "Do not ask."
+       }
+      ],
+      "args": [
+       {
+        "name": "source",
+        "type": "path",
+        "description": "Directory or archive of the package.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "unpublish": {
+      "description": "Remove a package from the registry.",
+      "options": [
+       {
+        "flags": [
+         "--type"
+        ],
+        "arg": "type",
+        "argType": "text",
+        "description": "Type of the package: `library`, `platform` or `tool`."
+       },
+       {
+        "flags": [
+         "--undo"
+        ],
+        "description": "Bring a removed version back."
+       }
+      ],
+      "args": [
+       {
+        "name": "package",
+        "type": "name",
+        "description": "Package, with `@version` for a single version."
+       }
+      ],
+      "risks": [
+       "network",
+       "data-loss"
+      ]
+     }
+    }
+   },
+   "test": {
+    "description": "Run the unit tests of the project on the board or on the computer.",
+    "options": [
+     {
+      "flags": [
+       "-e",
+       "--environment"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Use only this environment. Repeat it for more."
+     },
+     {
+      "flags": [
+       "-f",
+       "--filter"
+      ],
+      "arg": "pattern",
+      "argType": "pattern",
+      "description": "Run only tests that fit. Repeat it for more."
+     },
+     {
+      "flags": [
+       "-i",
+       "--ignore"
+      ],
+      "arg": "pattern",
+      "argType": "pattern",
+      "description": "Skip tests that fit. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--upload-port"
+      ],
+      "arg": "port",
+      "argType": "text",
+      "description": "Port for the upload."
+     },
+     {
+      "flags": [
+       "--test-port"
+      ],
+      "arg": "port",
+      "argType": "text",
+      "description": "Port that the test results come from."
+     },
+     {
+      "flags": [
+       "-d",
+       "--project-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Project directory. The default is the current one."
+     },
+     {
+      "flags": [
+       "--without-building"
+      ],
+      "description": "Do not compile."
+     },
+     {
+      "flags": [
+       "--without-uploading"
+      ],
+      "description": "Do not upload."
+     },
+     {
+      "flags": [
+       "-c",
+       "--project-conf"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Use this file instead of `platformio.ini`."
+     },
+     {
+      "flags": [
+       "--without-testing"
+      ],
+      "description": "Do not run the tests."
+     },
+     {
+      "flags": [
+       "--no-reset"
+      ],
+      "description": "Do not reset the board first."
+     },
+     {
+      "flags": [
+       "--monitor-rts"
+      ],
+      "arg": "state",
+      "argType": "text",
+      "description": "First state of the RTS line: `0` or `1`."
+     },
+     {
+      "flags": [
+       "--monitor-dtr"
+      ],
+      "arg": "state",
+      "argType": "text",
+      "description": "First state of the DTR line: `0` or `1`."
+     },
+     {
+      "flags": [
+       "-a",
+       "--program-arg"
+      ],
+      "arg": "text",
+      "argType": "text",
+      "description": "Argument for the test program. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--list-tests"
+      ],
+      "description": "List the tests and stop."
+     },
+     {
+      "flags": [
+       "--json-output"
+      ],
+      "description": "Print the result as JSON."
+     },
+     {
+      "flags": [
+       "--json-output-path"
+      ],
+      "arg": "path",
+      "argType": "path",
+      "description": "Write the results as JSON to this file.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--junit-output-path"
+      ],
+      "arg": "path",
+      "argType": "path",
+      "description": "Write the results as JUnit XML to this file.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Show all steps."
+     }
+    ]
+   },
+   "check": {
+    "description": "Search the code for mistakes without running it.",
+    "options": [
+     {
+      "flags": [
+       "-e",
+       "--environment"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Use only this environment of `platformio.ini`. Repeat it for more."
+     },
+     {
+      "flags": [
+       "-d",
+       "--project-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Project directory. The default is the current one."
+     },
+     {
+      "flags": [
+       "-c",
+       "--project-conf"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Use this file instead of `platformio.ini`."
+     },
+     {
+      "flags": [
+       "-f",
+       "--src-filters"
+      ],
+      "arg": "pattern",
+      "argType": "text",
+      "description": "Which source files to check."
+     },
+     {
+      "flags": [
+       "--pattern"
+      ],
+      "arg": "pattern",
+      "argType": "text",
+      "description": "Old form of `--src-filters`."
+     },
+     {
+      "flags": [
+       "--flags"
+      ],
+      "arg": "flags",
+      "argType": "text",
+      "description": "Options for the check program."
+     },
+     {
+      "flags": [
+       "--severity"
+      ],
+      "arg": "level",
+      "argType": "text",
+      "description": "Show only this level: `low`, `medium` or `high`. Repeat it for more."
+     },
+     {
+      "flags": [
+       "-s",
+       "--silent"
+      ],
+      "description": "Show less."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Show all steps."
+     },
+     {
+      "flags": [
+       "--json-output"
+      ],
+      "description": "Print the result as JSON."
+     },
+     {
+      "flags": [
+       "--fail-on-defect"
+      ],
+      "arg": "level",
+      "argType": "text",
+      "description": "Fail when there is a problem of this level: `low`, `medium` or `high`."
+     },
+     {
+      "flags": [
+       "--skip-packages"
+      ],
+      "description": "Do not check the installed packages."
+     }
+    ]
+   },
+   "debug": {
+    "description": "Debug the project on the board.",
+    "options": [
+     {
+      "flags": [
+       "-d",
+       "--project-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Project directory. The default is the current one."
+     },
+     {
+      "flags": [
+       "-c",
+       "--project-conf"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Use this file instead of `platformio.ini`."
+     },
+     {
+      "flags": [
+       "-e",
+       "--environment"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Use this environment."
+     },
+     {
+      "flags": [
+       "--load-mode"
+      ],
+      "arg": "when",
+      "argType": "text",
+      "description": "When to upload the program: `always`, `modified` or `manual`."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Show all steps."
+     },
+     {
+      "flags": [
+       "--interface"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Debugger to start: `gdb`."
+     }
+    ],
+    "args": [
+     {
+      "name": "arguments",
+      "type": "text",
+      "description": "Options for the debugger.",
+      "variadic": true,
+      "optional": true
+     }
+    ]
+   },
+   "boards": {
+    "description": "List boards and their IDs.",
+    "options": [
+     {
+      "flags": [
+       "--installed"
+      ],
+      "description": "Only boards of installed platforms."
+     },
+     {
+      "flags": [
+       "--json-output"
+      ],
+      "description": "Print the result as JSON."
+     }
+    ],
+    "args": [
+     {
+      "name": "words",
+      "type": "text",
+      "description": "Text to search for, e.g. `uno`.",
+      "optional": true
+     }
+    ]
+   },
+   "ci": {
+    "description": "Compile single source files without a project, for automatic tests.",
+    "options": [
+     {
+      "flags": [
+       "-l",
+       "--lib"
+      ],
+      "arg": "path",
+      "argType": "path",
+      "description": "Library to use. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--exclude"
+      ],
+      "arg": "pattern",
+      "argType": "pattern",
+      "description": "Leave out these files."
+     },
+     {
+      "flags": [
+       "-b",
+       "--board"
+      ],
+      "arg": "board",
+      "argType": "text",
+      "description": "Board ID. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--build-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the build."
+     },
+     {
+      "flags": [
+       "--keep-build-dir"
+      ],
+      "description": "Do not delete the build directory at the end."
+     },
+     {
+      "flags": [
+       "-c",
+       "--project-conf"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Use this file instead of `platformio.ini`."
+     },
+     {
+      "flags": [
+       "-O",
+       "--project-option"
+      ],
+      "arg": "name=value",
+      "argType": "text",
+      "description": "Setting for the build."
+     },
+     {
+      "flags": [
+       "-e",
+       "--environment"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Use only this environment of `platformio.ini`. Repeat it for more."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Show all steps."
+     }
+    ],
+    "args": [
+     {
+      "name": "source",
+      "type": "path",
+      "description": "Files or directories to compile.",
+      "variadic": true
+     }
+    ]
+   },
+   "home": {
+    "description": "Open the web page of PlatformIO on this computer.",
+    "options": [
+     {
+      "flags": [
+       "--port"
+      ],
+      "arg": "number",
+      "argType": "port",
+      "description": "Port of the page. The default is 8008."
+     },
+     {
+      "flags": [
+       "--host"
+      ],
+      "arg": "address",
+      "argType": "host",
+      "description": "Address to listen on. The default 127.0.0.1 allows only this computer."
+     },
+     {
+      "flags": [
+       "--no-open"
+      ],
+      "description": "Do not open the browser."
+     },
+     {
+      "flags": [
+       "--shutdown-timeout"
+      ],
+      "arg": "seconds",
+      "argType": "number",
+      "description": "Stop after this time without a visitor."
+     },
+     {
+      "flags": [
+       "--session-id"
+      ],
+      "arg": "text",
+      "argType": "text",
+      "description": "Text that becomes part of the address."
+     }
+    ]
+   },
+   "settings": {
+    "description": "Read and change the settings of PlatformIO.",
+    "subcommands": {
+     "get": {
+      "description": "Show the settings.",
+      "args": [
+       {
+        "name": "name",
+        "type": "name",
+        "description": "Setting, e.g. `enable_telemetry`.",
+        "optional": true
+       }
+      ]
+     },
+     "set": {
+      "description": "Change a setting.",
+      "args": [
+       {
+        "name": "name",
+        "type": "name",
+        "description": "Setting, e.g. `enable_telemetry`."
+       },
+       {
+        "name": "value",
+        "type": "text",
+        "description": "New value, e.g. `No`."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "reset": {
+      "description": "Set all settings back to the default.",
+      "risks": [
+       "file-modification"
+      ]
+     }
+    }
+   },
+   "system": {
+    "description": "Information and cleaning.",
+    "subcommands": {
+     "info": {
+      "description": "Show versions and directories.",
+      "options": [
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       }
+      ]
+     },
+     "prune": {
+      "description": "Delete the cache and packages that are not needed.",
+      "options": [
+       {
+        "flags": [
+         "-f",
+         "--force"
+        ],
+        "description": "Do not ask first."
+       },
+       {
+        "flags": [
+         "--dry-run"
+        ],
+        "description": "Only show what would be deleted."
+       },
+       {
+        "flags": [
+         "--cache"
+        ],
+        "description": "Delete only the cache."
+       },
+       {
+        "flags": [
+         "--core-packages"
+        ],
+        "description": "Delete only packages of PlatformIO itself."
+       },
+       {
+        "flags": [
+         "--platform-packages"
+        ],
+        "description": "Delete only packages of platforms."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "completion": {
+      "description": "Manage the completion for your shell.",
+      "subcommands": {
+       "install": {
+        "description": "Install the completion.",
+        "options": [
+         {
+          "flags": [
+           "--path"
+          ],
+          "arg": "file",
+          "argType": "file",
+          "description": "File to write to."
+         }
+        ],
+        "args": [
+         {
+          "name": "shell",
+          "type": "name",
+          "description": "`bash`, `zsh`, `fish` or `powershell`."
+         }
+        ],
+        "risks": [
+         "file-modification"
+        ]
+       },
+       "uninstall": {
+        "description": "Remove the completion.",
+        "options": [
+         {
+          "flags": [
+           "--path"
+          ],
+          "arg": "file",
+          "argType": "file",
+          "description": "File to change."
+         }
+        ],
+        "args": [
+         {
+          "name": "shell",
+          "type": "name",
+          "description": "`bash`, `zsh`, `fish` or `powershell`."
+         }
+        ],
+        "risks": [
+         "file-modification"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "upgrade": {
+    "description": "Update PlatformIO itself.",
+    "options": [
+     {
+      "flags": [
+       "--dev"
+      ],
+      "description": "Use the development version."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Show all steps."
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "update": {
+    "description": "Old command that updates platforms and libraries. Use `pio pkg update`.",
+    "options": [
+     {
+      "flags": [
+       "--core-packages"
+      ],
+      "description": "Update only the packages of PlatformIO itself."
+     },
+     {
+      "flags": [
+       "-c",
+       "--only-check"
+      ],
+      "description": "Only show what would change. Old form of `--dry-run`."
+     },
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Only show what would change."
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "lib": {
+    "description": "Old library manager. Use `pio pkg`.",
+    "options": [
+     {
+      "flags": [
+       "-d",
+       "--storage-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory with the libraries."
+     },
+     {
+      "flags": [
+       "-g",
+       "--global"
+      ],
+      "description": "Use the libraries of the user."
+     },
+     {
+      "flags": [
+       "-e",
+       "--environment"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Use only this environment of `platformio.ini`. Repeat it for more."
+     }
+    ],
+    "subcommands": {
+     "install": {
+      "description": "Install libraries.",
+      "options": [
+       {
+        "flags": [
+         "--save"
+        ],
+        "description": "Write them to `platformio.ini`. This is the default."
+       },
+       {
+        "flags": [
+         "--no-save"
+        ],
+        "description": "Do not write them to `platformio.ini`."
+       },
+       {
+        "flags": [
+         "-s",
+         "--silent"
+        ],
+        "description": "Show less."
+       },
+       {
+        "flags": [
+         "--interactive"
+        ],
+        "description": "Ask when several libraries fit."
+       },
+       {
+        "flags": [
+         "-f",
+         "--force"
+        ],
+        "description": "Install again."
+       }
+      ],
+      "args": [
+       {
+        "name": "library",
+        "type": "name",
+        "description": "Library, e.g. `bblanchon/ArduinoJson`.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "uninstall": {
+      "description": "Remove libraries.",
+      "options": [
+       {
+        "flags": [
+         "--save"
+        ],
+        "description": "Also remove them from `platformio.ini`. This is the default."
+       },
+       {
+        "flags": [
+         "--no-save"
+        ],
+        "description": "Do not change `platformio.ini`."
+       },
+       {
+        "flags": [
+         "-s",
+         "--silent"
+        ],
+        "description": "Show less."
+       }
+      ],
+      "args": [
+       {
+        "name": "library",
+        "type": "name",
+        "description": "Library to remove.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "update": {
+      "description": "Update libraries.",
+      "options": [
+       {
+        "flags": [
+         "-c",
+         "--only-check"
+        ],
+        "description": "Only show what would change. Old form of `--dry-run`."
+       },
+       {
+        "flags": [
+         "--dry-run"
+        ],
+        "description": "Only show what would change."
+       },
+       {
+        "flags": [
+         "-s",
+         "--silent"
+        ],
+        "description": "Show less."
+       },
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       }
+      ],
+      "args": [
+       {
+        "name": "library",
+        "type": "name",
+        "description": "Library to update.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "list": {
+      "description": "List the installed libraries.",
+      "options": [
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       }
+      ]
+     },
+     "search": {
+      "description": "Search for libraries.",
+      "options": [
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       },
+       {
+        "flags": [
+         "--page"
+        ],
+        "arg": "number",
+        "argType": "number",
+        "description": "Page of the results."
+       },
+       {
+        "flags": [
+         "--id"
+        ],
+        "arg": "number",
+        "argType": "text",
+        "description": "ID of the library."
+       },
+       {
+        "flags": [
+         "-o",
+         "--owner"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Owner of the library."
+       },
+       {
+        "flags": [
+         "-n",
+         "--name"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Name of the library."
+       },
+       {
+        "flags": [
+         "-a",
+         "--author"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Author of the library."
+       },
+       {
+        "flags": [
+         "-k",
+         "--keyword"
+        ],
+        "arg": "word",
+        "argType": "text",
+        "description": "Keyword."
+       },
+       {
+        "flags": [
+         "-f",
+         "--framework"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Framework, e.g. `arduino`."
+       },
+       {
+        "flags": [
+         "-p",
+         "--platform"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Platform, e.g. `atmelavr`."
+       },
+       {
+        "flags": [
+         "-i",
+         "--header"
+        ],
+        "arg": "file",
+        "argType": "text",
+        "description": "Header file, e.g. `Servo.h`."
+       },
+       {
+        "flags": [
+         "--noninteractive"
+        ],
+        "description": "Do not ask before the next page."
+       }
+      ],
+      "args": [
+       {
+        "name": "words",
+        "type": "text",
+        "description": "Words to search for.",
+        "variadic": true,
+        "optional": true
+       }
+      ]
+     },
+     "builtin": {
+      "description": "List the libraries that come with frameworks.",
+      "options": [
+       {
+        "flags": [
+         "--storage"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Only this collection."
+       },
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       }
+      ]
+     },
+     "show": {
+      "description": "Show information about a library.",
+      "options": [
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       }
+      ],
+      "args": [
+       {
+        "name": "library",
+        "type": "name",
+        "description": "Library name."
+       }
+      ]
+     },
+     "stats": {
+      "description": "Show new and popular libraries.",
+      "options": [
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       }
+      ]
+     },
+     "register": {
+      "description": "Old command without a function. Use `pio pkg publish`.",
+      "args": [
+       {
+        "name": "url",
+        "type": "url",
+        "description": "Address of the library."
+       }
+      ]
+     }
+    }
+   },
+   "platform": {
+    "description": "Old platform manager. Use `pio pkg`.",
+    "subcommands": {
+     "install": {
+      "description": "Install platforms.",
+      "options": [
+       {
+        "flags": [
+         "--with-package"
+        ],
+        "arg": "package",
+        "argType": "text",
+        "description": "Also install this package."
+       },
+       {
+        "flags": [
+         "--without-package"
+        ],
+        "arg": "package",
+        "argType": "text",
+        "description": "Do not install this package."
+       },
+       {
+        "flags": [
+         "--skip-default-package"
+        ],
+        "description": "Do not install the usual packages."
+       },
+       {
+        "flags": [
+         "--with-all-packages"
+        ],
+        "description": "Install all packages."
+       },
+       {
+        "flags": [
+         "-s",
+         "--silent"
+        ],
+        "description": "Show less."
+       },
+       {
+        "flags": [
+         "-f",
+         "--force"
+        ],
+        "description": "Install again."
+       }
+      ],
+      "args": [
+       {
+        "name": "platform",
+        "type": "name",
+        "description": "Platform, e.g. `atmelavr`.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "uninstall": {
+      "description": "Remove platforms.",
+      "args": [
+       {
+        "name": "platform",
+        "type": "name",
+        "description": "Platform to remove.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "update": {
+      "description": "Update platforms.",
+      "options": [
+       {
+        "flags": [
+         "-p",
+         "--only-packages"
+        ],
+        "description": "Update only the packages."
+       },
+       {
+        "flags": [
+         "-c",
+         "--only-check"
+        ],
+        "description": "Only show what would change. Old form of `--dry-run`."
+       },
+       {
+        "flags": [
+         "--dry-run"
+        ],
+        "description": "Only show what would change."
+       },
+       {
+        "flags": [
+         "-s",
+         "--silent"
+        ],
+        "description": "Show less."
+       },
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       }
+      ],
+      "args": [
+       {
+        "name": "platform",
+        "type": "name",
+        "description": "Platform to update.",
+        "variadic": true,
+        "optional": true
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "list": {
+      "description": "List the installed platforms.",
+      "options": [
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       }
+      ]
+     },
+     "search": {
+      "description": "Search for platforms.",
+      "options": [
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       }
+      ],
+      "args": [
+       {
+        "name": "words",
+        "type": "text",
+        "description": "Text to search for.",
+        "optional": true
+       }
+      ]
+     },
+     "frameworks": {
+      "description": "List the frameworks.",
+      "options": [
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       }
+      ],
+      "args": [
+       {
+        "name": "words",
+        "type": "text",
+        "description": "Text to search for.",
+        "optional": true
+       }
+      ]
+     },
+     "show": {
+      "description": "Show information about a platform.",
+      "options": [
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       }
+      ],
+      "args": [
+       {
+        "name": "platform",
+        "type": "name",
+        "description": "Platform name."
+       }
+      ]
+     }
+    }
+   },
+   "remote": {
+    "description": "Work with a board that is connected to another computer.",
+    "options": [
+     {
+      "flags": [
+       "-a",
+       "--agent"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Computer with the board. Repeat it for more."
+     }
+    ],
+    "risks": [
+     "network"
+    ],
+    "subcommands": {
+     "agent": {
+      "description": "Make this computer available for remote work.",
+      "subcommands": {
+       "start": {
+        "description": "Start the agent.",
+        "options": [
+         {
+          "flags": [
+           "-n",
+           "--name"
+          ],
+          "arg": "name",
+          "argType": "text",
+          "description": "Name of this computer."
+         },
+         {
+          "flags": [
+           "-s",
+           "--share"
+          ],
+          "arg": "email",
+          "argType": "text",
+          "description": "Share the boards with this account."
+         },
+         {
+          "flags": [
+           "-d",
+           "--working-dir"
+          ],
+          "arg": "directory",
+          "argType": "directory",
+          "description": "Directory for the work."
+         }
+        ],
+        "risks": [
+         "network"
+        ]
+       },
+       "list": {
+        "description": "List the active agents."
+       }
+      }
+     },
+     "device": {
+      "description": "Use a remote board.",
+      "subcommands": {
+       "list": {
+        "description": "List the remote boards.",
+        "options": [
+         {
+          "flags": [
+           "--json-output"
+          ],
+          "description": "Print the result as JSON."
+         }
+        ]
+       },
+       "monitor": {
+        "description": "Open the serial monitor of a remote board.",
+        "options": [
+         {
+          "flags": [
+           "-p",
+           "--port"
+          ],
+          "arg": "port",
+          "argType": "text",
+          "description": "Port, e.g. `COM3` or `/dev/ttyUSB0`."
+         },
+         {
+          "flags": [
+           "-b",
+           "--baud"
+          ],
+          "arg": "speed",
+          "argType": "number",
+          "description": "Speed, the same as in `Serial.begin`. The default is 9600."
+         },
+         {
+          "flags": [
+           "--parity"
+          ],
+          "arg": "parity",
+          "argType": "text",
+          "description": "Parity check: `N` (none), `E` (even), `O` (odd), `S` (space) or `M` (mark)."
+         },
+         {
+          "flags": [
+           "--rtscts"
+          ],
+          "description": "Use RTS/CTS flow control."
+         },
+         {
+          "flags": [
+           "--xonxoff"
+          ],
+          "description": "Use software flow control."
+         },
+         {
+          "flags": [
+           "--rts"
+          ],
+          "arg": "state",
+          "argType": "text",
+          "description": "First state of the RTS line: `0` or `1`."
+         },
+         {
+          "flags": [
+           "--dtr"
+          ],
+          "arg": "state",
+          "argType": "text",
+          "description": "First state of the DTR line: `0` or `1`."
+         },
+         {
+          "flags": [
+           "--echo"
+          ],
+          "description": "Show what you type."
+         },
+         {
+          "flags": [
+           "--encoding"
+          ],
+          "arg": "name",
+          "argType": "text",
+          "description": "Character encoding, e.g. `UTF-8` or `hexlify`."
+         },
+         {
+          "flags": [
+           "-f",
+           "--filter"
+          ],
+          "arg": "name",
+          "argType": "text",
+          "description": "Change the text before it is shown, e.g. `time`, `colorize` or `esp32_exception_decoder`. Repeat it for more."
+         },
+         {
+          "flags": [
+           "--eol"
+          ],
+          "arg": "ending",
+          "argType": "text",
+          "description": "Line ending to send: `CR`, `LF` or `CRLF`."
+         },
+         {
+          "flags": [
+           "--raw"
+          ],
+          "description": "Show the data without any change."
+         },
+         {
+          "flags": [
+           "--exit-char"
+          ],
+          "arg": "code",
+          "argType": "number",
+          "description": "ASCII code of the key that ends the monitor. The default is 3 (Ctrl+C)."
+         },
+         {
+          "flags": [
+           "--menu-char"
+          ],
+          "arg": "code",
+          "argType": "number",
+          "description": "ASCII code of the key that opens the menu. The default is 20 (Ctrl+T)."
+         },
+         {
+          "flags": [
+           "--quiet"
+          ],
+          "description": "Show only errors and data."
+         },
+         {
+          "flags": [
+           "-d",
+           "--project-dir"
+          ],
+          "arg": "directory",
+          "argType": "directory",
+          "description": "Project directory. The default is the current one."
+         },
+         {
+          "flags": [
+           "-e",
+           "--environment"
+          ],
+          "arg": "name",
+          "argType": "text",
+          "description": "Use the monitor settings of this environment."
+         },
+         {
+          "flags": [
+           "--sock"
+          ],
+          "arg": "directory",
+          "argType": "directory",
+          "description": "Directory for the socket file."
+         }
+        ]
+       }
+      }
+     },
+     "run": {
+      "description": "Compile here and upload to a remote board.",
+      "options": [
+       {
+        "flags": [
+         "-e",
+         "--environment"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Use only this environment of `platformio.ini`. Repeat it for more."
+       },
+       {
+        "flags": [
+         "-t",
+         "--target"
+        ],
+        "arg": "target",
+        "argType": "text",
+        "description": "What to do: `upload`, `clean`, `monitor`, `size` and others. Without it: compile. Repeat it for more."
+       },
+       {
+        "flags": [
+         "--upload-port"
+        ],
+        "arg": "port",
+        "argType": "text",
+        "description": "Port for the upload."
+       },
+       {
+        "flags": [
+         "-d",
+         "--project-dir"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Project directory. The default is the current one."
+       },
+       {
+        "flags": [
+         "--disable-auto-clean"
+        ],
+        "description": "Keep old build files when the settings change."
+       },
+       {
+        "flags": [
+         "-r",
+         "--force-remote"
+        ],
+        "description": "Also compile on the remote computer."
+       },
+       {
+        "flags": [
+         "-s",
+         "--silent"
+        ],
+        "description": "Show less."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbose"
+        ],
+        "description": "Show all steps."
+       }
+      ]
+     },
+     "test": {
+      "description": "Run the tests on a remote board.",
+      "options": [
+       {
+        "flags": [
+         "-e",
+         "--environment"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Use only this environment. Repeat it for more."
+       },
+       {
+        "flags": [
+         "-f",
+         "--filter"
+        ],
+        "arg": "pattern",
+        "argType": "pattern",
+        "description": "Run only tests that fit. Repeat it for more."
+       },
+       {
+        "flags": [
+         "-i",
+         "--ignore"
+        ],
+        "arg": "pattern",
+        "argType": "pattern",
+        "description": "Skip tests that fit. Repeat it for more."
+       },
+       {
+        "flags": [
+         "--upload-port"
+        ],
+        "arg": "port",
+        "argType": "text",
+        "description": "Port for the upload."
+       },
+       {
+        "flags": [
+         "--test-port"
+        ],
+        "arg": "port",
+        "argType": "text",
+        "description": "Port that the test results come from."
+       },
+       {
+        "flags": [
+         "-d",
+         "--project-dir"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Project directory. The default is the current one."
+       },
+       {
+        "flags": [
+         "--without-building"
+        ],
+        "description": "Do not compile."
+       },
+       {
+        "flags": [
+         "--without-uploading"
+        ],
+        "description": "Do not upload."
+       },
+       {
+        "flags": [
+         "-r",
+         "--force-remote"
+        ],
+        "description": "Also compile on the remote computer."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbose"
+        ],
+        "description": "Show all steps."
+       }
+      ]
+     },
+     "update": {
+      "description": "Update the packages on the remote computer.",
+      "options": [
+       {
+        "flags": [
+         "-c",
+         "--only-check"
+        ],
+        "description": "Only show what would change. Old form of `--dry-run`."
+       },
+       {
+        "flags": [
+         "--dry-run"
+        ],
+        "description": "Only show what would change."
+       }
+      ]
+     }
+    }
+   },
+   "account": {
+    "description": "Manage your PlatformIO account.",
+    "subcommands": {
+     "login": {
+      "description": "Log in.",
+      "risks": [
+       "network"
+      ]
+     },
+     "logout": {
+      "description": "Log out."
+     },
+     "register": {
+      "description": "Create an account.",
+      "risks": [
+       "network"
+      ]
+     },
+     "forgot": {
+      "description": "Ask for a new password by e-mail.",
+      "risks": [
+       "network"
+      ]
+     },
+     "password": {
+      "description": "Change the password.",
+      "risks": [
+       "network"
+      ]
+     },
+     "destroy": {
+      "description": "Delete the account.",
+      "risks": [
+       "network",
+       "data-loss"
+      ]
+     },
+     "show": {
+      "description": "Show your account.",
+      "options": [
+       {
+        "flags": [
+         "--offline"
+        ],
+        "description": "Use only saved data."
+       },
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       }
+      ]
+     },
+     "update": {
+      "description": "Change your profile.",
+      "options": [
+       {
+        "flags": [
+         "--email"
+        ],
+        "description": "Change the e-mail address."
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "token": {
+      "description": "Manage access tokens.",
+      "subcommands": {
+       "create": {
+        "description": "Create a token. Print it only where nobody else can see it.",
+        "risks": [
+         "network"
+        ]
+       },
+       "list": {
+        "description": "List the tokens.",
+        "options": [
+         {
+          "flags": [
+           "--json-output"
+          ],
+          "description": "Print the result as JSON."
+         }
+        ]
+       },
+       "revoke": {
+        "description": "Make a token invalid.",
+        "options": [
+         {
+          "flags": [
+           "--all"
+          ],
+          "description": "Make all tokens invalid."
+         }
+        ],
+        "args": [
+         {
+          "name": "id",
+          "type": "text",
+          "description": "ID of the token.",
+          "optional": true
+         }
+        ],
+        "risks": [
+         "network"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "org": {
+    "description": "Manage organizations.",
+    "subcommands": {
+     "create": {
+      "description": "Create an organization.",
+      "options": [
+       {
+        "flags": [
+         "--email"
+        ],
+        "arg": "email",
+        "argType": "text",
+        "description": "E-mail address."
+       },
+       {
+        "flags": [
+         "--displayname"
+        ],
+        "arg": "text",
+        "argType": "text",
+        "description": "Name to show."
+       }
+      ],
+      "args": [
+       {
+        "name": "organization",
+        "type": "name",
+        "description": "Name of the organization."
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "destroy": {
+      "description": "Delete an organization.",
+      "args": [
+       {
+        "name": "organization",
+        "type": "name",
+        "description": "Name of the organization."
+       }
+      ],
+      "risks": [
+       "network",
+       "data-loss"
+      ]
+     },
+     "list": {
+      "description": "List organizations and members.",
+      "options": [
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       }
+      ]
+     },
+     "add": {
+      "description": "Add an owner.",
+      "args": [
+       {
+        "name": "organization",
+        "type": "name",
+        "description": "Name of the organization."
+       },
+       {
+        "name": "user",
+        "type": "name",
+        "description": "User name."
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "remove": {
+      "description": "Remove an owner.",
+      "args": [
+       {
+        "name": "organization",
+        "type": "name",
+        "description": "Name of the organization."
+       },
+       {
+        "name": "user",
+        "type": "name",
+        "description": "User name."
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "update": {
+      "description": "Change an organization.",
+      "options": [
+       {
+        "flags": [
+         "--orgname"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "New name."
+       },
+       {
+        "flags": [
+         "--email"
+        ],
+        "arg": "email",
+        "argType": "text",
+        "description": "New e-mail address."
+       },
+       {
+        "flags": [
+         "--displayname"
+        ],
+        "arg": "text",
+        "argType": "text",
+        "description": "New name to show."
+       }
+      ],
+      "args": [
+       {
+        "name": "organization",
+        "type": "name",
+        "description": "Name of the organization."
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "token": {
+      "description": "Manage access tokens of an organization.",
+      "subcommands": {
+       "create": {
+        "description": "Create a token. Print it only where nobody else can see it.",
+        "args": [
+         {
+          "name": "organization",
+          "type": "name",
+          "description": "Name of the organization."
+         }
+        ],
+        "risks": [
+         "network"
+        ]
+       },
+       "list": {
+        "description": "List the tokens.",
+        "options": [
+         {
+          "flags": [
+           "--json-output"
+          ],
+          "description": "Print the result as JSON."
+         }
+        ],
+        "args": [
+         {
+          "name": "organization",
+          "type": "name",
+          "description": "Name of the organization."
+         }
+        ]
+       },
+       "revoke": {
+        "description": "Make a token invalid.",
+        "options": [
+         {
+          "flags": [
+           "--all"
+          ],
+          "description": "Make all tokens invalid."
+         }
+        ],
+        "args": [
+         {
+          "name": "organization",
+          "type": "name",
+          "description": "Name of the organization."
+         },
+         {
+          "name": "id",
+          "type": "text",
+          "description": "ID of the token.",
+          "optional": true
+         }
+        ],
+        "risks": [
+         "network"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "team": {
+    "description": "Manage teams of an organization.",
+    "subcommands": {
+     "create": {
+      "description": "Create a team.",
+      "options": [
+       {
+        "flags": [
+         "--description"
+        ],
+        "arg": "text",
+        "argType": "text",
+        "description": "Description."
+       }
+      ],
+      "args": [
+       {
+        "name": "team",
+        "type": "text",
+        "description": "Team as `organization:team`."
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "destroy": {
+      "description": "Delete a team.",
+      "args": [
+       {
+        "name": "team",
+        "type": "text",
+        "description": "Team as `organization:team`."
+       }
+      ],
+      "risks": [
+       "network",
+       "data-loss"
+      ]
+     },
+     "list": {
+      "description": "List teams.",
+      "options": [
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       }
+      ],
+      "args": [
+       {
+        "name": "organization",
+        "type": "name",
+        "description": "Name of the organization.",
+        "optional": true
+       }
+      ]
+     },
+     "add": {
+      "description": "Add a member.",
+      "args": [
+       {
+        "name": "team",
+        "type": "text",
+        "description": "Team as `organization:team`."
+       },
+       {
+        "name": "user",
+        "type": "name",
+        "description": "User name."
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "remove": {
+      "description": "Remove a member.",
+      "args": [
+       {
+        "name": "team",
+        "type": "text",
+        "description": "Team as `organization:team`."
+       },
+       {
+        "name": "user",
+        "type": "name",
+        "description": "User name."
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "update": {
+      "description": "Change a team.",
+      "options": [
+       {
+        "flags": [
+         "--name"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "New name."
+       },
+       {
+        "flags": [
+         "--description"
+        ],
+        "arg": "text",
+        "argType": "text",
+        "description": "New description."
+       }
+      ],
+      "args": [
+       {
+        "name": "team",
+        "type": "text",
+        "description": "Team as `organization:team`."
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     }
+    }
+   },
+   "access": {
+    "description": "Choose who can use your published packages.",
+    "subcommands": {
+     "grant": {
+      "description": "Give access.",
+      "options": [
+       {
+        "flags": [
+         "--urn-type"
+        ],
+        "arg": "type",
+        "argType": "text",
+        "description": "Type of the resource: `prn:reg:pkg`."
+       }
+      ],
+      "args": [
+       {
+        "name": "level",
+        "type": "name",
+        "description": "`admin`, `maintainer` or `guest`."
+       },
+       {
+        "name": "client",
+        "type": "text",
+        "description": "User, or team as `organization:team`."
+       },
+       {
+        "name": "urn",
+        "type": "text",
+        "description": "Package, e.g. `prn:reg:pkg:123`."
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "revoke": {
+      "description": "Take access away.",
+      "options": [
+       {
+        "flags": [
+         "--urn-type"
+        ],
+        "arg": "type",
+        "argType": "text",
+        "description": "Type of the resource: `prn:reg:pkg`."
+       }
+      ],
+      "args": [
+       {
+        "name": "client",
+        "type": "text",
+        "description": "User, or team as `organization:team`."
+       },
+       {
+        "name": "urn",
+        "type": "text",
+        "description": "Package, e.g. `prn:reg:pkg:123`."
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "list": {
+      "description": "List the published packages.",
+      "options": [
+       {
+        "flags": [
+         "--urn-type"
+        ],
+        "arg": "type",
+        "argType": "text",
+        "description": "Type of the resource: `prn:reg:pkg`."
+       },
+       {
+        "flags": [
+         "--json-output"
+        ],
+        "description": "Print the result as JSON."
+       }
+      ],
+      "args": [
+       {
+        "name": "owner",
+        "type": "name",
+        "description": "User or organization.",
+        "optional": true
+       }
+      ]
+     },
+     "private": {
+      "description": "Make a package private.",
+      "options": [
+       {
+        "flags": [
+         "--urn-type"
+        ],
+        "arg": "type",
+        "argType": "text",
+        "description": "Type of the resource: `prn:reg:pkg`."
+       }
+      ],
+      "args": [
+       {
+        "name": "urn",
+        "type": "text",
+        "description": "Package, e.g. `prn:reg:pkg:123`."
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     },
+     "public": {
+      "description": "Make a package public.",
+      "options": [
+       {
+        "flags": [
+         "--urn-type"
+        ],
+        "arg": "type",
+        "argType": "text",
+        "description": "Type of the resource: `prn:reg:pkg`."
+       }
+      ],
+      "args": [
+       {
+        "name": "urn",
+        "type": "text",
+        "description": "Package, e.g. `prn:reg:pkg:123`."
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     }
+    }
+   }
+  },
+  "docs": "https://docs.platformio.org/en/latest/core/userguide/",
+  "verification": {
+   "status": "curated",
+   "source": "PlatformIO Core source (platformio/)",
+   "lastVerified": "2026-12-24"
+  }
  }
 ]

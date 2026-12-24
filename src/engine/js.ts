@@ -254,7 +254,7 @@ null|No value, on purpose.
 
 // Acorn nodes differ in every type, so they are read dynamically.
 type N = any;
-interface Note { s: number; e: number; kind: SyntaxKind; text: string; conf: Confidence }
+export interface Note { s: number; e: number; kind: SyntaxKind; text: string; conf: Confidence }
 
 const OPTIONS: Options = { ecmaVersion: 'latest', allowAwaitOutsideFunction: true, allowReturnOutsideFunction: true, allowHashBang: true };
 const JsxParser = Parser.extend(jsx());
@@ -342,7 +342,7 @@ function lexical(src: string, notes: Note[], onComment: (b: boolean, t: string, 
 }
 
 /** Turns ranges into a tree: a range inside another one becomes its child. */
-function build(b: Builder, notes: Note[]) {
+export function build(b: Builder, notes: Note[]) {
   notes.sort((x, y) => x.s - y.s || y.e - x.e);
   const open: { node: SyntaxNode; e: number }[] = [];
   let last = -1, lastEnd = -1;

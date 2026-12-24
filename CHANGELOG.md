@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.31.0 — 2026-12-24
+
+- The explainer reads Arduino sketches (C++): pins, time, serial port, interrupts, classes and the common libraries. Sketches are detected automatically, and `arduino` and `ino` code blocks in Markdown get an Explain button.
+- It finds common mistakes: a missing semicolon, `=` in a condition, wrong capital letters, a wrong number of values, a missing `Serial.begin` or `#include`, numbers that are too large for an Uno, and `delay` or variables without `volatile` in an interrupt.
+- New specs for `arduino-cli`, `pio`, `avrdude` and `esptool`, with option names checked against the sources.
+- Toolbox: Arduino calculator for LED resistors, `analogRead` voltages and Timer1 interrupts.
+- Arduino category, cheat sheet and a tip about `delay`.
+- Code with several lines is no longer centered in the explanation.
+
 ## 0.30.0 — 2026-12-23
 
 - The JavaScript explainer now reads TypeScript, also with JSX: types, interfaces, enums, generics, classes with `private` and `abstract`, decorators, `as`, `satisfies` and more. It warns about `any`, missing type arguments, types that are used as values and plain values that do not fit their type.

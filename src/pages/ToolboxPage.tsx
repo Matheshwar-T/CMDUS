@@ -15,6 +15,7 @@ import { cppToText, textToCpp, textToRaw } from '../toolbox/cppstring';
 import { jsonToC } from '../toolbox/cstruct';
 import { jsonToSwift } from '../toolbox/swift';
 import { jsonToDjango } from '../toolbox/django';
+import { analogVoltage, ledResistor, timer1 } from '../toolbox/arduino';
 import { jsonToTypeScript } from '../toolbox/typescript';
 import { jsonToPerl } from '../toolbox/perl';
 import { jsonToRuby } from '../toolbox/ruby';
@@ -27,7 +28,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'Regex tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -439,6 +440,42 @@ const Kotlin = () => <JsonClass convert={jsonToKotlin}>The classes need the libr
 const Rust = () => <JsonClass convert={jsonToRust}>The structs need <code>serde</code> with the feature <code>derive</code>, and <code>serde_json</code>. JSON does not tell <code>1.0</code> from <code>1</code>: change <code>i64</code> to <code>f64</code> where fractions are possible. Dates stay <code>String</code>.</JsonClass>;
 const Csharp = () => <JsonClass convert={jsonToCsharp}>The classes work with <code>System.Text.Json</code> and need C# 11 (.NET 7) or later. JSON does not tell <code>1.0</code> from <code>1</code>: change <code>int</code> to <code>double</code> or <code>decimal</code> where fractions are possible. Dates stay <code>string</code>.</JsonClass>;
 
+function Num({ id, label, value, set }: { id: string; label: string; value: string; set: (s: string) => void }) {
+  return <><label htmlFor={id}>{label}</label><input id={id} className="mono" inputMode="decimal" style={{ width: '9ch' }} value={value} onChange={e => set(e.target.value)} /></>;
+}
+
+function Arduino() {
+  const [supply, setSupply] = useState('5'), [led, setLed] = useState('2'), [ma, setMa] = useState('10');
+  const [value, setValue] = useState('512'), [ref, setRef] = useState('5'), [bits, setBits] = useState('10');
+  const [hz, setHz] = useState('1'), [mhz, setMhz] = useState('16');
+  const n = (s: string) => (s.trim() ? Number(s.replace(',', '.')) : NaN);
+  const [r, rErr] = attempt(() => ledResistor(n(supply), n(led), n(ma)));
+  const [v, vErr] = attempt(() => analogVoltage(n(value), n(ref), n(bits)));
+  const [t, tErr] = attempt(() => timer1(n(hz), n(mhz) * 1e6));
+  const fix = (x: number, d = 2) => `${+x.toFixed(d)}`;
+  return (
+    <div className="stack">
+      <h2>Resistor for an LED</h2>
+      <div className="row"><Num id="a-supply" label="Supply (V)" value={supply} set={setSupply} /><Num id="a-led" label="LED (V)" value={led} set={setLed} /><Num id="a-ma" label="Current (mA)" value={ma} set={setMa} /></div>
+      <Err msg={rErr} />
+      {r && <p className="summary">Use <code>{r.standard} Ω</code>. Exact value: {fix(r.exact)} Ω. The current is then {fix(r.current)} mA, and the resistor turns {fix(r.power * 1000)} mW into heat.</p>}
+      <p className="muted">A red LED needs about 2 V, a blue or white one about 3 V. An Uno R3 pin should not give more than 20 mA; other boards allow less.</p>
+      <h2>Voltage from analogRead</h2>
+      <div className="row"><Num id="a-value" label="Value" value={value} set={setValue} /><Num id="a-ref" label="Reference (V)" value={ref} set={setRef} />
+        <label htmlFor="a-bits">Resolution</label><select id="a-bits" value={bits} onChange={e => setBits(e.target.value)}><option value="10">10 bits (Uno)</option><option value="12">12 bits (ESP32)</option><option value="14">14 bits (Uno R4)</option></select></div>
+      <Err msg={vErr} />
+      {v !== null && <p className="summary"><code>{fix(v, 4)} V</code></p>}
+      <h2>Timer1 interrupt</h2>
+      <div className="row"><Num id="a-hz" label="Times per second (Hz)" value={hz} set={setHz} /><Num id="a-mhz" label="Clock (MHz)" value={mhz} set={setMhz} /></div>
+      <Err msg={tErr} />
+      {t && <><p className="summary">Prescaler <code>{t.prescaler}</code>, compare value <code>{t.compare}</code>, real frequency {+t.actual.toPrecision(7)} Hz.</p>
+        <div className="row"><button onClick={() => navigator.clipboard?.writeText(t.code)}>Copy</button><Link className="btn" to={`/explain?c=${encodeURIComponent(t.code)}&env=arduino`}>Explain</Link></div>
+        <pre className="code out">{t.code}</pre></>}
+      <p className="muted">Timer1 settings are for the ATmega328P (Uno R3, Nano, Pro Mini). The Servo library and PWM on the pins 9 and 10 use the same timer.</p>
+    </div>
+  );
+}
+
 function Time() {
   const [t, setT] = useState(String(Math.floor(Date.now() / 1000)));
   const [d, setD] = useState(new Date().toISOString().slice(0, 16));
@@ -455,7 +492,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, compose: Compose, php: Php, properties: Properties, cpp: Cpp, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

@@ -2,7 +2,7 @@
 import posix from '../../data/packs/core-posix.json';
 import windows from '../../data/packs/core-windows.json';
 import type { Environment } from '../engine/types';
-import type { CommandSpec } from './schema';
+import type { CommandSpec, OptionSpec, SubSpec } from './schema';
 
 export const CORE: CommandSpec[] = [...(posix as CommandSpec[]), ...(windows as CommandSpec[])];
 
@@ -11,6 +11,22 @@ for (const [module, name] of [['django', 'django-admin'], ['flask', 'flask'], ['
   const spec = CORE.find(c => c.name === name);
   if (spec) for (const c of CORE) if (c.modules && /^py(thon)?$/.test(c.name)) c.modules = { ...c.modules, [module]: spec };
 }
+
+// `git log` and `git show` share the options of `git diff`.
+function share(level: SubSpec, groups: Record<string, OptionSpec[]>) {
+  if (level.optionsFrom) {
+    const own = new Set((level.options ?? []).flatMap(o => o.flags)), out = [...(level.options ?? [])];
+    for (const o of level.optionsFrom.flatMap(g => groups[g])) {
+      const flags = o.flags.filter(f => !own.has(f));
+      if (flags.length) out.push(flags.length < o.flags.length ? { ...o, flags } : o);
+      flags.forEach(f => own.add(f));
+    }
+    level.options = out;
+    delete level.optionsFrom;
+  }
+  for (const s of Object.values(level.subcommands ?? {})) share(s, groups);
+}
+for (const c of CORE) if (c.optionGroups) share(c, c.optionGroups);
 
 const byEnv = new Map<Environment, Map<string, CommandSpec>>();
 for (const spec of CORE) {

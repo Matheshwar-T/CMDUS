@@ -1,9 +1,9 @@
 /** Shared intermediate representation for every parser adapter. */
 
-export type Environment = 'bash' | 'powershell' | 'cmd' | 'sql' | 'dockerfile' | 'json' | 'yaml' | 'toml' | 'html' | 'css' | 'javascript' | 'vue' | 'nix' | 'lua' | 'vim' | 'arduino' | 'markdown' | 'regex' | 'keys';
+export type Environment = 'bash' | 'powershell' | 'cmd' | 'sql' | 'dockerfile' | 'json' | 'yaml' | 'toml' | 'html' | 'css' | 'javascript' | 'vue' | 'nix' | 'lua' | 'vim' | 'arduino' | 'markdown' | 'regex' | 'keys' | 'git';
 /** Every environment, for menus and for validating stored settings. */
 export const ENV_LABELS: Record<Environment, string> = {
-  bash: 'Bash / POSIX / Zsh', powershell: 'PowerShell', cmd: 'Windows CMD', sql: 'SQL', dockerfile: 'Dockerfile', json: 'JSON', yaml: 'YAML', toml: 'TOML', html: 'HTML', css: 'CSS', javascript: 'JavaScript / TypeScript (React)', vue: 'Vue component', nix: 'Nix', lua: 'Lua', vim: 'Vim', arduino: 'Arduino (C++)', markdown: 'Markdown', regex: 'Regular expression', keys: 'Key sequence',
+  bash: 'Bash / POSIX / Zsh', powershell: 'PowerShell', cmd: 'Windows CMD', sql: 'SQL', dockerfile: 'Dockerfile', json: 'JSON', yaml: 'YAML', toml: 'TOML', html: 'HTML', css: 'CSS', javascript: 'JavaScript / TypeScript (React)', vue: 'Vue component', nix: 'Nix', lua: 'Lua', vim: 'Vim', arduino: 'Arduino (C++)', markdown: 'Markdown', regex: 'Regular expression', keys: 'Key sequence', git: 'Git files (.gitignore, .gitconfig, .gitattributes)',
 };
 
 export type SyntaxKind =

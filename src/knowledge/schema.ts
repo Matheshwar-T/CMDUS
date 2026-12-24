@@ -27,6 +27,8 @@ export interface OptionSpec {
   manyValues?: boolean;
   /** All words after the option are a command of their own (nix develop -c make test). */
   restCommand?: boolean;
+  /** `--no-x` turns the option `--x` off. */
+  negatable?: boolean;
 }
 
 export interface ArgSpec {
@@ -61,6 +63,8 @@ export interface CommandSpec {
   implementation?: string;
   category: string;
   options?: OptionSpec[];
+  /** Options that several subcommands share, by the names in their `optionsFrom`. */
+  optionGroups?: Record<string, OptionSpec[]>;
   args?: ArgSpec[];
   subcommands?: Record<string, SubSpec>;
   /** Interpreter modules, e.g. python -m venv. */
@@ -93,6 +97,8 @@ export interface SubSpec {
   description: string;
   synopsis?: string[];
   options?: OptionSpec[];
+  /** Names of `optionGroups` of the program. Options of the subcommand itself come first. */
+  optionsFrom?: string[];
   args?: ArgSpec[];
   subcommands?: Record<string, SubSpec>;
   risks?: RiskTag[];

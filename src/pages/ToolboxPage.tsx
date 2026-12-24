@@ -18,6 +18,7 @@ import { jsonToDjango } from '../toolbox/django';
 import { jsonToFlask } from '../toolbox/flask';
 import { jsonToVue } from '../toolbox/vue';
 import { textToBatch } from '../toolbox/batch';
+import { check, readRules } from '../engine/gitignore';
 import { analogVoltage, ledResistor, timer1 } from '../toolbox/arduino';
 import { jsonToTypeScript } from '../toolbox/typescript';
 import { jsonToPerl } from '../toolbox/perl';
@@ -37,7 +38,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'RegEx tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -563,6 +564,26 @@ function Workflow() {
   );
 }
 
+function Gitignore() {
+  const [rules, setRules] = useState('# Files of the build\n/dist/\nnode_modules/\n*.log\n!keep.log\n**/.env*\n!.env.example\n');
+  const [paths, setPaths] = useState('src/app.ts\ndist/app.js\nsrc/dist/app.js\nerror.log\nlogs/keep.log\nnode_modules/react/index.js\n.env\napi/.env.example\n');
+  const list = [...new Set(paths.split('\n').map(p => p.trim().replace(/\\/g, '/').replace(/^(\.?\/)+/, '')).filter(Boolean))].slice(0, 500);
+  const [r, bad] = attempt(() => { if (rules.length + paths.length > 60000) throw new Error('The input is too long.'); const all = readRules(rules); return list.map(p => ({ p, ...check(all, p) })); });
+  return (
+    <div className="stack">
+      <label className="field">Content of <code>.gitignore</code><textarea rows={8} value={rules} spellCheck={false} onChange={e => setRules(e.target.value)} /></label>
+      <label className="field">Paths, one per line. A slash at the end marks a directory.<textarea rows={8} value={paths} spellCheck={false} onChange={e => setPaths(e.target.value)} /></label>
+      <div className="row"><Link className="btn" to={`/explain?c=${encodeURIComponent(rules)}&env=git`}>Explain the patterns</Link></div>
+      <Err msg={bad} />
+      {r && r.length > 0 && <div style={{ overflowX: 'auto' }}><table>
+        <thead><tr><th>Path</th><th>Result</th><th>Because of</th></tr></thead>
+        <tbody>{r.map(x => <tr key={x.p}><td><code>{x.p}</code></td><td>{x.ignored ? 'Ignored' : 'Not ignored'}</td><td>{x.rule ? <>line {x.rule.line}: <code>{x.rule.raw}</code>{x.parent && <> ignores the directory <code>{x.parent}/</code></>}</> : 'no pattern matches'}</td></tr>)}</tbody>
+      </table></div>}
+      <p className="muted">Files that are already in the repository stay there, even if a pattern matches. <code>git rm --cached file</code> takes a file out and keeps it on the disk.</p>
+    </div>
+  );
+}
+
 function Github() {
   const [t, setT] = useState('https://github.com/cli/cli/pull/123');
   const [r, bad] = attempt(() => urlToGh(t));
@@ -651,7 +672,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

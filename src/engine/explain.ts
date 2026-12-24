@@ -20,6 +20,7 @@ import { lua } from './lua';
 import { readRegex, type Flavor } from './regex';
 import { sed } from './sed';
 import { ex } from './vim';
+import { gitFields, gitPath, gitPretty, gitRefspec, gitRev, isRange, settingRisk, settingText } from './git';
 import { ghEndpoint, ghField, ghFields, ghSearch } from './gh';
 import { FIELDS } from './ghdata';
 import { jqFilter } from './jqfilter';
@@ -289,7 +290,7 @@ const INTERPRETERS = new Map<string, string[]>([['php', []], ['node', []], ['lua
 /** Programs of Windows that start a command line in quotes. */
 const RUNS_CMD = new Set(['forfiles', 'runas', 'schtasks']);
 /** Nix tools with an option that takes a shell command line: `nix-shell --run "make test"`. */
-const RUNS_SH = new Set(['nix-shell', 'nixos-enter', 'nixpkgs-review']);
+const RUNS_SH = new Set(['git', 'nix-shell', 'nixos-enter', 'nixpkgs-review']);
 /** Programs whose option `-e` takes Lua code. */
 const RUNS_LUA = new Set(['lua', 'luajit', 'busted']);
 /** Programs of the Vim family. */
@@ -381,6 +382,146 @@ function explainGh(ctx: Ctx, spec: CommandSpec, out: SyntaxNode[]) {
   if (command === 'pr review') only(['--approve', '--request-changes', '--comment'], 'A review has one result.');
   if (command === 'secret set' && used.has('--body')) report('warning', 'The secret stays in the history of the shell. Leave `--body` out, and `gh` asks for the value.', find('--body')!);
   if (command === 'api' && !used.has('--method') && !used.has('--input') && (used.has('--field') || used.has('--raw-field')) && !out.some(n => n.role === 'endpoint' && /graphql/.test(n.raw))) report('info', 'With `-f` or `-F` the request is a POST and can change data. For a GET request, add `-X GET`.');
+}
+
+/** Git: revisions, refspecs, paths, formats and settings, and mistakes that Git would report. */
+function explainGit(ctx: Ctx, out: SyntaxNode[], words: Word[], risks: Set<RiskTag>, dashes: number) {
+  const path = out.filter(n => n.kind === 'subcommand').map(n => n.role!.replace(/^\S+ /, '')), command = path.join(' '), used = usedFlags(out);
+  const report = (severity: Diagnostic['severity'], message: string, n: SyntaxNode) => ctx.diagnostics.push({ severity, message, start: n.start, end: n.end });
+  const option = (...f: string[]) => out.find(n => n.kind === 'option' && [n.raw.replace(/=.*/s, ''), ...(n.role ?? '').split(', ')].some(x => f.includes(x)));
+  const valueOf = (o: SyntaxNode) => o.children.find(c => c.kind !== 'option') ?? out.find(n => n.parent === o.id);
+  const wordAt = (n: SyntaxNode) => words.find(w => w.start === n.start), text = (n: SyntaxNode) => wordAt(n)?.value ?? n.raw;
+  const fixed = (n: SyntaxNode) => n.kind !== 'placeholder' && !/\{\{|\$[\w({]|`|^<.*>$/.test(n.raw);
+  /** Adds a meaning, and the parts if there are several. */
+  const read = (n: SyntaxNode, r: Out & { text: string }) => {
+    if (r.text && !(n.explanation && r.text.startsWith('Branch, tag or commit'))) n.explanation = `${n.explanation} ${r.text}`.trim();
+    const q = /^(['"])/.test(n.raw) ? 1 : 0;
+    if (r.nodes.length > 1 && !n.children.length && n.raw.slice(q, n.raw.length - q) === text(n)) embed(ctx, r, n.start + q, n);
+  };
+  const args = out.filter(n => n.role && n.kind !== 'option' && n.kind !== 'subcommand' && n.kind !== 'program'), stops = dashes === Infinity || dashes < 0 ? undefined : out.find(n => n.raw === '--' && n.kind === 'operator');
+  const isDiff = /^(diff|difftool|diff-tree|diff-index)$/.test(command);
+
+  for (const n of args) {
+    if (!fixed(n)) continue;
+    const v = text(n), later = !!stops && n.start > stops.start;
+    if (later && (n.role === 'rev-path' || n.role === 'pathspec')) { n.kind = 'path'; n.explanation = `File or directory. ${gitPath(v) ?? ''}`.trim(); }
+    else if (n.role === 'rev-path') {
+      if (/^:[!^(/]/.test(v) && !v.startsWith(':/') || v === '.' || /^\.{1,2}[/\\]/.test(v) || !isRange(v) && !v.includes(':') && (/[*?]/.test(v) || /[/\\]$/.test(v) || /(^|[^\d])\.[A-Za-z]\w{0,9}$/.test(v) && !/^[\w.-]+@/.test(v))) { n.kind = 'path'; n.explanation = `File or directory. ${gitPath(v) ?? ''}`.trim(); }
+      else {
+        n.explanation = '';
+        const r = gitRev(v, isDiff);
+        read(n, r);
+        if (!r.text) n.explanation = v.includes(':') && !v.startsWith(':') ? 'File or directory of a commit.' : v.startsWith(':') ? 'Entry of the index.' : 'A commit, starting from a name.';
+        else if (r.nodes.length === 1 && /^Branch, tag/.test(r.text) && !/^(show|shortlog|describe)$/.test(command)) n.explanation += ' If there is no such name, a file or directory.';
+      }
+    } else if (n.role === 'rev' || n.role === 'tree') { if (v !== '-') read(n, gitRev(v)); else n.explanation = 'The branch that was open before.'; }
+    else if (n.role === 'stash') read(n, /^\d+$/.test(v) ? { nodes: [], diagnostics: [], text: `Short for ${code(`stash@{${v}}`)}.` } : gitRev(v));
+    else if (n.role === 'tag') {
+      const k = args.indexOf(n), many = ['--delete', '--list', '--verify'].some(f => used.has(f));
+      if (many) n.explanation = used.has('--list') ? 'Only tags that match this pattern.' : `Tag ${code(v)}.`;
+      else if (k === 0) n.explanation = 'Name of the new tag.';
+      else { n.explanation = 'Commit that gets the tag.'; read(n, gitRev(v)); }
+    } else if (n.role === 'start' || n.role === 'ref') { if (!/[*?]/.test(v)) read(n, gitRev(v)); }
+    else if (n.role === 'pathspec') { const p = gitPath(v); if (p) n.explanation = v === '.' ? p : `${n.explanation} ${p}`; }
+    else if (n.role === 'remote') { if (/^(origin|upstream)$/.test(v)) n.explanation = v === 'origin' ? `The remote ${code('origin')}: usually the repository that you cloned.` : `The remote ${code('upstream')}: usually the original repository of a fork.`; else if (/^(\w+:\/\/|[\w.-]+@[\w.-]+:)/.test(v)) n.explanation = 'Address of the repository.'; }
+    else if (n.role === 'refspec') {
+      const r = gitRefspec(v, command === 'push');
+      n.explanation = '';
+      read(n, r);
+      if (r.force || r.remove) { risks.add('data-loss'); risks.delete('read-only'); }
+      if (used.has('--delete') && command === 'push') n.explanation = `Branch or tag ${code(v)} that is deleted on the remote.`;
+    } else if (n.role === 'key') {
+      const t = settingText(v);
+      if (t) n.explanation = `Setting. ${t}`;
+      else if (!v.includes('.') && !used.has('--get-regexp')) report('error', 'A setting needs a section and a name, e.g. `user.name`.', n);
+    } else if (n.role === 'branch' && v === '-') n.explanation = 'The branch that was open before.';
+  }
+
+  for (const o of out.filter(n => n.kind === 'option')) {
+    const v = valueOf(o), flags = new Set((o.role ?? '').split(', '));
+    if (!v || !fixed(v)) continue;
+    const t = text(v), fields = /^(for-each-ref|branch|tag|refs list|cat-file|ls-files|ls-tree|verify-tag)$/.test(command);
+    if (flags.has('--format') || flags.has('--pretty')) { if (t.includes('%') || flags.has('--pretty')) explainText(ctx, v, fields ? gitFields : x => gitPretty(x)); }
+    else if (flags.has('--date') && /^format/.test(t)) explainText(ctx, v, x => gitPretty(x, true));
+    else if (['--source', '--onto', '--merged', '--no-merged', '--contains', '--no-contains', '--points-at', '--fixup', '--squash', '--reuse-message', '--reedit-message', '--merge-base'].some(f => flags.has(f))) { if (!v.children.length) read(v, gitRev(t.replace(/^(amend|reword):/, ''))); }
+    if (flags.has('-c') && path.length === 0 || out.indexOf(o) >= 0 && flags.has('-c') && o.start < (out.find(n => n.kind === 'subcommand')?.start ?? 0) || flags.has('--config') && command === 'clone') {
+      const eq = t.indexOf('='), key = eq < 0 ? t : t.slice(0, eq), s = settingText(key);
+      if (s) v.explanation = `Setting ${code(key)}. ${s}`;
+      const risk = settingRisk(key, eq < 0 ? 'true' : t.slice(eq + 1));
+      if (risk) report('warning', risk, v);
+    }
+  }
+
+  // The shell changes these characters before Git sees them.
+  for (const w of words) {
+    if (ctx.env === 'powershell' && !w.quoted && /@\{/.test(w.raw)) ctx.diagnostics.push({ severity: 'warning', message: `PowerShell reads ${code('@{')} itself. Put the word in quotes: ${code(`'${w.raw}'`)}.`, start: w.start, end: w.end });
+    if (ctx.env === 'cmd' && !w.quoted && /[\w}]\^(\d|$)/.test(w.raw)) ctx.diagnostics.push({ severity: 'warning', message: `The Command Prompt removes ${code('^')}. Write ${code(`"${w.raw}"`)}${/^[\w./-]+\^$/.test(w.raw) ? ` or ${code(w.raw.replace('^', '~1'))}` : ''}.`, start: w.start, end: w.end });
+  }
+  if (!path.length) {
+    const bad = args.length ? undefined : out.find(n => n.kind === 'argument' && n.confidence === 'unknown');
+    if (bad && fixed(bad)) {
+      const near = closest(bad.raw, Object.keys(lookup('git', 'bash')?.subcommands ?? {}));
+      bad.explanation = `Not a command of Git that is known here. It can be an alias (${code('git config get --all --regexp ^alias')}) or a program with the name ${code(`git-${bad.raw}`)}.`;
+      if (near) report('warning', `Git has no command ${code(bad.raw)}. Did you mean ${code(`git ${near}`)}?`, bad);
+    }
+    return;
+  }
+  const first = args[0], top = out.find(n => n.kind === 'subcommand')!;
+  const both = (a: string, c: string, why: string) => { const x = option(a), y = option(c); if (x && y) report('error', `${code(a)} and ${code(c)} do not work together. ${why}`, y); };
+  if (command === 'add' && !first && !['--all', '--update', '--patch', '--interactive', '--edit', '--refresh', '--renormalize', '--pathspec-from-file', '--help', '-h', '--chmod'].some(f => used.has(f))) report('warning', 'Nothing is staged: name files, or use `.` or `-A`.', top);
+  if (command === 'commit') {
+    if (used.has('--all') && args.length && args.every(fixed)) report('error', '`-a` and a list of files do not work together. Leave out one of them.', args[0]);
+    both('--message', '--file', 'A commit has one message.');
+  }
+  if (command === 'reset') {
+    const mode = option('--hard') ?? option('--soft') ?? option('--merge') ?? option('--keep'), file = args.find(n => n.kind === 'path');
+    if (mode && file) report('error', `${code(mode.raw)} works on the whole repository, not on single files. For files, use ${code('git restore')}.`, file);
+  }
+  if (command === 'clean' && !['--force', '--dry-run', '--interactive', '--help', '-h'].some(f => used.has(f))) report('warning', 'Git refuses this without `-f`, `-n` or `-i`. Use `-n` first to see what would be deleted.', top);
+  if (command === 'clean' && used.has('--dry-run')) { risks.clear(); risks.add('read-only'); }
+  if (command === 'switch' && first && fixed(first) && !['--detach', '--create', '--force-create', '--orphan', '--track'].some(f => used.has(f))) {
+    const m = /^(origin|upstream)\/(.+)$/.exec(first.raw);
+    if (m) report('error', `${code('git switch')} needs a local branch. ${code(`git switch ${m[2]}`)} creates it from ${code(first.raw)}.`, first);
+    else if (/^(HEAD[~^@].*|v?\d+\.\d+[\w.-]*|(?=.*\d)[0-9a-f]{7,40})$/.test(first.raw)) report('warning', 'This looks like a commit or a tag. Then `git switch` needs `--detach`.', first);
+  }
+  if (command === 'push') {
+    const f = option('--force', '-f');
+    if (f && !used.has('--force-with-lease')) report('info', 'This overwrites the remote branch, also if others have pushed. `--force-with-lease` stops in that case.', f);
+    both('--all', '--tags', 'Push twice, or use `--follow-tags`.');
+    both('--delete', '--all', '');
+  }
+  if (command === 'merge') { both('--squash', '--no-ff', 'A squash makes no merge commit.'); both('--ff-only', '--squash', ''); }
+  if (command === 'checkout' && (stops || args.length && args.every(n => n.kind === 'path')) && args.some(n => n.kind === 'path')) risks.add('data-loss');
+  if (command === 'restore' && used.has('--staged') && !used.has('--worktree')) { risks.delete('data-loss'); risks.add('file-modification'); }
+  if (/^config( set)?$/.test(command)) {
+    const key = args.find(n => n.role === 'key'), value = args.find(n => n.role === 'value');
+    if (value) { risks.delete('read-only'); risks.add('file-modification'); }
+    const risk = key && value && settingRisk(text(key), text(value));
+    if (risk) report('warning', risk, value!);
+    if (key && value && /^user\.email$/i.test(text(key)) && fixed(value) && !text(value).includes('@')) report('warning', 'This is not an email address.', value);
+  }
+  if (/^(branch|tag)$/.test(command) && first && !out.some(n => n.kind === 'option')) { risks.delete('read-only'); risks.add('file-modification'); }
+}
+
+/** The known word with the fewest changes: at most one for short words, two for longer ones. */
+function closest(word: string, known: string[]): string | undefined {
+  if (word.length < 3 || word.length > 24) return undefined;
+  let best: string | undefined, least = word.length > 5 ? 3 : 2;
+  for (const k of known) {
+    if (Math.abs(k.length - word.length) >= least) continue;
+    let row = Array.from({ length: k.length + 1 }, (_, i) => i), before = row;
+    for (let i = 1; i <= word.length; i++) {
+      const next = [i];
+      for (let j = 1; j <= k.length; j++) {
+        next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (word[i - 1] === k[j - 1] ? 0 : 1));
+        // Two letters in the wrong order count as one change.
+        if (i > 1 && j > 1 && word[i - 1] === k[j - 2] && word[i - 2] === k[j - 1]) next[j] = Math.min(next[j], before[j - 2] + 1);
+      }
+      before = row; row = next;
+    }
+    if (row[k.length] < least) { least = row[k.length]; best = k; }
+  }
+  return best;
 }
 
 /** Puts the parts of an inner language below the word that contains it. */
@@ -614,7 +755,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
     // `sc create x start= auto` and `netsh ... name="x"`: the names end in an equals sign.
     const named = slashes && /^[\w-]+=/.exec(raw)?.[0];
     const optionLike = !ended && (!w.quoted || /^[-/\w]/.test(raw)) && (raw.startsWith('-') && raw.length > 1 || (slashes && /^\/[^/]/.test(raw)) || (!!named && !!findOption(levels, named, ci)) || (slashes && /^\+\w/.test(raw) && !!(findOption(levels, raw, true) ?? findAttached(levels, raw))) || (spec.name === 'ps' && raw === 'aux'));
-    if (raw === '--' && !ended && !(level.programArgs && positionals.length) && (ctx.env === 'bash' || level.args.some(a => a.afterDashes || a.type === 'command')) && !((positionals.length || handedOver) && levels.length === 1 && INTERPRETERS.has(spec.name))) {
+    if (raw === '--' && !ended && !(level.programArgs && positionals.length) && (ctx.env === 'bash' || spec.name === 'git' || level.args.some(a => a.afterDashes || a.type === 'command')) && !((positionals.length || handedOver) && levels.length === 1 && INTERPRETERS.has(spec.name))) {
       out.push(node(ctx, 'operator', w.start, w.end, raw, 'End of options: every following word is treated as an argument, even if it starts with -.', 'verified', { parent, command: name }));
       ended = true; dashes = positionals.length; i++; continue;
     }
@@ -718,6 +859,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   }
   explainPatterns(ctx, name, spec.name, out);
   if (spec.name === 'gh') explainGh(ctx, spec, out);
+  else if (spec.name === 'git') explainGit(ctx, out, words, risks, dashes);
   else if (spec.name === 'jq') { const n = out.find(x => x.role === 'filter'); if (n && !usedFlags(out).has('--from-file')) explainText(ctx, n, jqFilter); }
   if (spec.name === 'rm' && positionals.some(p => ['/', '/*', '~', '~/', '$HOME', '.', '*'].includes(p.value))) {
     ctx.diagnostics.push({ severity: 'warning', message: 'rm targets a root, home, current or wildcard location: this can delete a very large amount of data.', start: first.start, end: words[words.length - 1].end });
@@ -786,6 +928,12 @@ function findOption(levels: Level[], flag: string, ci: boolean): OptionSpec | un
     const o = levels[k].options.find(op => op.flags.some(f => same(f, flag))) ?? (levels[0].anySwitch ? levels[k].options.find(op => op.flags.some(f => same(f.replace(/^\//, '-'), flag.replace(/^\//, '-')))) : undefined);
     if (o) return o;
   }
+  // git merge --no-stat
+  const off = /^--no-(.+)$/.exec(flag);
+  if (off) for (let k = levels.length - 1; k >= 0; k--) {
+    const o = levels[k].options.find(op => op.negatable && op.flags.includes(`--${off[1]}`));
+    if (o) return { flags: [flag], description: `Turns off ${code(`--${off[1]}`)}. That option means: ${o.description}` };
+  }
   return undefined;
 }
 
@@ -832,7 +980,7 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
     const [ao, flag] = o ? [o, raw] : att!;
     const n = node(ctx, 'option', w.start, w.end, raw, ao.description, 'verified', { parent, command: program, role: ao.flags.join(', ') });
     const vs = w.start + flag.length, v = raw.slice(flag.length);
-    if (v) n.children.push(typedValue(ctx, { start: vs, end: w.end, raw: v, value: v, quoted: false, parts: [{ kind: 'literal', start: vs, end: w.end, raw: v }] }, ao.argType ?? 'text', `Value for ${flag.replace(/(\w)[:=]$/, '$1')}: ${ao.arg ?? 'value'}.`, n.id, program));
+    if (v) n.children.push(typedValue(ctx, { start: vs, end: w.end, raw: v, value: v, quoted: false, parts: [{ kind: 'literal', start: vs, end: w.end, raw: v }] }, ao.argType ?? 'text', flag === '-' ? 'The number.' : `Value for ${flag.replace(/(\w)[:=]$/, '$1')}: ${ao.arg ?? 'value'}.`, n.id, program));
     addRisk(ao);
     out.push(n);
     return 1;

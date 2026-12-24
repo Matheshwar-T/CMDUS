@@ -1,3 +1,4 @@
+import { looksLikeGitFile } from './gitfiles';
 import { looksLikeArduino } from './arduino';
 import { looksLikeWorkflow } from './actions';
 import { looksLikeBatch } from './cmd';
@@ -22,8 +23,8 @@ const WINDOWS = /^\s*(assoc|certutil|chcp|chkntfs|cipher|cmd|cmdkey|compact|dism
 const SQL = /^\s*(SELECT|INSERT\s+INTO|UPDATE\s+\w+\s+SET|DELETE\s+FROM|CREATE\s+(TABLE|INDEX|VIEW|DATABASE)|ALTER\s+TABLE|DROP\s+(TABLE|INDEX|VIEW|DATABASE)|WITH\s+\w+\s+AS|TRUNCATE\s+TABLE)\b/i;
 
 export function detect(src: string): EnvironmentGuess[] {
-  const s: Record<'bash' | 'powershell' | 'cmd' | 'sql' | 'dockerfile' | 'html' | 'json' | 'javascript' | 'vue' | 'nix' | 'lua' | 'vim' | 'arduino' | 'yaml' | 'regex', { score: number; why: string[] }> = {
-    bash: { score: 1, why: ['default POSIX shell'] }, powershell: { score: 0, why: [] }, cmd: { score: 0, why: [] }, sql: { score: 0, why: [] }, dockerfile: { score: 0, why: [] }, html: { score: 0, why: [] }, json: { score: 0, why: [] }, javascript: { score: 0, why: [] }, vue: { score: 0, why: [] }, nix: { score: 0, why: [] }, lua: { score: 0, why: [] }, vim: { score: 0, why: [] }, arduino: { score: 0, why: [] }, yaml: { score: 0, why: [] }, regex: { score: 0, why: [] },
+  const s: Record<'bash' | 'powershell' | 'cmd' | 'sql' | 'dockerfile' | 'html' | 'json' | 'javascript' | 'vue' | 'nix' | 'lua' | 'vim' | 'arduino' | 'yaml' | 'regex' | 'git', { score: number; why: string[] }> = {
+    bash: { score: 1, why: ['default POSIX shell'] }, powershell: { score: 0, why: [] }, cmd: { score: 0, why: [] }, sql: { score: 0, why: [] }, dockerfile: { score: 0, why: [] }, html: { score: 0, why: [] }, json: { score: 0, why: [] }, javascript: { score: 0, why: [] }, vue: { score: 0, why: [] }, nix: { score: 0, why: [] }, lua: { score: 0, why: [] }, vim: { score: 0, why: [] }, arduino: { score: 0, why: [] }, yaml: { score: 0, why: [] }, regex: { score: 0, why: [] }, git: { score: 0, why: [] },
   };
   const add = (e: keyof typeof s, n: number, why: string) => { s[e].score += n; s[e].why.push(why); };
   if (looksLikeDockerfile(src)) add('dockerfile', 20, 'starts with a FROM instruction');
@@ -37,6 +38,8 @@ export function detect(src: string): EnvironmentGuess[] {
   if (looksLikeLua(src)) add('lua', 23, 'has the form of Lua code');
   if (looksLikeVim(src)) add('vim', 24, 'has the form of commands or keys of Vim');
   if (looksLikeRegex(src)) add('regex', 19, 'has the form of a regular expression');
+  const git = looksLikeGitFile(src);
+  if (git) add('git', 26, `has the form of a ${{ ignore: '.gitignore', attributes: '.gitattributes', config: '.gitconfig' }[git]} file`);
   if (looksLikeArduino(src)) add('arduino', 21, 'has Arduino functions or libraries');
   if (looksLikeManifest(src)) add('yaml', 20, 'has apiVersion and kind, like a Kubernetes manifest');
   if (looksLikeWorkflow(src)) add('yaml', 25, 'has events, jobs or steps, like a workflow of GitHub Actions');

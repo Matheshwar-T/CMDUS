@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.41.0 — 2026-12-24
+
+- Git everywhere: `git` with all everyday commands and their options, checked against the help of Git 2.56. `--no-` forms are explained too.
+- Values are explained part by part: revisions such as `HEAD~2`, `main@{u}` and `v1.0:file`, ranges, refspecs, path patterns such as `:!dist`, formats of `git log`, `git branch` and `git tag`, and settings.
+- It finds common mistakes: typing errors in commands, `git add` without files, `-a` together with files, `git reset --hard` with a file, `git switch origin/main`, `git push --force`, settings that make Git less safe, and `HEAD^` or `stash@{0}` without quotes in Windows shells.
+- `.gitignore`, `.gitconfig`, `.gitmodules` and `.gitattributes` are recognized and explained. Commands in aliases are explained at their place in the file. Exceptions that have no effect are reported.
+- Toolbox: a `.gitignore` tester shows which pattern matches a path. It was compared with `git check-ignore` on 13,000 random cases.
+- The Git cheat sheet has 17 sections, and there is a tip about `git reflog`.
+
 ## 0.40.0 — 2026-12-24
 
 - GitHub Actions everywhere: workflow files and `action.yml` are recognized and explained key by key, with events, filters, schedules, permissions, machines and matrix sizes.

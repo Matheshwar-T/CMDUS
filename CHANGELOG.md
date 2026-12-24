@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.36.0 — 2026-12-24
+
+- Lua everywhere: specs for `lua`, `luac`, `luajit`, `luarocks` with all its subcommands, `busted`, `luacheck`, `stylua`, `selene`, `lua-language-server` and `love`, with option names checked against the sources. The code after `lua -e` is explained too.
+- Explainer for Lua 5.1 to 5.5 and LuaJIT, with the standard library, Lua patterns, `string.format`, metatables, LÖVE games, Neovim settings, busted tests and rockspecs.
+- It finds common mistakes: `!=`, `&&` and `+=`, a missing `then`, `do` or `end`, `else if` instead of `elseif`, `continue`, `+` for texts, `not a == b`, lists that start at 0, `for … in` without `pairs`, colons in tables, too few values for `string.format` and more.
+- Toolbox: JSON to Lua.
+- Lua cheat sheet, a tip about `0` and empty texts, and a Lua category.
+
 ## 0.35.0 — 2026-12-24
 
 - Nix everywhere: specs for 30 commands, from `nix` with all its subcommands, `nix-shell`, `nix-env` and `nix-store` to `nixos-rebuild`, `home-manager`, `darwin-rebuild`, `nh`, `cachix` and `nixfmt`. A command inside `nix develop -c`, `nix shell -c` or `nix-shell --run` is explained too.

@@ -15,6 +15,7 @@ import { parsePowerShell } from './powershell';
 import { explainSql } from './sql';
 import { findSecrets } from './secrets';
 import { code } from './builder';
+import { lua } from './lua';
 import { MAX_INPUT, isCommand, type Part, type Script, type SimpleCommand, type Token, type Word } from './script';
 import type { CommandSummary, Confidence, Diagnostic, Environment, Explanation, RiskTag, SyntaxKind, SyntaxNode } from './types';
 
@@ -271,12 +272,14 @@ function asLevel(s: CommandSpec | SubSpec, root?: CommandSpec): Level {
 }
 
 /** Programs that stop reading their own options at the script name, or after one of these options. */
-const INTERPRETERS = new Map<string, string[]>([['php', []], ['node', []], ['python', ['-c', '-m']], ['java', ['-jar', '-m', '--module']]]);
+const INTERPRETERS = new Map<string, string[]>([['php', []], ['node', []], ['lua', []], ['luajit', []], ['python', ['-c', '-m']], ['java', ['-jar', '-m', '--module']]]);
 
 /** Programs of Windows that start a command line in quotes. */
 const RUNS_CMD = new Set(['forfiles', 'runas', 'schtasks']);
 /** Nix tools with an option that takes a shell command line: `nix-shell --run "make test"`. */
 const RUNS_SH = new Set(['nix-shell', 'nixos-enter', 'nixpkgs-review']);
+/** Programs whose option `-e` takes Lua code. */
+const RUNS_LUA = new Set(['lua', 'luajit', 'busted']);
 /** Programs that run a command in a Linux container or node, whatever shell started them. */
 const IN_LINUX = new Set(['kubectl', 'minikube', 'docker', 'podman']);
 function explainInner(ctx: Ctx, outer: string, words: Word[], parent: string | undefined): SyntaxNode[] {
@@ -293,6 +296,22 @@ function explainInner(ctx: Ctx, outer: string, words: Word[], parent: string | u
   const env = ctx.env;
   ctx.env = 'bash';
   try { return explainWords(ctx, words, parent); } finally { ctx.env = env; }
+}
+
+/** `lua -e 'print(1)'`: explains the code if the shell does not change it. */
+function explainLua(ctx: Ctx, w: Word, parent: string): SyntaxNode {
+  const quote = /^(['"])[\s\S]*\1$/.test(w.raw) && w.raw.length > 1 ? 1 : 0, start = w.start + quote, text = ctx.src.slice(start, w.end - quote);
+  const out = node(ctx, 'option-value', w.start, w.end, w.raw, 'Lua code to run.', 'verified', { parent });
+  if (text !== w.value || !w.raw.startsWith("'") && /[\\$`]/.test(text)) return out;
+  const r = lua(text);
+  const move = (n: SyntaxNode, up: string): SyntaxNode => {
+    const m = node(ctx, n.kind, n.start + start, n.end + start, n.raw, n.explanation ?? '', n.confidence, { parent: up });
+    m.children = n.children.map(c => move(c, m.id));
+    return m;
+  };
+  out.children = r.nodes.map(n => move(n, out.id));
+  ctx.diagnostics.push(...r.diagnostics.map(d => ({ ...d, start: d.start + start, end: d.end + start })));
+  return out;
 }
 
 /** `cmd /c "dir /s & cls"`: the rest of the line is a command line of its own. */
@@ -702,6 +721,7 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
       if (!vw) { ctx.diagnostics.push({ severity: 'warning', message: `${raw} expects a value (${o.arg}) but none follows.`, start: w.start, end: w.end }); return 1; }
       if (o.argType === 'command' && vw.quoted && RUNS_CMD.has(program.toLowerCase())) out.push(...explainCmdLine(ctx, [vw], n.id));
       else if (o.restCommand) { out.push(...explainInner(ctx, program, words.slice(i + 1), parent)); return words.length - i; }
+      else if (o.arg === 'code' && RUNS_LUA.has(program)) out.push(explainLua(ctx, vw, n.id));
       else if (o.argType === 'command' && RUNS_SH.has(program)) out.push(...explainCmdLine(ctx, [vw], n.id, 'bash'));
       else out.push(valueNode(o, vw, n.id));
       let used = 2;

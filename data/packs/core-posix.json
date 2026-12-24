@@ -165572,5 +165572,3195 @@
    "source": "nixpkgs-review source (nixpkgs_review/cli)",
    "lastVerified": "2026-12-24"
   }
+ },
+ {
+  "name": "lua",
+  "title": "Lua interpreter",
+  "description": "Runs Lua programs, or opens an interactive prompt when no file is given.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "lua",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-e"
+    ],
+    "arg": "code",
+    "argType": "text",
+    "description": "Run this piece of Lua code."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "arg": "module",
+    "argType": "text",
+    "description": "Load a module with `require` before the script. `-l g=mod` stores it in the global `g`."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Open the interactive prompt after the script."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Ignore environment variables such as `LUA_PATH` and `LUA_INIT`."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "description": "Show warnings of `warn`."
+   }
+  ],
+  "aliases": [
+   "lua5.1",
+   "lua5.2",
+   "lua5.3",
+   "lua5.4",
+   "lua5.5"
+  ],
+  "args": [
+   {
+    "name": "script",
+    "type": "file",
+    "description": "Lua file to run. `-` reads the program from the standard input.",
+    "optional": true
+   },
+   {
+    "name": "args",
+    "type": "text",
+    "description": "Values for the script. They are in the table `arg`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [],
+  "related": [
+   "luac",
+   "luajit",
+   "luarocks"
+  ],
+  "docs": "https://www.lua.org/manual/5.4/lua.html",
+  "verification": {
+   "status": "curated",
+   "source": "Lua 5.4 manual page and source (lua.c)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "luac",
+  "title": "Lua compiler",
+  "description": "Translates Lua files into bytecode, or checks their syntax. The result runs only on the same version of Lua.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "lua",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Name of the result. Without it the file is `luac.out`.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "Only check the syntax. Write no file."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "List the bytecode. Repeat it for a full list."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Leave out debug information, such as line numbers."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show the version."
+   }
+  ],
+  "aliases": [
+   "luac5.1",
+   "luac5.2",
+   "luac5.3",
+   "luac5.4",
+   "luac5.5"
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Lua files to compile. All go into one result.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "related": [
+   "lua"
+  ],
+  "docs": "https://www.lua.org/manual/5.4/luac.html",
+  "verification": {
+   "status": "curated",
+   "source": "Lua 5.4 manual page",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "luajit",
+  "title": "LuaJIT",
+  "description": "Runs Lua programs with a compiler that makes them much faster. The language is Lua 5.1 with some additions of 5.2.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "lua",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-e"
+    ],
+    "arg": "code",
+    "argType": "text",
+    "description": "Run this piece of Lua code."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "arg": "module",
+    "argType": "text",
+    "description": "Load a module with `require` before the script."
+   },
+   {
+    "flags": [
+     "-bl"
+    ],
+    "description": "List the bytecode of the file, on the screen or in an output file."
+   },
+   {
+    "flags": [
+     "-bg"
+    ],
+    "description": "Save bytecode with debug information.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-bs"
+    ],
+    "description": "Save bytecode without debug information. This is the default.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-be"
+    ],
+    "arg": "code",
+    "argType": "text",
+    "description": "Save the bytecode of this piece of code.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-ble"
+    ],
+    "arg": "code",
+    "argType": "text",
+    "description": "List the bytecode of this piece of code."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Save or list bytecode: input file and output file follow. Letters after it change this: `-bl` lists, `-bg` keeps debug information, `-be` takes code as input.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-j"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Control the compiler: `on`, `off`, `flush`, `v` (messages), `dump` (compiled code) or `p` (profiler).",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Optimizations of the compiler: a level from `0` to `3`, `+name`, `-name` or `name=value`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Open the interactive prompt after the script."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Ignore environment variables such as `LUA_PATH` and `LUA_INIT`."
+   }
+  ],
+  "args": [
+   {
+    "name": "script",
+    "type": "file",
+    "description": "Lua file to run. `-` reads the program from the standard input.",
+    "optional": true
+   },
+   {
+    "name": "args",
+    "type": "text",
+    "description": "Values for the script. They are in the table `arg`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "related": [
+   "lua"
+  ],
+  "docs": "https://luajit.org/running.html",
+  "verification": {
+   "status": "curated",
+   "source": "LuaJIT 2.1 source (luajit.c) and documentation",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "luarocks",
+  "title": "LuaRocks",
+  "description": "Package manager of Lua. Packages are called rocks.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "lua",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version of LuaRocks."
+   },
+   {
+    "flags": [
+     "--dev"
+    ],
+    "description": "Also use versions that are still in development."
+   },
+   {
+    "flags": [
+     "--server"
+    ],
+    "arg": "url",
+    "argType": "text",
+    "description": "Look on this server first."
+   },
+   {
+    "flags": [
+     "--only-server"
+    ],
+    "arg": "url",
+    "argType": "text",
+    "description": "Look only on this server."
+   },
+   {
+    "flags": [
+     "--only-sources"
+    ],
+    "arg": "url",
+    "argType": "text",
+    "description": "Allow only downloads whose address starts like this."
+   },
+   {
+    "flags": [
+     "--namespace"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Use the rocks of this user on the server."
+   },
+   {
+    "flags": [
+     "--lua-dir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Folder of the Lua installation to use."
+   },
+   {
+    "flags": [
+     "--lua-version"
+    ],
+    "arg": "version",
+    "argType": "text",
+    "description": "Version of Lua to use, e.g. `5.4`."
+   },
+   {
+    "flags": [
+     "--tree"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Folder where rocks are installed."
+   },
+   {
+    "flags": [
+     "--local"
+    ],
+    "description": "Use the folder of your user, `~/.luarocks`. It needs no administrator rights."
+   },
+   {
+    "flags": [
+     "--global"
+    ],
+    "description": "Use the folder of the system, if the local one is the default."
+   },
+   {
+    "flags": [
+     "--no-project"
+    ],
+    "description": "Ignore the project folder you are in."
+   },
+   {
+    "flags": [
+     "--force-lock"
+    ],
+    "description": "Go on even if another LuaRocks seems to be running."
+   },
+   {
+    "flags": [
+     "--verbose"
+    ],
+    "description": "Show the commands that run."
+   },
+   {
+    "flags": [
+     "--timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Stop a download after this time. `0` waits forever."
+   }
+  ],
+  "related": [
+   "lua"
+  ],
+  "subcommands": {
+   "install": {
+    "description": "Download and install a rock with its dependencies.",
+    "options": [
+     {
+      "flags": [
+       "--only-deps",
+       "--deps-only"
+      ],
+      "description": "Install only the dependencies."
+     },
+     {
+      "flags": [
+       "--no-doc"
+      ],
+      "description": "Leave out the documentation."
+     },
+     {
+      "flags": [
+       "--keep"
+      ],
+      "description": "Keep older versions of the rock."
+     },
+     {
+      "flags": [
+       "--pack-binary-rock"
+      ],
+      "description": "Do not install. Write a `.rock` file with the compiled result."
+     },
+     {
+      "flags": [
+       "--branch"
+      ],
+      "arg": "branch",
+      "argType": "text",
+      "description": "Use this branch of the source instead of the one in the rockspec."
+     },
+     {
+      "flags": [
+       "--pin"
+      ],
+      "description": "Write the exact versions of all dependencies to `luarocks.lock`."
+     },
+     {
+      "flags": [
+       "--no-manifest"
+      ],
+      "description": "Do not update the list of installed rocks."
+     },
+     {
+      "flags": [
+       "--verify"
+      ],
+      "description": "Check the signature of the download."
+     },
+     {
+      "flags": [
+       "--sign"
+      ],
+      "description": "Also write a signature file for the `.rock` file."
+     },
+     {
+      "flags": [
+       "--check-lua-versions"
+      ],
+      "description": "If the rock is not found, show whether it exists for another version of Lua."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Remove old versions even if other rocks need them.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--force-fast"
+      ],
+      "description": "Like `--force`, but do not show which rocks break.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--deps-mode"
+      ],
+      "arg": "mode",
+      "argType": "text",
+      "description": "Where to look for dependencies: `all`, `one`, `order` or `none`."
+     },
+     {
+      "flags": [
+       "--nodeps"
+      ],
+      "description": "Do not check or install dependencies."
+     }
+    ],
+    "args": [
+     {
+      "name": "rock",
+      "type": "text",
+      "description": "Name of the rock, or a `.rockspec` or `.rock` file."
+     },
+     {
+      "name": "version",
+      "type": "text",
+      "description": "Version of the rock.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "system-modification"
+    ]
+   },
+   "build": {
+    "description": "Build a rock from its source and install it.",
+    "options": [
+     {
+      "flags": [
+       "--only-deps",
+       "--deps-only"
+      ],
+      "description": "Install only the dependencies."
+     },
+     {
+      "flags": [
+       "--no-doc"
+      ],
+      "description": "Leave out the documentation."
+     },
+     {
+      "flags": [
+       "--keep"
+      ],
+      "description": "Keep older versions of the rock."
+     },
+     {
+      "flags": [
+       "--pack-binary-rock"
+      ],
+      "description": "Do not install. Write a `.rock` file with the compiled result."
+     },
+     {
+      "flags": [
+       "--branch"
+      ],
+      "arg": "branch",
+      "argType": "text",
+      "description": "Use this branch of the source instead of the one in the rockspec."
+     },
+     {
+      "flags": [
+       "--pin"
+      ],
+      "description": "Write the exact versions of all dependencies to `luarocks.lock`."
+     },
+     {
+      "flags": [
+       "--no-manifest"
+      ],
+      "description": "Do not update the list of installed rocks."
+     },
+     {
+      "flags": [
+       "--verify"
+      ],
+      "description": "Check the signature of the download."
+     },
+     {
+      "flags": [
+       "--sign"
+      ],
+      "description": "Also write a signature file for the `.rock` file."
+     },
+     {
+      "flags": [
+       "--check-lua-versions"
+      ],
+      "description": "If the rock is not found, show whether it exists for another version of Lua."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Remove old versions even if other rocks need them.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--force-fast"
+      ],
+      "description": "Like `--force`, but do not show which rocks break.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--deps-mode"
+      ],
+      "arg": "mode",
+      "argType": "text",
+      "description": "Where to look for dependencies: `all`, `one`, `order` or `none`."
+     },
+     {
+      "flags": [
+       "--nodeps"
+      ],
+      "description": "Do not check or install dependencies."
+     }
+    ],
+    "args": [
+     {
+      "name": "rock",
+      "type": "text",
+      "description": "Name of the rock, or a `.rockspec` or `.rock` file.",
+      "optional": true
+     },
+     {
+      "name": "version",
+      "type": "text",
+      "description": "Version of the rock.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "system-modification"
+    ]
+   },
+   "make": {
+    "description": "Build and install the project in this folder.",
+    "options": [
+     {
+      "flags": [
+       "--no-install"
+      ],
+      "description": "Only build. Do not install."
+     },
+     {
+      "flags": [
+       "--only-deps",
+       "--deps-only"
+      ],
+      "description": "Install only the dependencies."
+     },
+     {
+      "flags": [
+       "--no-doc"
+      ],
+      "description": "Leave out the documentation."
+     },
+     {
+      "flags": [
+       "--keep"
+      ],
+      "description": "Keep older versions of the rock."
+     },
+     {
+      "flags": [
+       "--pack-binary-rock"
+      ],
+      "description": "Do not install. Write a `.rock` file with the compiled result."
+     },
+     {
+      "flags": [
+       "--pin"
+      ],
+      "description": "Write the exact versions of all dependencies to `luarocks.lock`."
+     },
+     {
+      "flags": [
+       "--no-manifest"
+      ],
+      "description": "Do not update the list of installed rocks."
+     },
+     {
+      "flags": [
+       "--verify"
+      ],
+      "description": "Check the signature of the download."
+     },
+     {
+      "flags": [
+       "--sign"
+      ],
+      "description": "Also write a signature file for the `.rock` file."
+     },
+     {
+      "flags": [
+       "--check-lua-versions"
+      ],
+      "description": "If the rock is not found, show whether it exists for another version of Lua."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Remove old versions even if other rocks need them.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--force-fast"
+      ],
+      "description": "Like `--force`, but do not show which rocks break.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--deps-mode"
+      ],
+      "arg": "mode",
+      "argType": "text",
+      "description": "Where to look for dependencies: `all`, `one`, `order` or `none`."
+     },
+     {
+      "flags": [
+       "--nodeps"
+      ],
+      "description": "Do not check or install dependencies."
+     }
+    ],
+    "args": [
+     {
+      "name": "rockspec",
+      "type": "file",
+      "description": "Rockspec of the project. Without it, the one in this folder is used.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "remove": {
+    "description": "Remove an installed rock.",
+    "options": [
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Remove old versions even if other rocks need them.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--force-fast"
+      ],
+      "description": "Like `--force`, but do not show which rocks break.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--deps-mode"
+      ],
+      "arg": "mode",
+      "argType": "text",
+      "description": "Where to look for dependencies: `all`, `one`, `order` or `none`."
+     },
+     {
+      "flags": [
+       "--nodeps"
+      ],
+      "description": "Do not check or install dependencies."
+     }
+    ],
+    "args": [
+     {
+      "name": "rock",
+      "type": "text",
+      "description": "Name of the rock."
+     },
+     {
+      "name": "version",
+      "type": "text",
+      "description": "Version of the rock.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "data-loss",
+     "system-modification"
+    ]
+   },
+   "purge": {
+    "description": "Remove all rocks from a folder. `--tree` must be given.",
+    "options": [
+     {
+      "flags": [
+       "--old-versions"
+      ],
+      "description": "Remove only old versions. Keep the newest."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Remove old versions even if other rocks need them.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--force-fast"
+      ],
+      "description": "Like `--force`, but do not show which rocks break.",
+      "risks": [
+       "data-loss"
+      ]
+     }
+    ],
+    "risks": [
+     "data-loss",
+     "system-modification"
+    ]
+   },
+   "list": {
+    "description": "List the installed rocks.",
+    "options": [
+     {
+      "flags": [
+       "--outdated"
+      ],
+      "description": "Only rocks with a newer version on the server.",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--porcelain"
+      ],
+      "description": "Output for scripts."
+     }
+    ],
+    "args": [
+     {
+      "name": "filter",
+      "type": "text",
+      "description": "Part of the name.",
+      "optional": true
+     },
+     {
+      "name": "version",
+      "type": "text",
+      "description": "Version of the rock.",
+      "optional": true
+     }
+    ]
+   },
+   "search": {
+    "description": "Search on the server.",
+    "options": [
+     {
+      "flags": [
+       "--source"
+      ],
+      "description": "Only rockspecs and rocks with source code."
+     },
+     {
+      "flags": [
+       "--binary"
+      ],
+      "description": "Only rocks that need no compiler."
+     },
+     {
+      "flags": [
+       "--all"
+      ],
+      "description": "Show everything that fits this system."
+     },
+     {
+      "flags": [
+       "--porcelain"
+      ],
+      "description": "Output for scripts."
+     }
+    ],
+    "args": [
+     {
+      "name": "name",
+      "type": "text",
+      "description": "Name to search for.",
+      "optional": true
+     },
+     {
+      "name": "version",
+      "type": "text",
+      "description": "Version of the rock.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "show": {
+    "description": "Show information about an installed rock.",
+    "options": [
+     {
+      "flags": [
+       "--home"
+      ],
+      "description": "Address of its website."
+     },
+     {
+      "flags": [
+       "--modules"
+      ],
+      "description": "Modules for `require`."
+     },
+     {
+      "flags": [
+       "--deps"
+      ],
+      "description": "Rocks that it needs."
+     },
+     {
+      "flags": [
+       "--build-deps"
+      ],
+      "description": "Rocks that it needs only for the build."
+     },
+     {
+      "flags": [
+       "--test-deps"
+      ],
+      "description": "Rocks that it needs only for its tests."
+     },
+     {
+      "flags": [
+       "--rockspec"
+      ],
+      "description": "Path of its rockspec."
+     },
+     {
+      "flags": [
+       "--mversion"
+      ],
+      "description": "Its version."
+     },
+     {
+      "flags": [
+       "--rock-tree"
+      ],
+      "description": "Folder tree where it is installed."
+     },
+     {
+      "flags": [
+       "--rock-namespace"
+      ],
+      "description": "User on the server it belongs to."
+     },
+     {
+      "flags": [
+       "--rock-dir"
+      ],
+      "description": "Folder with its data."
+     },
+     {
+      "flags": [
+       "--rock-license"
+      ],
+      "description": "Its license."
+     },
+     {
+      "flags": [
+       "--issues"
+      ],
+      "description": "Address for reporting problems."
+     },
+     {
+      "flags": [
+       "--labels"
+      ],
+      "description": "Its labels."
+     },
+     {
+      "flags": [
+       "--porcelain"
+      ],
+      "description": "Output for scripts."
+     }
+    ],
+    "args": [
+     {
+      "name": "rock",
+      "type": "text",
+      "description": "Name of the rock."
+     },
+     {
+      "name": "version",
+      "type": "text",
+      "description": "Version of the rock.",
+      "optional": true
+     }
+    ]
+   },
+   "doc": {
+    "description": "Open the documentation of an installed rock.",
+    "options": [
+     {
+      "flags": [
+       "--home"
+      ],
+      "description": "Open its website."
+     },
+     {
+      "flags": [
+       "--list"
+      ],
+      "description": "Only list the documentation files."
+     },
+     {
+      "flags": [
+       "--porcelain"
+      ],
+      "description": "Output for scripts."
+     }
+    ],
+    "args": [
+     {
+      "name": "rock",
+      "type": "text",
+      "description": "Name of the rock."
+     },
+     {
+      "name": "version",
+      "type": "text",
+      "description": "Version of the rock.",
+      "optional": true
+     }
+    ]
+   },
+   "which": {
+    "description": "Show which file a module comes from.",
+    "args": [
+     {
+      "name": "module",
+      "type": "text",
+      "description": "Name of the module, as in `require`."
+     }
+    ]
+   },
+   "path": {
+    "description": "Show the shell commands that set `LUA_PATH` and `LUA_CPATH`, so that Lua finds the rocks.",
+    "options": [
+     {
+      "flags": [
+       "--no-bin"
+      ],
+      "description": "Leave out `PATH`."
+     },
+     {
+      "flags": [
+       "--append"
+      ],
+      "description": "Put the folders at the end instead of the start."
+     },
+     {
+      "flags": [
+       "--lr-path"
+      ],
+      "description": "Only the folders for Lua modules."
+     },
+     {
+      "flags": [
+       "--lr-cpath"
+      ],
+      "description": "Only the folders for C modules."
+     },
+     {
+      "flags": [
+       "--full"
+      ],
+      "description": "With `--lr-path` or `--lr-cpath`: also show the folders that do not belong to LuaRocks."
+     },
+     {
+      "flags": [
+       "--lr-bin"
+      ],
+      "description": "Only the folders with programs."
+     }
+    ]
+   },
+   "config": {
+    "description": "Show or change settings.",
+    "options": [
+     {
+      "flags": [
+       "--scope"
+      ],
+      "arg": "scope",
+      "argType": "text",
+      "description": "Which file to change: `system`, `user` or `project`."
+     },
+     {
+      "flags": [
+       "--unset"
+      ],
+      "description": "Delete the setting.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--json"
+      ],
+      "description": "Output as JSON."
+     }
+    ],
+    "args": [
+     {
+      "name": "key",
+      "type": "text",
+      "description": "Name of the setting.",
+      "optional": true
+     },
+     {
+      "name": "value",
+      "type": "text",
+      "description": "New value.",
+      "optional": true
+     }
+    ]
+   },
+   "init": {
+    "description": "Prepare this folder for a Lua project, with its own rocks.",
+    "options": [
+     {
+      "flags": [
+       "--wrapper-dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Folder for the scripts `lua` and `luarocks`."
+     },
+     {
+      "flags": [
+       "--reset"
+      ],
+      "description": "Delete the old settings and scripts of the project and write new ones.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--no-wrapper-scripts"
+      ],
+      "description": "Do not write the scripts `lua` and `luarocks`."
+     },
+     {
+      "flags": [
+       "--no-gitignore"
+      ],
+      "description": "Do not write a `.gitignore`."
+     }
+    ],
+    "args": [
+     {
+      "name": "name",
+      "type": "text",
+      "description": "Name of the project.",
+      "optional": true
+     },
+     {
+      "name": "version",
+      "type": "text",
+      "description": "Version of the rock.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "test": {
+    "description": "Run the tests of the project.",
+    "options": [
+     {
+      "flags": [
+       "--prepare"
+      ],
+      "description": "Only install what the tests need."
+     },
+     {
+      "flags": [
+       "--test-type"
+      ],
+      "arg": "type",
+      "argType": "text",
+      "description": "Test program, e.g. `busted` or `command`."
+     }
+    ],
+    "args": [
+     {
+      "name": "rockspec",
+      "type": "file",
+      "description": "Rockspec of the project.",
+      "optional": true
+     },
+     {
+      "name": "args",
+      "type": "text",
+      "description": "Arguments for the test program.",
+      "variadic": true,
+      "optional": true
+     }
+    ]
+   },
+   "lint": {
+    "description": "Check the syntax of a rockspec.",
+    "args": [
+     {
+      "name": "rockspec",
+      "type": "file",
+      "description": "Rockspec to check."
+     }
+    ]
+   },
+   "pack": {
+    "description": "Write a `.rock` file.",
+    "options": [
+     {
+      "flags": [
+       "--sign"
+      ],
+      "description": "Also write a signature file."
+     }
+    ],
+    "args": [
+     {
+      "name": "rock",
+      "type": "text",
+      "description": "Rockspec for a rock with source code, or name of an installed rock."
+     },
+     {
+      "name": "version",
+      "type": "text",
+      "description": "Version of the rock.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "unpack": {
+    "description": "Unpack a rock into a new folder.",
+    "options": [
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Unpack even if the folder exists.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--check-lua-versions"
+      ],
+      "description": "If the rock is not found, show whether it exists for another version of Lua."
+     }
+    ],
+    "args": [
+     {
+      "name": "rock",
+      "type": "text",
+      "description": "Name of the rock, or a `.rockspec` or `.rock` file."
+     },
+     {
+      "name": "version",
+      "type": "text",
+      "description": "Version of the rock.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "download": {
+    "description": "Download the file of a rock.",
+    "options": [
+     {
+      "flags": [
+       "--all"
+      ],
+      "description": "Download every match."
+     },
+     {
+      "flags": [
+       "--source"
+      ],
+      "description": "The rock with source code."
+     },
+     {
+      "flags": [
+       "--rockspec"
+      ],
+      "description": "Only the rockspec."
+     },
+     {
+      "flags": [
+       "--arch"
+      ],
+      "arg": "system",
+      "argType": "text",
+      "description": "The rock for this system."
+     },
+     {
+      "flags": [
+       "--check-lua-versions"
+      ],
+      "description": "If the rock is not found, show whether it exists for another version of Lua."
+     }
+    ],
+    "args": [
+     {
+      "name": "name",
+      "type": "text",
+      "description": "Name of the rock.",
+      "optional": true
+     },
+     {
+      "name": "version",
+      "type": "text",
+      "description": "Version of the rock.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "write_rockspec": {
+    "description": "Write a first rockspec for a project.",
+    "options": [
+     {
+      "flags": [
+       "--output"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Name of the file."
+     },
+     {
+      "flags": [
+       "--license"
+      ],
+      "arg": "license",
+      "argType": "text",
+      "description": "License, e.g. `MIT`."
+     },
+     {
+      "flags": [
+       "--summary"
+      ],
+      "arg": "text",
+      "argType": "text",
+      "description": "Description in one line."
+     },
+     {
+      "flags": [
+       "--detailed"
+      ],
+      "arg": "text",
+      "argType": "text",
+      "description": "Longer description."
+     },
+     {
+      "flags": [
+       "--homepage"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Website of the project."
+     },
+     {
+      "flags": [
+       "--lua-versions"
+      ],
+      "arg": "versions",
+      "argType": "text",
+      "description": "Versions of Lua that work, e.g. `5.3,5.4`."
+     },
+     {
+      "flags": [
+       "--rockspec-format"
+      ],
+      "arg": "version",
+      "argType": "text",
+      "description": "Version of the format of the file."
+     },
+     {
+      "flags": [
+       "--tag"
+      ],
+      "arg": "tag",
+      "argType": "text",
+      "description": "Git tag of the release. The version is taken from it."
+     },
+     {
+      "flags": [
+       "--lib"
+      ],
+      "arg": "libraries",
+      "argType": "text",
+      "description": "C libraries that are needed, separated by commas."
+     }
+    ],
+    "args": [
+     {
+      "name": "name",
+      "type": "text",
+      "description": "Name of the rock.",
+      "optional": true
+     },
+     {
+      "name": "version",
+      "type": "text",
+      "description": "Version of the rock.",
+      "optional": true
+     },
+     {
+      "name": "location",
+      "type": "text",
+      "description": "Address or folder of the source.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "new_version": {
+    "description": "Write a rockspec for a new version from an old one.",
+    "options": [
+     {
+      "flags": [
+       "--dir"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Folder for the new file."
+     },
+     {
+      "flags": [
+       "--tag"
+      ],
+      "arg": "tag",
+      "argType": "text",
+      "description": "Git tag of the release."
+     }
+    ],
+    "args": [
+     {
+      "name": "rock",
+      "type": "text",
+      "description": "Name of the rock or its rockspec.",
+      "optional": true
+     },
+     {
+      "name": "new_version",
+      "type": "text",
+      "description": "New version.",
+      "optional": true
+     },
+     {
+      "name": "new_url",
+      "type": "url",
+      "description": "New address of the source.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "upload": {
+    "description": "Publish a rock on the server.",
+    "options": [
+     {
+      "flags": [
+       "--skip-pack"
+      ],
+      "description": "Send only the rockspec."
+     },
+     {
+      "flags": [
+       "--api-key"
+      ],
+      "arg": "key",
+      "argType": "text",
+      "description": "Key of your account. It is saved for later.",
+      "risks": [
+       "privacy"
+      ]
+     },
+     {
+      "flags": [
+       "--temp-key"
+      ],
+      "arg": "key",
+      "argType": "text",
+      "description": "Key of your account for this run only.",
+      "risks": [
+       "privacy"
+      ]
+     },
+     {
+      "flags": [
+       "--code"
+      ],
+      "arg": "code",
+      "argType": "text",
+      "description": "Code of the second factor."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Replace the same version on the server.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--sign"
+      ],
+      "description": "Also send signatures."
+     },
+     {
+      "flags": [
+       "--dry-run"
+      ],
+      "description": "Only show what would happen."
+     }
+    ],
+    "args": [
+     {
+      "name": "rockspec",
+      "type": "file",
+      "description": "Rockspec of the rock."
+     },
+     {
+      "name": "src_rock",
+      "type": "file",
+      "description": "Rock file that fits the rockspec.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "help": {
+    "description": "Show help for a command.",
+    "args": [
+     {
+      "name": "command",
+      "type": "text",
+      "description": "Name of the command.",
+      "optional": true
+     }
+    ]
+   }
+  },
+  "docs": "https://github.com/luarocks/luarocks/blob/main/docs/index.md",
+  "verification": {
+   "status": "curated",
+   "source": "LuaRocks source (src/luarocks/cmd)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "busted",
+  "title": "busted",
+  "description": "Runs tests written with `describe` and `it`. It looks for files that end in `_spec.lua` in the folder `spec`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "lua",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-p",
+     "--pattern"
+    ],
+    "arg": "pattern",
+    "argType": "text",
+    "description": "Only test files whose name matches this Lua pattern."
+   },
+   {
+    "flags": [
+     "--exclude-pattern"
+    ],
+    "arg": "pattern",
+    "argType": "text",
+    "description": "Leave out files whose name matches this Lua pattern."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "arg": "code",
+    "argType": "text",
+    "description": "Run this piece of Lua code first."
+   },
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "Format of the result, e.g. `utfTerminal`, `gtest`, `TAP`, `junit` or `json`."
+   },
+   {
+    "flags": [
+     "-C",
+     "--directory"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Go to this folder first."
+   },
+   {
+    "flags": [
+     "-f",
+     "--config-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the settings from this file instead of `.busted`."
+   },
+   {
+    "flags": [
+     "--coverage-config-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Settings for LuaCov."
+   },
+   {
+    "flags": [
+     "-t",
+     "--tags"
+    ],
+    "arg": "tags",
+    "argType": "text",
+    "description": "Only tests with these tags, separated by commas. In the test they are written as `#tag`."
+   },
+   {
+    "flags": [
+     "--exclude-tags"
+    ],
+    "arg": "tags",
+    "argType": "text",
+    "description": "Leave out tests with these tags."
+   },
+   {
+    "flags": [
+     "--filter"
+    ],
+    "arg": "pattern",
+    "argType": "text",
+    "description": "Only tests whose name matches this Lua pattern."
+   },
+   {
+    "flags": [
+     "--name"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Only the test with exactly this name."
+   },
+   {
+    "flags": [
+     "--filter-out"
+    ],
+    "arg": "pattern",
+    "argType": "text",
+    "description": "Leave out tests whose name matches this Lua pattern."
+   },
+   {
+    "flags": [
+     "--exclude-names-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Leave out the tests that are listed in this file."
+   },
+   {
+    "flags": [
+     "--log-success"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Add the names of successful tests to this file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-m",
+     "--lpath"
+    ],
+    "arg": "path",
+    "argType": "text",
+    "description": "Where to look for Lua modules, e.g. `./src/?.lua`."
+   },
+   {
+    "flags": [
+     "--cpath"
+    ],
+    "arg": "path",
+    "argType": "text",
+    "description": "Where to look for C modules."
+   },
+   {
+    "flags": [
+     "-r",
+     "--run"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Use these settings from the file `.busted`."
+   },
+   {
+    "flags": [
+     "--repeat"
+    ],
+    "arg": "count",
+    "argType": "number",
+    "description": "Run the tests this many times."
+   },
+   {
+    "flags": [
+     "--seed"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Number that decides the random order, to repeat an order."
+   },
+   {
+    "flags": [
+     "--lang"
+    ],
+    "arg": "language",
+    "argType": "text",
+    "description": "Language of the messages, e.g. `de`."
+   },
+   {
+    "flags": [
+     "--loaders"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Which kinds of test files to load, e.g. `lua` or `moonscript`."
+   },
+   {
+    "flags": [
+     "--helper"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Script to run before the tests."
+   },
+   {
+    "flags": [
+     "--lua"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Lua interpreter to use."
+   },
+   {
+    "flags": [
+     "-Xoutput"
+    ],
+    "arg": "option",
+    "argType": "text",
+    "description": "Option for the output format."
+   },
+   {
+    "flags": [
+     "-Xhelper"
+    ],
+    "arg": "option",
+    "argType": "text",
+    "description": "Option for the script of `--helper`."
+   },
+   {
+    "flags": [
+     "-l",
+     "--list"
+    ],
+    "description": "Only list the tests."
+   },
+   {
+    "flags": [
+     "--ignore-lua"
+    ],
+    "description": "Ignore the interpreter that is set in `.busted`."
+   },
+   {
+    "flags": [
+     "-c",
+     "--coverage"
+    ],
+    "description": "Measure which lines the tests run. Needs LuaCov."
+   },
+   {
+    "flags": [
+     "--no-coverage"
+    ],
+    "description": "Do not measure which lines the tests run."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Show more about errors."
+   },
+   {
+    "flags": [
+     "--no-verbose"
+    ],
+    "description": "Show less about errors."
+   },
+   {
+    "flags": [
+     "-s",
+     "--enable-sound"
+    ],
+    "description": "Say the result aloud."
+   },
+   {
+    "flags": [
+     "--no-enable-sound"
+    ],
+    "description": "Do not say the result aloud."
+   },
+   {
+    "flags": [
+     "--lazy"
+    ],
+    "description": "Run `setup` and `teardown` only if a test needs them."
+   },
+   {
+    "flags": [
+     "--no-lazy"
+    ],
+    "description": "Always run `setup` and `teardown`."
+   },
+   {
+    "flags": [
+     "--auto-insulate"
+    ],
+    "description": "Keep the changes of a test file away from the others. This is the default."
+   },
+   {
+    "flags": [
+     "--no-auto-insulate"
+    ],
+    "description": "Do not separate the test files."
+   },
+   {
+    "flags": [
+     "-k",
+     "--keep-going"
+    ],
+    "description": "Go on after an error. This is the default."
+   },
+   {
+    "flags": [
+     "--no-keep-going"
+    ],
+    "description": "Stop after the first error."
+   },
+   {
+    "flags": [
+     "-R",
+     "--recursive"
+    ],
+    "description": "Also look in folders below. This is the default."
+   },
+   {
+    "flags": [
+     "--no-recursive"
+    ],
+    "description": "Do not look in folders below."
+   },
+   {
+    "flags": [
+     "--shuffle"
+    ],
+    "description": "Random order of files and tests."
+   },
+   {
+    "flags": [
+     "--no-shuffle"
+    ],
+    "description": "No random order."
+   },
+   {
+    "flags": [
+     "--shuffle-files"
+    ],
+    "description": "Random order of files."
+   },
+   {
+    "flags": [
+     "--no-shuffle-files"
+    ],
+    "description": "No random order of files."
+   },
+   {
+    "flags": [
+     "--shuffle-tests"
+    ],
+    "description": "Random order of tests in a file."
+   },
+   {
+    "flags": [
+     "--no-shuffle-tests"
+    ],
+    "description": "No random order of tests."
+   },
+   {
+    "flags": [
+     "--sort"
+    ],
+    "description": "Sort files and tests."
+   },
+   {
+    "flags": [
+     "--no-sort"
+    ],
+    "description": "Do not sort."
+   },
+   {
+    "flags": [
+     "--sort-files"
+    ],
+    "description": "Sort the files."
+   },
+   {
+    "flags": [
+     "--no-sort-files"
+    ],
+    "description": "Do not sort the files."
+   },
+   {
+    "flags": [
+     "--sort-tests"
+    ],
+    "description": "Sort the tests in a file."
+   },
+   {
+    "flags": [
+     "--no-sort-tests"
+    ],
+    "description": "Do not sort the tests."
+   },
+   {
+    "flags": [
+     "--suppress-pending"
+    ],
+    "description": "Do not show tests that are not finished."
+   },
+   {
+    "flags": [
+     "--no-suppress-pending"
+    ],
+    "description": "Show tests that are not finished."
+   },
+   {
+    "flags": [
+     "--defer-print"
+    ],
+    "description": "Show output only at the end."
+   },
+   {
+    "flags": [
+     "--no-defer-print"
+    ],
+    "description": "Show output at once."
+   }
+  ],
+  "args": [
+   {
+    "name": "root",
+    "type": "path",
+    "description": "Test files or folders. The default is `spec`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "related": [
+   "luacheck"
+  ],
+  "docs": "https://lunarmodules.github.io/busted/",
+  "verification": {
+   "status": "curated",
+   "source": "busted source (busted/modules/cli.lua)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "luacheck",
+  "title": "luacheck",
+  "description": "Finds mistakes in Lua files without running them: unknown globals, unused variables and more.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "lua",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-g",
+     "--no-global"
+    ],
+    "description": "No warnings about globals."
+   },
+   {
+    "flags": [
+     "-u",
+     "--no-unused"
+    ],
+    "description": "No warnings about unused variables."
+   },
+   {
+    "flags": [
+     "-r",
+     "--no-redefined"
+    ],
+    "description": "No warnings about variables that are defined again."
+   },
+   {
+    "flags": [
+     "-a",
+     "--no-unused-args"
+    ],
+    "description": "No warnings about unused arguments and loop variables."
+   },
+   {
+    "flags": [
+     "-s",
+     "--no-unused-secondaries"
+    ],
+    "description": "No warnings about unused variables that are set together with used ones."
+   },
+   {
+    "flags": [
+     "--no-self"
+    ],
+    "description": "No warnings about the argument `self` of methods."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore"
+    ],
+    "arg": "patterns",
+    "argType": "text",
+    "description": "Leave out warnings with these codes or names, e.g. `212/_.*`.",
+    "manyValues": true
+   },
+   {
+    "flags": [
+     "-e",
+     "--enable"
+    ],
+    "arg": "patterns",
+    "argType": "text",
+    "description": "Show these warnings in any case.",
+    "manyValues": true
+   },
+   {
+    "flags": [
+     "-o",
+     "--only"
+    ],
+    "arg": "patterns",
+    "argType": "text",
+    "description": "Show only these warnings.",
+    "manyValues": true
+   },
+   {
+    "flags": [
+     "--operators"
+    ],
+    "arg": "patterns",
+    "argType": "text",
+    "description": "Allow these compound operators, e.g. `+=`.",
+    "manyValues": true
+   },
+   {
+    "flags": [
+     "--no-inline"
+    ],
+    "description": "Ignore comments such as `-- luacheck: ignore`."
+   },
+   {
+    "flags": [
+     "--std"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Which globals exist: `lua51` to `lua54`, `luajit`, `max`, `min`, `love`, `busted`, `ngx_lua` or `none`. Join with `+`."
+   },
+   {
+    "flags": [
+     "-c",
+     "--compat"
+    ],
+    "description": "Same as `--std max`."
+   },
+   {
+    "flags": [
+     "--globals"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Further globals that may be read and changed.",
+    "manyValues": true
+   },
+   {
+    "flags": [
+     "--read-globals"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Further globals that may only be read.",
+    "manyValues": true
+   },
+   {
+    "flags": [
+     "--new-globals"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Set the own globals anew.",
+    "manyValues": true
+   },
+   {
+    "flags": [
+     "--new-read-globals"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Set the own read-only globals anew.",
+    "manyValues": true
+   },
+   {
+    "flags": [
+     "--not-globals"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "These globals do not exist.",
+    "manyValues": true
+   },
+   {
+    "flags": [
+     "-d",
+     "--allow-defined"
+    ],
+    "description": "Allow globals that the code sets itself."
+   },
+   {
+    "flags": [
+     "-t",
+     "--allow-defined-top"
+    ],
+    "description": "Allow globals that the code sets outside of functions."
+   },
+   {
+    "flags": [
+     "-m",
+     "--module"
+    ],
+    "description": "Globals that a file sets are known only in this file."
+   },
+   {
+    "flags": [
+     "--max-line-length"
+    ],
+    "arg": "length",
+    "argType": "number",
+    "description": "Longest allowed line. The default is 120."
+   },
+   {
+    "flags": [
+     "--no-max-line-length"
+    ],
+    "description": "No limit for lines."
+   },
+   {
+    "flags": [
+     "--max-code-line-length"
+    ],
+    "arg": "length",
+    "argType": "number",
+    "description": "Longest allowed line that ends with code. The default is 120."
+   },
+   {
+    "flags": [
+     "--no-max-code-line-length"
+    ],
+    "description": "No limit for lines that end with code."
+   },
+   {
+    "flags": [
+     "--max-string-line-length"
+    ],
+    "arg": "length",
+    "argType": "number",
+    "description": "Longest allowed line inside a text. The default is 120."
+   },
+   {
+    "flags": [
+     "--no-max-string-line-length"
+    ],
+    "description": "No limit for lines inside a text."
+   },
+   {
+    "flags": [
+     "--max-comment-line-length"
+    ],
+    "arg": "length",
+    "argType": "number",
+    "description": "Longest allowed comment line. The default is 120."
+   },
+   {
+    "flags": [
+     "--no-max-comment-line-length"
+    ],
+    "description": "No limit for comment lines."
+   },
+   {
+    "flags": [
+     "--max-cyclomatic-complexity"
+    ],
+    "arg": "limit",
+    "argType": "number",
+    "description": "Most branches allowed in a function."
+   },
+   {
+    "flags": [
+     "--no-max-cyclomatic-complexity"
+    ],
+    "description": "No limit for branches. This is the default."
+   },
+   {
+    "flags": [
+     "--config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Settings file. The default is `.luacheckrc`."
+   },
+   {
+    "flags": [
+     "--no-config"
+    ],
+    "description": "Read no settings file."
+   },
+   {
+    "flags": [
+     "--default-config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Settings file to use if the project has none."
+   },
+   {
+    "flags": [
+     "--no-default-config"
+    ],
+    "description": "Read no settings file outside of the project."
+   },
+   {
+    "flags": [
+     "--exclude-files"
+    ],
+    "arg": "patterns",
+    "argType": "text",
+    "description": "Leave out these files.",
+    "manyValues": true
+   },
+   {
+    "flags": [
+     "--include-files"
+    ],
+    "arg": "patterns",
+    "argType": "text",
+    "description": "Check only these files.",
+    "manyValues": true
+   },
+   {
+    "flags": [
+     "--filename"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name to show for the code from the standard input."
+   },
+   {
+    "flags": [
+     "--cache"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Folder for saved results."
+   },
+   {
+    "flags": [
+     "--no-cache"
+    ],
+    "description": "Do not use saved results."
+   },
+   {
+    "flags": [
+     "-j",
+     "--jobs"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many files to check at the same time."
+   },
+   {
+    "flags": [
+     "--formatter"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "Format of the output: `default`, `TAP`, `JUnit`, `visual_studio`, `plain` or a module."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Hide files without warnings. `-qq` hides the warnings too, `-qqq` shows only the total."
+   },
+   {
+    "flags": [
+     "--codes"
+    ],
+    "description": "Show the codes of the warnings."
+   },
+   {
+    "flags": [
+     "--ranges"
+    ],
+    "description": "Show the columns from and to."
+   },
+   {
+    "flags": [
+     "--no-color"
+    ],
+    "description": "No colors."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "path",
+    "description": "Files or folders to check. `-` reads the standard input.",
+    "variadic": true
+   }
+  ],
+  "related": [
+   "stylua",
+   "selene"
+  ],
+  "docs": "https://luacheck.readthedocs.io/en/stable/cli.html",
+  "verification": {
+   "status": "curated",
+   "source": "luacheck source (src/luacheck/main.lua)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "stylua",
+  "title": "StyLua",
+  "description": "Formats Lua files.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "lua",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-c",
+     "--check"
+    ],
+    "description": "Only check. Show the differences and change no file."
+   },
+   {
+    "flags": [
+     "-f",
+     "--config-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Settings file. The default is `stylua.toml`."
+   },
+   {
+    "flags": [
+     "--stdin-filepath"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Name of the file that comes from the standard input. It decides which settings are used."
+   },
+   {
+    "flags": [
+     "-s",
+     "--search-parent-directories"
+    ],
+    "description": "Also look for settings in the folders above."
+   },
+   {
+    "flags": [
+     "--output-format"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "How `--check` shows differences: `Standard`, `Unified`, `Json` or `Summary`."
+   },
+   {
+    "flags": [
+     "--verify"
+    ],
+    "description": "Check that the formatted code still means the same."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Show more messages."
+   },
+   {
+    "flags": [
+     "--color"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "description": "Colors: `Always`, `Auto` or `Never`."
+   },
+   {
+    "flags": [
+     "-g",
+     "--glob"
+    ],
+    "arg": "pattern",
+    "argType": "text",
+    "description": "Which files to format, e.g. `**/*.lua`. `!` at the start leaves files out.",
+    "manyValues": true
+   },
+   {
+    "flags": [
+     "--num-threads"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many files to format at the same time."
+   },
+   {
+    "flags": [
+     "--range-start"
+    ],
+    "arg": "byte",
+    "argType": "number",
+    "description": "Format only from this position."
+   },
+   {
+    "flags": [
+     "--range-end"
+    ],
+    "arg": "byte",
+    "argType": "number",
+    "description": "Format only up to this position."
+   },
+   {
+    "flags": [
+     "-a",
+     "--allow-hidden"
+    ],
+    "description": "Also format hidden files."
+   },
+   {
+    "flags": [
+     "--no-ignore-vcs"
+    ],
+    "description": "Also format files that Git ignores."
+   },
+   {
+    "flags": [
+     "--no-editorconfig"
+    ],
+    "description": "Do not read `.editorconfig`."
+   },
+   {
+    "flags": [
+     "--respect-ignores"
+    ],
+    "description": "Use `.styluaignore` also for files that are named directly."
+   },
+   {
+    "flags": [
+     "--lsp"
+    ],
+    "description": "Run as a language server for an editor."
+   },
+   {
+    "flags": [
+     "--syntax"
+    ],
+    "arg": "version",
+    "argType": "text",
+    "description": "Version of the language, e.g. `Lua54`, `LuaJIT` or `Luau`."
+   },
+   {
+    "flags": [
+     "--column-width"
+    ],
+    "arg": "columns",
+    "argType": "number",
+    "description": "Longest line."
+   },
+   {
+    "flags": [
+     "--line-endings"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "`Unix` or `Windows`."
+   },
+   {
+    "flags": [
+     "--indent-type"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "`Tabs` or `Spaces`."
+   },
+   {
+    "flags": [
+     "--indent-width"
+    ],
+    "arg": "columns",
+    "argType": "number",
+    "description": "Width of one step."
+   },
+   {
+    "flags": [
+     "--quote-style"
+    ],
+    "arg": "style",
+    "argType": "text",
+    "description": "`AutoPreferDouble`, `AutoPreferSingle`, `ForceDouble` or `ForceSingle`."
+   },
+   {
+    "flags": [
+     "--call-parentheses"
+    ],
+    "arg": "style",
+    "argType": "text",
+    "description": "Parentheses around a single text or table: `Always`, `NoSingleString`, `NoSingleTable`, `None` or `Input`."
+   },
+   {
+    "flags": [
+     "--collapse-simple-statement"
+    ],
+    "arg": "what",
+    "argType": "text",
+    "description": "Put short blocks on one line: `Never`, `FunctionOnly`, `ConditionalOnly` or `Always`."
+   },
+   {
+    "flags": [
+     "--preserve-block-newline-gaps"
+    ],
+    "arg": "how",
+    "argType": "text",
+    "description": "Keep empty lines at the start and end of blocks: `Never` or `Preserve`."
+   },
+   {
+    "flags": [
+     "--sort-requires"
+    ],
+    "description": "Sort the lines with `require`."
+   },
+   {
+    "flags": [
+     "--space-after-function-names"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "description": "Space before the parentheses: `Never`, `Definitions`, `Calls` or `Always`."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "path",
+    "description": "Files or folders to format. `-` reads the standard input.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "luacheck"
+  ],
+  "docs": "https://github.com/JohnnyMorganz/StyLua",
+  "verification": {
+   "status": "curated",
+   "source": "StyLua source (src/cli/opt.rs)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "selene",
+  "title": "selene",
+  "description": "Finds mistakes in Lua files.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "lua",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "--pattern"
+    ],
+    "arg": "pattern",
+    "argType": "text",
+    "description": "Which files to check, e.g. `**/*.lua`."
+   },
+   {
+    "flags": [
+     "--config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Settings file. The default is `selene.toml`."
+   },
+   {
+    "flags": [
+     "--num-threads"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many files to check at the same time."
+   },
+   {
+    "flags": [
+     "--display-style"
+    ],
+    "arg": "style",
+    "argType": "text",
+    "description": "How to show problems: `Rich`, `Quiet`, `Json` or `Json2`."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Show each problem in one line."
+   },
+   {
+    "flags": [
+     "--color"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "description": "Colors: `Always`, `Auto` or `Never`."
+   },
+   {
+    "flags": [
+     "-n",
+     "--no-summary"
+    ],
+    "description": "Leave out the total at the end."
+   },
+   {
+    "flags": [
+     "--allow-warnings"
+    ],
+    "description": "Succeed if there are only warnings."
+   },
+   {
+    "flags": [
+     "--no-exclude"
+    ],
+    "description": "Also check files that the settings leave out."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "path",
+    "description": "Files or folders to check. `-` reads the standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "related": [
+   "luacheck"
+  ],
+  "subcommands": {
+   "validate-config": {
+    "description": "Check the settings file.",
+    "options": [
+     {
+      "flags": [
+       "--stdin"
+      ],
+      "description": "Read the settings from the standard input."
+     }
+    ]
+   },
+   "generate-roblox-std": {
+    "description": "Write the list of globals of Roblox to a file.",
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "update-roblox-std": {
+    "description": "Update the saved list of globals of Roblox.",
+    "risks": [
+     "network"
+    ]
+   },
+   "upgrade-std": {
+    "description": "Change an old list of globals to the new format.",
+    "args": [
+     {
+      "name": "file",
+      "type": "file",
+      "description": "File to change."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "capabilities": {
+    "description": "Show what this version can do."
+   }
+  },
+  "docs": "https://kampfkarren.github.io/selene/",
+  "verification": {
+   "status": "curated",
+   "source": "selene source (selene/src/opts.rs)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "lua-language-server",
+  "title": "Lua language server",
+  "description": "Gives editors completion, hints and errors for Lua. It can also check a project on the command line.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "lua",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "--check"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Check this project and write the problems to a file."
+   },
+   {
+    "flags": [
+     "--checklevel"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Least important problem to show: `Error`, `Warning`, `Information` or `Hint`."
+   },
+   {
+    "flags": [
+     "--check_format"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "`pretty` shows the result on the screen, `json` writes it to a file."
+   },
+   {
+    "flags": [
+     "--check_out_path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File for the result as JSON.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--doc"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Write documentation for this project.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--doc_out_path"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Folder for the documentation."
+   },
+   {
+    "flags": [
+     "--doc_update"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Update the documentation in this folder.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--logpath"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Folder for the log."
+   },
+   {
+    "flags": [
+     "--loglevel"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "`error`, `warn`, `info`, `debug` or `trace`."
+   },
+   {
+    "flags": [
+     "--metapath"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Folder for the definitions of the standard library."
+   },
+   {
+    "flags": [
+     "--locale"
+    ],
+    "arg": "language",
+    "argType": "text",
+    "description": "Language of the messages, e.g. `en-us`."
+   },
+   {
+    "flags": [
+     "--configpath"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Settings file to use."
+   },
+   {
+    "flags": [
+     "--force-accept-workspace"
+    ],
+    "description": "Also accept the root or home folder as project."
+   },
+   {
+    "flags": [
+     "--socket"
+    ],
+    "arg": "port",
+    "argType": "number",
+    "description": "Talk to the editor over this TCP port."
+   },
+   {
+    "flags": [
+     "--develop"
+    ],
+    "description": "Mode for developing the server."
+   }
+  ],
+  "related": [
+   "luacheck"
+  ],
+  "docs": "https://luals.github.io/wiki/usage/",
+  "verification": {
+   "status": "curated",
+   "source": "lua-language-server source (script/cli/help.lua)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "love",
+  "title": "LÖVE",
+  "description": "Runs a 2D game written in Lua.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "lua",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "--console"
+    ],
+    "description": "Open a window with the text output (Windows)."
+   },
+   {
+    "flags": [
+     "--fused"
+    ],
+    "description": "Run as if the game were one program file, for tests."
+   },
+   {
+    "flags": [
+     "--game"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Folder or `.love` file of the game."
+   },
+   {
+    "flags": [
+     "--renderers"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Graphics systems to use, e.g. `opengl,vulkan`."
+   },
+   {
+    "flags": [
+     "--excluderenderers"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Graphics systems not to use."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "game",
+    "type": "path",
+    "description": "Folder with `main.lua`, or a `.love` file.",
+    "optional": true
+   },
+   {
+    "name": "args",
+    "type": "text",
+    "description": "Values for the game. `love.load` gets them.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "related": [
+   "lua"
+  ],
+  "docs": "https://love2d.org/wiki/Getting_Started",
+  "verification": {
+   "status": "curated",
+   "source": "LÖVE source (src/modules/love/arg.lua and boot.lua)",
+   "lastVerified": "2026-12-24"
+  }
  }
 ]

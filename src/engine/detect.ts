@@ -6,6 +6,7 @@ import { looksLikeJs } from './js';
 import { looksLikeJson } from './json';
 import { looksLikeJsx } from './react';
 import { looksLikeManifest } from './k8s';
+import { looksLikeLua } from './lua';
 import { looksLikeNix } from './nix';
 import type { EnvironmentGuess } from './types';
 import { looksLikeVue } from './vue';
@@ -18,8 +19,8 @@ const WINDOWS = /^\s*(assoc|certutil|chcp|chkntfs|cipher|cmd|cmdkey|compact|dism
 const SQL = /^\s*(SELECT|INSERT\s+INTO|UPDATE\s+\w+\s+SET|DELETE\s+FROM|CREATE\s+(TABLE|INDEX|VIEW|DATABASE)|ALTER\s+TABLE|DROP\s+(TABLE|INDEX|VIEW|DATABASE)|WITH\s+\w+\s+AS|TRUNCATE\s+TABLE)\b/i;
 
 export function detect(src: string): EnvironmentGuess[] {
-  const s: Record<'bash' | 'powershell' | 'cmd' | 'sql' | 'dockerfile' | 'html' | 'json' | 'javascript' | 'vue' | 'nix' | 'arduino' | 'yaml', { score: number; why: string[] }> = {
-    bash: { score: 1, why: ['default POSIX shell'] }, powershell: { score: 0, why: [] }, cmd: { score: 0, why: [] }, sql: { score: 0, why: [] }, dockerfile: { score: 0, why: [] }, html: { score: 0, why: [] }, json: { score: 0, why: [] }, javascript: { score: 0, why: [] }, vue: { score: 0, why: [] }, nix: { score: 0, why: [] }, arduino: { score: 0, why: [] }, yaml: { score: 0, why: [] },
+  const s: Record<'bash' | 'powershell' | 'cmd' | 'sql' | 'dockerfile' | 'html' | 'json' | 'javascript' | 'vue' | 'nix' | 'lua' | 'arduino' | 'yaml', { score: number; why: string[] }> = {
+    bash: { score: 1, why: ['default POSIX shell'] }, powershell: { score: 0, why: [] }, cmd: { score: 0, why: [] }, sql: { score: 0, why: [] }, dockerfile: { score: 0, why: [] }, html: { score: 0, why: [] }, json: { score: 0, why: [] }, javascript: { score: 0, why: [] }, vue: { score: 0, why: [] }, nix: { score: 0, why: [] }, lua: { score: 0, why: [] }, arduino: { score: 0, why: [] }, yaml: { score: 0, why: [] },
   };
   const add = (e: keyof typeof s, n: number, why: string) => { s[e].score += n; s[e].why.push(why); };
   if (looksLikeDockerfile(src)) add('dockerfile', 20, 'starts with a FROM instruction');
@@ -30,6 +31,7 @@ export function detect(src: string): EnvironmentGuess[] {
   else if (looksLikeJs(src)) add('javascript', 20, 'starts with a JavaScript declaration');
   if (looksLikeVue(src)) add('vue', 22, 'has blocks or directives of Vue');
   if (looksLikeNix(src)) add('nix', 23, 'has the form of Nix code');
+  if (looksLikeLua(src)) add('lua', 23, 'has the form of Lua code');
   if (looksLikeArduino(src)) add('arduino', 21, 'has Arduino functions or libraries');
   if (looksLikeManifest(src)) add('yaml', 20, 'has apiVersion and kind, like a Kubernetes manifest');
   if (SQL.test(src)) add('sql', 8, 'starts with an SQL statement keyword');

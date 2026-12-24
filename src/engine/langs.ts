@@ -1,18 +1,19 @@
-/** Explainers for non-shell languages used in cheat sheets: JSON, YAML, TOML, HTML, CSS, JavaScript, Vue, Nix, Arduino, Markdown, regex and key sequences. */
+/** Explainers for non-shell languages used in cheat sheets: JSON, YAML, TOML, HTML, CSS, JavaScript, Vue, Nix, Lua, Arduino, Markdown, regex and key sequences. */
 import { explainRegex } from '../toolbox/tools';
 import { MAX_DEPTH } from './script';
 import { Builder, code, type Out } from './builder';
 import { arduino } from './arduino';
 import { html } from './html';
 import { javascript } from './js';
+import { lua } from './lua';
 import { nix } from './nix';
 import { vue } from './vue';
 import { json } from './json';
 import { looksLikeHelm, manifestKey, manifestOf, manifestValue, templateText, type Manifest } from './k8s';
 import type { Confidence, Environment, SyntaxKind, SyntaxNode } from './types';
 
-export type Lang = Extract<Environment, 'json' | 'yaml' | 'toml' | 'html' | 'css' | 'javascript' | 'vue' | 'nix' | 'arduino' | 'markdown' | 'regex' | 'keys'>;
-export const LANGS: Lang[] = ['json', 'yaml', 'toml', 'html', 'css', 'javascript', 'vue', 'nix', 'arduino', 'markdown', 'regex', 'keys'];
+export type Lang = Extract<Environment, 'json' | 'yaml' | 'toml' | 'html' | 'css' | 'javascript' | 'vue' | 'nix' | 'lua' | 'arduino' | 'markdown' | 'regex' | 'keys'>;
+export const LANGS: Lang[] = ['json', 'yaml', 'toml', 'html', 'css', 'javascript', 'vue', 'nix', 'lua', 'arduino', 'markdown', 'regex', 'keys'];
 export const isLang = (e: Environment): e is Lang => (LANGS as Environment[]).includes(e);
 
 /** End of a quoted string starting at i (index after the closing quote), or -1. */
@@ -555,5 +556,5 @@ function keys(src: string): Out {
   return b;
 }
 
-const IMPL: Record<Lang, (s: string) => Out> = { json, yaml, toml, html: s => html(s, css), css, javascript: s => javascript(s), vue: s => vue(s, css), nix, arduino, markdown, regex, keys };
+const IMPL: Record<Lang, (s: string) => Out> = { json, yaml, toml, html: s => html(s, css), css, javascript: s => javascript(s), vue: s => vue(s, css), nix, lua, arduino, markdown, regex, keys };
 export function explainLang(src: string, lang: Lang): Out { const { nodes, diagnostics } = IMPL[lang](src); return { nodes, diagnostics }; }

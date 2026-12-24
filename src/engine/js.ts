@@ -3,6 +3,7 @@ import { Parser, type Options, type Token } from 'acorn';
 import jsx from 'acorn-jsx';
 import { Builder, code, type Out } from './builder';
 import { ELEMENTS } from './html';
+import { API as VUE, COMMON, FROM_VUE, MAKES_REF, OPTIONS as VUE_OPTIONS, RENAMED, mentionsVue } from './vueApi';
 import { API, DIRECTIVES, EVENTS, FROM_REACT, HOOKS, SPECIAL, isComponent, isHook, jsxName } from './react';
 import { MAX_DEPTH } from './script';
 import { EXPORTS, FROM_SELENIUM, KEYS, METHODS as SELENIUM, mentionsSelenium } from './selenium';
@@ -287,7 +288,7 @@ export function looksLikeTs(src: string): boolean {
     || /^\s*@[A-Z][\w$]*(\([^@]{0,2000}?\))?\s*(export\s+(default\s+)?)?(abstract\s+)?class\s/.test(src);
 }
 
-export function javascript(src: string): Out {
+export function javascript(src: string, vue = false): Out {
   const b = new Builder(src);
   const notes: Note[] = [];
   let tokens: Token[] = [];
@@ -309,7 +310,7 @@ export function javascript(src: string): Out {
   }
   if (!tree) ts();
   if (tree) {
-    try { new Walker(src, b, tokens, notes).program(tree); } catch (e) {
+    try { new Walker(src, b, tokens, notes, vue || mentionsVue(src)).program(tree); } catch (e) {
       if (!(e instanceof RangeError)) throw e;
       b.error('The code is nested too deeply.', 0, src.length);
       notes.length = 0;
@@ -368,14 +369,17 @@ export class Walker {
   private selenium = false;
   private fromSelenium = new Map<string, string>();
   private values = new Map<string, N>();
-  constructor(readonly src: string, readonly b: Builder, private tokens: Token[], private notes: Note[]) {}
+  /** Names imported from Vue, and how the variables of the script were made: with `ref`, `reactive`, `defineProps`... */
+  private fromVue = new Map<string, string>();
+  private made = new Map<string, { by: string; init: N }>();
+  constructor(readonly src: string, readonly b: Builder, private tokens: Token[], private notes: Note[], private vue = false) {}
 
   program(t: N) {
     this.selenium = mentionsSelenium(this.src);
     this.collect(t);
     if (this.src.startsWith('#!')) this.note(0, this.b.lineEnd(0), 'comment', 'Shebang: tells the system which program runs this file.');
     this.all(t.body);
-    this.rules(t);
+    if (!this.vue || this.react.size) this.rules(t);
     if (this.selenium) this.seleniumRules(t);
   }
 
@@ -414,6 +418,14 @@ export class Walker {
       this.ts.collect(n);
       if (n.type === 'ImportDeclaration' && FROM_REACT.test(n.source.value)) {
         for (const s of n.specifiers) this.react.set(s.local.name, s.type === 'ImportSpecifier' ? s.imported.name ?? s.imported.value : n.source.value.startsWith('react-dom') ? 'ReactDOM' : 'React');
+      }
+      if (this.vue) {
+        if (n.type === 'ImportDeclaration' && FROM_VUE.test(n.source.value)) for (const s of n.specifiers) if (s.type === 'ImportSpecifier') this.fromVue.set(s.local.name, s.imported.name ?? s.imported.value);
+        if (n.type === 'VariableDeclarator' && n.init?.type === 'CallExpression' && n.init.callee.type === 'Identifier') {
+          const inner = n.init.callee.name === 'withDefaults' ? 'defineProps' : n.init.callee.name;
+          if (n.id.type === 'Identifier') this.made.set(n.id.name, { by: inner, init: n.init });
+          else if (n.id.type === 'ObjectPattern' && inner === 'reactive') this.b.warn('Values that are taken out of a reactive object do not follow its changes. Use `toRefs(...)`.', n.id.start, n.id.end);
+        }
       }
       if (n.type === 'VariableDeclarator' && n.id.type === 'ArrayPattern' && /^(React\.)?use(State|Reducer)$/.test(n.init?.callee ? this.raw(n.init.callee) : '')) {
         const [value, change] = n.id.elements;
@@ -553,9 +565,10 @@ export class Walker {
 
   private callee(n: N, call: boolean) {
     if (n.type === 'Identifier') {
-      const react = this.fromReact(n.name) ?? this.seleniumName(n.name);
+      const react = this.fromReact(n.name, true) ?? this.seleniumName(n.name);
       if (!this.names.has(n.name) && !GLOBALS.has(n.name)) this.ts.onlyType(n);
       if (react) this.note(n.start, n.end, 'program', react);
+      else if (this.vue && isHook(n.name)) this.note(n.start, n.end, 'program', `Composable ${code(n.name)}: a function that uses Vue${this.names.has(n.name) ? '' : ', defined outside this code'}.`, 'structural');
       else if (isHook(n.name) && n.name !== 'use') this.note(n.start, n.end, 'program', `Own hook ${code(n.name)}: a function that uses other hooks${this.names.has(n.name) ? '' : ', defined outside this code'}.`, 'structural');
       else if (!this.names.has(n.name) && GLOBALS.has(n.name)) this.visit(n);
       else this.note(n.start, n.end, 'program', `${call ? 'Calls' : 'Creates an object of'} ${code(n.name)}${this.names.has(n.name) ? '' : ', which is defined outside this code'}.`, this.names.has(n.name) ? 'verified' : 'structural');
@@ -563,6 +576,7 @@ export class Walker {
   }
 
   private test(t: N) {
+    this.wantsValue(t);
     if (t.type === 'AssignmentExpression' && t.operator === '=' && !this.src.slice(0, t.start).endsWith('((')) this.b.warn('This assigns a value. Use `===` to compare.', t.start, t.end);
     this.visit(t);
   }
@@ -591,6 +605,7 @@ export class Walker {
           } else this.pattern(d.id, n.kind === 'const' ? 'Name of the constant.' : 'Name of the variable.');
           if (d.definite) this.mark(d.id.start, '!', 'operator', 'Says that the variable gets a value before it is used. Nothing checks this.');
           this.ts.fits(d.id.typeAnnotation, d.init);
+          if (this.vue && d.id.type === 'ObjectPattern' && d.init?.type === 'Identifier' && this.madeBy(d.init.name) === 'reactive') b.warn(`Values that are taken out of a reactive object do not follow its changes. Write ${code(`toRefs(${d.init.name})`)}.`, d.id.start, d.init.end);
           if (d.init) { this.mark(d.id.end, '=', 'operator', 'Assigns the value.'); this.visit(d.init); }
         }
         return;
@@ -661,7 +676,7 @@ export class Walker {
         }
         if (n.source) { this.mark(n.specifiers.at(-1)?.end ?? n.start, 'from', 'keyword', 'Names the module.'); this.source(n.source); }
         return;
-      case 'ExportDefaultDeclaration': this.keyword(n, 'export', 'Makes this available to other modules (ES6).'); this.mark(n.start, 'default', 'keyword', 'Main export of the module. Others choose the name when they import it.'); this.visit(n.declaration); return;
+      case 'ExportDefaultDeclaration': if (this.vue) this.options(n.declaration); this.keyword(n, 'export', 'Makes this available to other modules (ES6).'); this.mark(n.start, 'default', 'keyword', 'Main export of the module. Others choose the name when they import it.'); this.visit(n.declaration); return;
       case 'ExportAllDeclaration': this.keyword(n, 'export', 'Passes on exports of another module (ES6).'); if (n.exportKind === 'type') this.mark(n.start, 'type', 'keyword', 'Passes on only types.'); this.mark(n.start, '*', 'operator', 'All names, but not the default export.'); if (n.exported) this.note(n.exported.start, n.exported.end, 'identifier', 'Puts them into one object with this name (ES2020).'); this.source(n.source); return;
       case 'ImportExpression': this.keyword(n, 'import', 'Loads a module while the code runs and returns a promise (ES2020).'); this.visit(n.source); return;
 
@@ -704,7 +719,7 @@ export class Walker {
         if (m === 'forEach' && n.arguments[0]?.async) b.warn('`forEach` does not wait for an async function. Use `for...of` with `await`, or `Promise.all` with `map`.', n.arguments[0].start, n.arguments[0].end);
         if (m === 'sort' && !n.arguments.length) b.warn('Without a function, `sort` compares as text, so 10 comes before 9. For numbers write `sort((a, b) => a - b)`.', n.callee.property.start, n.end);
         this.ts.args(n.typeArguments ?? n.typeParameters);
-        this.reactCall(n, m);
+        if (this.vue) this.vueCall(n); else this.reactCall(n, m);
         this.args(n.arguments); return;
       }
       case 'JSXElement': case 'JSXFragment': this.element(n); return;
@@ -729,9 +744,11 @@ export class Walker {
       case 'AssignmentExpression':
         if (/Pattern$/.test(n.left.type)) this.pattern(n.left, 'Gets a new value.'); else this.visit(n.left);
         if (n.left.type === 'MemberExpression' && n.left.object.type === 'Identifier' && this.isState(n.left.object.name)) b.warn(`This changes the state directly, so React does not render again. Make a copy and pass it to ${code(this.state.get(n.left.object.name) || 'the set function')}.`, n.start, n.end);
-        if (n.left.type === 'Identifier' && this.names.get(n.left.name) === 'const') b.error(`${code(n.left.name)} is a constant and cannot be assigned again. Declare it with \`let\`.`, n.left.start, n.left.end);
+        if (this.vue) this.vueChange(n.left, n.start, n.end);
+        if (n.left.type === 'Identifier' && this.names.get(n.left.name) === 'const' && !this.isRef(n.left)) b.error(`${code(n.left.name)} is a constant and cannot be assigned again. Declare it with \`let\`.`, n.left.start, n.left.end);
         this.mark(n.left.end, n.operator, 'operator', ASSIGN.get(n.operator) ?? 'Calculates with bits and assigns the result.'); this.visit(n.right); return;
       case 'BinaryExpression': case 'LogicalExpression': {
+        this.wantsValue(n.left); this.wantsValue(n.right);
         this.visit(n.left);
         const loose = (n.operator === '==' || n.operator === '!=') && ![n.left, n.right].some((x: N) => x.type === 'Literal' && x.value === null && !x.regex);
         this.mark(n.left.end, n.operator, 'operator', BINARY.get(n.operator)!);
@@ -739,11 +756,12 @@ export class Walker {
         if (/^[!=]==?$/.test(n.operator) && [n.left, n.right].some((x: N) => x.type === 'Identifier' && x.name === 'NaN')) b.warn('NaN is not equal to anything, not even to itself. Use `Number.isNaN(value)`.', n.start, n.end);
         this.visit(n.right); return;
       }
-      case 'UnaryExpression': this.note(n.start, n.start + n.operator.length, 'operator', UNARY.get(n.operator)!); this.visit(n.argument); return;
+      case 'UnaryExpression': this.note(n.start, n.start + n.operator.length, 'operator', UNARY.get(n.operator)!); if (n.operator !== 'typeof') this.wantsValue(n.argument); this.visit(n.argument); return;
       case 'UpdateExpression': {
         const s = n.prefix ? n.start : n.end - 2;
         this.note(s, s + 2, 'operator', n.operator === '++' ? 'Adds 1.' : 'Subtracts 1.');
-        if (this.names.get(n.argument.name) === 'const') b.error(`${code(n.argument.name)} is a constant and cannot change. Declare it with \`let\`.`, n.argument.start, n.argument.end);
+        if (this.vue) this.vueChange(n.argument, n.start, n.end);
+        if (this.names.get(n.argument.name) === 'const' && !this.isRef(n.argument)) b.error(`${code(n.argument.name)} is a constant and cannot change. Declare it with \`let\`.`, n.argument.start, n.argument.end);
         this.visit(n.argument); return;
       }
       case 'ConditionalExpression':
@@ -760,9 +778,54 @@ export class Walker {
 
   isReact(name: string) { return this.react.has(name); }
   /** Explanation for a name from React. Names that nothing declares count too, because examples often leave out the import. */
-  private fromReact(name: string): string | undefined {
+  private fromReact(name: string, called = false): string | undefined {
+    if (this.vue && !this.react.has(name)) {
+      const own = this.fromVue.get(name) ?? (this.names.has(name) || !called && COMMON.has(name) ? undefined : name);
+      return own === undefined ? undefined : VUE.get(own);
+    }
     const own = this.react.get(name) ?? (this.names.has(name) || !(HOOKS.has(name) && name !== 'use' || /^(React|ReactDOM|createRoot|Suspense|StrictMode|Fragment)$/.test(name)) ? undefined : name);
     return own === undefined ? undefined : HOOKS.get(own) ?? API.get(own);
+  }
+
+  /** The function that made a variable. Undefined when several variables have this name. */
+  private madeBy(name: string) { return this.names.get(name) === undefined || !/^(const|let|var)$/.test(this.names.get(name)!) ? undefined : this.made.get(name)?.by; }
+  private isRef(n: N) { return this.vue && n?.type === 'Identifier' && MAKES_REF.test(this.fromVue.get(this.madeBy(n.name) ?? '') ?? this.madeBy(n.name) ?? ''); }
+  /** A ref is an object, so it is always truthy and never equal to a number or text. */
+  private wantsValue(n: N) { if (this.isRef(n)) this.b.warn(`${code(n.name)} is a ref. Its content is ${code(`${n.name}.value`)}.`, n.start, n.end); }
+
+  private vueChange(left: N, s: number, e: number) {
+    const { b } = this;
+    if (this.isRef(left)) b.error(`${code(left.name)} is a ref. Change ${code(`${left.name}.value`)} instead.`, left.start, left.end);
+    if (left.type !== 'MemberExpression') return;
+    const from = left.object;
+    if (from.type === 'Identifier' && this.madeBy(from.name) === 'defineProps') b.error('Props cannot be changed here, because they belong to the parent. Send an event, or use `defineModel`.', s, e);
+    if (from.type === 'Identifier' && this.madeBy(from.name) === 'computed' && left.property.name === 'value' && /Function/.test(this.made.get(from.name)!.init.arguments[0]?.type ?? '')) b.error(`${code(from.name)} is calculated and cannot be set. Change the values that it uses, or give \`computed\` an object with \`get\` and \`set\`.`, s, e);
+  }
+
+  private vueCall(n: N) {
+    const { b } = this, f = n.callee, first = n.arguments[0];
+    if (f.type !== 'Identifier' || this.names.has(f.name) && !this.fromVue.has(f.name)) return;
+    const name = this.fromVue.get(f.name) ?? f.name;
+    if (name === 'watch' && first?.type === 'MemberExpression') {
+      const from = first.object;
+      if (this.isRef(from) && first.property.name === 'value') b.warn(`This watches only the current content. Write ${code(`watch(${from.name}, ...)`)} without \`.value\`, or a function.`, first.start, first.end);
+      else if (from.type === 'Identifier' && /^(defineProps|reactive)$/.test(this.madeBy(from.name) ?? '')) b.warn(`This watches only the current value. Write a function: ${code(`() => ${this.raw(first)}`)}.`, first.start, first.end);
+    }
+    if (name === 'reactive' && first && /^(Literal|TemplateLiteral)$/.test(first.type)) b.error('`reactive` works only with objects and arrays. Use `ref` for a single value.', first.start, first.end);
+    if (name === 'computed' && first?.async) b.error('A computed value cannot wait for a promise. Load the data in `watch` or `onMounted` and put it into a ref.', first.start, first.end);
+    if (name === 'computed' && first?.type === 'ArrowFunctionExpression' && first.body.type === 'BlockStatement' && !first.body.body.some((x: N) => /^(Return|If|Switch|For|ForOf|Try|Throw|While)/.test(x.type))) b.warn('This function gives nothing back. Add `return`.', first.start, first.end);
+    if (/^(defineComponent|createApp)$/.test(name)) this.options(first);
+  }
+
+  /** Marks the options of a component that is written as an object. */
+  private options(o: N) {
+    if (o?.type !== 'ObjectExpression') return;
+    for (const p of o.properties) {
+      const key = p.key?.type === 'Identifier' && !p.computed ? p.key.name : undefined;
+      if (key && VUE_OPTIONS.has(key)) this.note(p.key.start, p.key.end, 'keyword', `Vue option. ${VUE_OPTIONS.get(key)}`);
+      if (key && Object.hasOwn(RENAMED, key)) this.b.warn(`Vue 3 calls this ${code(RENAMED[key])}.`, p.key.start, p.key.end);
+      if (key === 'data' && p.value.type === 'ObjectExpression') this.b.error('`data` must be a function that gives back an object: `data() { return { ... } }`.', p.start, p.end);
+    }
   }
 
   private reactCall(n: N, method: string) {

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.33.0 — 2026-12-24
+
+- The explainer reads Vue 3 components: the blocks of a `.vue` file, directives with their short forms and modifiers, `{{ }}`, slots, the Composition and Options API, and Vue's own CSS selectors. They are detected automatically, and `vue` code blocks in Markdown get an Explain button.
+- It finds common mistakes: a missing `.value`, changed props, `v-for` without `:key`, `v-else` in the wrong place, `{{ }}` in attributes, `v-html` with unsafe text, and things that Vue 3 removed.
+- New specs for `create-vue`, `vue`, `vue-cli-service`, `vue-tsc` and `nuxt` (also as `nuxi`), with option names checked against the sources.
+- Toolbox: JSON to a Vue component with typed props.
+- Vue category, cheat sheet and a tip about `.value`.
+
 ## 0.32.0 — 2026-12-24
 
 - Flask everywhere: new specs for `flask` with `flask db` from Flask-Migrate, `gunicorn` and `waitress-serve`, also as `python -m ...`. All option names are checked against the sources.

@@ -133183,5 +133183,3513 @@
    "source": "Waitress source (src/waitress/runner.py)",
    "lastVerified": "2026-12-24"
   }
+ },
+ {
+  "name": "create-vue",
+  "title": "Create Vue",
+  "description": "Creates a new Vue project with Vite. Usually started with `npm create vue@latest`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "vue",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "--force"
+    ],
+    "description": "Also write into a directory that is not empty. Files there are deleted.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "--bare"
+    ],
+    "description": "Create the project without example code."
+   },
+   {
+    "flags": [
+     "--default"
+    ],
+    "description": "Use the default settings and ask nothing."
+   },
+   {
+    "flags": [
+     "--ts",
+     "--typescript"
+    ],
+    "description": "Add TypeScript."
+   },
+   {
+    "flags": [
+     "--jsx"
+    ],
+    "description": "Add JSX."
+   },
+   {
+    "flags": [
+     "--router",
+     "--vue-router"
+    ],
+    "description": "Add Vue Router for several pages."
+   },
+   {
+    "flags": [
+     "--pinia"
+    ],
+    "description": "Add Pinia for state that many components share."
+   },
+   {
+    "flags": [
+     "--vitest"
+    ],
+    "description": "Add Vitest for unit tests."
+   },
+   {
+    "flags": [
+     "--cypress"
+    ],
+    "description": "Add Cypress for tests in a real browser."
+   },
+   {
+    "flags": [
+     "--playwright"
+    ],
+    "description": "Add Playwright for tests in a real browser."
+   },
+   {
+    "flags": [
+     "--eslint"
+    ],
+    "description": "Add ESLint, which finds mistakes in the code."
+   },
+   {
+    "flags": [
+     "--prettier"
+    ],
+    "description": "Add Prettier, which formats the code."
+   },
+   {
+    "flags": [
+     "--oxfmt"
+    ],
+    "description": "Add Oxfmt, which formats the code."
+   },
+   {
+    "flags": [
+     "--vue-rc"
+    ],
+    "description": "Use a preview version of Vue 3.6."
+   },
+   {
+    "flags": [
+     "--tsgo"
+    ],
+    "description": "Add TypeScript with the faster native compiler."
+   },
+   {
+    "flags": [
+     "--tests",
+     "--with-tests"
+    ],
+    "description": "Add Vitest and Cypress."
+   },
+   {
+    "flags": [
+     "--eslint-with-prettier"
+    ],
+    "description": "Old: use `--eslint --prettier`."
+   },
+   {
+    "flags": [
+     "--oxlint"
+    ],
+    "description": "Old: Oxlint now always comes with ESLint."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "directory",
+    "type": "directory",
+    "description": "Name and directory of the new project.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification",
+   "network"
+  ],
+  "related": [
+   "npm",
+   "vite",
+   "vue-tsc",
+   "nuxt"
+  ],
+  "docs": "https://github.com/vuejs/create-vue",
+  "verification": {
+   "status": "curated",
+   "source": "create-vue source (index.ts)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "vue",
+  "title": "Vue CLI",
+  "description": "Creates and manages Vue projects that use webpack. It gets only repairs now; for new projects use `npm create vue@latest`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "vue",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "related": [
+   "create-vue",
+   "vue-cli-service",
+   "npm"
+  ],
+  "subcommands": {
+   "create": {
+    "description": "Create a new project.",
+    "options": [
+     {
+      "flags": [
+       "-p",
+       "--preset"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Use saved settings and ask nothing."
+     },
+     {
+      "flags": [
+       "-d",
+       "--default"
+      ],
+      "description": "Use the default settings and ask nothing."
+     },
+     {
+      "flags": [
+       "-i",
+       "--inlinePreset"
+      ],
+      "arg": "json",
+      "argType": "text",
+      "description": "Settings as JSON."
+     },
+     {
+      "flags": [
+       "-m",
+       "--packageManager"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Install with `npm`, `yarn` or `pnpm`."
+     },
+     {
+      "flags": [
+       "-r",
+       "--registry"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Use this npm registry."
+     },
+     {
+      "flags": [
+       "-g",
+       "--git"
+      ],
+      "arg": "message?",
+      "argType": "text",
+      "description": "Start a Git repository, with this first message."
+     },
+     {
+      "flags": [
+       "-n",
+       "--no-git"
+      ],
+      "description": "Do not start a Git repository."
+     },
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Replace the directory if it exists.",
+      "risks": [
+       "data-loss"
+      ]
+     },
+     {
+      "flags": [
+       "--merge"
+      ],
+      "description": "Write into the directory if it exists."
+     },
+     {
+      "flags": [
+       "-c",
+       "--clone"
+      ],
+      "description": "Get remote settings with `git clone`."
+     },
+     {
+      "flags": [
+       "-x",
+       "--proxy"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Use this proxy."
+     },
+     {
+      "flags": [
+       "-b",
+       "--bare"
+      ],
+      "description": "Leave out the hints for beginners."
+     },
+     {
+      "flags": [
+       "--skipGetStarted"
+      ],
+      "description": "Do not show the next steps."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help."
+     }
+    ],
+    "args": [
+     {
+      "name": "app-name",
+      "type": "name",
+      "description": "Name of the project."
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "network"
+    ]
+   },
+   "add": {
+    "description": "Install a plugin and change the project for it.",
+    "options": [
+     {
+      "flags": [
+       "--registry"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Use this npm registry."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help."
+     }
+    ],
+    "args": [
+     {
+      "name": "plugin",
+      "type": "name",
+      "description": "Plugin, e.g. `router` or `eslint`."
+     },
+     {
+      "name": "options",
+      "type": "text",
+      "description": "Options of the plugin.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "network"
+    ]
+   },
+   "invoke": {
+    "description": "Change the project for a plugin that is installed already.",
+    "options": [
+     {
+      "flags": [
+       "--registry"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Use this npm registry."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help."
+     }
+    ],
+    "args": [
+     {
+      "name": "plugin",
+      "type": "name",
+      "description": "Plugin."
+     },
+     {
+      "name": "options",
+      "type": "text",
+      "description": "Options of the plugin.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "inspect": {
+    "description": "Show the webpack settings of the project.",
+    "options": [
+     {
+      "flags": [
+       "--mode"
+      ],
+      "arg": "mode",
+      "argType": "text",
+      "description": "Mode, e.g. `production`."
+     },
+     {
+      "flags": [
+       "--rule"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Only this rule."
+     },
+     {
+      "flags": [
+       "--plugin"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Only this plugin."
+     },
+     {
+      "flags": [
+       "--rules"
+      ],
+      "description": "List the names of all rules."
+     },
+     {
+      "flags": [
+       "--plugins"
+      ],
+      "description": "List the names of all plugins."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Also show complete functions."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help."
+     }
+    ],
+    "args": [
+     {
+      "name": "paths",
+      "type": "name",
+      "description": "Parts of the settings.",
+      "variadic": true
+     }
+    ]
+   },
+   "serve": {
+    "description": "Run `npm run serve` of the project.",
+    "options": [
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help."
+     }
+    ]
+   },
+   "build": {
+    "description": "Run `npm run build` of the project.",
+    "options": [
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "ui": {
+    "description": "Open the page for managing projects.",
+    "options": [
+     {
+      "flags": [
+       "-H",
+       "--host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Address to listen on. The default is localhost."
+     },
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "number",
+      "description": "Port."
+     },
+     {
+      "flags": [
+       "-D",
+       "--dev"
+      ],
+      "description": "Developer mode."
+     },
+     {
+      "flags": [
+       "--quiet"
+      ],
+      "description": "Do not show start messages."
+     },
+     {
+      "flags": [
+       "--headless"
+      ],
+      "description": "Do not open the browser."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help."
+     }
+    ]
+   },
+   "init": {
+    "description": "Create a project from an old template. Needs `@vue/cli-init`.",
+    "options": [
+     {
+      "flags": [
+       "-c",
+       "--clone"
+      ],
+      "description": "Get the template with `git clone`."
+     },
+     {
+      "flags": [
+       "--offline"
+      ],
+      "description": "Use the stored template."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help."
+     }
+    ],
+    "args": [
+     {
+      "name": "template",
+      "type": "name",
+      "description": "Template."
+     },
+     {
+      "name": "app-name",
+      "type": "name",
+      "description": "Name of the project."
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "network"
+    ]
+   },
+   "config": {
+    "description": "Show or change the settings of Vue CLI.",
+    "options": [
+     {
+      "flags": [
+       "-g",
+       "--get"
+      ],
+      "arg": "path",
+      "argType": "text",
+      "description": "Show this setting."
+     },
+     {
+      "flags": [
+       "-s",
+       "--set"
+      ],
+      "arg": "path",
+      "argType": "text",
+      "description": "Change this setting. The new value follows."
+     },
+     {
+      "flags": [
+       "-d",
+       "--delete"
+      ],
+      "arg": "path",
+      "argType": "text",
+      "description": "Delete this setting."
+     },
+     {
+      "flags": [
+       "-e",
+       "--edit"
+      ],
+      "description": "Open the settings in an editor."
+     },
+     {
+      "flags": [
+       "--json"
+      ],
+      "description": "Show JSON."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help."
+     }
+    ],
+    "args": [
+     {
+      "name": "value",
+      "type": "text",
+      "description": "New value.",
+      "optional": true
+     }
+    ]
+   },
+   "outdated": {
+    "description": "Look for newer plugins.",
+    "options": [
+     {
+      "flags": [
+       "--next"
+      ],
+      "description": "Also preview versions."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help."
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "upgrade": {
+    "description": "Upgrade Vue CLI plugins.",
+    "options": [
+     {
+      "flags": [
+       "-t",
+       "--to"
+      ],
+      "arg": "version",
+      "argType": "text",
+      "description": "Version to change to."
+     },
+     {
+      "flags": [
+       "-f",
+       "--from"
+      ],
+      "arg": "version",
+      "argType": "text",
+      "description": "Version that is installed now."
+     },
+     {
+      "flags": [
+       "-r",
+       "--registry"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Use this npm registry."
+     },
+     {
+      "flags": [
+       "--all"
+      ],
+      "description": "Upgrade all plugins."
+     },
+     {
+      "flags": [
+       "--next"
+      ],
+      "description": "Also preview versions."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help."
+     }
+    ],
+    "args": [
+     {
+      "name": "plugin-name",
+      "type": "name",
+      "description": "Plugin.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "network"
+    ]
+   },
+   "migrate": {
+    "description": "Change the project for a newer version of a plugin.",
+    "options": [
+     {
+      "flags": [
+       "-f",
+       "--from"
+      ],
+      "arg": "version",
+      "argType": "text",
+      "description": "Version to start from."
+     },
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help."
+     }
+    ],
+    "args": [
+     {
+      "name": "plugin-name",
+      "type": "name",
+      "description": "Plugin.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "info": {
+    "description": "Show versions of the system, browsers and packages.",
+    "options": [
+     {
+      "flags": [
+       "-h",
+       "--help"
+      ],
+      "description": "Show help."
+     }
+    ]
+   }
+  },
+  "docs": "https://cli.vuejs.org/",
+  "verification": {
+   "status": "curated",
+   "source": "Vue CLI source (packages/@vue/cli/bin/vue.js)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "vue-cli-service",
+  "title": "Vue CLI service",
+  "description": "Starts and builds a Vue project made with Vue CLI. Usually called by `npm run serve` and `npm run build`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "vue",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "related": [
+   "vue",
+   "npm"
+  ],
+  "subcommands": {
+   "serve": {
+    "description": "Run the development server.",
+    "options": [
+     {
+      "flags": [
+       "--open"
+      ],
+      "description": "Open the browser."
+     },
+     {
+      "flags": [
+       "--copy"
+      ],
+      "description": "Copy the address."
+     },
+     {
+      "flags": [
+       "--stdin"
+      ],
+      "description": "Stop when the input ends."
+     },
+     {
+      "flags": [
+       "--mode"
+      ],
+      "arg": "mode",
+      "argType": "text",
+      "description": "Mode, which selects the `.env` files."
+     },
+     {
+      "flags": [
+       "--host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Address to listen on."
+     },
+     {
+      "flags": [
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "number",
+      "description": "Port. The default is 8080."
+     },
+     {
+      "flags": [
+       "--https"
+      ],
+      "description": "Use HTTPS."
+     },
+     {
+      "flags": [
+       "--public"
+      ],
+      "arg": "address",
+      "argType": "text",
+      "description": "Public address for reloading."
+     },
+     {
+      "flags": [
+       "--skip-plugins"
+      ],
+      "arg": "names",
+      "argType": "text",
+      "description": "Leave out these plugins, separated by commas."
+     }
+    ],
+    "args": [
+     {
+      "name": "entry",
+      "type": "file",
+      "description": "Start file.",
+      "optional": true
+     }
+    ]
+   },
+   "build": {
+    "description": "Build the files for the public site.",
+    "options": [
+     {
+      "flags": [
+       "--mode"
+      ],
+      "arg": "mode",
+      "argType": "text",
+      "description": "Mode, which selects the `.env` files."
+     },
+     {
+      "flags": [
+       "--dest"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory for the result. The default is `dist`."
+     },
+     {
+      "flags": [
+       "--no-module"
+      ],
+      "description": "Do not make separate files for new browsers."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "target",
+      "argType": "text",
+      "description": "What to build: `app`, `lib`, `wc` or `wc-async`."
+     },
+     {
+      "flags": [
+       "--inline-vue"
+      ],
+      "description": "Put Vue into the library or web component."
+     },
+     {
+      "flags": [
+       "--formats"
+      ],
+      "arg": "names",
+      "argType": "text",
+      "description": "Formats of a library."
+     },
+     {
+      "flags": [
+       "--name"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Name of the library or web component."
+     },
+     {
+      "flags": [
+       "--filename"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Name of the file."
+     },
+     {
+      "flags": [
+       "--no-clean"
+      ],
+      "description": "Keep old files in the directory."
+     },
+     {
+      "flags": [
+       "--report"
+      ],
+      "description": "Also write a report about the size as HTML."
+     },
+     {
+      "flags": [
+       "--report-json"
+      ],
+      "description": "Also write a report about the size as JSON."
+     },
+     {
+      "flags": [
+       "--watch"
+      ],
+      "description": "Build again after each change."
+     },
+     {
+      "flags": [
+       "--stdin"
+      ],
+      "description": "Stop when the input ends."
+     },
+     {
+      "flags": [
+       "--skip-plugins"
+      ],
+      "arg": "names",
+      "argType": "text",
+      "description": "Leave out these plugins, separated by commas."
+     }
+    ],
+    "args": [
+     {
+      "name": "entry",
+      "type": "file",
+      "description": "Start file.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "inspect": {
+    "description": "Show the webpack settings.",
+    "options": [
+     {
+      "flags": [
+       "--mode"
+      ],
+      "arg": "mode",
+      "argType": "text",
+      "description": "Mode, which selects the `.env` files."
+     },
+     {
+      "flags": [
+       "--rule"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Only this rule."
+     },
+     {
+      "flags": [
+       "--plugin"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Only this plugin."
+     },
+     {
+      "flags": [
+       "--rules"
+      ],
+      "description": "List the names of all rules."
+     },
+     {
+      "flags": [
+       "--plugins"
+      ],
+      "description": "List the names of all plugins."
+     },
+     {
+      "flags": [
+       "--verbose"
+      ],
+      "description": "Also show complete functions."
+     },
+     {
+      "flags": [
+       "--skip-plugins"
+      ],
+      "arg": "names",
+      "argType": "text",
+      "description": "Leave out these plugins, separated by commas."
+     }
+    ],
+    "args": [
+     {
+      "name": "paths",
+      "type": "name",
+      "description": "Parts of the settings.",
+      "variadic": true
+     }
+    ]
+   },
+   "help": {
+    "description": "Show help.",
+    "args": [
+     {
+      "name": "command",
+      "type": "name",
+      "description": "Command.",
+      "optional": true
+     }
+    ]
+   }
+  },
+  "docs": "https://cli.vuejs.org/guide/cli-service.html",
+  "verification": {
+   "status": "curated",
+   "source": "Vue CLI source (packages/@vue/cli-service)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "vue-tsc",
+  "title": "Type check for Vue",
+  "description": "Checks the types of a TypeScript project like `tsc`, and also reads `.vue` files. It takes the options of `tsc`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "vue",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-p",
+     "--project"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Compile the project with this tsconfig.json or directory."
+   },
+   {
+    "flags": [
+     "-b",
+     "--build"
+    ],
+    "description": "Build the project and its references. Only what changed is built again."
+   },
+   {
+    "flags": [
+     "-w",
+     "--watch"
+    ],
+    "description": "Keep running and compile again on every change."
+   },
+   {
+    "flags": [
+     "--init"
+    ],
+    "description": "Create a tsconfig.json in the current directory.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--noEmit"
+    ],
+    "description": "Only check types; do not write files."
+   },
+   {
+    "flags": [
+     "--all"
+    ],
+    "description": "With `--help`: show every option."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version. With `-b`, `-v` means `--verbose`."
+   },
+   {
+    "flags": [
+     "-h",
+     "-?",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "--showConfig"
+    ],
+    "description": "Print the final configuration and stop."
+   },
+   {
+    "flags": [
+     "--listFilesOnly"
+    ],
+    "description": "Print the names of the files that would be compiled and stop."
+   },
+   {
+    "flags": [
+     "--ignoreConfig"
+    ],
+    "description": "Ignore tsconfig.json and use only the options and files of the command."
+   },
+   {
+    "flags": [
+     "--locale"
+    ],
+    "arg": "language",
+    "argType": "text",
+    "description": "Language of the messages, e.g. `de`."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Do not print errors."
+   },
+   {
+    "flags": [
+     "--checkers"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many type checkers run at the same time for each project."
+   },
+   {
+    "flags": [
+     "--singleThreaded"
+    ],
+    "description": "Do everything in one thread."
+   },
+   {
+    "flags": [
+     "--pprofDir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Write CPU and memory profiles of the compiler to this directory.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--allowArbitraryExtensions"
+    ],
+    "description": "Allow imports of files with any ending if there is a declaration file for them."
+   },
+   {
+    "flags": [
+     "--allowImportingTsExtensions"
+    ],
+    "description": "Allow `.ts` in import paths. Needs `--noEmit`, `--emitDeclarationOnly` or `--rewriteRelativeImportExtensions`."
+   },
+   {
+    "flags": [
+     "--allowUmdGlobalAccess"
+    ],
+    "description": "Allow global names of UMD libraries inside modules."
+   },
+   {
+    "flags": [
+     "--baseUrl"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for import paths that are not relative."
+   },
+   {
+    "flags": [
+     "--customConditions"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "More conditions for the `exports` and `imports` fields of packages."
+   },
+   {
+    "flags": [
+     "-m",
+     "--module"
+    ],
+    "arg": "kind",
+    "argType": "text",
+    "description": "Module system of the output, e.g. `nodenext`, `esnext`, `commonjs` or `preserve`."
+   },
+   {
+    "flags": [
+     "--moduleResolution"
+    ],
+    "arg": "way",
+    "argType": "text",
+    "description": "How to find imported modules: `node16`, `nodenext` or `bundler`."
+   },
+   {
+    "flags": [
+     "--moduleSuffixes"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Endings to try for each module, e.g. `.ios,.native`."
+   },
+   {
+    "flags": [
+     "--noResolve"
+    ],
+    "description": "Do not add imported or referenced files to the project."
+   },
+   {
+    "flags": [
+     "--noUncheckedSideEffectImports"
+    ],
+    "description": "Report imports such as `import './x.css'` when the file is not found."
+   },
+   {
+    "flags": [
+     "--paths"
+    ],
+    "arg": "map",
+    "argType": "text",
+    "description": "Other places for import paths. Only possible in tsconfig.json, except for `null`."
+   },
+   {
+    "flags": [
+     "--resolveJsonModule"
+    ],
+    "description": "Allow imports of `.json` files."
+   },
+   {
+    "flags": [
+     "--resolvePackageJsonExports"
+    ],
+    "description": "Follow the `exports` field of package.json."
+   },
+   {
+    "flags": [
+     "--resolvePackageJsonImports"
+    ],
+    "description": "Follow the `imports` field of package.json."
+   },
+   {
+    "flags": [
+     "--rewriteRelativeImportExtensions"
+    ],
+    "description": "Change `.ts` to `.js` in relative import paths of the output."
+   },
+   {
+    "flags": [
+     "--rootDir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Root of the source files. The output gets the same structure below it."
+   },
+   {
+    "flags": [
+     "--rootDirs"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Several directories that count as one for imports."
+   },
+   {
+    "flags": [
+     "--typeRoots"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Directories with type packages, instead of `node_modules/@types`."
+   },
+   {
+    "flags": [
+     "--types"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Type packages to include without an import, e.g. `node,jest`."
+   },
+   {
+    "flags": [
+     "--allowJs"
+    ],
+    "description": "Include JavaScript files."
+   },
+   {
+    "flags": [
+     "--checkJs"
+    ],
+    "description": "Also report type errors in JavaScript files."
+   },
+   {
+    "flags": [
+     "--maxNodeModuleJsDepth"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How deep to read JavaScript files in `node_modules`."
+   },
+   {
+    "flags": [
+     "--allowSyntheticDefaultImports"
+    ],
+    "description": "Allow a default import from a module that has no default export."
+   },
+   {
+    "flags": [
+     "--erasableSyntaxOnly"
+    ],
+    "description": "Report syntax that needs its own output code, such as enums and parameter properties. Node.js can then run the files directly."
+   },
+   {
+    "flags": [
+     "--esModuleInterop"
+    ],
+    "description": "Make default imports of CommonJS modules work."
+   },
+   {
+    "flags": [
+     "--forceConsistentCasingInFileNames"
+    ],
+    "description": "Report imports whose capital letters differ from the file name."
+   },
+   {
+    "flags": [
+     "--isolatedDeclarations"
+    ],
+    "description": "Ask for enough types on exports that other tools can write the `.d.ts` files."
+   },
+   {
+    "flags": [
+     "--isolatedModules"
+    ],
+    "description": "Report code that a tool cannot compile file by file."
+   },
+   {
+    "flags": [
+     "--preserveSymlinks"
+    ],
+    "description": "Use the path of a symbolic link, not of its target."
+   },
+   {
+    "flags": [
+     "--verbatimModuleSyntax"
+    ],
+    "description": "Keep all imports and exports in the output, except those with `type`."
+   },
+   {
+    "flags": [
+     "--allowUnreachableCode"
+    ],
+    "description": "Do not report code that never runs."
+   },
+   {
+    "flags": [
+     "--allowUnusedLabels"
+    ],
+    "description": "Do not report labels that nothing uses."
+   },
+   {
+    "flags": [
+     "--alwaysStrict"
+    ],
+    "description": "Always use the strict mode of JavaScript."
+   },
+   {
+    "flags": [
+     "--deduplicatePackages"
+    ],
+    "description": "Treat packages with the same name and version as one."
+   },
+   {
+    "flags": [
+     "--exactOptionalPropertyTypes"
+    ],
+    "description": "An optional property may be missing, but not be set to undefined."
+   },
+   {
+    "flags": [
+     "--noFallthroughCasesInSwitch"
+    ],
+    "description": "Report a `case` that runs on into the next one."
+   },
+   {
+    "flags": [
+     "--noImplicitAny"
+    ],
+    "description": "Report values whose type is not known and becomes `any`."
+   },
+   {
+    "flags": [
+     "--noImplicitOverride"
+    ],
+    "description": "Report class members that replace one of the parent without `override`."
+   },
+   {
+    "flags": [
+     "--noImplicitReturns"
+    ],
+    "description": "Report functions that do not return a value on every way."
+   },
+   {
+    "flags": [
+     "--noImplicitThis"
+    ],
+    "description": "Report `this` when its type is not known."
+   },
+   {
+    "flags": [
+     "--noPropertyAccessFromIndexSignature"
+    ],
+    "description": "Ask for `x[\"name\"]` when the name comes from an index signature."
+   },
+   {
+    "flags": [
+     "--noUncheckedIndexedAccess"
+    ],
+    "description": "Values read with an index can be undefined."
+   },
+   {
+    "flags": [
+     "--noUnusedLocals"
+    ],
+    "description": "Report local variables that nothing uses."
+   },
+   {
+    "flags": [
+     "--noUnusedParameters"
+    ],
+    "description": "Report parameters that nothing uses."
+   },
+   {
+    "flags": [
+     "--stableTypeOrdering"
+    ],
+    "description": "Keep the order of types the same in every run."
+   },
+   {
+    "flags": [
+     "--strict"
+    ],
+    "description": "Turn on all strict type checks."
+   },
+   {
+    "flags": [
+     "--strictBindCallApply"
+    ],
+    "description": "Check the arguments of `bind`, `call` and `apply`."
+   },
+   {
+    "flags": [
+     "--strictBuiltinIteratorReturn"
+    ],
+    "description": "Built-in iterators return `undefined` instead of `any` at the end."
+   },
+   {
+    "flags": [
+     "--strictFunctionTypes"
+    ],
+    "description": "Check the parameters of functions more strictly."
+   },
+   {
+    "flags": [
+     "--strictNullChecks"
+    ],
+    "description": "Report values that can be null or undefined."
+   },
+   {
+    "flags": [
+     "--strictPropertyInitialization"
+    ],
+    "description": "Report class fields that never get a value."
+   },
+   {
+    "flags": [
+     "--useUnknownInCatchVariables"
+    ],
+    "description": "Errors in `catch` have the type `unknown` instead of `any`."
+   },
+   {
+    "flags": [
+     "--assumeChangesOnlyAffectDirectDependencies"
+    ],
+    "description": "Check only files that use a changed file directly. Faster, but it can miss errors."
+   },
+   {
+    "flags": [
+     "--composite"
+    ],
+    "description": "Prepare the project so that other projects can refer to it."
+   },
+   {
+    "flags": [
+     "--disableReferencedProjectLoad"
+    ],
+    "description": "Editors load fewer projects by themselves."
+   },
+   {
+    "flags": [
+     "--disableSolutionSearching"
+    ],
+    "description": "Editors leave this project out when they search in several projects."
+   },
+   {
+    "flags": [
+     "--disableSourceOfProjectReferenceRedirect"
+    ],
+    "description": "Editors use the `.d.ts` files of referenced projects, not their source."
+   },
+   {
+    "flags": [
+     "-i",
+     "--incremental"
+    ],
+    "description": "Save build information, so that the next run is faster."
+   },
+   {
+    "flags": [
+     "--tsBuildInfoFile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File for the build information."
+   },
+   {
+    "flags": [
+     "-d",
+     "--declaration"
+    ],
+    "description": "Also write `.d.ts` files."
+   },
+   {
+    "flags": [
+     "--declarationDir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for the `.d.ts` files."
+   },
+   {
+    "flags": [
+     "--declarationMap"
+    ],
+    "description": "Write source maps for the `.d.ts` files."
+   },
+   {
+    "flags": [
+     "--downlevelIteration"
+    ],
+    "description": "Write more exact, but slower code for loops in old JavaScript versions."
+   },
+   {
+    "flags": [
+     "--emitBOM"
+    ],
+    "description": "Start every output file with a byte order mark."
+   },
+   {
+    "flags": [
+     "--emitDeclarationOnly"
+    ],
+    "description": "Write only `.d.ts` files, no JavaScript."
+   },
+   {
+    "flags": [
+     "--importHelpers"
+    ],
+    "description": "Load helper functions from the package `tslib` instead of writing them into every file."
+   },
+   {
+    "flags": [
+     "--inlineSourceMap"
+    ],
+    "description": "Put the source maps into the JavaScript files."
+   },
+   {
+    "flags": [
+     "--inlineSources"
+    ],
+    "description": "Put the source code into the source maps."
+   },
+   {
+    "flags": [
+     "--mapRoot"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Place where debuggers find the source maps."
+   },
+   {
+    "flags": [
+     "--newLine"
+    ],
+    "arg": "kind",
+    "argType": "text",
+    "description": "Line ends of the output: `lf` or `crlf`."
+   },
+   {
+    "flags": [
+     "--noEmitHelpers"
+    ],
+    "description": "Do not write helper functions into the output."
+   },
+   {
+    "flags": [
+     "--noEmitOnError"
+    ],
+    "description": "Write nothing when there are errors."
+   },
+   {
+    "flags": [
+     "--outDir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for the output."
+   },
+   {
+    "flags": [
+     "--outFile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Put all output into one file."
+   },
+   {
+    "flags": [
+     "--preserveConstEnums"
+    ],
+    "description": "Keep `const enum` in the output."
+   },
+   {
+    "flags": [
+     "--removeComments"
+    ],
+    "description": "Leave comments out of the output."
+   },
+   {
+    "flags": [
+     "--sourceMap"
+    ],
+    "description": "Write source maps (`.map` files)."
+   },
+   {
+    "flags": [
+     "--sourceRoot"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Place where debuggers find the source code."
+   },
+   {
+    "flags": [
+     "--stripInternal"
+    ],
+    "description": "Leave out declarations that are marked with `@internal`."
+   },
+   {
+    "flags": [
+     "--diagnostics"
+    ],
+    "description": "Show how long the compiler took."
+   },
+   {
+    "flags": [
+     "--explainFiles"
+    ],
+    "description": "Show why each file is part of the project."
+   },
+   {
+    "flags": [
+     "--extendedDiagnostics"
+    ],
+    "description": "Show in detail how long the compiler took."
+   },
+   {
+    "flags": [
+     "--generateCpuProfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write a CPU profile of the compiler.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--generateTrace"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Write a trace and a list of types to this directory.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--listEmittedFiles"
+    ],
+    "description": "Print the names of the written files."
+   },
+   {
+    "flags": [
+     "--listFiles"
+    ],
+    "description": "Print all files that were read."
+   },
+   {
+    "flags": [
+     "--noCheck"
+    ],
+    "description": "Skip the full type check and report only serious errors."
+   },
+   {
+    "flags": [
+     "--traceResolution"
+    ],
+    "description": "Show how each import was found."
+   },
+   {
+    "flags": [
+     "--disableSizeLimit"
+    ],
+    "description": "Remove the 20 MB limit for JavaScript files in editors."
+   },
+   {
+    "flags": [
+     "--plugins"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Plugins for editors. Only possible in tsconfig.json, except for `null`."
+   },
+   {
+    "flags": [
+     "--emitDecoratorMetadata"
+    ],
+    "description": "Write type information for decorators into the output."
+   },
+   {
+    "flags": [
+     "--experimentalDecorators"
+    ],
+    "description": "Use the old form of decorators, as Angular and NestJS do."
+   },
+   {
+    "flags": [
+     "--jsx"
+    ],
+    "arg": "way",
+    "argType": "text",
+    "description": "Output for JSX: `preserve`, `react`, `react-jsx`, `react-jsxdev` or `react-native`."
+   },
+   {
+    "flags": [
+     "--jsxFactory"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Function that makes elements with `--jsx react`, e.g. `h`."
+   },
+   {
+    "flags": [
+     "--jsxFragmentFactory"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name for fragments with `--jsx react`."
+   },
+   {
+    "flags": [
+     "--jsxImportSource"
+    ],
+    "arg": "package",
+    "argType": "text",
+    "description": "Package with the JSX functions, e.g. `preact`."
+   },
+   {
+    "flags": [
+     "--lib"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Built-in type libraries, e.g. `es2024,dom`."
+   },
+   {
+    "flags": [
+     "--libReplacement"
+    ],
+    "description": "Allow other packages to replace the built-in type libraries."
+   },
+   {
+    "flags": [
+     "--moduleDetection"
+    ],
+    "arg": "way",
+    "argType": "text",
+    "description": "How to decide which files are modules: `auto`, `legacy` or `force`."
+   },
+   {
+    "flags": [
+     "--noLib"
+    ],
+    "description": "Do not include the built-in type libraries."
+   },
+   {
+    "flags": [
+     "--reactNamespace"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Object with `createElement`. Use `--jsxFactory` instead."
+   },
+   {
+    "flags": [
+     "-t",
+     "--target"
+    ],
+    "arg": "version",
+    "argType": "text",
+    "description": "JavaScript version of the output, e.g. `es2022` or `esnext`."
+   },
+   {
+    "flags": [
+     "--useDefineForClassFields"
+    ],
+    "description": "Write class fields as the JavaScript standard says."
+   },
+   {
+    "flags": [
+     "--noErrorTruncation"
+    ],
+    "description": "Do not shorten long types in messages."
+   },
+   {
+    "flags": [
+     "--preserveWatchOutput"
+    ],
+    "description": "Do not clear the screen in watch mode."
+   },
+   {
+    "flags": [
+     "--pretty"
+    ],
+    "description": "Show errors with colors and code."
+   },
+   {
+    "flags": [
+     "--skipDefaultLibCheck"
+    ],
+    "description": "Do not check the type libraries that come with TypeScript."
+   },
+   {
+    "flags": [
+     "--skipLibCheck"
+    ],
+    "description": "Do not check `.d.ts` files."
+   },
+   {
+    "flags": [
+     "--watchInterval"
+    ],
+    "arg": "milliseconds",
+    "argType": "number",
+    "description": "Time between two checks in watch mode."
+   },
+   {
+    "flags": [
+     "--watchFile"
+    ],
+    "arg": "way",
+    "argType": "text",
+    "description": "How to watch files, e.g. `useFsEvents` or `fixedPollingInterval`."
+   },
+   {
+    "flags": [
+     "--watchDirectory"
+    ],
+    "arg": "way",
+    "argType": "text",
+    "description": "How to watch directories, e.g. `useFsEvents` or `dynamicPriorityPolling`."
+   },
+   {
+    "flags": [
+     "--fallbackPolling"
+    ],
+    "arg": "way",
+    "argType": "text",
+    "description": "How to check files when the system has no watchers left."
+   },
+   {
+    "flags": [
+     "--synchronousWatchDirectory"
+    ],
+    "description": "Handle directory changes at once."
+   },
+   {
+    "flags": [
+     "--excludeDirectories"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Directories that are not watched."
+   },
+   {
+    "flags": [
+     "--excludeFiles"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Files that are not watched."
+   },
+   {
+    "flags": [
+     "--verbose"
+    ],
+    "description": "With `-b`: show what happens and why."
+   },
+   {
+    "flags": [
+     "--dry"
+    ],
+    "description": "With `-b`: only show what would be built or deleted. Its short form is `-d`."
+   },
+   {
+    "flags": [
+     "-f",
+     "--force"
+    ],
+    "description": "With `-b`: build everything again."
+   },
+   {
+    "flags": [
+     "--clean"
+    ],
+    "description": "With `-b`: delete the output of all projects.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--builders"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "With `-b`: how many projects are built at the same time."
+   },
+   {
+    "flags": [
+     "--stopBuildOnErrors"
+    ],
+    "description": "With `-b`: skip projects that need a project with errors."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "file",
+    "description": "Files to compile. With `-b`: projects to build.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "tsc",
+   "create-vue",
+   "vite"
+  ],
+  "caseInsensitive": true,
+  "booleanValues": true,
+  "implementation": "TypeScript",
+  "docs": "https://github.com/vuejs/language-tools/tree/master/packages/tsc",
+  "verification": {
+   "status": "curated",
+   "source": "tsc --help --all, version 7.0.2",
+   "lastVerified": "2026-12-23"
+  },
+  "aliases": []
+ },
+ {
+  "name": "nuxt",
+  "title": "Nuxt",
+  "description": "Creates, runs and builds web apps with Nuxt, the framework for Vue with server rendering.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "vue",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "--cwd"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory of the project."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "aliases": [
+   "nuxi"
+  ],
+  "related": [
+   "create-vue",
+   "vite",
+   "npm"
+  ],
+  "subcommands": {
+   "add": {
+    "description": "Add modules to the project.",
+    "options": [
+     {
+      "flags": [
+       "--cwd"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory of the project."
+     },
+     {
+      "flags": [
+       "--logLevel"
+      ],
+      "arg": "level",
+      "argType": "text",
+      "description": "How much to show: `silent`, `info` or `verbose`."
+     },
+     {
+      "flags": [
+       "--skipInstall"
+      ],
+      "description": "Do not install packages."
+     },
+     {
+      "flags": [
+       "--skipConfig"
+      ],
+      "description": "Do not change `nuxt.config.ts`."
+     },
+     {
+      "flags": [
+       "--dev"
+      ],
+      "description": "Install as a development dependency."
+     },
+     {
+      "flags": [
+       "--packageManager"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Install with this package manager."
+     }
+    ],
+    "args": [
+     {
+      "name": "module",
+      "type": "name",
+      "description": "Modules, e.g. `ui` or `@nuxt/image`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "network"
+    ]
+   },
+   "add-template": {
+    "description": "Create a new file from a template.",
+    "options": [
+     {
+      "flags": [
+       "--cwd"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory of the project."
+     },
+     {
+      "flags": [
+       "--logLevel"
+      ],
+      "arg": "level",
+      "argType": "text",
+      "description": "How much to show: `silent`, `info` or `verbose`."
+     },
+     {
+      "flags": [
+       "--force"
+      ],
+      "description": "Replace the file if it exists.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--mode"
+      ],
+      "arg": "mode",
+      "argType": "text",
+      "description": "`client` or `server`."
+     },
+     {
+      "flags": [
+       "--method"
+      ],
+      "arg": "method",
+      "argType": "text",
+      "description": "HTTP method of a server route."
+     },
+     {
+      "flags": [
+       "--global"
+      ],
+      "description": "Run this middleware for every page."
+     },
+     {
+      "flags": [
+       "--api"
+      ],
+      "description": "Put the server route into the `api` directory."
+     },
+     {
+      "flags": [
+       "--pages"
+      ],
+      "description": "Add pages and layouts to the app file."
+     },
+     {
+      "flags": [
+       "--client"
+      ],
+      "description": "Same as `--mode client`."
+     },
+     {
+      "flags": [
+       "--server"
+      ],
+      "description": "Same as `--mode server`."
+     },
+     {
+      "flags": [
+       "--connect"
+      ],
+      "description": "Same as `--method connect`."
+     },
+     {
+      "flags": [
+       "--delete"
+      ],
+      "description": "Same as `--method delete`."
+     },
+     {
+      "flags": [
+       "--get"
+      ],
+      "description": "Same as `--method get`."
+     },
+     {
+      "flags": [
+       "--head"
+      ],
+      "description": "Same as `--method head`."
+     },
+     {
+      "flags": [
+       "--options"
+      ],
+      "description": "Same as `--method options`."
+     },
+     {
+      "flags": [
+       "--patch"
+      ],
+      "description": "Same as `--method patch`."
+     },
+     {
+      "flags": [
+       "--post"
+      ],
+      "description": "Same as `--method post`."
+     },
+     {
+      "flags": [
+       "--put"
+      ],
+      "description": "Same as `--method put`."
+     },
+     {
+      "flags": [
+       "--trace"
+      ],
+      "description": "Same as `--method trace`."
+     }
+    ],
+    "args": [
+     {
+      "name": "template",
+      "type": "name",
+      "description": "What to create, e.g. `page`, `component`, `composable` or `api`."
+     },
+     {
+      "name": "name",
+      "type": "name",
+      "description": "Name of the file."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "analyze": {
+    "description": "Build the app and show how large its parts are.",
+    "options": [
+     {
+      "flags": [
+       "--logLevel"
+      ],
+      "arg": "level",
+      "argType": "text",
+      "description": "How much to show: `silent`, `info` or `verbose`."
+     },
+     {
+      "flags": [
+       "--dotenv"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read this `.env` file. Repeat it for more."
+     },
+     {
+      "flags": [
+       "-e",
+       "--extends"
+      ],
+      "arg": "layer",
+      "argType": "text",
+      "description": "Build on this Nuxt layer. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--name"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Name of the report."
+     },
+     {
+      "flags": [
+       "--serve"
+      ],
+      "description": "Show the result in the browser. This is the default."
+     },
+     {
+      "flags": [
+       "--no-serve"
+      ],
+      "description": "Do not show it in the browser."
+     },
+     {
+      "flags": [
+       "--prerender"
+      ],
+      "description": "Also create static pages."
+     },
+     {
+      "flags": [
+       "--json"
+      ],
+      "description": "Write JSON instead of HTML."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "build": {
+    "description": "Build the app for the public site.",
+    "options": [
+     {
+      "flags": [
+       "--logLevel"
+      ],
+      "arg": "level",
+      "argType": "text",
+      "description": "How much to show: `silent`, `info` or `verbose`."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Where the site will run, e.g. `node-server`, `vercel` or `netlify`."
+     },
+     {
+      "flags": [
+       "--preset"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Same as `--target`."
+     },
+     {
+      "flags": [
+       "--dotenv"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read this `.env` file. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--envName"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Environment for settings that depend on it."
+     },
+     {
+      "flags": [
+       "-e",
+       "--extends"
+      ],
+      "arg": "layer",
+      "argType": "text",
+      "description": "Build on this Nuxt layer. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "mode?",
+      "argType": "text",
+      "description": "Measure the speed and write a report at the end."
+     },
+     {
+      "flags": [
+       "--prerender"
+      ],
+      "description": "Also create static pages."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "cleanup": {
+    "description": "Delete generated files and caches of Nuxt.",
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "curl": {
+    "description": "Send a request to the running development server.",
+    "options": [
+     {
+      "flags": [
+       "-X",
+       "--method"
+      ],
+      "arg": "method",
+      "argType": "text",
+      "description": "HTTP method."
+     },
+     {
+      "flags": [
+       "-H",
+       "--header"
+      ],
+      "arg": "header",
+      "argType": "text",
+      "description": "Request header. Repeat it for more."
+     },
+     {
+      "flags": [
+       "-d",
+       "--data"
+      ],
+      "arg": "text",
+      "argType": "text",
+      "description": "Data to send. `@file` reads a file."
+     },
+     {
+      "flags": [
+       "-i",
+       "--include"
+      ],
+      "description": "Also show status and headers of the answer."
+     },
+     {
+      "flags": [
+       "-I",
+       "--head"
+      ],
+      "description": "Show only the headers."
+     },
+     {
+      "flags": [
+       "-v",
+       "--verbose"
+      ],
+      "description": "Show the headers of request and answer."
+     },
+     {
+      "flags": [
+       "--pretty"
+      ],
+      "description": "Format the output."
+     },
+     {
+      "flags": [
+       "--no-pretty"
+      ],
+      "description": "Do not format the output."
+     }
+    ],
+    "args": [
+     {
+      "name": "url",
+      "type": "url",
+      "description": "Address or path, e.g. `/api/users`."
+     },
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "dev": {
+    "description": "Run the development server.",
+    "options": [
+     {
+      "flags": [
+       "--logLevel"
+      ],
+      "arg": "level",
+      "argType": "text",
+      "description": "How much to show: `silent`, `info` or `verbose`."
+     },
+     {
+      "flags": [
+       "--dotenv"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read this `.env` file. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--envName"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Environment for settings that depend on it."
+     },
+     {
+      "flags": [
+       "-e",
+       "--extends"
+      ],
+      "arg": "layer",
+      "argType": "text",
+      "description": "Build on this Nuxt layer. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "mode?",
+      "argType": "text",
+      "description": "Measure the speed and write a report at the end."
+     },
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "number",
+      "description": "Port to listen on. The default is 3000."
+     },
+     {
+      "flags": [
+       "-h",
+       "--host"
+      ],
+      "arg": "host",
+      "argType": "host?",
+      "description": "Address to listen on."
+     },
+     {
+      "flags": [
+       "--takeover"
+      ],
+      "description": "Stop a server of this project that is already running."
+     },
+     {
+      "flags": [
+       "--strictPort"
+      ],
+      "description": "Stop if the port is in use, instead of taking another one."
+     },
+     {
+      "flags": [
+       "--inspect"
+      ],
+      "arg": "address?",
+      "argType": "text",
+      "description": "Allow a debugger for the server code."
+     },
+     {
+      "flags": [
+       "--inspect-brk"
+      ],
+      "arg": "address?",
+      "argType": "text",
+      "description": "Same, and wait for the debugger."
+     },
+     {
+      "flags": [
+       "--tui"
+      ],
+      "description": "Show the status panel in the terminal. This is the default."
+     },
+     {
+      "flags": [
+       "--no-tui"
+      ],
+      "description": "Show plain output."
+     },
+     {
+      "flags": [
+       "--clear"
+      ],
+      "description": "Clear the screen after a restart."
+     },
+     {
+      "flags": [
+       "-f",
+       "--fork"
+      ],
+      "description": "Run the app in a process of its own."
+     },
+     {
+      "flags": [
+       "--no-fork"
+      ],
+      "description": "Run the app in the same process."
+     },
+     {
+      "flags": [
+       "-o",
+       "--open"
+      ],
+      "description": "Open the browser."
+     },
+     {
+      "flags": [
+       "--clipboard"
+      ],
+      "description": "Copy the address."
+     },
+     {
+      "flags": [
+       "--qr"
+      ],
+      "description": "Show a QR code of the address."
+     },
+     {
+      "flags": [
+       "--no-qr"
+      ],
+      "description": "Show no QR code."
+     },
+     {
+      "flags": [
+       "--tunnel"
+      ],
+      "description": "Make the server public on the internet with Cloudflare.",
+      "risks": [
+       "network,privacy"
+      ]
+     },
+     {
+      "flags": [
+       "--public"
+      ],
+      "description": "Let everyone in your network connect.",
+      "risks": [
+       "network"
+      ]
+     },
+     {
+      "flags": [
+       "--publicURL"
+      ],
+      "arg": "url",
+      "argType": "url",
+      "description": "Public address to show."
+     },
+     {
+      "flags": [
+       "--https"
+      ],
+      "description": "Use HTTPS."
+     },
+     {
+      "flags": [
+       "--https.cert"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Certificate file."
+     },
+     {
+      "flags": [
+       "--https.key"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Key file."
+     },
+     {
+      "flags": [
+       "--sslCert"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Old: use `--https.cert`."
+     },
+     {
+      "flags": [
+       "--sslKey"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Old: use `--https.key`."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ]
+   },
+   "devtools": {
+    "description": "Turn the Nuxt devtools on or off.",
+    "args": [
+     {
+      "name": "command",
+      "type": "name",
+      "description": "`enable` or `disable`."
+     },
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "docs": {
+    "description": "Search the Nuxt documentation.",
+    "options": [
+     {
+      "flags": [
+       "--cwd"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory of the project."
+     },
+     {
+      "flags": [
+       "--open"
+      ],
+      "description": "Open the best result. This is the default."
+     },
+     {
+      "flags": [
+       "--no-open"
+      ],
+      "description": "Only list the results."
+     }
+    ],
+    "args": [
+     {
+      "name": "words",
+      "type": "text",
+      "description": "Words to look for.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "generate": {
+    "description": "Build the app as static pages.",
+    "options": [
+     {
+      "flags": [
+       "--logLevel"
+      ],
+      "arg": "level",
+      "argType": "text",
+      "description": "How much to show: `silent`, `info` or `verbose`."
+     },
+     {
+      "flags": [
+       "--target"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Where the site will run, e.g. `node-server`, `vercel` or `netlify`."
+     },
+     {
+      "flags": [
+       "--preset"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Same as `--target`."
+     },
+     {
+      "flags": [
+       "--dotenv"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read this `.env` file. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--envName"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Environment for settings that depend on it."
+     },
+     {
+      "flags": [
+       "-e",
+       "--extends"
+      ],
+      "arg": "layer",
+      "argType": "text",
+      "description": "Build on this Nuxt layer. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--profile"
+      ],
+      "arg": "mode?",
+      "argType": "text",
+      "description": "Measure the speed and write a report at the end."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "info": {
+    "description": "Show versions and settings for a bug report.",
+    "options": [
+     {
+      "flags": [
+       "--json"
+      ],
+      "description": "Show JSON."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ]
+   },
+   "init": {
+    "description": "Create a new project. Newer versions use `npm create nuxt@latest`.",
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the new project.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "network"
+    ]
+   },
+   "module": {
+    "description": "Manage modules.",
+    "subcommands": {
+     "add": {
+      "description": "Add modules to the project.",
+      "options": [
+       {
+        "flags": [
+         "--cwd"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory of the project."
+       },
+       {
+        "flags": [
+         "--logLevel"
+        ],
+        "arg": "level",
+        "argType": "text",
+        "description": "How much to show: `silent`, `info` or `verbose`."
+       },
+       {
+        "flags": [
+         "--skipInstall"
+        ],
+        "description": "Do not install packages."
+       },
+       {
+        "flags": [
+         "--skipConfig"
+        ],
+        "description": "Do not change `nuxt.config.ts`."
+       },
+       {
+        "flags": [
+         "--dev"
+        ],
+        "description": "Install as a development dependency."
+       },
+       {
+        "flags": [
+         "--packageManager"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Install with this package manager."
+       }
+      ],
+      "args": [
+       {
+        "name": "module",
+        "type": "name",
+        "description": "Modules.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification",
+       "network"
+      ]
+     },
+     "remove": {
+      "description": "Remove modules from the project.",
+      "options": [
+       {
+        "flags": [
+         "--cwd"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory of the project."
+       },
+       {
+        "flags": [
+         "--logLevel"
+        ],
+        "arg": "level",
+        "argType": "text",
+        "description": "How much to show: `silent`, `info` or `verbose`."
+       },
+       {
+        "flags": [
+         "--skipInstall"
+        ],
+        "description": "Do not uninstall packages."
+       },
+       {
+        "flags": [
+         "--skipConfig"
+        ],
+        "description": "Do not change `nuxt.config.ts`."
+       }
+      ],
+      "args": [
+       {
+        "name": "module",
+        "type": "name",
+        "description": "Modules.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "search": {
+      "description": "Search for modules.",
+      "options": [
+       {
+        "flags": [
+         "--cwd"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory of the project."
+       },
+       {
+        "flags": [
+         "--json"
+        ],
+        "description": "Show JSON."
+       },
+       {
+        "flags": [
+         "--nuxtVersion"
+        ],
+        "arg": "version",
+        "argType": "text",
+        "description": "Only modules for this version of Nuxt."
+       }
+      ],
+      "args": [
+       {
+        "name": "words",
+        "type": "text",
+        "description": "Words to look for.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "network"
+      ]
+     }
+    }
+   },
+   "prepare": {
+    "description": "Create the `.nuxt` directory with types, without building.",
+    "options": [
+     {
+      "flags": [
+       "--dotenv"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read this `.env` file. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--logLevel"
+      ],
+      "arg": "level",
+      "argType": "text",
+      "description": "How much to show: `silent`, `info` or `verbose`."
+     },
+     {
+      "flags": [
+       "--envName"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Environment for settings that depend on it."
+     },
+     {
+      "flags": [
+       "-e",
+       "--extends"
+      ],
+      "arg": "layer",
+      "argType": "text",
+      "description": "Build on this Nuxt layer. Repeat it for more."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "preview": {
+    "description": "Run the app that `nuxt build` made, for a test.",
+    "options": [
+     {
+      "flags": [
+       "--logLevel"
+      ],
+      "arg": "level",
+      "argType": "text",
+      "description": "How much to show: `silent`, `info` or `verbose`."
+     },
+     {
+      "flags": [
+       "--envName"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Environment for settings that depend on it."
+     },
+     {
+      "flags": [
+       "-e",
+       "--extends"
+      ],
+      "arg": "layer",
+      "argType": "text",
+      "description": "Build on this Nuxt layer. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--dotenv"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read this `.env` file. Repeat it for more."
+     },
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "number",
+      "description": "Port to listen on. The default is 3000."
+     },
+     {
+      "flags": [
+       "-h",
+       "--host"
+      ],
+      "arg": "host",
+      "argType": "host?",
+      "description": "Address to listen on."
+     },
+     {
+      "flags": [
+       "--takeover"
+      ],
+      "description": "Stop a server of this project that is already running."
+     },
+     {
+      "flags": [
+       "--strictPort"
+      ],
+      "description": "Stop if the port is in use, instead of taking another one."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ]
+   },
+   "start": {
+    "description": "Same as `preview`.",
+    "options": [
+     {
+      "flags": [
+       "--logLevel"
+      ],
+      "arg": "level",
+      "argType": "text",
+      "description": "How much to show: `silent`, `info` or `verbose`."
+     },
+     {
+      "flags": [
+       "--envName"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Environment for settings that depend on it."
+     },
+     {
+      "flags": [
+       "-e",
+       "--extends"
+      ],
+      "arg": "layer",
+      "argType": "text",
+      "description": "Build on this Nuxt layer. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--dotenv"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read this `.env` file. Repeat it for more."
+     },
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "number",
+      "description": "Port to listen on. The default is 3000."
+     },
+     {
+      "flags": [
+       "-h",
+       "--host"
+      ],
+      "arg": "host",
+      "argType": "host?",
+      "description": "Address to listen on."
+     },
+     {
+      "flags": [
+       "--takeover"
+      ],
+      "description": "Stop a server of this project that is already running."
+     },
+     {
+      "flags": [
+       "--strictPort"
+      ],
+      "description": "Stop if the port is in use, instead of taking another one."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ]
+   },
+   "task": {
+    "description": "List and run server tasks.",
+    "subcommands": {
+     "list": {
+      "description": "List the tasks.",
+      "options": [
+       {
+        "flags": [
+         "--url"
+        ],
+        "arg": "url",
+        "argType": "url",
+        "description": "Address of the server."
+       },
+       {
+        "flags": [
+         "--json"
+        ],
+        "description": "Show JSON."
+       }
+      ],
+      "args": [
+       {
+        "name": "directory",
+        "type": "directory",
+        "description": "Directory of the project. The default is the current one.",
+        "optional": true
+       }
+      ]
+     },
+     "run": {
+      "description": "Run a task.",
+      "options": [
+       {
+        "flags": [
+         "--url"
+        ],
+        "arg": "url",
+        "argType": "url",
+        "description": "Address of the server."
+       },
+       {
+        "flags": [
+         "--payload"
+        ],
+        "arg": "json",
+        "argType": "text",
+        "description": "Data for the task."
+       }
+      ],
+      "args": [
+       {
+        "name": "name",
+        "type": "name",
+        "description": "Name of the task."
+       },
+       {
+        "name": "directory",
+        "type": "directory",
+        "description": "Directory of the project. The default is the current one.",
+        "optional": true
+       }
+      ]
+     }
+    }
+   },
+   "test": {
+    "description": "Run the tests.",
+    "options": [
+     {
+      "flags": [
+       "--dev"
+      ],
+      "description": "Run in development mode."
+     },
+     {
+      "flags": [
+       "--watch"
+      ],
+      "description": "Run again after each change."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ]
+   },
+   "typecheck": {
+    "description": "Check the types of the project.",
+    "options": [
+     {
+      "flags": [
+       "--logLevel"
+      ],
+      "arg": "level",
+      "argType": "text",
+      "description": "How much to show: `silent`, `info` or `verbose`."
+     },
+     {
+      "flags": [
+       "--dotenv"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Read this `.env` file. Repeat it for more."
+     },
+     {
+      "flags": [
+       "-e",
+       "--extends"
+      ],
+      "arg": "layer",
+      "argType": "text",
+      "description": "Build on this Nuxt layer. Repeat it for more."
+     },
+     {
+      "flags": [
+       "--checker"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Program that checks, e.g. `vue-tsc`."
+     },
+     {
+      "flags": [
+       "-b",
+       "--build"
+      ],
+      "description": "Use project references."
+     },
+     {
+      "flags": [
+       "--incremental"
+      ],
+      "description": "Use results of the last run. This is the default."
+     },
+     {
+      "flags": [
+       "--no-incremental"
+      ],
+      "description": "Check everything again."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ]
+   },
+   "upgrade": {
+    "description": "Upgrade Nuxt.",
+    "options": [
+     {
+      "flags": [
+       "--logLevel"
+      ],
+      "arg": "level",
+      "argType": "text",
+      "description": "How much to show: `silent`, `info` or `verbose`."
+     },
+     {
+      "flags": [
+       "--dedupe"
+      ],
+      "description": "Remove double packages afterwards."
+     },
+     {
+      "flags": [
+       "-f",
+       "--force"
+      ],
+      "description": "Delete the lock file and `node_modules` and create them again.",
+      "risks": [
+       "file-modification"
+      ]
+     },
+     {
+      "flags": [
+       "--channel"
+      ],
+      "arg": "name",
+      "argType": "text",
+      "description": "Version line: `stable` or `nightly`."
+     }
+    ],
+    "args": [
+     {
+      "name": "directory",
+      "type": "directory",
+      "description": "Directory of the project. The default is the current one.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification",
+     "network"
+    ]
+   }
+  },
+  "docs": "https://nuxt.com/docs/api/commands/dev",
+  "verification": {
+   "status": "curated",
+   "source": "Nuxt CLI source (packages/nuxt-cli/src/commands)",
+   "lastVerified": "2026-12-24"
+  }
  }
 ]

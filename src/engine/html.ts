@@ -371,7 +371,7 @@ const EVENTS: Record<string, string> = {
   keydown: 'a key is pressed', keyup: 'a key is released', mouseover: 'the pointer moves onto the element', mouseout: 'the pointer leaves the element', scroll: 'the user scrolls', resize: 'the window size changes', toggle: 'the element opens or closes', close: 'the dialog closes',
 };
 
-function attrText(el: string, name: string): { text: string; known: boolean; wrong?: boolean } {
+export function attrText(el: string, name: string): { text: string; known: boolean; wrong?: boolean } {
   const list = ATTRS.get(name);
   const hit = list?.find(a => a.on.has('*') || a.on.has(el));
   if (hit) return { text: hit.text, known: true };
@@ -392,7 +392,7 @@ function embedCss(b: Builder, from: number, text: string, css: (s: string) => Ou
   for (const d of r.diagnostics) b.diagnostics.push({ ...d, start: d.start + from, end: d.end + from });
 }
 
-function references(b: Builder, start: number, end: number, parent: SyntaxNode) {
+export function references(b: Builder, start: number, end: number, parent: SyntaxNode) {
   for (const m of b.src.slice(start, end).matchAll(/&(?:#\d+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);/g)) {
     const ch = decodeEntity(m[0]);
     const cp = ch ? `U+${ch.codePointAt(0)!.toString(16).toUpperCase().padStart(4, '0')}` : '';

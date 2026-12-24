@@ -52,7 +52,7 @@ export default function ExplainPage() {
   return (
     <>
       <h1>Explain a command</h1>
-      <p className="lede">Every command. Every argument. Explained. Paste a command, or JSON, YAML, TOML, HTML, CSS, JavaScript, TypeScript, an Arduino sketch, Markdown or a regular expression; CMDUS breaks it into parts and explains each one. Nothing is executed.</p>
+      <p className="lede">Every command. Every argument. Explained. Paste a command, or JSON, YAML, TOML, HTML, CSS, JavaScript, TypeScript, a Vue component, an Arduino sketch, Markdown or a regular expression; CMDUS breaks it into parts and explains each one. Nothing is executed.</p>
       <form onSubmit={e => { e.preventDefault(); submit(); }} className="stack">
         <label htmlFor="cmd" className="sr-only">Command</label>
         <textarea id="cmd" className="cmd-input" rows={multiline ? Math.min(12, text.split('\n').length + 1) : Math.min(4, Math.ceil(text.length / 60) || 1)} value={text} spellCheck={false} autoCapitalize="off" autoComplete="off"

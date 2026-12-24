@@ -16,6 +16,7 @@ import { jsonToC } from '../toolbox/cstruct';
 import { jsonToSwift } from '../toolbox/swift';
 import { jsonToDjango } from '../toolbox/django';
 import { jsonToFlask } from '../toolbox/flask';
+import { jsonToVue } from '../toolbox/vue';
 import { analogVoltage, ledResistor, timer1 } from '../toolbox/arduino';
 import { jsonToTypeScript } from '../toolbox/typescript';
 import { jsonToPerl } from '../toolbox/perl';
@@ -29,7 +30,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'Regex tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -433,6 +434,7 @@ function Locators() {
 const Dart = () => <JsonClass convert={jsonToDart}>JSON does not tell <code>1.0</code> from <code>1</code>: change <code>int</code> to <code>double</code> where fractions are possible. Dates stay <code>String</code>.</JsonClass>;
 const C = () => <JsonClass convert={jsonToC}>C cannot read JSON by itself, so the result has the types and also the data as constants. It needs C99 or later. JSON does not tell <code>1.0</code> from <code>1</code>: change <code>int</code> to <code>double</code> where fractions are possible. Whole numbers above 2<sup>53</sup> are rounded.</JsonClass>;
 const Django = () => <JsonClass convert={jsonToDjango}>For <code>models.py</code>. Items of a list point to their parent with a <code>ForeignKey</code>. Use a <code>ManyToManyField</code> instead if several parents share them. Check <code>on_delete</code> and the lengths before you run <code>makemigrations</code>.</JsonClass>;
+const Vue = () => <JsonClass convert={jsonToVue}>The component gets the data as a prop and shows every value. Save it as a <code>.vue</code> file. A list without <code>id</code> uses the position as <code>:key</code>: change that if its items can move.</JsonClass>;
 const Flask = () => <JsonClass convert={jsonToFlask}>For the extension <code>Flask-SQLAlchemy</code> 3.1 or newer. Items of a list point to their parent with a <code>ForeignKey</code>. If your app has a <code>db</code> object already, delete the lines that create it and import yours. Check the lengths before you run <code>flask db migrate</code>.</JsonClass>;
 const TypeScript = () => <JsonClass convert={jsonToTypeScript}>Use with <code>const user: User = JSON.parse(text)</code>. TypeScript does not check the data when the code runs, so check data from others yourself. A key that is missing in some of the objects gets a <code>?</code>. Dates stay text, because JSON has no dates.</JsonClass>;
 const Perl = () => <JsonClass convert={jsonToPerl}>Needs Perl 5.36 or later and no other modules. Read with <code>User-&gt;from_hash(decode_json($text))</code> and write with <code>JSON::PP-&gt;new-&gt;utf8-&gt;convert_blessed-&gt;encode($user)</code>. Perl does not check the types; they are only comments.</JsonClass>;
@@ -494,7 +496,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

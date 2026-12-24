@@ -2,12 +2,12 @@
 import { classes, type Obj, type T } from './jsonTypes';
 
 /** Global types that an interface should not hide. */
-const GLOBALS = new Set('Array ArrayBuffer BigInt Blob Body Boolean Cache Comment DataView Date Document Element Error Event File Function Headers History Iterator Image JSON Location Map Math Navigator Node Notification Number Object Option Partial Pick Omit Promise Proxy Range Readonly Record Reflect RegExp Request Required Response Screen Selection Set Storage String Symbol Text URL WeakMap WeakSet Window Worker'.split(' '));
+export const TS_GLOBALS = new Set('Array ArrayBuffer BigInt Blob Body Boolean Cache Comment DataView Date Document Element Error Event File Function Headers History Iterator Image JSON Location Map Math Navigator Node Notification Number Object Option Partial Pick Omit Promise Proxy Range Readonly Record Reflect RegExp Request Required Response Screen Selection Set Storage String Symbol Text URL WeakMap WeakSet Window Worker'.split(' '));
 
 interface Seen { count: number; keys: Map<string, number>; nulls: Set<string> }
 
 export function jsonToTypeScript(src: string, root = 'Root'): string {
-  const { names, order } = classes(src, root, GLOBALS);
+  const { names, order } = classes(src, root, TS_GLOBALS);
   const objects = new Map<Obj, Seen>(), mixed = new Map<T, Set<string>>();
 
   // The shared types only know "may be missing or null". TypeScript tells these apart, so look at the data again.

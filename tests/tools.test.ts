@@ -25,7 +25,7 @@ describe('toolbox', () => {
     expect(fromTimestamp('1700000000000').getUTCFullYear()).toBe(2023);
   });
   it('regex explainer tokenizes', () => {
-    const t = explainRegex('^a+\\d{2}$').map(x => x.token);
+    const t = explainRegex('^a+\\d{2}$').rows.map(x => x.token);
     expect(t[0]).toBe('^');
     expect(t).toContain('\\d{2}');
   });

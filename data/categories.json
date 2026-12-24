@@ -24,7 +24,7 @@
 {"id":"cryptocurrencies","title":"Cryptocurrencies","group":"Linux Command Library","commands":["bitcoin-cli","bitcoind","electrum","monero-wallet-cli","monerod","geth","cast","solana","lncli","ethminer","xmrig"]},
 {"id":"shell-scripting","title":"Shell Scripting","group":"Linux Command Library","commands":["bash","sh","zsh","fish","dash","ksh","csh","tcsh","source","export","alias","unalias","set","unset","test","if","for","while","case","function","eval","exec","trap","shift","getopts","declare","local","readonly","return","exit","env","printenv","shellcheck","expr","bc","let"]},
 {"id":"tmux","title":"Tmux","group":"Linux Command Library","commands":["tmux","screen","zellij","byobu","tmuxinator"]},
-{"id":"regex","title":"Regular Expressions","group":"Linux Command Library","commands":["grep","sed","awk","perl","rg","pcre2grep","pcregrep"]},
+{"id":"regex","title":"Regular Expressions","group":"Linux Command Library","commands":["grep","egrep","fgrep","zgrep","sed","awk","perl","rg","rga","ag","ack","ugrep","pcre2grep","pcregrep","pdfgrep","Select-String","findstr","sd","fd","grex","regex"]},
 {"id":"vim","title":"VIM Text Editor","group":"Linux Command Library","commands":["vim","vi","nvim","gvim","vimdiff","view","vimtutor","ex"]},
 {"id":"emacs","title":"Emacs Text Editor","group":"Linux Command Library","commands":["emacs","emacsclient","mg"]},
 {"id":"nano","title":"Nano Text Editor","group":"Linux Command Library","commands":["nano","rnano"]},

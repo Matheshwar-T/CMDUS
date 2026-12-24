@@ -18287,5 +18287,174 @@
     }
    }
   }
+ },
+ {
+  "name": "Select-String",
+  "aliases": [
+   "sls"
+  ],
+  "title": "Search text with patterns",
+  "description": "Finds lines in files or texts that match a regular expression. It is the `grep` of PowerShell.",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows",
+   "linux",
+   "macos"
+  ],
+  "implementation": "PowerShell 7 (Microsoft.PowerShell.Utility)",
+  "category": "powershell",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-Pattern"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Regular expression to search for."
+   },
+   {
+    "flags": [
+     "-Path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Files to search. Wildcards are allowed."
+   },
+   {
+    "flags": [
+     "-LiteralPath"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Files to search, with no wildcards."
+   },
+   {
+    "flags": [
+     "-InputObject"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text to search."
+   },
+   {
+    "flags": [
+     "-SimpleMatch"
+    ],
+    "description": "Read the pattern as plain text."
+   },
+   {
+    "flags": [
+     "-CaseSensitive"
+    ],
+    "description": "Capital and small letters matter. Without it they do not."
+   },
+   {
+    "flags": [
+     "-AllMatches"
+    ],
+    "description": "Find all matches in a line, not only the first."
+   },
+   {
+    "flags": [
+     "-NotMatch"
+    ],
+    "description": "Find the lines that do not match."
+   },
+   {
+    "flags": [
+     "-Context"
+    ],
+    "arg": "lines",
+    "argType": "text",
+    "description": "Also show lines around each match. Two numbers, such as `2,3`, mean before and after."
+   },
+   {
+    "flags": [
+     "-List"
+    ],
+    "description": "Show only the first match of each file."
+   },
+   {
+    "flags": [
+     "-Quiet"
+    ],
+    "description": "Return only `True`, or nothing."
+   },
+   {
+    "flags": [
+     "-Raw"
+    ],
+    "description": "Return only the texts, without file name and line number."
+   },
+   {
+    "flags": [
+     "-NoEmphasis"
+    ],
+    "description": "Do not mark the matches."
+   },
+   {
+    "flags": [
+     "-Include"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Search only files whose name matches this form."
+   },
+   {
+    "flags": [
+     "-Exclude"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Skip files whose name matches this form."
+   },
+   {
+    "flags": [
+     "-Encoding"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Text encoding of the files."
+   },
+   {
+    "flags": [
+     "-Culture"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Language rules for `-SimpleMatch`."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "regex",
+    "description": "Regular expression to search for."
+   },
+   {
+    "name": "path",
+    "type": "path",
+    "description": "Files to search.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "docs": "https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/select-string",
+  "verification": {
+   "status": "curated",
+   "source": "PowerShell documentation of Select-String",
+   "lastVerified": "2026-12-24"
+  },
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "Get-ChildItem",
+   "findstr"
+  ]
  }
 ]

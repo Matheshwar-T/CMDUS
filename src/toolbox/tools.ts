@@ -1,4 +1,7 @@
 /** Pure functions behind the Developer Toolbox. All run locally. */
+import { Builder } from '../engine/builder';
+import { readRegex } from '../engine/regex';
+import type { Diagnostic, SyntaxNode } from '../engine/types';
 
 // ---------- cron ----------
 const FIELDS = [
@@ -124,45 +127,13 @@ export function fromTimestamp(input: string): Date {
 }
 
 // ---------- regex explainer ----------
-const ESC: Record<string, string> = {
-  d: 'a digit (0-9)', D: 'a non-digit', w: 'a word character (letter, digit, _)', W: 'a non-word character', s: 'whitespace', S: 'non-whitespace',
-  b: 'a word boundary', B: 'a non-boundary', n: 'a newline', t: 'a tab', r: 'a carriage return',
-};
-export function explainRegex(p: string): { token: string; text: string }[] {
-  const out: { token: string; text: string }[] = [];
-  let i = 0;
-  const quant = () => {
-    const m = /^(\*|\+|\?|\{\d+(,\d*)?\})(\?)?/.exec(p.slice(i));
-    if (!m) return '';
-    i += m[0].length;
-    const q = m[1] === '*' ? 'zero or more times' : m[1] === '+' ? 'one or more times' : m[1] === '?' ? 'optionally' : m[2] === undefined ? `exactly ${m[1].slice(1, -1)} times` : m[2] === ',' ? `${m[1].slice(1, -2)} or more times` : `between ${m[1].slice(1, -1).replace(',', ' and ')} times`;
-    return ` — ${q}${m[3] ? ' (lazy: as few as possible)' : ''}`;
-  };
-  while (i < p.length && out.length < 500) {
-    const s = i;
-    const c = p[i];
-    let text: string;
-    if (c === '\\') { const e = p[i + 1] ?? ''; i += 2; text = ESC[e] ? `Matches ${ESC[e]}` : /\d/.test(e) ? `Back-reference to group ${e}` : `Literal '${e}'`; }
-    else if (c === '[') {
-      let k = i + 1; if (p[k] === '^') k++; if (p[k] === ']') k++;
-      while (k < p.length && p[k] !== ']') k += p[k] === '\\' ? 2 : 1;
-      const body = p.slice(i + 1, k);
-      i = Math.min(k + 1, p.length);
-      text = k >= p.length ? 'Unclosed character class' : body.startsWith('^') ? `Any one character except: ${body.slice(1)}` : `Any one character from: ${body}`;
-    } else if (c === '(') {
-      const m = /^\((\?:|\?=|\?!|\?<=|\?<!|\?<\w+>)?/.exec(p.slice(i))!;
-      i += m[0].length;
-      text = !m[1] ? 'Start of capture group' : m[1] === '?:' ? 'Start of non-capturing group' : m[1] === '?=' ? 'Start of lookahead (must be followed by)' : m[1] === '?!' ? 'Start of negative lookahead (must not be followed by)' : m[1] === '?<=' ? 'Start of lookbehind' : m[1] === '?<!' ? 'Start of negative lookbehind' : `Start of named group ${m[1].slice(2, -1)}`;
-    } else if (c === ')') { i++; text = 'End of group'; }
-    else if (c === '|') { i++; text = 'OR: alternative to everything before it in this group'; }
-    else if (c === '^') { i++; text = 'Start of line/string'; }
-    else if (c === '$') { i++; text = 'End of line/string'; }
-    else if (c === '.') { i++; text = 'Any character except newline'; }
-    else { while (i < p.length && !/[\\[()|^$.*+?{]/.test(p[i])) i++; if (i === s) i++; if (i - s > 1 && /[*+?{]/.test(p[i] ?? '')) i--; const lit = p.slice(s, i); text = `Literal text '${lit}'`; }
-    text += quant();
-    out.push({ token: p.slice(s, i), text });
-  }
-  return out;
+/** The parts of a pattern as rows. `depth` is the number of groups around a part. */
+export function explainRegex(p: string, flags = ''): { rows: { token: string; text: string; depth: number }[]; problems: Diagnostic[] } {
+  const b = new Builder(p), rows: { token: string; text: string; depth: number }[] = [];
+  readRegex(b, 0, p.length, 'any', undefined, flags);
+  const walk = (list: SyntaxNode[], depth: number) => { for (const n of list) { if (rows.length >= 500) return; rows.push({ token: n.raw, text: n.explanation ?? '', depth }); walk(n.children, depth + 1); } };
+  walk(b.nodes, 0);
+  return { rows, problems: b.diagnostics };
 }
 
 export const MAX_CSS = 200_000;

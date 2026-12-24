@@ -3,7 +3,7 @@ import type { Environment, RiskTag } from '../engine/types';
 
 export type ArgType =
   | 'path' | 'file' | 'directory' | 'pattern' | 'regex' | 'text' | 'url' | 'host' | 'user-host'
-  | 'number' | 'mode' | 'image' | 'command' | 'name' | 'port' | 'any';
+  | 'number' | 'mode' | 'image' | 'command' | 'name' | 'port' | 'sed' | 'any';
 
 export interface OptionSpec {
   /** Every spelling: ["-l", "--long"] or ["/A"] or ["-Path"]. */

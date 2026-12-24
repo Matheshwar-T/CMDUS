@@ -1,5 +1,4 @@
 /** Explainers for non-shell languages used in cheat sheets: JSON, YAML, TOML, HTML, CSS, JavaScript, Vue, Nix, Lua, Arduino, Markdown, regex and key sequences. */
-import { explainRegex } from '../toolbox/tools';
 import { MAX_DEPTH } from './script';
 import { Builder, code, type Out } from './builder';
 import { arduino } from './arduino';
@@ -7,6 +6,7 @@ import { html } from './html';
 import { javascript } from './js';
 import { lua } from './lua';
 import { nix } from './nix';
+import { regex } from './regex';
 import { vue } from './vue';
 import { json } from './json';
 import { looksLikeHelm, manifestKey, manifestOf, manifestValue, templateText, type Manifest } from './k8s';
@@ -517,24 +517,7 @@ function markdown(src: string): Out {
   return b;
 }
 
-// ---------------------------------------------------------------- regex and keys
-
-function regex(src: string): Out {
-  const b = new Builder(src);
-  let p = 0;
-  while (p < src.length) {
-    const end = b.lineEnd(p);
-    let i = p;
-    for (const t of explainRegex(src.slice(p, end))) {
-      // Built directly: spaces are significant in a regex, so ranges are not trimmed.
-      b.nodes.push({ id: `r${i}`, kind: /[()|]/.test(t.token[0]) ? 'operator' : /[\\[.^$]/.test(t.token[0]) ? 'keyword' : 'string', start: i, end: i + t.token.length, raw: t.token, explanation: `${t.text}.`, confidence: 'verified', children: [] });
-      i += t.token.length;
-    }
-    p = end + 1;
-  }
-  try { if (!src.includes('\n')) new RegExp(src); } catch (e) { b.error((e as Error).message, 0, src.length); }
-  return b;
-}
+// ---------------------------------------------------------------- keys
 
 const KEYS = /<([^<>\s]|[^<>\n]+)>/g;
 /** True for tldr key sequences such as `<Ctrl b><d>`; `<path/to/file>` is not one. */

@@ -22,6 +22,7 @@ import { analogVoltage, ledResistor, timer1 } from '../toolbox/arduino';
 import { jsonToTypeScript } from '../toolbox/typescript';
 import { jsonToPerl } from '../toolbox/perl';
 import { jsonToRuby } from '../toolbox/ruby';
+import { CODE_LANGS, EXAMPLES, regexCode, type CodeLang } from '../toolbox/regex';
 import { jsonToLua } from '../toolbox/lua';
 import { jsonToNix } from '../toolbox/nix';
 import { jsonToKotlin } from '../toolbox/kotlin';
@@ -31,7 +32,7 @@ import { jsonToDart } from '../toolbox/dart';
 import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../toolbox/tools';
 
 const TOOLS = [
-  ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'Regex tester & explainer'],
+  ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'RegEx tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
   ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
@@ -100,22 +101,26 @@ function Validate() {
   );
 }
 
+type RegexResult = { ok: boolean; error?: string; matches?: { index: number; text: string; groups: (string | undefined)[] }[]; names?: string[]; replaced?: string };
 function Regex() {
-  const [pattern, setPattern] = useState('(\\d{3})-(\\d{4})');
-  const [flags, setFlags] = useState('g');
-  const [text, setText] = useState('Call 555-1234 or 555-9876.');
-  const [res, setRes] = useState<{ ok: boolean; error?: string; matches?: { index: number; text: string; groups: (string | undefined)[] }[] } | null>(null);
+  const [pattern, setPattern] = useState(EXAMPLES[0].pattern);
+  const [flags, setFlags] = useState(EXAMPLES[0].flags);
+  const [text, setText] = useState(EXAMPLES[0].text);
+  const [replace, setReplace] = useState(EXAMPLES[0].replace);
+  const [lang, setLang] = useState<CodeLang>('JavaScript');
+  const [res, setRes] = useState<RegexResult | null>(null);
   const worker = useRef<Worker | null>(null);
+  const used = flags.replace(/[^dgimsuvy]/g, '');
   useEffect(() => {
-    if (pattern.length > 2000 || text.length > 200000) { setRes({ ok: false, error: 'Input too large for the tester.' }); return; }
+    if (pattern.length > 2000 || text.length > 200000 || replace.length > 2000) { setRes({ ok: false, error: 'Input too large for the tester.' }); return; }
     worker.current?.terminate();
     const w = new Worker(new URL('../toolbox/regex.worker.ts', import.meta.url), { type: 'module' });
     worker.current = w;
     const timer = setTimeout(() => { w.terminate(); setRes({ ok: false, error: 'Stopped after 1 second: the pattern is too slow on this text (possible catastrophic backtracking).' }); }, 1000);
     w.onmessage = e => { clearTimeout(timer); setRes(e.data); w.terminate(); };
-    w.postMessage({ pattern, flags: flags.replace(/[^gimsuy]/g, ''), text });
+    w.postMessage({ pattern, flags: used, text, replace });
     return () => { clearTimeout(timer); w.terminate(); };
-  }, [pattern, flags, text]);
+  }, [pattern, used, text, replace]);
   const highlighted = useMemo(() => {
     if (!res?.ok || !res.matches) return text;
     const parts: (string | ReactNode)[] = [];
@@ -124,15 +129,32 @@ function Regex() {
     parts.push(text.slice(pos));
     return parts;
   }, [res, text]);
+  const parts = useMemo(() => explainRegex(pattern.slice(0, 2000), used), [pattern, used]);
+  const snippet = regexCode(pattern, used, lang);
+  const groupCount = res?.matches?.[0]?.groups.length ?? 0;
+  const load = (name: string) => { const e = EXAMPLES.find(x => x.name === name); if (e) { setPattern(e.pattern); setFlags(e.flags); setText(e.text); setReplace(e.replace); } };
   return (
     <div className="stack">
-      <div className="row"><label htmlFor="re-p">Pattern</label><input id="re-p" className="mono" style={{ flex: 1 }} value={pattern} onChange={e => setPattern(e.target.value)} /><label htmlFor="re-f">Flags</label><input id="re-f" className="mono" style={{ width: 70 }} value={flags} onChange={e => setFlags(e.target.value)} /></div>
+      <div className="row"><label htmlFor="re-x">Example</label><select id="re-x" value={EXAMPLES.find(e => e.pattern === pattern)?.name ?? ''} onChange={e => load(e.target.value)}><option value="">Own pattern</option>{EXAMPLES.map(e => <option key={e.name}>{e.name}</option>)}</select></div>
+      <div className="row"><label htmlFor="re-p">Pattern</label><input id="re-p" className="mono" style={{ flex: 1 }} value={pattern} spellCheck={false} onChange={e => setPattern(e.target.value)} /><label htmlFor="re-f">Flags</label><input id="re-f" className="mono" style={{ width: 70 }} value={flags} spellCheck={false} onChange={e => setFlags(e.target.value)} /></div>
+      <p className="muted" style={{ fontSize: 13 }}>Flags: <code>g</code> all matches, <code>i</code> ignore case, <code>m</code> <code>^</code> and <code>$</code> at each line, <code>s</code> <code>.</code> also matches line breaks, <code>u</code> Unicode.</p>
       <textarea rows={4} aria-label="Test text" value={text} onChange={e => setText(e.target.value)} />
       {res && !res.ok && <Err msg={res.error ?? ''} />}
-      {res?.ok && <><p>{res.matches!.length} match(es) (JavaScript regex engine):</p><pre className="code out">{highlighted}</pre>
-        {res.matches!.some(m => m.groups.length) && <table><thead><tr><th>Match</th>{res.matches![0].groups.map((_, k) => <th key={k}>Group {k + 1}</th>)}</tr></thead><tbody>{res.matches!.slice(0, 50).map((m, k) => <tr key={k}><td><code>{m.text}</code></td>{m.groups.map((g, j) => <td key={j}><code>{g ?? '—'}</code></td>)}</tr>)}</tbody></table>}</>}
+      {parts.problems.map((d, k) => <p key={k} className={d.severity === 'error' ? 'err' : 'muted'}>{d.severity === 'error' ? 'Error' : 'Warning'}: <InlineMarkdown source={d.message} /></p>)}
+      {res?.ok && <><p>{res.matches!.length === 1 ? '1 match' : `${res.matches!.length}${res.matches!.length >= 1000 ? ' or more' : ''} matches`} (JavaScript regex engine):</p><pre className="code out">{highlighted}</pre>
+        {groupCount > 0 && <table><thead><tr><th>Match</th>{res.matches![0].groups.map((_, k) => <th key={k}>Group {k + 1}</th>)}</tr></thead><tbody>{res.matches!.slice(0, 50).map((m, k) => <tr key={k}><td><code>{m.text}</code></td>{m.groups.map((g, j) => <td key={j}><code>{g ?? '—'}</code></td>)}</tr>)}</tbody></table>}
+        {!!res.names?.length && <p className="muted">Named groups: {res.names.map((n, k) => <span key={n}>{k ? ', ' : ''}<code>{n}</code></span>)}</p>}</>}
+      <h3>Replace</h3>
+      <div className="row"><label htmlFor="re-r">Replace with</label><input id="re-r" className="mono" style={{ flex: 1 }} value={replace} spellCheck={false} onChange={e => setReplace(e.target.value)} /></div>
+      <p className="muted" style={{ fontSize: 13 }}><code>$1</code> is the first group, <code>$&amp;</code> the whole match, <code>{'$<name>'}</code> a named group.</p>
+      {res?.ok && <pre className="code out" aria-label="Text after replacing">{res.replaced}</pre>}
       <h3>Pattern breakdown</h3>
-      <table><tbody>{explainRegex(pattern).map((t, k) => <tr key={k}><td><code>{t.token}</code></td><td>{t.text}</td></tr>)}</tbody></table>
+      <div className="row"><Link className="btn" to={`/explain?c=${encodeURIComponent(pattern)}&env=regex`}>Open in Explain</Link></div>
+      <table><tbody>{parts.rows.map((t, k) => <tr key={k}><td style={{ paddingLeft: 8 + Math.min(t.depth, 8) * 16 }}><code>{t.token}</code></td><td><InlineMarkdown source={t.text} /></td></tr>)}</tbody></table>
+      <h3>Use it in code</h3>
+      <div className="row"><label htmlFor="re-l">Language</label><select id="re-l" value={lang} onChange={e => setLang(e.target.value as CodeLang)}>{CODE_LANGS.map(l => <option key={l}>{l}</option>)}</select><button onClick={() => navigator.clipboard?.writeText(snippet.code)}>Copy</button></div>
+      <pre className="code out">{snippet.code}</pre>
+      {snippet.notes.map(n => <p key={n} className="muted"><InlineMarkdown source={n} /></p>)}
     </div>
   );
 }

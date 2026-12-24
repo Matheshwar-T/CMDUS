@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.37.0 — 2026-12-24
+
+- RegEx everywhere: a new explainer reads nested groups, sets, look-around, named groups, flags and references. It knows basic, extended, Perl and Rust syntax. Patterns are detected automatically.
+- The pattern inside `grep`, `sed`, `rg`, `fd`, `sd`, `ag`, `ack`, `pcre2grep`, `pdfgrep` and `Select-String` is explained part by part, with the syntax that the options choose. The same holds for `sed` scripts with addresses, `s`, `d`, `p` and the other commands.
+- It finds common mistakes: brackets that are never closed, `[A-z]`, words in a set, `^a|b$`, a dot that should be `\.`, missing groups, `|` or `\d` in plain `grep`, look-around in `rg` without `-P`, and patterns that can take extremely long.
+- Specs for `rg`, `rga`, `ag`, `ack`, `pcre2grep`, `sd`, `fd`, `grex`, `pdfgrep`, `egrep`, `fgrep`, `zgrep` and `Select-String`; `grep` and `sed` got their missing options. Option names are checked against the sources or help texts.
+- After `grep -e` or `sed -e`, the first argument is explained as a file.
+- Toolbox: the RegEx tester replaces text, has 14 example patterns, shows named groups and writes code for JavaScript, Python, Java, C#, Go, PHP, Ruby and `grep`.
+- Full RegEx cheat sheet, a tip about `^` and `$`, and more tools in the Regular Expressions category.
+
 ## 0.36.0 — 2026-12-24
 
 - Lua everywhere: specs for `lua`, `luac`, `luajit`, `luarocks` with all its subcommands, `busted`, `luacheck`, `stylua`, `selene`, `lua-language-server` and `love`, with option names checked against the sources. The code after `lua -e` is explained too.

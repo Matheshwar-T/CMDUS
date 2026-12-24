@@ -15,7 +15,10 @@ import { parsePowerShell } from './powershell';
 import { explainSql } from './sql';
 import { findSecrets } from './secrets';
 import { code } from './builder';
+import { Builder, type Out } from './builder';
 import { lua } from './lua';
+import { readRegex, type Flavor } from './regex';
+import { sed } from './sed';
 import { MAX_INPUT, isCommand, type Part, type Script, type SimpleCommand, type Token, type Word } from './script';
 import type { CommandSummary, Confidence, Diagnostic, Environment, Explanation, RiskTag, SyntaxKind, SyntaxNode } from './types';
 
@@ -132,6 +135,8 @@ interface Ctx {
   risks: Set<RiskTag>;
   flow: string[];
   n: number;
+  /** Patterns of the commands that are being explained. How to read them depends on the options. */
+  patterns?: { n: SyntaxNode; w: Word; program: string; type: ArgType }[];
   /** How many `cmd /c "..."` surround this place. */
   nested?: number;
 }
@@ -303,7 +308,12 @@ function explainLua(ctx: Ctx, w: Word, parent: string): SyntaxNode {
   const quote = /^(['"])[\s\S]*\1$/.test(w.raw) && w.raw.length > 1 ? 1 : 0, start = w.start + quote, text = ctx.src.slice(start, w.end - quote);
   const out = node(ctx, 'option-value', w.start, w.end, w.raw, 'Lua code to run.', 'verified', { parent });
   if (text !== w.value || !w.raw.startsWith("'") && /[\\$`]/.test(text)) return out;
-  const r = lua(text);
+  embed(ctx, lua(text), start, out);
+  return out;
+}
+
+/** Puts the parts of an inner language below the word that contains it. */
+function embed(ctx: Ctx, r: Out, start: number, out: SyntaxNode) {
   const move = (n: SyntaxNode, up: string): SyntaxNode => {
     const m = node(ctx, n.kind, n.start + start, n.end + start, n.raw, n.explanation ?? '', n.confidence, { parent: up });
     m.children = n.children.map(c => move(c, m.id));
@@ -311,7 +321,42 @@ function explainLua(ctx: Ctx, w: Word, parent: string): SyntaxNode {
   };
   out.children = r.nodes.map(n => move(n, out.id));
   ctx.diagnostics.push(...r.diagnostics.map(d => ({ ...d, start: d.start + start, end: d.end + start })));
-  return out;
+}
+
+/** Programs that read regular expressions: the syntax without options, then options that change it. An empty syntax means plain text. */
+const PATTERNS: Record<string, [Flavor, Record<string, Flavor | ''>]> = {
+  grep: ['bre', { '-E': 'ere', '-P': 'pcre', '-F': '' }], egrep: ['ere', { '-P': 'pcre', '-F': '' }], fgrep: ['ere', { '--regexp': '', '-E': 'ere' }], zgrep: ['bre', { '-E': 'ere', '-P': 'pcre', '-F': '' }], pdfgrep: ['ere', { '-P': 'pcre', '-F': '' }],
+  sed: ['bre', { '-E': 'ere' }], rg: ['rust', { '-P': 'pcre', '-F': '' }], rga: ['rust', { '-P': 'pcre', '-F': '' }], fd: ['rust', { '--glob': '', '-F': '', '--exact': '' }], sd: ['rust', { '-F': '' }],
+  ag: ['pcre', { '-Q': '' }], ack: ['pcre', { '-Q': '' }], pcre2grep: ['pcre', { '-F': '' }], 'Select-String': ['pcre', { '-SimpleMatch': '' }],
+};
+/** With these options, the first argument is a file and not the pattern. */
+const PATTERN_ELSEWHERE: Record<string, string[]> = { grep: ['-e', '-f'], egrep: ['-e', '-f'], fgrep: ['-e', '-f'], zgrep: ['-e', '-f'], pdfgrep: ['-e', '-f'], pcre2grep: ['-e', '-f'], sed: ['-e', '-f'], rg: ['-e', '-f', '--files', '--type-list'], rga: ['-e', '-f', '--files', '--type-list', '--rga-list-adapters'], ag: ['-g', '--list-file-types'], ack: ['--match', '-f', '-g', '--help-types'], 'Select-String': ['-Pattern'] };
+/** All spellings of the options that were used. */
+const usedFlags = (out: SyntaxNode[]) => new Set(out.flatMap(n => (n.kind === 'option' ? [n, ...n.children] : [])).flatMap(n => (n.kind === 'option' ? (n.role && n.role !== 'combined flags' ? n.role.split(', ') : [n.raw.replace(/=.*/s, '')]) : [])));
+
+const CONTEXT_NUMBER = new Set(['grep', 'egrep', 'fgrep', 'zgrep']);
+
+/** Explains the inside of the patterns of a command, unless the shell changes them first. */
+function explainPatterns(ctx: Ctx, program: string, name: string, out: SyntaxNode[]) {
+  const list = ctx.patterns?.filter(p => p.program === program || p.program === name) ?? [];
+  if (!list.length) return;
+  ctx.patterns = ctx.patterns!.filter(p => !list.includes(p));
+  if (!Object.hasOwn(PATTERNS, name)) return;
+  const [usual, changes] = PATTERNS[name], used = usedFlags(out);
+  let flavor: Flavor | '' = name === 'fgrep' ? '' : usual;
+  for (const [f, to] of Object.entries(changes)) if (used.has(f)) flavor = to;
+  if (!flavor) return;
+  for (const { n, w, type } of list) {
+    const quote = /^(['"])[\s\S]*\1$/.test(w.raw) && w.raw.length > 1 ? w.raw[0] : '', start = w.start + quote.length, text = ctx.src.slice(start, w.end - quote.length);
+    if (!text || n.children.length || text.includes('{{') || w.parts.some(p => !['literal', 'single', 'double', 'glob'].includes(p.kind) || p.inner)) continue;
+    if (quote ? text.includes(quote) || quote === '"' && ctx.env !== 'cmd' && /`|\$[\w({]/.test(text) || quote === '"' && ctx.env === 'bash' && /\\[\\$"\n]/.test(text) : text !== w.value) continue;
+    if (type === 'sed') { const r = sed(text, flavor); if (r) embed(ctx, r, start, n); continue; }
+    const b = new Builder(text);
+    readRegex(b, 0, text.length, flavor, undefined, '');
+    // One plain word needs no part of its own.
+    if (/^[\w -]+$/.test(text)) continue;
+    embed(ctx, b, start, n);
+  }
 }
 
 /** `cmd /c "dir /s & cls"`: the rest of the line is a command line of its own. */
@@ -555,7 +600,8 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   // non-variadic arg after a variadic one takes the last word, as in cp src... dst).
   // With `perl -e code` there is no script file: every word is an argument.
   const inline = /^(perl|ruby)$/.test(spec.name) && levels.length === 1 && out.some(n => n.kind === 'option' && [n, ...n.children].some(c => /^-?[eE]$/.test(c.raw) || /^-[eE][^A-Za-z]/.test(c.raw)));
-  const argSpecs = inline ? level.args.filter(a => a.name !== 'script') : level.args.length ? level.args : levels.slice(0, -1).flatMap(l => l.args).filter(a => !a.topLevel);
+  const elsewhere = Object.hasOwn(PATTERN_ELSEWHERE, spec.name) && PATTERN_ELSEWHERE[spec.name].some(f => usedFlags(out).has(f));
+  const argSpecs = inline || elsewhere ? level.args.filter(a => !['script', 'pattern'].includes(a.name)) : level.args.length ? level.args : levels.slice(0, -1).flatMap(l => l.args).filter(a => !a.topLevel);
   const after = argSpecs.find(a => a.afterDashes);
   const cut = after ? Math.min(dashes, positionals.length) : positionals.length;
   const plain = argSpecs.filter(a => !a.afterDashes), before = positionals.slice(0, cut);
@@ -587,11 +633,12 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
     if (a.type === 'url' || a.type === 'host' || a.type === 'user-host') risks.add('network');
   }
   for (const l of levels) for (const a of l.args) {
-    if (!a.optional && !a.variadic && positionals.length === 0 && !started && spec.name !== 'start' && l === level && level.args.length && !out.some(n => n.kind === 'option-value' || n.raw === '--version' || n.raw === '--help')) {
+    if (!a.optional && !a.variadic && positionals.length === 0 && !started && !elsewhere && spec.name !== 'start' && l === level && level.args.length && !out.some(n => n.kind === 'option-value' || n.raw === '--version' || n.raw === '--help')) {
       ctx.diagnostics.push({ severity: 'warning', message: `${name}: missing required argument '${a.name}'.`, start: first.start, end: words[words.length - 1].end });
       break;
     }
   }
+  explainPatterns(ctx, name, spec.name, out);
   if (spec.name === 'rm' && positionals.some(p => ['/', '/*', '~', '~/', '$HOME', '.', '*'].includes(p.value))) {
     ctx.diagnostics.push({ severity: 'warning', message: 'rm targets a root, home, current or wildcard location: this can delete a very large amount of data.', start: first.start, end: words[words.length - 1].end });
     risks.add('data-loss');
@@ -738,6 +785,11 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
     if (levels[0].bools && next && /^(true|false)$/i.test(next.raw)) { out.push(node(ctx, 'option-value', next.start, next.end, next.raw, /^t/i.test(next.raw) ? `Turns ${raw} on.` : `Turns ${raw} off.`, 'verified', { parent: n.id, command: program })); return 2; }
     return 1;
   }
+  // grep -3: the number itself is the option.
+  if (/^-\d+$/.test(raw) && CONTEXT_NUMBER.has(program)) {
+    out.push(node(ctx, 'option', w.start, w.end, raw, `Also show ${+raw.slice(1)} lines around each match. Same as \`-C ${+raw.slice(1)}\`.`, 'verified', { parent, command: program }));
+    return 1;
+  }
   // -n5 style attached value
   if (ctx.env === 'bash' && /^-[A-Za-z][^-]/.test(raw)) {
     const so = findOption(levels, raw.slice(0, 2), false);
@@ -804,6 +856,7 @@ function typedValue(ctx: Ctx, w: Word, type: ArgType, text: string, parent: stri
   if (['path', 'file', 'directory'].includes(type) && !w.parts.some(p => p.kind === 'placeholder' || p.kind === 'subst' || p.kind === 'backtick')) {
     n.children = explainPath(w, ctx.env).map(p => node(ctx, 'path-part', p.start, p.end, p.raw, p.text, 'verified', { parent: n.id }));
   }
+  if ((type === 'regex' || type === 'sed') && program) (ctx.patterns ??= []).push({ n, w, program, type });
   if (w.quoted && !w.parts.some(p => p.kind === 'subst')) {
     const q = w.parts.find(p => p.kind === 'single' || p.kind === 'double');
     if (q) n.explanation += q.kind === 'single' ? ' Single quotes keep the text exactly as written.' : ctx.env === 'powershell' ? ' Double quotes allow $variable expansion inside.' : ctx.env === 'cmd' ? ' Double quotes keep spaces together.' : ' Double quotes keep spaces together while still expanding $variables.';

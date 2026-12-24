@@ -8,7 +8,7 @@
     "commands": 7729,
     "uniqueNames": 7553,
     "examples": 33731,
-    "categorized": 2258,
+    "categorized": 2259,
     "byPlatform": {
       "android": 23,
       "bsd": 20,
@@ -22,7 +22,7 @@
     }
   },
   "shards": {
-    "a": "a8edadf600ba02f63e538d165fa2aca8464e2459c890374cdf15e8680b5942c2",
+    "a": "bd98dffff73d9ef24de7f881e6a2977195bd7f6488918591725d89fa2b45175b",
     "b": "ebf3810587398b0f9b5f150f834285deb2291e6fe6079be0df454f5b1e3f5902",
     "c": "f8fb82338df019c2d1827eda3e65f10379b24289ff9b69178a00127877b3970f",
     "d": "803b7c2f2bb78bb8cfb62c546a31a362ba59b03e28f1da4b2837c36209729dfa",
@@ -51,6 +51,6 @@
     "v": "fac3f75e92b911efcc6c58cc29245b085382d873d3c4ef2730d8e3ca9303a153",
     "x": "84775465584d240a7f9a3cf587b6ff73038f8a5bbeb5f115e66865d6cb7e382c",
     "y": "814ce6bb2781763228c3163ff16a2c6f4415a739df832ce9e5f6d2f00c82f796",
-    "z": "c7e22d8379f2e1c9a9bad397795fee583b81561c0c24f98696a66f8335027c48"
+    "z": "1a6187bfa7dec8a030db506c7fa0b06df6c692615e67c5037d3f9f2e413720b2"
   }
 }

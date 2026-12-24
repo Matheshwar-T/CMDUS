@@ -43,7 +43,8 @@ function describe(raw: string, values: number[], f: typeof FIELDS[number]): stri
   return `${f.name} ${values.map(fmt).join(', ')}`;
 }
 
-export function explainCron(expr: string, from = new Date()): CronResult {
+/** Reads a cron expression without looking for its next times. */
+export function cronSummary(expr: string): Omit<CronResult, 'next'> {
   const src = MACROS[expr.trim().toLowerCase()] ?? expr.trim();
   const parts = src.split(/\s+/);
   if (parts.length !== 5) throw new Error(`Expected 5 fields (minute hour day month weekday), got ${parts.length}.`);
@@ -52,6 +53,11 @@ export function explainCron(expr: string, from = new Date()): CronResult {
   const time = mi.values.length === 1 && ho.values.length === 1 ? `At ${String(ho.values[0]).padStart(2, '0')}:${String(mi.values[0]).padStart(2, '0')}` : `At ${mi.text} past ${ho.text}`;
   const day = dom.raw === '*' && dow.raw === '*' ? 'every day' : [dom.raw !== '*' ? `on ${dom.text}` : '', dow.raw !== '*' ? `${dom.raw !== '*' ? 'or ' : 'on '}${dow.values.map(v => DOW[v]).join(', ')}` : ''].filter(Boolean).join(' ');
   const month = mo.raw === '*' ? '' : ` in ${mo.values.map(v => MON[v]).join(', ')}`;
+  return { fields, summary: `${time}, ${day}${month}.` };
+}
+
+export function explainCron(expr: string, from = new Date()): CronResult {
+  const { fields, summary } = cronSummary(expr), [mi, ho, dom, mo, dow] = fields;
   // Next runs: brute force minute by minute, capped at ~1 year. Classic cron ORs day-of-month and day-of-week when both are restricted.
   const next: Date[] = [];
   const d = new Date(from.getTime());
@@ -63,7 +69,7 @@ export function explainCron(expr: string, from = new Date()): CronResult {
     if (mi.values.includes(d.getMinutes()) && ho.values.includes(d.getHours()) && mo.values.includes(d.getMonth() + 1) && dayOk) next.push(new Date(d));
     d.setMinutes(d.getMinutes() + 1);
   }
-  return { fields, summary: `${time}, ${day}${month}.`, next };
+  return { fields, summary, next };
 }
 
 // ---------- permissions ----------

@@ -193275,5 +193275,682 @@
    "source": "Vim 9.2 `xxd -h`",
    "lastVerified": "2026-12-24"
   }
+ },
+ {
+  "name": "act",
+  "title": "act",
+  "description": "Runs workflows of GitHub Actions on this computer, in Docker containers.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "github",
+  "combinable": true,
+  "booleanValues": true,
+  "options": [
+   {
+    "flags": [
+     "-l",
+     "--list"
+    ],
+    "description": "List the workflows and jobs."
+   },
+   {
+    "flags": [
+     "-g",
+     "--graph"
+    ],
+    "description": "Draw the order of the jobs."
+   },
+   {
+    "flags": [
+     "-n",
+     "--dryrun"
+    ],
+    "description": "Check the workflow without starting containers."
+   },
+   {
+    "flags": [
+     "-j",
+     "--job"
+    ],
+    "arg": "job-id",
+    "argType": "text",
+    "description": "Run only this job."
+   },
+   {
+    "flags": [
+     "-W",
+     "--workflows"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "File or directory with workflows. Default: `./.github/workflows/`."
+   },
+   {
+    "flags": [
+     "-e",
+     "--eventpath"
+    ],
+    "arg": "file",
+    "argType": "path",
+    "description": "JSON file with the data of the event."
+   },
+   {
+    "flags": [
+     "--detect-event"
+    ],
+    "description": "Use the first event of the workflow."
+   },
+   {
+    "flags": [
+     "-s",
+     "--secret"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Give a secret as `NAME=value`. With only `NAME`, `act` reads the environment or asks. A value on the command line stays in the history of the shell."
+   },
+   {
+    "flags": [
+     "--secret-file"
+    ],
+    "arg": "file",
+    "argType": "path",
+    "description": "File with secrets. Default: `.secrets`. Keep it out of Git."
+   },
+   {
+    "flags": [
+     "--var"
+    ],
+    "arg": "name=value",
+    "argType": "text",
+    "description": "Give a configuration variable as `NAME=value`."
+   },
+   {
+    "flags": [
+     "--var-file"
+    ],
+    "arg": "file",
+    "argType": "path",
+    "description": "File with configuration variables. Default: `.vars`."
+   },
+   {
+    "flags": [
+     "--env"
+    ],
+    "arg": "name=value",
+    "argType": "text",
+    "description": "Give an environment variable as `NAME=value`."
+   },
+   {
+    "flags": [
+     "--env-file"
+    ],
+    "arg": "file",
+    "argType": "path",
+    "description": "File with environment variables. Default: `.env`."
+   },
+   {
+    "flags": [
+     "--input"
+    ],
+    "arg": "name=value",
+    "argType": "text",
+    "description": "Give an input of the workflow as `name=value`."
+   },
+   {
+    "flags": [
+     "--input-file"
+    ],
+    "arg": "file",
+    "argType": "path",
+    "description": "File with inputs. Default: `.input`."
+   },
+   {
+    "flags": [
+     "--matrix"
+    ],
+    "arg": "name:value",
+    "argType": "text",
+    "description": "Run only this part of the matrix, e.g. `node:24`."
+   },
+   {
+    "flags": [
+     "-P",
+     "--platform"
+    ],
+    "arg": "label=image",
+    "argType": "text",
+    "description": "Image for a runner label, e.g. `ubuntu-latest=catthehacker/ubuntu:act-latest`."
+   },
+   {
+    "flags": [
+     "--container-architecture"
+    ],
+    "arg": "platform",
+    "argType": "text",
+    "description": "Processor of the containers, e.g. `linux/amd64`."
+   },
+   {
+    "flags": [
+     "--container-daemon-socket"
+    ],
+    "arg": "uri",
+    "argType": "text",
+    "description": "Address of the Docker socket. `-` does not mount it into the containers."
+   },
+   {
+    "flags": [
+     "--container-options"
+    ],
+    "arg": "options",
+    "argType": "text",
+    "description": "More options of Docker for the job container."
+   },
+   {
+    "flags": [
+     "--container-options-policy"
+    ],
+    "arg": "policy",
+    "argType": "text",
+    "description": "What workflows may ask of Docker: `auto` limits options and host paths if the Docker socket is `-`, `restrict` always limits them, `allow` permits them."
+   },
+   {
+    "flags": [
+     "--container-cap-add"
+    ],
+    "arg": "capability",
+    "argType": "text",
+    "description": "Kernel capability to add to the containers."
+   },
+   {
+    "flags": [
+     "--container-cap-drop"
+    ],
+    "arg": "capability",
+    "argType": "text",
+    "description": "Kernel capability to remove from the containers."
+   },
+   {
+    "flags": [
+     "--privileged"
+    ],
+    "description": "Give the containers nearly full access to this computer."
+   },
+   {
+    "flags": [
+     "--userns"
+    ],
+    "arg": "namespace",
+    "argType": "text",
+    "description": "User namespace for the containers."
+   },
+   {
+    "flags": [
+     "--network"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Docker network for the containers. Default: `host`."
+   },
+   {
+    "flags": [
+     "-r",
+     "--reuse"
+    ],
+    "description": "Keep the containers after success, so that the next run starts with their state."
+   },
+   {
+    "flags": [
+     "-b",
+     "--bind"
+    ],
+    "description": "Use the working directory itself instead of a copy. Jobs can change your files."
+   },
+   {
+    "flags": [
+     "--rm"
+    ],
+    "description": "Remove the containers and volumes after a failure too."
+   },
+   {
+    "flags": [
+     "-p",
+     "--pull"
+    ],
+    "description": "Get images even if they are here. This is the default; `--pull=false` turns it off."
+   },
+   {
+    "flags": [
+     "--rebuild"
+    ],
+    "description": "Build the images of local actions again. This is the default; `--rebuild=false` turns it off."
+   },
+   {
+    "flags": [
+     "--use-gitignore"
+    ],
+    "description": "Do not copy files that `.gitignore` names. This is the default; `--use-gitignore=false` turns it off."
+   },
+   {
+    "flags": [
+     "-w",
+     "--watch"
+    ],
+    "description": "Run again when files change."
+   },
+   {
+    "flags": [
+     "--validate"
+    ],
+    "description": "Only check the workflows."
+   },
+   {
+    "flags": [
+     "--strict"
+    ],
+    "description": "Check with the strict rules for workflows."
+   },
+   {
+    "flags": [
+     "--no-recurse"
+    ],
+    "description": "Do not look for workflows in subdirectories."
+   },
+   {
+    "flags": [
+     "-C",
+     "--directory"
+    ],
+    "arg": "directory",
+    "argType": "path",
+    "description": "Working directory."
+   },
+   {
+    "flags": [
+     "-a",
+     "--actor"
+    ],
+    "arg": "user",
+    "argType": "text",
+    "description": "User who started the event. Default: `nektos/act`."
+   },
+   {
+    "flags": [
+     "--defaultbranch"
+    ],
+    "arg": "branch",
+    "argType": "text",
+    "description": "Name of the main branch."
+   },
+   {
+    "flags": [
+     "--remote-name"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Git remote that gives the address of the repository. Default: `origin`."
+   },
+   {
+    "flags": [
+     "--github-instance"
+    ],
+    "arg": "host",
+    "argType": "text",
+    "description": "Address of GitHub Enterprise Server. Default: `github.com`."
+   },
+   {
+    "flags": [
+     "--replace-ghe-action-with-github-com"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "With GitHub Enterprise Server: get this action from github.com."
+   },
+   {
+    "flags": [
+     "--replace-ghe-action-token-with-github-com"
+    ],
+    "arg": "token",
+    "argType": "text",
+    "description": "Token for private actions on github.com."
+   },
+   {
+    "flags": [
+     "--artifact-server-path"
+    ],
+    "arg": "directory",
+    "argType": "path",
+    "description": "Directory for uploaded artifacts. Without it, uploads do not work."
+   },
+   {
+    "flags": [
+     "--artifact-server-addr"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Address of the artifact server."
+   },
+   {
+    "flags": [
+     "--artifact-server-port"
+    ],
+    "arg": "port",
+    "argType": "number",
+    "description": "Port of the artifact server. Default: 34567."
+   },
+   {
+    "flags": [
+     "--no-cache-server"
+    ],
+    "description": "Turn off the cache server."
+   },
+   {
+    "flags": [
+     "--cache-server-path"
+    ],
+    "arg": "directory",
+    "argType": "path",
+    "description": "Directory for caches."
+   },
+   {
+    "flags": [
+     "--cache-server-addr"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Address of the cache server."
+   },
+   {
+    "flags": [
+     "--cache-server-port"
+    ],
+    "arg": "port",
+    "argType": "number",
+    "description": "Port of the cache server. `0` takes a free one."
+   },
+   {
+    "flags": [
+     "--cache-server-external-url"
+    ],
+    "arg": "url",
+    "argType": "text",
+    "description": "Address of the cache server behind a proxy, without a slash at the end."
+   },
+   {
+    "flags": [
+     "--action-cache-path"
+    ],
+    "arg": "directory",
+    "argType": "path",
+    "description": "Directory for downloaded actions."
+   },
+   {
+    "flags": [
+     "--action-offline-mode"
+    ],
+    "description": "Use downloaded actions and images without asking the network again."
+   },
+   {
+    "flags": [
+     "--use-new-action-cache"
+    ],
+    "description": "Use the new cache for actions."
+   },
+   {
+    "flags": [
+     "--local-repository"
+    ],
+    "arg": "repo=path",
+    "argType": "text",
+    "description": "Use a local directory instead of a repository, e.g. `owner/name@v1=/path`."
+   },
+   {
+    "flags": [
+     "--no-skip-checkout"
+    ],
+    "description": "Really run `actions/checkout` instead of copying the local files."
+   },
+   {
+    "flags": [
+     "--concurrent-jobs"
+    ],
+    "arg": "count",
+    "argType": "number",
+    "description": "How many jobs can run at once. Default: the number of processors."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Show more details."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Do not show the output of the steps."
+   },
+   {
+    "flags": [
+     "--json"
+    ],
+    "description": "Write the logs as JSON."
+   },
+   {
+    "flags": [
+     "--log-prefix-job-id"
+    ],
+    "description": "Show the ID of the job in the logs instead of its name."
+   },
+   {
+    "flags": [
+     "--insecure-secrets"
+    ],
+    "description": "Show secrets in the logs. Not recommended."
+   },
+   {
+    "flags": [
+     "--trust-project-actrc"
+    ],
+    "description": "Accept all options in the `.actrc` of the project, also those that reach this computer."
+   },
+   {
+    "flags": [
+     "--list-options"
+    ],
+    "description": "Show the options as JSON."
+   },
+   {
+    "flags": [
+     "--bug-report"
+    ],
+    "description": "Show facts about the system for a bug report."
+   },
+   {
+    "flags": [
+     "--man-page"
+    ],
+    "description": "Print a manual page."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "event",
+    "type": "text",
+    "description": "Event to simulate, e.g. `pull_request`. The default is `push`, or the only event of the workflow.",
+    "optional": true
+   }
+  ],
+  "related": [
+   "actionlint",
+   "gh",
+   "docker"
+  ],
+  "docs": "https://nektosact.com/usage/index.html",
+  "verification": {
+   "status": "curated",
+   "source": "act source v0.2.99 (cmd/root.go)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "actionlint",
+  "title": "actionlint",
+  "description": "Finds mistakes in workflow files of GitHub Actions without running them.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "github",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-config-file"
+    ],
+    "arg": "file",
+    "argType": "path",
+    "description": "Settings file."
+   },
+   {
+    "flags": [
+     "-init-config"
+    ],
+    "description": "Create the settings file `.github/actionlint.yaml`."
+   },
+   {
+    "flags": [
+     "-ignore"
+    ],
+    "arg": "pattern",
+    "argType": "text",
+    "description": "Leave out messages that match this regular expression. You can repeat it."
+   },
+   {
+    "flags": [
+     "-format"
+    ],
+    "arg": "template",
+    "argType": "text",
+    "description": "Print the messages with a Go template, e.g. `{{json .}}`."
+   },
+   {
+    "flags": [
+     "-oneline"
+    ],
+    "description": "One line for each message."
+   },
+   {
+    "flags": [
+     "-shellcheck"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Program to check `run` scripts. An empty value turns it off. Default: `shellcheck`."
+   },
+   {
+    "flags": [
+     "-pyflakes"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Program to check Python scripts. An empty value turns it off. Default: `pyflakes`."
+   },
+   {
+    "flags": [
+     "-stdin-filename"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "File name to show for the standard input."
+   },
+   {
+    "flags": [
+     "-color"
+    ],
+    "description": "Always use colors."
+   },
+   {
+    "flags": [
+     "-no-color"
+    ],
+    "description": "No colors."
+   },
+   {
+    "flags": [
+     "-verbose"
+    ],
+    "description": "Show what the program does."
+   },
+   {
+    "flags": [
+     "-debug"
+    ],
+    "description": "Show details for the developers of actionlint."
+   },
+   {
+    "flags": [
+     "-version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "files",
+    "type": "path",
+    "description": "Workflow files to check. Without files, all workflows of the repository. `-` reads the standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "related": [
+   "act",
+   "zizmor",
+   "shellcheck"
+  ],
+  "docs": "https://github.com/rhysd/actionlint/blob/main/docs/usage.md",
+  "verification": {
+   "status": "curated",
+   "source": "actionlint source v1.7.12 (command.go)",
+   "lastVerified": "2026-12-24"
+  }
  }
 ]

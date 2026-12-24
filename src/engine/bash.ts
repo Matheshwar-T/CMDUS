@@ -73,6 +73,23 @@ class Scanner {
     parts.push({ kind: 'variable', start: s, end: this.i, raw: this.src.slice(s, this.i) });
   }
 
+  /** The regular expression after `=~`: it may contain `(`, `|` and quoted text. */
+  readPattern(): Word {
+    const start = this.i;
+    let depth = 0;
+    while (!this.eof()) {
+      const c = this.peek();
+      if (c === '\\') { this.i = Math.min(this.i + 2, this.to); continue; }
+      if (c === "'" || c === '"') { const k = c === '"' ? this.skipDouble(this.i + 1) : this.src.indexOf("'", this.i + 1) + 1; if (k > 0 && k <= this.to) { this.i = k; continue; } }
+      if (c === '(') depth++;
+      else if (c === ')') depth--;
+      else if (/\s/.test(c) && depth <= 0 || c === '\n') break;
+      this.i++;
+    }
+    const raw = this.src.slice(start, this.i);
+    return { start, end: this.i, raw, value: raw, quoted: false, parts: [{ kind: 'literal', start, end: this.i, raw }] };
+  }
+
   readWord(): Word {
     const start = this.i;
     const parts: Part[] = [];
@@ -85,6 +102,11 @@ class Scanner {
     // {{placeholder}} as used in tldr examples
     while (!this.eof()) {
       const c = this.peek();
+      // name=(one two): a list of values
+      if (c === '(' && !quoted && /^[A-Za-z_]\w*(\[[^\]]*\])?\+?=$/.test(value)) {
+        const close = this.matchParen(this.i + 1);
+        if (close >= 0) { flushLit(); parts.push({ kind: 'literal', start: this.i, end: close + 1, raw: this.src.slice(this.i, close + 1) }); value += this.src.slice(this.i, close + 1); this.i = close + 1; continue; }
+      }
       if (WORD_END.test(c)) {
         if (c === '<' && this.peek(1) === '(' && this.i === start) { /* process substitution as a word */ }
         else if (c === '>' && this.peek(1) === '(' && this.i === start) { /* >(...) */ }
@@ -189,6 +211,10 @@ export function parseBashRange(src: string, from: number, to: number, depth: num
   let expectCommand = true;
   let afterFor = false;
   let inList = false;
+  /** Open `case` statements, innermost last: which part comes next. */
+  const cases: ('word' | 'in' | 'pattern' | 'body')[] = [];
+  /** Here-documents whose text begins after this line. */
+  let heres: { end: string; tabs: boolean }[] = [];
   const finish = () => { if (cmd) { cmd.end = Math.max(cmd.end, ...[...cmd.words, ...cmd.assignments, ...cmd.redirects.map(r => r.target ?? r.op)].map(w => w.end)); items.push(cmd); cmd = null; } };
   const ensure = (start: number): SimpleCommand => (cmd ??= { kind: 'command', start, end: start, assignments: [], words: [], redirects: [] });
 
@@ -215,6 +241,31 @@ export function parseBashRange(src: string, from: number, to: number, depth: num
       expectCommand = false;
       continue;
     }
+    const part = cases[cases.length - 1];
+    if (part === 'pattern' && !/^\n/.test(c) && !/^esac(?![\w-])/.test(src.slice(sc.i, sc.i + 5))) {
+      const open = sc.i;
+      if (c === '(') sc.i++;
+      let depth = 0;
+      while (!sc.eof() && !(depth === 0 && /[\s)]/.test(sc.peek()) && (sc.peek() === ')' || sc.peek() === '\n'))) {
+        const s = sc.i;
+        if (/\s/.test(sc.peek())) { sc.i++; continue; }
+        if (sc.peek() === '|') { sc.i++; items.push({ kind: 'op', raw: '|', start: s, end: sc.i, as: 'operator', text: 'Or: another pattern.' }); continue; }
+        while (!sc.eof() && !(depth === 0 && /[\s|)]/.test(sc.peek()))) {
+          const q = sc.peek();
+          if (q === '\\') { sc.i = Math.min(sc.i + 2, to); continue; }
+          if (q === "'" || q === '"') { const k = q === '"' ? sc.skipDouble(sc.i + 1) : src.indexOf("'", sc.i + 1) + 1; if (k > 0 && k <= to) { sc.i = k; continue; } }
+          if (q === '(') depth++; else if (q === ')') depth--;
+          sc.i++;
+        }
+        const raw = src.slice(s, sc.i);
+        items.push({ kind: 'word', raw, start: s, end: sc.i, as: /[*?[]/.test(raw) ? 'glob' : 'argument', text: raw === '*' ? 'Matches everything: the branch for all other cases.' : 'Pattern: this branch runs if the value matches it.' });
+      }
+      if (sc.peek() === ')') { items.push({ kind: 'op', raw: ')', start: sc.i, end: sc.i + 1, as: 'operator', text: 'Ends the pattern. The commands of the branch follow.' }); sc.i++; }
+      else sc.diags.push({ severity: 'error', message: 'A `)` is missing after the pattern.', start: open, end: Math.max(sc.i, open + 1) });
+      cases[cases.length - 1] = 'body';
+      expectCommand = true;
+      continue;
+    }
     const rest = src.slice(sc.i, Math.min(to, sc.i + 8));
     const rm = REDIRECT_RE.exec(rest);
     if (rm && !(rm[2] === '<' && sc.peek(rm[0].length) === '(') && !(rm[2] === '>' && sc.peek(rm[0].length) === '(' && !rm[1])) {
@@ -226,9 +277,10 @@ export function parseBashRange(src: string, from: number, to: number, depth: num
         const s = sc.i;
         while (/[\d-]/.test(sc.peek())) sc.i++;
         r.target = { start: s, end: sc.i, raw: src.slice(s, sc.i), value: src.slice(s, sc.i), quoted: false, parts: [{ kind: 'literal', start: s, end: sc.i, raw: src.slice(s, sc.i) }] };
-      } else if (!sc.eof() && !WORD_END.test(sc.peek())) r.target = sc.readWord();
+      } else if (!sc.eof() && (!WORD_END.test(sc.peek()) || /^[<>]\(/.test(src.slice(sc.i, sc.i + 2)))) r.target = sc.readWord();
       else sc.diags.push({ severity: 'error', message: `Redirection '${rm[0]}' has no target.`, start: op.start, end: op.end });
       ensure(op.start).redirects.push(r);
+      if (rm[2].startsWith('<<') && rm[2] !== '<<<' && r.target?.value) heres.push({ end: r.target.value, tabs: rm[2] === '<<-' });
       continue;
     }
     // ((expression)): an arithmetic command, or the header of a C-style for loop.
@@ -242,22 +294,67 @@ export function parseBashRange(src: string, from: number, to: number, depth: num
         continue;
       }
     }
-    const op = CONTROL_OPS.find(o => src.startsWith(o, sc.i));
+    const next = /^;;?&/.exec(src.slice(sc.i, sc.i + 3))?.[0];
+    const op = part === 'body' && next ? next : CONTROL_OPS.find(o => src.startsWith(o, sc.i));
+    // name() { ... }: the definition of a function.
+    const own = cmd as SimpleCommand | null;
+    if (op === '(' && own && own.words.length === 1 && !own.assignments.length && !own.redirects.length && !own.words[0].quoted) {
+      const m = /^\([ \t]*\)/.exec(src.slice(sc.i, Math.min(to, sc.i + 20)));
+      if (m) {
+        const name = own.words[0];
+        sc.i += m[0].length;
+        items.push({ kind: 'keyword', raw: src.slice(name.start, sc.i), start: name.start, end: sc.i, as: 'keyword', text: `Defines the shell function \`${name.value.replace(/`/g, "'")}\`. The commands run when it is called.` });
+        cmd = null;
+        expectCommand = true;
+        continue;
+      }
+    }
     if (op && !(op === '(' && cmd) ) {
       finish();
       items.push({ kind: 'op', raw: op, start: sc.i, end: sc.i + op.length });
       sc.i += op.length;
+      if (part === 'body' && op.startsWith(';') && op !== ';') cases[cases.length - 1] = 'pattern';
+      if (op === '\n') {
+        for (const h of heres) {
+          let p = sc.i, stop = -1;
+          while (p < to) {
+            const nl = src.indexOf('\n', p), e = nl < 0 || nl > to ? to : nl, line = src.slice(p, e).replace(/\r$/, '');
+            if ((h.tabs ? line.replace(/^\t+/, '') : line) === h.end) { stop = p; break; }
+            p = e + 1;
+          }
+          const body = stop < 0 ? to : stop;
+          if (src.slice(sc.i, body).trim()) items.push({ kind: 'word', raw: src.slice(sc.i, body), start: sc.i, end: body, as: 'string', text: 'Text of the here-document.' });
+          if (stop < 0) { if (sc.i < to) sc.diags.push({ severity: 'warning', message: `The here-document has no end: a line with only '${h.end}'.`, start: sc.i, end: to }); sc.i = to; break; }
+          const nl = src.indexOf('\n', stop), e = nl < 0 || nl > to ? to : nl;
+          items.push({ kind: 'word', raw: src.slice(stop, e), start: stop, end: e, as: 'keyword', text: 'Ends the here-document.' });
+          sc.i = e;
+        }
+        heres = [];
+      }
       expectCommand = true;
       inList = false;
       continue;
     }
-    const w = sc.readWord();
+    const test = (cmd as SimpleCommand | null)?.words;
+    const w = test?.[test.length - 1]?.raw === '=~' ? sc.readPattern() : sc.readWord();
     if (w.end === w.start) { sc.i++; continue; } // safety: never loop forever
+    if (part === 'word') {
+      items.push({ kind: 'word', raw: w.raw, start: w.start, end: w.end, as: w.quoted ? 'string' : 'argument', text: 'Value to compare with the patterns.' });
+      cases[cases.length - 1] = 'in';
+      continue;
+    }
+    if (part === 'in' && w.raw === 'in') {
+      items.push({ kind: 'keyword', raw: w.raw, start: w.start, end: w.end, as: 'keyword', text: 'Introduces the patterns.' });
+      cases[cases.length - 1] = 'pattern';
+      continue;
+    }
     if (expectCommand && !w.quoted && RESERVED.has(w.raw)) {
       finish();
       items.push({ kind: 'keyword', raw: w.raw, start: w.start, end: w.end });
       afterFor = w.raw === 'for' || w.raw === 'select';
       expectCommand = !afterFor && w.raw !== 'case';
+      if (w.raw === 'case') cases.push('word');
+      if (w.raw === 'esac') cases.pop();
       continue;
     }
     if (!cmd && afterFor) {
@@ -300,6 +397,7 @@ function checkStructure(items: Item[], diags: Diagnostic[]) {
   for (const it of items) {
     if (it.kind === 'command') { prevOp = null; continue; }
     if (it.kind === 'comment') continue;
+    if (it.text) { prevOp = null; continue; }
     if (pairs[it.raw]) stack.push(it);
     else if (Object.values(pairs).includes(it.raw)) {
       const top = stack.pop();

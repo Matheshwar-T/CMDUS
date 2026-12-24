@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.40.0 — 2026-12-24
+
+- GitHub Actions everywhere: workflow files and `action.yml` are recognized and explained key by key, with events, filters, schedules, permissions, machines and matrix sizes.
+- 39 popular actions have a description, with their inputs. Commands in `run` are explained by the Bash, PowerShell or CMD explainer at their place in the file.
+- Expressions in `${{ }}` and `if` are explained part by part: contexts, functions and operators.
+- It finds common mistakes: unknown keys and events, `needs` of a missing job, jobs that wait for each other, steps without an `id`, conditions that are always true, wrong names of inputs, retired machines and actions, script injection, and code of strangers with `pull_request_target`.
+- Toolbox: turns commands into a workflow with setup steps, a matrix and a schedule.
+- `act` and `actionlint` with all options, a GitHub Actions cheat sheet, a tip and a category.
+- Bash: `case` patterns, function definitions, arrays, regular expressions after `=~` and here-documents are now read correctly. The text of a here-document is no longer explained as commands.
+
 ## 0.39.0 — 2026-12-24
 
 - GitHub CLI everywhere: `gh` with all commands, options and aliases of version 2.92, checked against its own help.

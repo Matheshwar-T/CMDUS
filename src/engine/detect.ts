@@ -1,4 +1,5 @@
 import { looksLikeArduino } from './arduino';
+import { looksLikeWorkflow } from './actions';
 import { looksLikeBatch } from './cmd';
 import { looksLikeDockerfile } from './dockerfile';
 import { looksLikeHtml } from './html';
@@ -38,6 +39,7 @@ export function detect(src: string): EnvironmentGuess[] {
   if (looksLikeRegex(src)) add('regex', 19, 'has the form of a regular expression');
   if (looksLikeArduino(src)) add('arduino', 21, 'has Arduino functions or libraries');
   if (looksLikeManifest(src)) add('yaml', 20, 'has apiVersion and kind, like a Kubernetes manifest');
+  if (looksLikeWorkflow(src)) add('yaml', 25, 'has events, jobs or steps, like a workflow of GitHub Actions');
   if (SQL.test(src)) add('sql', 8, 'starts with an SQL statement keyword');
   if (PS_CMDLET.test(src)) add('powershell', 6, 'Verb-Noun cmdlet name');
   if (/\$_\b|\$PSItem|\$true|\$false|\$null/i.test(src)) add('powershell', 3, 'PowerShell automatic variable');

@@ -11,6 +11,7 @@ import { vim } from './vim';
 import { vue } from './vue';
 import { json } from './json';
 import { looksLikeHelm, manifestKey, manifestOf, manifestValue, templateText, type Manifest } from './k8s';
+import { Outline, explainFlow, flowKind, type RunShell } from './actions';
 import type { Confidence, Environment, SyntaxKind, SyntaxNode } from './types';
 
 export type Lang = Extract<Environment, 'json' | 'yaml' | 'toml' | 'html' | 'css' | 'javascript' | 'vue' | 'nix' | 'lua' | 'vim' | 'arduino' | 'markdown' | 'regex' | 'keys'>;
@@ -180,9 +181,10 @@ function checkSelector(b: Builder, m: Manifest | undefined, wanted: [string, str
   for (const [k, v, n] of wanted) if (labels.get(k) !== v) b.error(`The pod template has no label ${code(`${k}: ${v}`)}, so the cluster refuses this ${m.kind}.`, n.start, n.end);
 }
 
-function yaml(src: string): Out {
+function yaml(src: string, shell?: RunShell): Out {
   const b = new Builder(src);
-  const helm = looksLikeHelm(src);
+  const flow = flowKind(src), outline = flow && new Outline(b);
+  const helm = !flow && looksLikeHelm(src);
   const docOf = (from: number) => { const e = /^---(\s|$)/m.exec(src.slice(from)); return manifestOf(src.slice(from, e ? from + e.index : undefined)); };
   let manifest = docOf(0);
   let wanted: [string, string, SyntaxNode][] = [], labels = new Map<string, string>();
@@ -206,6 +208,7 @@ function yaml(src: string): Out {
     else if (line.startsWith('%')) { b.add('keyword', p, end, 'Directive for the YAML parser.'); p = end + 1; continue; }
     while (src[i] === '-' && (i + 1 >= end || /\s/.test(src[i + 1]))) {
       b.add('operator', i, i + 1, 'List item.');
+      outline?.dash(i - p);
       i++; while (i < end && /[ \t]/.test(src[i])) i++;
     }
     if (i < end && /\S/.test(src[i])) {
@@ -221,7 +224,8 @@ function yaml(src: string): Out {
         const field = manifest ? manifestKey(manifest, keys) : undefined;
         if (field?.warn) b.warn(field.warn, i, colon);
         const known = compose ? composeKey(keys) : field?.text;
-        b.add(key === '<<' ? 'operator' : 'identifier', i, colon + 1, key === '<<' ? 'Merge key: copies the keys of the referenced map into this one (YAML 1.1 extension).' : `Key ${code(key)}.${known ? ` ${known}` : ''}${rest ? '' : deeper ? ' Its value is the indented block below.' : ' No value, so it is null.'}`);
+        const node = b.add(key === '<<' ? 'operator' : 'identifier', i, colon + 1, key === '<<' ? 'Merge key: copies the keys of the referenced map into this one (YAML 1.1 extension).' : `Key ${code(key)}.${known ? ` ${known}` : ''}${rest ? '' : deeper ? ' Its value is the indented block below.' : ' No value, so it is null.'}`);
+        outline?.key(path[path.length - 1].indent, keys[keys.length - 1], node);
         i = colon + 1;
         if (helm && rest.includes('{{')) {
           b.add('substitution', i, end, templateText(/\{\{.*?\}\}/.exec(rest)?.[0] ?? rest));
@@ -246,13 +250,15 @@ function yaml(src: string): Out {
         b.add('substitution', i, end, templateText(/\{\{.*?\}\}/.exec(src.slice(i, end))?.[0] ?? ''));
         p = end + 1; continue;
       }
-      const stop = yamlValue(b, i, end, indent);
+      const at = b.nodes.length, stop = yamlValue(b, i, end, indent);
+      outline?.value(b.nodes.slice(at));
       p = (stop > end ? b.lineEnd(stop) : end) + 1;
       continue;
     }
     p = end + 1;
   }
   checkSelector(b, manifest, wanted, labels, helm);
+  if (flow && outline) explainFlow(b, outline.root, flow, shell);
   return b;
 }
 
@@ -540,5 +546,6 @@ function keys(src: string): Out {
   return b;
 }
 
-const IMPL: Record<Lang, (s: string) => Out> = { json, yaml, toml, html: s => html(s, css), css, javascript: s => javascript(s), vue: s => vue(s, css), nix, lua, vim, arduino, markdown, regex, keys };
-export function explainLang(src: string, lang: Lang): Out { const { nodes, diagnostics } = IMPL[lang](src); return { nodes, diagnostics }; }
+const IMPL: Record<Lang, (s: string, shell?: RunShell) => Out> = { json: s => json(s), yaml, toml, html: s => html(s, css), css, javascript: s => javascript(s), vue: s => vue(s, css), nix, lua, vim, arduino, markdown, regex, keys };
+/** `shell` explains commands inside of a file, such as `run` in a workflow. */
+export function explainLang(src: string, lang: Lang, shell?: RunShell): Out { const { nodes, diagnostics } = IMPL[lang](src, shell); return { nodes, diagnostics }; }

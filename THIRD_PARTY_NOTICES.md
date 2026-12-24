@@ -20,6 +20,10 @@ Many descriptions of commands and options of `gh` in `data/packs/core-posix.json
 >
 > THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+## GitHub Actions
+
+The names of keys, events, activity types and permissions in `src/engine/actionsdata.ts` follow the workflow schema of [actions/languageservices](https://github.com/actions/languageservices) (MIT, Copyright GitHub). The names of inputs and outputs come from the `action.yml` files of the listed actions. The descriptions are original text.
+
 ## Curated content
 
 The curated packs, cheat sheets and tips in `data/` are original text written for CMDUS (MIT), except the texts of GitHub CLI named above. They summarize facts from each tool's official documentation, which is linked from every spec.

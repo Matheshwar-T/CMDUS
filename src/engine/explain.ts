@@ -37,6 +37,8 @@ const OPERATOR_TEXT: Record<string, string> = {
   '(': 'Starts a subshell group: the enclosed commands run in a child shell.',
   ')': 'Ends a subshell group.',
   ';;': 'Ends a case branch.',
+  ';&': 'Ends a case branch and goes on with the commands of the next one.',
+  ';;&': 'Ends a case branch and tests the next patterns too.',
 };
 const CMD_OPERATOR_TEXT: Record<string, string> = {
   '&': 'Runs the next command after the previous one, whatever its result.',
@@ -118,6 +120,7 @@ function explainTest(ctx: Ctx, words: Word[], parent: string | undefined): Synta
     if (!w.quoted && k > 0 && TEST_BINARY[w.raw]) return add('operator', `True when ${TEST_BINARY[w.raw]}.`);
     if (!w.quoted && TEST_UNARY[w.raw]) return add('operator', `True when ${TEST_UNARY[w.raw]}.`);
     if (!w.quoted && /^-[ao]$/.test(w.raw)) return add('operator', w.raw === '-a' ? 'And: both conditions must be true.' : 'Or: at least one condition must be true.');
+    if (words[k - 1]?.raw === '=~') return add('string', 'Regular expression.');
     const n = add(w.quoted ? 'string' : 'argument', 'Value being tested.', 'structural');
     n.children = wordParts(ctx, w, n.id);
     return n;
@@ -168,7 +171,7 @@ export function explain(source: string, envOverride?: Environment): Explanation 
     ctx.diagnostics.push({ severity: 'info', message: `Ambiguous environment: could be ${candidates[0].env} or ${candidates[1].env}. Pick one manually if the interpretation looks wrong.`, start: 0, end: source.length });
   }
   if (env === 'dockerfile') return { ...base, ...explainDockerfile(source, s => explain(s, 'bash')), risks: [], flow: [] };
-  if (isLang(env)) return { ...base, ...explainLang(source, env), commands: [], risks: [], flow: [] };
+  if (isLang(env)) return { ...base, ...explainLang(source, env, (s, shell) => explain(s, shell)), commands: [], risks: [], flow: [] };
   if (env === 'sql') {
     const r = explainSql(source);
     return { ...base, nodes: r.nodes, commands: [], diagnostics: [...ctx.diagnostics, ...r.diagnostics], risks: r.risks, flow: r.flow };
@@ -245,7 +248,7 @@ function explainCommand(ctx: Ctx, cmd: SimpleCommand, parent: string | undefined
     const eq = a.raw.indexOf('=');
     const n = node(ctx, 'assignment', a.start, a.end, a.raw, cmd.words.length
       ? `Sets the environment variable ${a.raw.slice(0, eq)} only for this command.`
-      : `Assigns a value to the shell variable ${a.raw.slice(0, eq)}.`, 'verified', { parent });
+      : a.raw[eq + 1] === '(' ? `${a.raw[eq - 1] === '+' ? 'Adds values to' : 'Assigns a list of values to'} the array ${a.raw.slice(0, eq).replace(/\+$/, '')}.` : `Assigns a value to the shell variable ${a.raw.slice(0, eq)}.`, 'verified', { parent });
     n.children = wordParts(ctx, a, n.id);
     out.push(n);
   }
@@ -266,7 +269,7 @@ function explainRedirect(ctx: Ctx, op: string, start: number, end: number, targe
   const n = node(ctx, 'redirect', start, target?.end ?? end, op + (target ? ` ${target.raw}` : ''), text, REDIRECT_TEXT[full] || REDIRECT_TEXT[key] ? 'verified' : 'structural', { parent });
   if (/>/.test(op) && !/&\d|>&/.test(full) && !isNull(ctx, target)) ctx.risks.add('file-modification');
   if (target && !/^\d|-$/.test(target.raw)) {
-    const t = typedValue(ctx, target, 'file', isNull(ctx, target) ? 'The null device: anything written here is discarded.' : 'Redirection target file.', n.id);
+    const t = /^\d*<<-?$/.test(op) ? node(ctx, 'keyword', target.start, target.end, target.raw, target.quoted ? 'Word that ends the here-document. The quotes keep `$` and backquotes in the text as they are.' : 'Word that ends the here-document.', 'verified', { parent: n.id }) : typedValue(ctx, target, 'file', isNull(ctx, target) ? 'The null device: anything written here is discarded.' : 'Redirection target file.', n.id);
     n.children.push(t);
   }
   return n;

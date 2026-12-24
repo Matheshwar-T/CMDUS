@@ -25,6 +25,7 @@ import { jsonToRuby } from '../toolbox/ruby';
 import { CODE_LANGS, EXAMPLES, regexCode, type CodeLang } from '../toolbox/regex';
 import { jsonToLua } from '../toolbox/lua';
 import { urlToGh } from '../toolbox/gh';
+import { SYSTEMS, commandsToWorkflow } from '../toolbox/workflow';
 import { vimrcToLua } from '../toolbox/vim';
 import { jsonToNix } from '../toolbox/nix';
 import { jsonToKotlin } from '../toolbox/kotlin';
@@ -36,7 +37,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'RegEx tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -532,6 +533,36 @@ function Vimrc() {
   );
 }
 
+function Workflow() {
+  const [o, setO] = useState({ commands: 'npm ci\nnpm test\nnpm run build', name: 'CI', push: true, pull: true, manual: false, cron: '', branch: 'main', os: ['ubuntu-latest'], versions: '' });
+  const set = (p: Partial<typeof o>) => setO(s => ({ ...s, ...p }));
+  const [r, bad] = attempt(() => commandsToWorkflow(o));
+  return (
+    <div className="stack">
+      <label className="field">Commands, one per line
+        <textarea rows={6} value={o.commands} spellCheck={false} onChange={e => set({ commands: e.target.value })} />
+      </label>
+      <fieldset className="card"><legend>Start the workflow</legend>
+        <div className="row">
+          {([['push', 'On a push'], ['pull', 'On a pull request'], ['manual', 'By hand']] as const).map(([k, l]) => <label key={k} style={{ color: 'var(--text)' }}><input type="checkbox" checked={o[k]} onChange={e => set({ [k]: e.target.checked })} /> {l}</label>)}
+        </div>
+        <label className="field">Branch for pushes<input value={o.branch} spellCheck={false} onChange={e => set({ branch: e.target.value })} /></label>
+        <label className="field">Schedule in UTC (cron, optional)<input value={o.cron} placeholder="0 6 * * 1" spellCheck={false} onChange={e => set({ cron: e.target.value })} /></label>
+      </fieldset>
+      <fieldset className="card"><legend>Machines</legend>
+        <div className="row">{SYSTEMS.map(x => <label key={x} style={{ color: 'var(--text)' }}><input type="checkbox" checked={o.os.includes(x)} onChange={e => set({ os: SYSTEMS.filter(y => (y === x ? e.target.checked : o.os.includes(y))) })} /> <code>{x}</code></label>)}</div>
+        <label className="field">Versions of the language (optional)<input value={o.versions} placeholder="22, 24" spellCheck={false} onChange={e => set({ versions: e.target.value })} /></label>
+      </fieldset>
+      <label className="field">Name<input value={o.name} onChange={e => set({ name: e.target.value })} /></label>
+      <Err msg={bad} />
+      {r && <div className="row"><button onClick={() => navigator.clipboard?.writeText(r.code)}>Copy</button><Link className="btn" to={`/explain?c=${encodeURIComponent(r.code)}&env=yaml`}>Explain</Link></div>}
+      <p className="muted">Save the result as <code>.github/workflows/ci.yml</code>. Setup steps for Node.js, Python, Go, Java, .NET, Rust, Ruby, PHP, uv, Bun and Deno are added when a command needs them.</p>
+      {r?.notes.map(n => <p key={n} className="diag info"><InlineMarkdown source={n} /></p>)}
+      {r && <pre className="code out">{r.code}</pre>}
+    </div>
+  );
+}
+
 function Github() {
   const [t, setT] = useState('https://github.com/cli/cli/pull/123');
   const [r, bad] = attempt(() => urlToGh(t));
@@ -620,7 +651,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

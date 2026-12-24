@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.39.0 — 2026-12-24
+
+- GitHub CLI everywhere: `gh` with all commands, options and aliases of version 2.92, checked against its own help.
+- Values are explained too: the fields after `--json`, search terms such as `is:open -label:bug`, paths and parameters of `gh api`, and jq filters.
+- It finds common mistakes: fields that a command does not have, `--jq` without `--json`, two ways of merging at once, `gh repo create` without a visibility, secrets in the history of the shell, and `gh api -f`, which sends a POST.
+- jq filters are explained part by part, also in `jq` itself.
+- Toolbox: turns an address of GitHub into `gh` commands, for pull requests, issues, releases, runs, files, searches, gists and the API.
+- GitHub CLI cheat sheet, a tip about `--json`, and a GitHub CLI category.
+- Corrected the number of options in the documentation. The count for 0.38.0 left out the options of Python modules; it was 19,158, not 18,932.
+
 ## 0.38.0 — 2026-12-24
 
 - Vim everywhere: a new explainer reads keys (`ci"`, `3dw`, `<C-w>v`), commands after `:` with ranges and patterns, vimrc files, Vim script and Vim9 script. It follows the mode, so `x` means something else after `v` or `i`. The names are checked against the manual of Vim 9.2, and the parser against the script files that come with Vim. Neovim additions are included. Vim is detected automatically.

@@ -20,6 +20,9 @@ import { lua } from './lua';
 import { readRegex, type Flavor } from './regex';
 import { sed } from './sed';
 import { ex } from './vim';
+import { ghEndpoint, ghField, ghFields, ghSearch } from './gh';
+import { FIELDS } from './ghdata';
+import { jqFilter } from './jqfilter';
 import { MAX_INPUT, isCommand, type Part, type Script, type SimpleCommand, type Token, type Word } from './script';
 import type { CommandSummary, Confidence, Diagnostic, Environment, Explanation, RiskTag, SyntaxKind, SyntaxNode } from './types';
 
@@ -321,6 +324,60 @@ function explainVim(ctx: Ctx, w: Word, start: number, out: SyntaxNode) {
   const text = ctx.src.slice(start + quote.length, w.end - quote.length);
   if (!text || text.includes('{{') || /['"]/.test(quote ? '' : text) || quote !== "'" && ctx.env === 'bash' && /[\\$`]/.test(text) || quote === "'" && text.includes("'")) return;
   embed(ctx, ex(text), start + quote.length, out);
+}
+
+/** Explains the text of a word, unless the shell changes it first. */
+function explainText(ctx: Ctx, n: SyntaxNode, read: (text: string) => Out) {
+  const quote = /^(['"])[\s\S]*\1$/.test(n.raw) && n.raw.length > 1 ? n.raw[0] : '', text = n.raw.slice(quote.length, n.raw.length - quote.length);
+  if (!text || n.children.length || n.kind === 'placeholder' || text.includes('{{')) return;
+  if (quote === "'" ? text.includes("'") : quote ? /["`]/.test(text) || ctx.env !== 'cmd' && /\$[\w({]/.test(text) || ctx.env === 'bash' && /\\[\\$\n]/.test(text) : /['"\\`$]/.test(text)) return;
+  embed(ctx, read(text), n.start + quote.length, n);
+}
+
+/** GitHub CLI: the values of options and arguments, and mistakes that `gh` would report. */
+function explainGh(ctx: Ctx, spec: CommandSpec, out: SyntaxNode[]) {
+  const path: string[] = [];
+  let level: CommandSpec | SubSpec = spec;
+  for (const n of out) {
+    if (n.kind !== 'subcommand') continue;
+    const name: string | undefined = Object.keys(level.subcommands ?? {}).find(k => k === n.raw || level.subcommands![k].aliases?.includes(n.raw));
+    if (!name) break;
+    path.push(name);
+    level = level.subcommands![name];
+  }
+  const command = path.join(' '), options = out.filter(n => n.kind === 'option' && n.role);
+  const used = usedFlags(out);
+  for (const o of options) {
+    const flags = new Set(o.role!.split(', ')), v = o.children.find(c => c.kind !== 'option') ?? out.find(n => n.parent === o.id);
+    if (!v) continue;
+    if (flags.has('--json')) explainText(ctx, v, t => ghFields(t, command));
+    else if (flags.has('--jq')) explainText(ctx, v, jqFilter);
+    else if (flags.has('--search') && path[0] !== 'label') explainText(ctx, v, ghSearch);
+    else if (flags.has('--field') || flags.has('--raw-field')) {
+      explainText(ctx, v, t => ghField(t, flags.has('--field'), command === 'api'));
+      // query='{ viewer { login } }'
+      if (!v.children.length && /^[\w.[\]-]+='[^']*'$/.test(v.raw) && !v.raw.includes('{{')) embed(ctx, ghField(v.raw, false, command === 'api'), v.start, v);
+    }
+  }
+  const args = out.filter(n => n.role === 'endpoint' || n.role === 'query');
+  for (const n of args) {
+    if (n.role === 'endpoint') explainText(ctx, n, ghEndpoint);
+    else if (path[0] === 'search' && /:/.test(n.raw) && !/\s/.test(n.raw)) explainText(ctx, n, ghSearch);
+  }
+  const first = out[0], end = out[out.length - 1].end;
+  const report = (severity: Diagnostic['severity'], message: string, n = first, e = end) => ctx.diagnostics.push({ severity, message, start: n.start, end: e });
+  const find = (f: string) => options.find(o => o.role!.split(', ').includes(f));
+  const format = find('--jq') ?? find('--template');
+  if (format && Object.hasOwn(FIELDS, command) && !used.has('--json')) report('error', '`--jq` and `--template` only work together with `--json` and field names.', format, format.end);
+  const only = (list: string[], what: string) => { const hit = list.filter(f => used.has(f)); if (hit.length > 1) report('error', `${hit.map(code).join(' and ')} exclude each other. ${what}`); };
+  if (command === 'pr merge') only(['--merge', '--rebase', '--squash'], 'Choose one way of merging.');
+  if (command === 'repo create') {
+    only(['--public', '--private', '--internal'], 'Choose who can see the repository.');
+    if (out.length > 3 && !out.some(n => n.raw.includes('{{')) && !['--public', '--private', '--internal', '--help'].some(f => used.has(f))) report('error', 'With a name or options, `gh repo create` also needs `--public`, `--private` or `--internal`.');
+  }
+  if (command === 'pr review') only(['--approve', '--request-changes', '--comment'], 'A review has one result.');
+  if (command === 'secret set' && used.has('--body')) report('warning', 'The secret stays in the history of the shell. Leave `--body` out, and `gh` asks for the value.', find('--body')!);
+  if (command === 'api' && !used.has('--method') && !used.has('--input') && (used.has('--field') || used.has('--raw-field')) && !out.some(n => n.role === 'endpoint' && /graphql/.test(n.raw))) report('info', 'With `-f` or `-F` the request is a POST and can change data. For a GET request, add `-X GET`.');
 }
 
 /** Puts the parts of an inner language below the word that contains it. */
@@ -633,7 +690,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
       break;
     }
     if (!a) {
-      out.push(node(ctx, 'argument', w.start, w.end, w.raw, `Extra argument not described in the ${name} documentation available offline.`, 'unknown', { parent, command: name }));
+      out.push(node(ctx, 'argument', w.start, w.end, w.raw, spec.name === 'gh' && level.subcommands ? `Not a command of ${name} that is known here. It can be an extension (${code('gh extension list')}) or an alias (${code('gh alias list')}).` : `Extra argument not described in the ${name} documentation available offline.`, 'unknown', { parent, command: name }));
       continue;
     }
     // Gradle tasks can carry a project path: :app:test.
@@ -657,6 +714,8 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
     }
   }
   explainPatterns(ctx, name, spec.name, out);
+  if (spec.name === 'gh') explainGh(ctx, spec, out);
+  else if (spec.name === 'jq') { const n = out.find(x => x.role === 'filter'); if (n && !usedFlags(out).has('--from-file')) explainText(ctx, n, jqFilter); }
   if (spec.name === 'rm' && positionals.some(p => ['/', '/*', '~', '~/', '$HOME', '.', '*'].includes(p.value))) {
     ctx.diagnostics.push({ severity: 'warning', message: 'rm targets a root, home, current or wildcard location: this can delete a very large amount of data.', start: first.start, end: words[words.length - 1].end });
     risks.add('data-loss');

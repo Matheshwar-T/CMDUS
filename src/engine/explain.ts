@@ -19,6 +19,7 @@ import { Builder, type Out } from './builder';
 import { lua } from './lua';
 import { readRegex, type Flavor } from './regex';
 import { sed } from './sed';
+import { SOCAT_OPTIONS, readSocat, type SocatAddress } from './socat';
 import { ex } from './vim';
 import { gitFields, gitPath, gitPretty, gitRefspec, gitRev, isRange, settingRisk, settingText } from './git';
 import { ghEndpoint, ghField, ghFields, ghSearch } from './gh';
@@ -267,7 +268,10 @@ function explainRedirect(ctx: Ctx, op: string, start: number, end: number, targe
   let text = REDIRECT_TEXT[full] ?? REDIRECT_TEXT[key.replace(/^\d+/, '')] ?? `Redirection '${op}'.`;
   if (/^\d+/.test(key) && !REDIRECT_TEXT[full] && !REDIRECT_TEXT[key]) text = `File descriptor ${key.match(/^\d+/)![0]}: ${text}`;
   if (ctx.env === 'powershell' && key.startsWith('*')) text = 'Redirects all output streams.';
+  const net = ctx.env === 'bash' && target && /^\/dev\/(tcp|udp)\/([^/]+)\/([^/]+)$/.exec(target.raw);
+  if (net) { text = `Bash opens a ${net[1].toUpperCase()} connection to port ${code(net[3])} of ${code(net[2])}. No such file exists: other shells do not know this.`; ctx.risks.add('network'); }
   const n = node(ctx, 'redirect', start, target?.end ?? end, op + (target ? ` ${target.raw}` : ''), text, REDIRECT_TEXT[full] || REDIRECT_TEXT[key] ? 'verified' : 'structural', { parent });
+  if (net) return n;
   if (/>/.test(op) && !/&\d|>&/.test(full) && !isNull(ctx, target)) ctx.risks.add('file-modification');
   if (target && !/^\d|-$/.test(target.raw)) {
     const t = /^\d*<<-?$/.test(op) ? node(ctx, 'keyword', target.start, target.end, target.raw, target.quoted ? 'Word that ends the here-document. The quotes keep `$` and backquotes in the text as they are.' : 'Word that ends the here-document.', 'verified', { parent: n.id }) : typedValue(ctx, target, 'file', isNull(ctx, target) ? 'The null device: anything written here is discarded.' : 'Redirection target file.', n.id);
@@ -290,7 +294,7 @@ const INTERPRETERS = new Map<string, string[]>([['php', []], ['node', []], ['lua
 /** Programs of Windows that start a command line in quotes. */
 const RUNS_CMD = new Set(['forfiles', 'runas', 'schtasks']);
 /** Nix tools with an option that takes a shell command line: `nix-shell --run "make test"`. */
-const RUNS_SH = new Set(['git', 'nix-shell', 'nixos-enter', 'nixpkgs-review']);
+const RUNS_SH = new Set(['bash', 'sh', 'nc', 'netcat', 'nc.traditional', 'ncat', 'git', 'nix-shell', 'nixos-enter', 'nixpkgs-review']);
 /** Programs whose option `-e` takes Lua code. */
 const RUNS_LUA = new Set(['lua', 'luajit', 'busted']);
 /** Programs of the Vim family. */
@@ -382,6 +386,99 @@ function explainGh(ctx: Ctx, spec: CommandSpec, out: SyntaxNode[]) {
   if (command === 'pr review') only(['--approve', '--request-changes', '--comment'], 'A review has one result.');
   if (command === 'secret set' && used.has('--body')) report('warning', 'The secret stays in the history of the shell. Leave `--body` out, and `gh` asks for the value.', find('--body')!);
   if (command === 'api' && !used.has('--method') && !used.has('--input') && (used.has('--field') || used.has('--raw-field')) && !out.some(n => n.role === 'endpoint' && /graphql/.test(n.raw))) report('info', 'With `-f` or `-F` the request is a POST and can change data. For a GET request, add `-X GET`.');
+}
+
+const NETCATS = new Set(['nc', 'nc.traditional', 'ncat']);
+const OPEN_TO_ALL = 'Everyone who can reach this port gets control of the program, with your rights and without a password.';
+
+/** Mistakes with the versions of Netcat, as their manuals describe them. */
+function explainNetcat(ctx: Ctx, name: string, out: SyntaxNode[], words: Word[]) {
+  const used = usedFlags(out), on = (...f: string[]) => f.some(x => used.has(x));
+  const report = (severity: Diagnostic['severity'], message: string, n: { start: number; end: number }) => ctx.diagnostics.push({ severity, message, start: n.start, end: n.end });
+  const option = (...f: string[]) => out.find(n => n.kind === 'option' && [n, ...n.children].some(x => (x.role ?? '').split(', ').some(r => f.includes(r)))) ?? out[0];
+  if (on('-h', '--help', '--version')) return;
+  const args = out.filter(n => n.kind !== 'option' && (n.role === 'host' || n.role === 'port')), listen = on('-l'), ncat = name === 'ncat', last = words[words.length - 1];
+  const fixed = (n?: { raw: string }) => !!n && !/[$`%{]/.test(n.raw);
+  const before = ctx.src.slice(Math.max(0, out[0].start - 2000), out[0].start), after = ctx.src.slice(last.end).split('\n', 1)[0];
+
+  if (on('-U')) { if (args[0]) args[0].explanation = 'File of the Unix socket.'; }
+  // `nc -l 1234`: the only word is the port.
+  else if (listen && args.length === 1 && /^\d+$/.test(args[0].raw)) { args[0].kind = 'number'; args[0].explanation = 'Port to listen on.'; args[0].role = 'port'; }
+  else if (listen && args.length) args[0].explanation = 'Own address to listen on.';
+  const ports = args.filter(n => n.role === 'port');
+  for (const p of ports) {
+    const m = /^(\d+)(?:-(\d+))?$/.exec(p.raw);
+    if (m && [m[1], m[2]].some(x => x !== undefined && +x > 65535)) report('error', 'Ports go from 0 to 65535.', p);
+    else if (m?.[2]) { if (ncat) report('error', 'Ncat cannot test several ports at once. Use `nc` or `nmap` for that.', p); else p.explanation = `Ports from ${m[1]} to ${m[2]}, one after the other.`; }
+  }
+  if (ncat && ports.length > 1) report('error', 'Ncat takes only one port. Use `nc` or `nmap` for several.', ports[1]);
+  if (!listen && !args.length) report('warning', 'The host to connect to is missing.', out[0]);
+  else if (!listen && !ncat && !on('-U') && args.length === 1 && fixed(args[0])) report('warning', 'The port is missing.', args[0]);
+
+  if (listen && on('-z')) report('error', `${code('-l')} and ${code('-z')} do not work together: one listens, the other tests.`, option('-z'));
+  if (!ncat && on('-k') && !listen) report('error', `${code('-k')} needs ${code('-l')}.`, option('-k'));
+  if (name === 'nc' && listen && on('-w')) report('info', `The version from OpenBSD ignores ${code('-w')} together with ${code('-l')}: it waits without end.`, option('-w'));
+  if (name === 'nc' && on('-x') && (listen || on('-s', '-u', '-U'))) report('error', `A proxy (${code('-x')}) does not work with ${code('-l')}, ${code('-s')}, ${code('-u')} or ${code('-U')}.`, option('-x'));
+  if (name === 'nc.traditional' && listen && !on('-p')) report('error', `This version needs ${code('-p')} for the port: ${code('nc.traditional -l -p 1234')}.`, option('-l'));
+  if (on('-z') && on('-u')) report('warning', 'With UDP, this test often reports open ports that are closed: UDP has no answer that confirms a connection.', option('-u'));
+  if (name === 'nc' && !listen && !on('-N', '-q', '-z', '-d') && /^\s*<(?![<(&])/.test(after) && !/<\s*\/dev\/null/.test(after)) report('info', `After the file was sent, the connection can stay open. ${code('-N')} closes it (OpenBSD), or ${code('-q 0')} (Debian and the traditional version).`, out[0]);
+
+  const runs = on('-e', '-c', '--exec', '--sh-exec', '--lua-exec');
+  if (runs) {
+    const n = option('-e', '-c', '--exec', '--sh-exec', '--lua-exec');
+    if (name === 'nc') report('info', `${code('-e')} and ${code('-c')} exist only in the traditional version. Others stop with an error, or mean something else by it.`, n);
+    if (listen && !on('--allow', '--allowfile')) report('warning', ncat ? `${OPEN_TO_ALL} Limit that with ${code('--allow')}.` : OPEN_TO_ALL, n);
+    else if (!listen) report('warning', 'This gives the computer at the other end control of the program, with your rights. Attackers use such commands (reverse shell). Run it only if you know both sides.', n);
+    if (ncat && ctx.env === 'bash' && on('-e')) {
+      const v = words[words.findIndex(w => w.start === n.start) + 1];
+      if (v && /^[\w.-]+$/.test(v.value)) report('warning', `${code('-e')} needs the full path of the program, e.g. ${code('/bin/bash')}. ${code('-c')} does not.`, v);
+    }
+  } else if (/(?:^|[\s|;&/])(?:ba|z|da|k)?sh\s+-i\b[^|]*\|&?\s*$/.test(before)) report('warning', `${listen ? OPEN_TO_ALL : 'This gives the computer at the other end control of the shell, with your rights.'} Attackers use such commands. Run it only if you know both sides.`, out[0]);
+
+  if (!ncat) return;
+  if (!listen && on('--broker', '--chat', '--allow', '--allowfile', '--deny', '--denyfile')) report('warning', `This option works only with ${code('-l')}.`, option('--broker', '--chat', '--allow', '--allowfile', '--deny', '--denyfile'));
+  if (!listen && on('--ssl') && !on('--ssl-verify')) report('info', `${code('--ssl')} encrypts, but does not check who the server is. ${code('--ssl-verify')} does both.`, option('--ssl'));
+  if (on('--ssl-trustfile') && !on('--ssl-verify')) report('warning', `${code('--ssl-trustfile')} has no effect without ${code('--ssl-verify')}.`, option('--ssl-trustfile'));
+  const login = words[words.findIndex(w => w.raw === '--proxy-auth') + 1];
+  if (on('--proxy-auth') && login && login.raw !== 'ncat' && fixed(login) && /:./.test(login.value)) report('info', `Other users can see the password in the list of processes. Safer: the variable ${code('NCAT_PROXY_AUTH')}.`, login);
+}
+
+/** Splits the addresses of socat into type, values and options. */
+function explainSocat(ctx: Ctx, out: SyntaxNode[], risks: Set<RiskTag>) {
+  if (['-h', '-hh', '-hhh', '-V'].some(f => usedFlags(out).has(f))) return;
+  const list = out.filter(n => /^address[12]$/.test(n.role ?? '')), read: { n: SyntaxNode; a: SocatAddress }[] = [];
+  const report = (severity: Diagnostic['severity'], message: string, n: { start: number; end: number }) => ctx.diagnostics.push({ severity, message, start: n.start, end: n.end });
+  if (list.length < 2) report('error', 'socat needs two addresses. For the terminal, write `-`.', list[0] ?? out[0]);
+  for (const n of list) {
+    const quote = /^(['"])[^'"]*\1$/.test(n.raw) ? 1 : 0, text = n.raw.slice(quote, n.raw.length - quote);
+    if (!text || n.children.length || n.kind === 'placeholder' || text.length > 5000 || /\$\(|`|!!|\{\{/.test(text)) continue;
+    const a = readSocat(text), at = n.start + quote, add = (kind: SyntaxKind, p: { start: number; end: number; raw: string }, what: string, sure: Confidence = 'verified') => { const c = node(ctx, kind, at + p.start, at + p.end, p.raw, what, sure, { parent: n.id }); n.children.push(c); return c; };
+    read.push({ n, a });
+    if (a.name.raw) add('keyword', a.name, a.what ? `${a.what}${a.ip ? ` Only IPv${a.ip}.` : ''}` : `CMDUS does not know the address type ${code(a.name.raw)}.`, a.what ? 'verified' : 'unknown');
+    if (a.what) n.explanation = `${n.role === 'address1' ? 'First' : 'Second'} address. ${a.what}`;
+    if (a.wrong) report('error', `This address needs the form ${code(a.wrong)}.`, n);
+    for (const p of a.params) if (p.raw) {
+      const c = add(p.label === 'file' ? 'path' : /port$/.test(p.label) ? 'number' : 'argument', p, p.label === 'command' ? 'Command to start.' : `${p.label[0].toUpperCase()}${p.label.slice(1)}.`);
+      if (/^(?:port|proxy port)$/.test(p.label) && /^\d+$/.test(p.raw) && +p.raw > 65535) report('error', 'Ports go from 0 to 65535.', c);
+      const q = /^(['"])([^'"\\$]*)\1$/.exec(p.raw), inner = q ? q[2] : p.raw;
+      if (p.label === 'command' && inner && !/['"\\$]/.test(inner) && (ctx.nested ?? 0) < 3) {
+        ctx.nested = (ctx.nested ?? 0) + 1;
+        const script = parseBash(' '.repeat(c.start + (q ? 1 : 0)) + inner);
+        c.children = walkScript(ctx, script, c.id);
+        ctx.nested--;
+        risks.add('system-modification');
+      }
+    }
+    for (const o of a.options) { const known = Object.hasOwn(SOCAT_OPTIONS, o.name); add('option', o, known ? SOCAT_OPTIONS[o.name] : /^b\d{2,7}$/.test(o.name) ? `Speed of the serial port: ${o.name.slice(1)} baud.` : `CMDUS does not know the address option ${code(o.name)}.`, known || /^b\d{2,7}$/.test(o.name) ? 'verified' : 'unknown'); }
+  }
+  const has = (a: SocatAddress, ...o: string[]) => a.options.some(x => o.includes(x.name));
+  for (const { n, a } of read) {
+    const listens = /^(?:TCP|OPENSSL|SCTP)-LISTEN$/.test(a.type ?? '');
+    if (listens && !has(a, 'fork') && read.some(x => /^(?:TCP|UDP|OPENSSL|UNIX-CONNECT|UNIX-CLIENT|EXEC|SYSTEM|SHELL)$/.test(x.a.type ?? ''))) report('info', `Without ${code('fork')}, socat ends after the first connection.`, n);
+    if (a.type?.startsWith('OPENSSL') && a.options.some(o => o.name === 'verify' && o.value === '0')) report('warning', a.type.endsWith('LISTEN') ? `With ${code('verify=0')}, everyone can connect: clients need no certificate.` : `With ${code('verify=0')}, socat does not check who the server is.`, n);
+    if (/-(?:LISTEN|RECVFROM)$/.test(a.type ?? '') && !a.type!.startsWith('UNIX') && !has(a, 'range', 'bind', 'tcpwrap', 'allow-table') && !(a.type === 'OPENSSL-LISTEN' && !a.options.some(o => o.name === 'verify' && o.value === '0')) && read.some(x => /^(?:EXEC|SYSTEM|SHELL)$/.test(x.a.type ?? ''))) report('warning', `${OPEN_TO_ALL} Limit that with ${code('bind=127.0.0.1')} or ${code('range=…')}.`, n);
+    if (/^(?:EXEC|SYSTEM|SHELL)$/.test(a.type ?? '') && a.params.some(p => /(?:^|[\s/'"])(?:ba|z|da|k)?sh\b/.test(p.raw)) && read.some(x => /^(?:TCP|OPENSSL|UDP)$/.test(x.a.type ?? ''))) report('warning', 'This gives the computer at the other end control of the shell, with your rights. Attackers use such commands (reverse shell). Run it only if you know both sides.', n);
+  }
 }
 
 /** Commands of OpenSSL that take several files; what follows the first file is a file too. */
@@ -986,6 +1083,8 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   else if (GREPS.test(spec.name)) explainGrep(ctx, spec.name, out, words, dashes);
   else if (spec.name === 'findstr') explainFindstr(ctx, out, words);
   else if (spec.name === 'openssl') explainOpenssl(ctx, spec, words);
+  else if (NETCATS.has(spec.name)) explainNetcat(ctx, spec.name, out, words);
+  else if (spec.name === 'socat') explainSocat(ctx, out, risks);
   else if (spec.name === 'git') explainGit(ctx, out, words, risks, dashes);
   else if (spec.name === 'jq') { const n = out.find(x => x.role === 'filter'); if (n && !usedFlags(out).has('--from-file')) explainText(ctx, n, jqFilter); }
   if (spec.name === 'rm' && positionals.some(p => ['/', '/*', '~', '~/', '$HOME', '.', '*'].includes(p.value))) {

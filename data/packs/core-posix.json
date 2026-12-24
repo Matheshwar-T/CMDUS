@@ -69728,7 +69728,7 @@
      "-c"
     ],
     "arg": "command_string",
-    "argType": "text",
+    "argType": "command",
     "description": "Read and run commands from this string."
    },
    {
@@ -163876,7 +163876,7 @@
     ],
     "description": "Read and run commands from this string.",
     "arg": "command_string",
-    "argType": "text"
+    "argType": "command"
    },
    {
     "flags": [
@@ -215483,6 +215483,1727 @@
    "source": "ugrep 7.8 manual",
    "lastVerified": "2026-12-24"
   }
+ },
+ {
+  "name": "timeout",
+  "title": "Stop a command after a time",
+  "description": "Runs a command and stops it if it takes too long. The exit status is then 124.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "GNU coreutils",
+  "category": "system-control",
+  "options": [
+   {
+    "flags": [
+     "-k",
+     "--kill-after"
+    ],
+    "arg": "duration",
+    "argType": "text",
+    "description": "If the command still runs this long after the first signal, end it with KILL."
+   },
+   {
+    "flags": [
+     "-s",
+     "--signal"
+    ],
+    "arg": "signal",
+    "argType": "name",
+    "description": "Signal to send, by name or number. Default: `TERM`."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Report each signal that is sent."
+   },
+   {
+    "flags": [
+     "--preserve-status"
+    ],
+    "description": "Return the exit status of the command, also after a stop."
+   },
+   {
+    "flags": [
+     "--foreground"
+    ],
+    "description": "Let the command read from the terminal and receive its signals. Programs that it starts are not stopped then."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "duration",
+    "type": "text",
+    "description": "Longest time, in seconds or with `s`, `m`, `h` or `d`. 0 means no limit."
+   },
+   {
+    "name": "command",
+    "type": "command",
+    "description": "Command to run.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "kill",
+   "sleep",
+   "watch"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/timeout",
+  "verification": {
+   "status": "curated",
+   "source": "timeout --help (GNU coreutils 8.32)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "ss",
+  "title": "Show network connections and open ports",
+  "description": "Lists connections and the ports on which programs listen. Without options, it shows only open connections. It replaces `netstat` on Linux.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "iproute2",
+  "category": "network",
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-H",
+     "--no-header"
+    ],
+    "description": "Leave out the header line."
+   },
+   {
+    "flags": [
+     "-Q",
+     "--no-queues"
+    ],
+    "description": "Leave out the columns with the queues."
+   },
+   {
+    "flags": [
+     "-O",
+     "--oneline"
+    ],
+    "description": "Put everything about a connection on one line."
+   },
+   {
+    "flags": [
+     "-n",
+     "--numeric"
+    ],
+    "description": "Show ports as numbers, not as names of services."
+   },
+   {
+    "flags": [
+     "-r",
+     "--resolve"
+    ],
+    "description": "Look up names for addresses and ports."
+   },
+   {
+    "flags": [
+     "-a",
+     "--all"
+    ],
+    "description": "Show both open connections and ports that listen."
+   },
+   {
+    "flags": [
+     "-l",
+     "--listening"
+    ],
+    "description": "Show only ports that listen."
+   },
+   {
+    "flags": [
+     "-B",
+     "--bound-inactive"
+    ],
+    "description": "Show only TCP ports that are reserved but not used."
+   },
+   {
+    "flags": [
+     "-o",
+     "--options"
+    ],
+    "description": "Show timers."
+   },
+   {
+    "flags": [
+     "-e",
+     "--extended"
+    ],
+    "description": "Show more details, such as the user."
+   },
+   {
+    "flags": [
+     "-m",
+     "--memory"
+    ],
+    "description": "Show the used memory."
+   },
+   {
+    "flags": [
+     "-p",
+     "--processes"
+    ],
+    "description": "Show which program uses the connection. For programs of other users, this needs root."
+   },
+   {
+    "flags": [
+     "-T",
+     "--threads"
+    ],
+    "description": "Show which thread uses the connection."
+   },
+   {
+    "flags": [
+     "-i",
+     "--info"
+    ],
+    "description": "Show internal values of TCP."
+   },
+   {
+    "flags": [
+     "--tos"
+    ],
+    "description": "Show type of service and priority."
+   },
+   {
+    "flags": [
+     "--cgroup"
+    ],
+    "description": "Show the control group."
+   },
+   {
+    "flags": [
+     "--tipcinfo"
+    ],
+    "description": "Show internal values of TIPC."
+   },
+   {
+    "flags": [
+     "-K",
+     "--kill"
+    ],
+    "risks": [
+     "system-modification"
+    ],
+    "description": "Close the connections that are shown by force."
+   },
+   {
+    "flags": [
+     "-s",
+     "--summary"
+    ],
+    "description": "Show only numbers of connections."
+   },
+   {
+    "flags": [
+     "-E",
+     "--events"
+    ],
+    "description": "Keep running and show connections when they end."
+   },
+   {
+    "flags": [
+     "-Z",
+     "--context"
+    ],
+    "description": "Show the security context of the program."
+   },
+   {
+    "flags": [
+     "-z",
+     "--contexts"
+    ],
+    "description": "Show the security context of the program and of the socket."
+   },
+   {
+    "flags": [
+     "-N",
+     "--net"
+    ],
+    "arg": "namespace",
+    "argType": "name",
+    "description": "Look into this network namespace."
+   },
+   {
+    "flags": [
+     "-b",
+     "--bpf"
+    ],
+    "description": "Show BPF filters. Needs root."
+   },
+   {
+    "flags": [
+     "-4",
+     "--ipv4"
+    ],
+    "description": "Show only IPv4."
+   },
+   {
+    "flags": [
+     "-6",
+     "--ipv6"
+    ],
+    "description": "Show only IPv6."
+   },
+   {
+    "flags": [
+     "-0",
+     "--packet"
+    ],
+    "description": "Show packet sockets."
+   },
+   {
+    "flags": [
+     "-t",
+     "--tcp"
+    ],
+    "description": "Show TCP."
+   },
+   {
+    "flags": [
+     "-u",
+     "--udp"
+    ],
+    "description": "Show UDP."
+   },
+   {
+    "flags": [
+     "-w",
+     "--raw"
+    ],
+    "description": "Show raw sockets."
+   },
+   {
+    "flags": [
+     "-x",
+     "--unix"
+    ],
+    "description": "Show Unix sockets."
+   },
+   {
+    "flags": [
+     "-S",
+     "--sctp"
+    ],
+    "description": "Show SCTP."
+   },
+   {
+    "flags": [
+     "--tipc"
+    ],
+    "description": "Show TIPC sockets."
+   },
+   {
+    "flags": [
+     "--vsock"
+    ],
+    "description": "Show vsock connections between virtual machines and their host."
+   },
+   {
+    "flags": [
+     "--xdp"
+    ],
+    "description": "Show XDP sockets."
+   },
+   {
+    "flags": [
+     "-M",
+     "--mptcp"
+    ],
+    "description": "Show MPTCP."
+   },
+   {
+    "flags": [
+     "--inet-sockopt"
+    ],
+    "description": "Show the options of internet sockets."
+   },
+   {
+    "flags": [
+     "-f",
+     "--family"
+    ],
+    "arg": "family",
+    "argType": "name",
+    "description": "Show only this family: `unix`, `inet`, `inet6`, `link`, `netlink`, `vsock`, `tipc` or `xdp`."
+   },
+   {
+    "flags": [
+     "-A",
+     "--query",
+     "--socket"
+    ],
+    "arg": "tables",
+    "argType": "text",
+    "description": "Show only these tables, with commas between them, e.g. `tcp,udp`."
+   },
+   {
+    "flags": [
+     "-D",
+     "--diag"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write raw data about TCP to this file."
+   },
+   {
+    "flags": [
+     "-F",
+     "--filter"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the filter from this file."
+   },
+   {
+    "flags": [
+     "--bpf-maps"
+    ],
+    "description": "Show the BPF data of each socket."
+   },
+   {
+    "flags": [
+     "--bpf-map-id"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Show the BPF data of this map."
+   }
+  ],
+  "args": [
+   {
+    "name": "filter",
+    "type": "text",
+    "description": "Filter, e.g. `state established` or `sport = :443`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "netstat",
+   "lsof",
+   "nc"
+  ],
+  "docs": "https://man7.org/linux/man-pages/man8/ss.8.html",
+  "verification": {
+   "status": "curated",
+   "source": "ss(8), iproute2",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "nc",
+  "aliases": [
+   "netcat",
+   "nc.openbsd"
+  ],
+  "title": "Netcat: read and write network connections",
+  "description": "Connects to a port or listens on one, and passes data between the network and the shell. There are several versions with different options. Debian, Ubuntu and macOS use a version from OpenBSD; the older one is called `nc.traditional`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "OpenBSD netcat (Debian), with the options of netcat-traditional",
+  "category": "network",
+  "options": [
+   {
+    "flags": [
+     "-4"
+    ],
+    "description": "Use only IPv4."
+   },
+   {
+    "flags": [
+     "-6"
+    ],
+    "description": "Use only IPv6."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "description": "Use UDP instead of TCP."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show more, for example if the connection worked. Twice shows even more."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Do not look up names with DNS. Only IP addresses work then."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "Answer the option requests of Telnet servers."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Send line ends as CR LF. Many text protocols, such as HTTP and SMTP, expect that. On macOS, this option is `-c`."
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "description": "Choose ports at random."
+   },
+   {
+    "flags": [
+     "-h"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Listen for a connection instead of making one."
+   },
+   {
+    "flags": [
+     "-k"
+    ],
+    "description": "Keep listening after a connection ended. Needs `-l`."
+   },
+   {
+    "flags": [
+     "-z"
+    ],
+    "description": "Only test if ports are open, and send no data."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Give up after this many seconds without a connection or data. No effect with `-l` in the OpenBSD version."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Close the sending side when the input ends. Some servers need this to finish. Only in the OpenBSD version."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "After the input ends, wait this many seconds and then quit."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Own port to use. In the traditional version, `-l` needs it: `nc -l -p 1234`. On macOS, that is an error."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Own address to use."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Wait this long between lines, and between ports."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Allow broadcasts."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Do not read from the standard input."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Turn on debugging for the socket."
+   },
+   {
+    "flags": [
+     "-F"
+    ],
+    "description": "Pass the open connection to the calling program and quit. For `ProxyUseFdpass` of ssh."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "length",
+    "argType": "number",
+    "description": "Size of the receive buffer for TCP."
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "length",
+    "argType": "number",
+    "description": "Size of the send buffer for TCP."
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "arg": "ttl",
+    "argType": "number",
+    "description": "Highest number of hops for packets that are sent (TTL)."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "arg": "minttl",
+    "argType": "number",
+    "description": "Drop packets that arrive with fewer hops left than this (TTL)."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "user",
+    "argType": "text",
+    "description": "User name for the proxy."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "description": "Use MD5 signatures for TCP (RFC 2385)."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "arg": "keyword",
+    "argType": "text",
+    "description": "Type of service for the packets, e.g. `lowdelay` or `throughput`."
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "description": "Use a Unix socket, which is a file, instead of the network."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "arg": "table",
+    "argType": "text",
+    "description": "Routing table to use."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "packets",
+    "argType": "number",
+    "description": "Quit after this many packets arrived."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "arg": "protocol",
+    "argType": "text",
+    "description": "Kind of proxy: `4` (SOCKS 4), `5` (SOCKS 5, the default) or `connect` (HTTP)."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "arg": "proxy",
+    "argType": "text",
+    "description": "Connect through this proxy, as `address:port`."
+   },
+   {
+    "flags": [
+     "-Z"
+    ],
+    "description": "Use DCCP."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "arg": "program",
+    "argType": "command",
+    "risks": [
+     "system-modification"
+    ],
+    "description": "Connect this program with the other side. Whoever is there controls it. Only in the traditional version."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "command",
+    "argType": "command",
+    "risks": [
+     "system-modification"
+    ],
+    "description": "Connect this shell command with the other side. Whoever is there controls it. Only in the traditional version: on macOS, `-c` sends line ends as CR LF, and on OpenBSD it means TLS."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "arg": "gateway",
+    "argType": "host",
+    "description": "Send packets over this gateway (source routing). Only in the traditional version."
+   },
+   {
+    "flags": [
+     "-G"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Pointer for source routing: 4, 8, 12 and so on. Only in the traditional version."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the traffic to this file as a hex dump. Only in the traditional version."
+   }
+  ],
+  "args": [
+   {
+    "name": "host",
+    "type": "host",
+    "description": "Computer to connect to. With `-l`, the own address to listen on.",
+    "optional": true
+   },
+   {
+    "name": "port",
+    "type": "text",
+    "description": "Port, or a range such as `20-30`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "ncat",
+   "socat",
+   "telnet",
+   "curl"
+  ],
+  "docs": "https://man.openbsd.org/nc.1",
+  "verification": {
+   "status": "curated",
+   "source": "manual pages of netcat-openbsd 1.229 and netcat-traditional 1.10",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "nc.traditional",
+  "title": "Netcat, the original version",
+  "description": "The older Netcat by Hobbit. It can connect a program with the network (`-e`), and `-l` needs `-p` for the port.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "netcat-traditional 1.10",
+  "category": "network",
+  "options": [
+   {
+    "flags": [
+     "-u"
+    ],
+    "description": "Use UDP instead of TCP."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show more, for example if the connection worked. Twice shows even more."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Do not look up names with DNS. Only IP addresses work then."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "Answer the option requests of Telnet servers."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Send line ends as CR LF. Many text protocols, such as HTTP and SMTP, expect that."
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "description": "Choose ports at random."
+   },
+   {
+    "flags": [
+     "-h"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Listen for a connection instead of making one. The port comes from `-p`."
+   },
+   {
+    "flags": [
+     "-z"
+    ],
+    "description": "Only test if ports are open, and send no data."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Give up after this many seconds without a connection or data."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "After the input ends, wait this many seconds and then quit. A negative number waits forever."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Own port. With `-l`, the port to listen on."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Own address to use."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Wait this long between lines, and between ports."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Allow broadcasts with UDP."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "arg": "program",
+    "argType": "command",
+    "risks": [
+     "system-modification"
+    ],
+    "description": "Connect this program with the other side. Whoever is there controls it."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "command",
+    "argType": "command",
+    "risks": [
+     "system-modification"
+    ],
+    "description": "Connect this shell command with the other side. Whoever is there controls it."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "arg": "gateway",
+    "argType": "host",
+    "description": "Send packets over this gateway (source routing)."
+   },
+   {
+    "flags": [
+     "-G"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Pointer for source routing: 4, 8, 12 and so on."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the traffic to this file as a hex dump."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "Type of service: `Minimize-Delay`, `Maximize-Throughput`, `Maximize-Reliability` or `Minimize-Cost`."
+   }
+  ],
+  "args": [
+   {
+    "name": "host",
+    "type": "host",
+    "description": "Computer to connect to. With `-l`, the own address to listen on.",
+    "optional": true
+   },
+   {
+    "name": "port",
+    "type": "text",
+    "description": "Port, or a range such as `20-30`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "nc",
+   "ncat"
+  ],
+  "docs": "https://manpages.debian.org/trixie/netcat-traditional/nc.traditional.1.en.html",
+  "verification": {
+   "status": "curated",
+   "source": "manual page of netcat-traditional 1.10",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "ncat",
+  "title": "Netcat of the Nmap project",
+  "description": "Connects to a port or listens on one. It adds TLS, proxies, many connections at once and lists of allowed hosts. Without a port, it uses 31337.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "Ncat 7.99",
+  "category": "network",
+  "options": [
+   {
+    "flags": [
+     "-4"
+    ],
+    "description": "Use only IPv4."
+   },
+   {
+    "flags": [
+     "-6"
+    ],
+    "description": "Use only IPv6."
+   },
+   {
+    "flags": [
+     "-U",
+     "--unixsock"
+    ],
+    "description": "Use a Unix socket, which is a file, instead of the network."
+   },
+   {
+    "flags": [
+     "-u",
+     "--udp"
+    ],
+    "description": "Use UDP instead of TCP."
+   },
+   {
+    "flags": [
+     "--sctp"
+    ],
+    "description": "Use SCTP instead of TCP."
+   },
+   {
+    "flags": [
+     "--vsock"
+    ],
+    "description": "Use a vsock, which connects virtual machines with their host."
+   },
+   {
+    "flags": [
+     "-l",
+     "--listen"
+    ],
+    "description": "Listen for a connection instead of making one."
+   },
+   {
+    "flags": [
+     "-k",
+     "--keep-open"
+    ],
+    "description": "With `-l`: accept many connections, also at once. Without `-l`: keep sending after the other side stopped sending."
+   },
+   {
+    "flags": [
+     "-m",
+     "--max-conns"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Most connections at the same time. Default: 100, on Windows 60."
+   },
+   {
+    "flags": [
+     "-p",
+     "--source-port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Own port to use."
+   },
+   {
+    "flags": [
+     "-s",
+     "--source"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Own address to use."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "arg": "gateways",
+    "argType": "text",
+    "description": "Send packets over these gateways (source routing)."
+   },
+   {
+    "flags": [
+     "-G"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Pointer for source routing: 4, 8, 12 and so on."
+   },
+   {
+    "flags": [
+     "-z"
+    ],
+    "description": "Only test if the port is open. One port at a time."
+   },
+   {
+    "flags": [
+     "-n",
+     "--nodns"
+    ],
+    "description": "Do not look up names with DNS."
+   },
+   {
+    "flags": [
+     "-w",
+     "--wait"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Longest time to wait for the connection, e.g. `5` or `500ms`."
+   },
+   {
+    "flags": [
+     "-i",
+     "--idle-timeout"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "End the connection after this time without data."
+   },
+   {
+    "flags": [
+     "-d",
+     "--delay"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Wait this long between lines."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "After the input ends, wait this long and then quit."
+   },
+   {
+    "flags": [
+     "-C",
+     "--crlf"
+    ],
+    "description": "Send line ends as CR LF. Many text protocols, such as HTTP and SMTP, expect that."
+   },
+   {
+    "flags": [
+     "-t",
+     "--telnet"
+    ],
+    "description": "Answer the option requests of Telnet servers."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Show more. Repeat it for even more."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write all data of the connection to this file."
+   },
+   {
+    "flags": [
+     "-x",
+     "--hex-dump"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write all data of the connection to this file as a hex dump."
+   },
+   {
+    "flags": [
+     "--append-output"
+    ],
+    "description": "Add to the files of `-o` and `-x` instead of replacing them."
+   },
+   {
+    "flags": [
+     "--send-only"
+    ],
+    "description": "Only send. Quit when the input ends."
+   },
+   {
+    "flags": [
+     "--recv-only"
+    ],
+    "description": "Only receive."
+   },
+   {
+    "flags": [
+     "--no-shutdown"
+    ],
+    "description": "Do not close the sending side when the input ends."
+   },
+   {
+    "flags": [
+     "-e",
+     "--exec"
+    ],
+    "arg": "program",
+    "argType": "command",
+    "risks": [
+     "system-modification"
+    ],
+    "description": "Connect this program with the other side. Whoever is there controls it. It needs the full path."
+   },
+   {
+    "flags": [
+     "-c",
+     "--sh-exec"
+    ],
+    "arg": "command",
+    "argType": "command",
+    "risks": [
+     "system-modification"
+    ],
+    "description": "Connect this shell command with the other side. Whoever is there controls it."
+   },
+   {
+    "flags": [
+     "--lua-exec"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "risks": [
+     "system-modification"
+    ],
+    "description": "Connect this Lua script with the other side."
+   },
+   {
+    "flags": [
+     "--allow"
+    ],
+    "arg": "hosts",
+    "argType": "text",
+    "description": "Only these hosts can connect, e.g. `192.168.0.0/24`."
+   },
+   {
+    "flags": [
+     "--allowfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the hosts that can connect."
+   },
+   {
+    "flags": [
+     "--deny"
+    ],
+    "arg": "hosts",
+    "argType": "text",
+    "description": "These hosts cannot connect."
+   },
+   {
+    "flags": [
+     "--denyfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the hosts that cannot connect."
+   },
+   {
+    "flags": [
+     "--broker"
+    ],
+    "description": "With `-l`: send what one side writes to all other connections."
+   },
+   {
+    "flags": [
+     "--chat"
+    ],
+    "description": "With `-l`: a simple chat. Like `--broker`, with a number for each person."
+   },
+   {
+    "flags": [
+     "--proxy"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Connect through this proxy, as `host:port`."
+   },
+   {
+    "flags": [
+     "--proxy-type"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "Kind of proxy: `http` (default), `socks4` or `socks5`. With `-l`, Ncat itself is an HTTP proxy."
+   },
+   {
+    "flags": [
+     "--proxy-auth"
+    ],
+    "arg": "login",
+    "argType": "text",
+    "description": "Login for the proxy, as `user:password`. Safer: the variable `NCAT_PROXY_AUTH`."
+   },
+   {
+    "flags": [
+     "--proxy-dns"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "Where to look up names: `local`, `remote`, `both` or `none`."
+   },
+   {
+    "flags": [
+     "--ssl"
+    ],
+    "description": "Encrypt with TLS. Alone, it does not check the certificate."
+   },
+   {
+    "flags": [
+     "--ssl-verify"
+    ],
+    "description": "Encrypt with TLS and check the certificate of the server."
+   },
+   {
+    "flags": [
+     "--ssl-cert"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the own certificate (PEM)."
+   },
+   {
+    "flags": [
+     "--ssl-key"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the private key (PEM)."
+   },
+   {
+    "flags": [
+     "--ssl-trustfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the certificates to trust. Works only with `--ssl-verify`."
+   },
+   {
+    "flags": [
+     "--ssl-ciphers"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Allowed ciphers, as OpenSSL writes them."
+   },
+   {
+    "flags": [
+     "--ssl-servername"
+    ],
+    "arg": "name",
+    "argType": "host",
+    "description": "Host name to ask for (SNI)."
+   },
+   {
+    "flags": [
+     "--ssl-alpn"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Protocols to offer, with commas between them."
+   }
+  ],
+  "args": [
+   {
+    "name": "host",
+    "type": "host",
+    "description": "Computer to connect to. With `-l`, the own address to listen on.",
+    "optional": true
+   },
+   {
+    "name": "port",
+    "type": "text",
+    "description": "Port, or a range such as `20-30`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "nc",
+   "socat",
+   "nmap"
+  ],
+  "docs": "https://nmap.org/book/ncat-man.html",
+  "verification": {
+   "status": "curated",
+   "source": "ncat(1), Ncat 7.993",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "socat",
+  "title": "Connect any two data streams",
+  "description": "Passes data between two addresses, in both directions. An address can be a network connection, file, program, terminal or serial port, written as `TYPE:value,option=value`.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "socat 1.8",
+  "category": "network",
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "-?"
+    ],
+    "description": "Show help and the types of addresses."
+   },
+   {
+    "flags": [
+     "-hh",
+     "-??"
+    ],
+    "description": "Show help with the short names of all address options."
+   },
+   {
+    "flags": [
+     "-hhh",
+     "-???"
+    ],
+    "description": "Show help with all names of all address options."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "description": "Show the version and what was built in."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Also show notices. Repeat it for more details."
+   },
+   {
+    "flags": [
+     "-d0"
+    ],
+    "description": "Show only errors."
+   },
+   {
+    "flags": [
+     "-dd",
+     "-d2"
+    ],
+    "description": "Also show notices."
+   },
+   {
+    "flags": [
+     "-ddd",
+     "-d3"
+    ],
+    "description": "Also show notices and information."
+   },
+   {
+    "flags": [
+     "-dddd",
+     "-d4"
+    ],
+    "description": "Show everything, for finding errors."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Show the open files before the transfer starts."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Also show the transferred data as text on the standard error."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Also show the transferred data as hexadecimal text on the standard error."
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the data from the first to the second address to this file."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the data from the second to the first address to this file."
+   },
+   {
+    "flags": [
+     "-lf"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write messages to this file."
+   },
+   {
+    "flags": [
+     "-ls"
+    ],
+    "description": "Write messages to the standard error. This is the default."
+   },
+   {
+    "flags": [
+     "-ly"
+    ],
+    "description": "Write messages to syslog."
+   },
+   {
+    "flags": [
+     "-lm"
+    ],
+    "description": "Write messages to the standard error first, and to syslog after the start."
+   },
+   {
+    "flags": [
+     "-lu"
+    ],
+    "description": "Show the time of messages with microseconds."
+   },
+   {
+    "flags": [
+     "-lh"
+    ],
+    "description": "Show the host name in messages."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Go on after errors where that is possible."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "description": "One direction only: from the first to the second address."
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "description": "One direction only: from the second to the first address."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "description": "Do not check if an option makes sense for its address."
+   },
+   {
+    "flags": [
+     "-4"
+    ],
+    "description": "Prefer IPv4."
+   },
+   {
+    "flags": [
+     "-6"
+    ],
+    "description": "Prefer IPv6."
+   },
+   {
+    "flags": [
+     "-0"
+    ],
+    "description": "Prefer no version of IP."
+   },
+   {
+    "flags": [
+     "--statistics"
+    ],
+    "description": "Show at the end how much was transferred."
+   },
+   {
+    "flags": [
+     "--experimental"
+    ],
+    "description": "Allow features that are still experimental."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "arg": "size",
+    "argType": "text",
+    "attached": "also",
+    "description": "Size of the blocks in bytes. Default: 8192."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "seconds",
+    "argType": "text",
+    "attached": "also",
+    "description": "After one side ended, wait this long for the other. Default: 0.5."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "arg": "seconds",
+    "argType": "text",
+    "attached": "also",
+    "description": "End after this time without any data."
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "attached": "also",
+    "description": "Lock file: stop with an error if it exists."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "attached": "also",
+    "description": "Lock file: wait until it is gone."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "signals",
+    "argType": "text",
+    "attached": "also",
+    "description": "Signals to write into the log, as a number."
+   },
+   {
+    "flags": [
+     "-lp"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "attached": "also",
+    "description": "Name of the program in messages."
+   }
+  ],
+  "args": [
+   {
+    "name": "address1",
+    "type": "text",
+    "description": "First address.",
+    "optional": true
+   },
+   {
+    "name": "address2",
+    "type": "text",
+    "description": "Second address.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "nc",
+   "ncat",
+   "ssh"
+  ],
+  "docs": "http://www.dest-unreach.org/socat/doc/socat.html",
+  "verification": {
+   "status": "curated",
+   "source": "manual of socat 1.8",
+   "lastVerified": "2026-12-24"
+  },
+  "combinable": false
  },
  {
   "name": "ngrep",

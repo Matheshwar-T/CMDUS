@@ -20,6 +20,7 @@ import { jsonToVue } from '../toolbox/vue';
 import { textToBatch } from '../toolbox/batch';
 import { check, readRules } from '../engine/gitignore';
 import { translate } from '../toolbox/grep';
+import { TASKS, netcat, type Task } from '../toolbox/netcat';
 import { fingerprint, readPem, type PemItem } from '../toolbox/pem';
 import { analogVoltage, ledResistor, timer1 } from '../toolbox/arduino';
 import { jsonToTypeScript } from '../toolbox/typescript';
@@ -40,7 +41,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'RegEx tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -608,6 +609,29 @@ function GrepTranslator() {
   );
 }
 
+function Netcat() {
+  const [v, setV] = useState({ task: 'check' as Task, host: 'example.org', port: '443', file: 'photo.jpg', udp: false });
+  const [r, bad] = attempt(() => netcat(v));
+  const files = v.task === 'send' || v.task === 'receive', host = v.task !== 'listen' && v.task !== 'receive';
+  return (
+    <div className="stack">
+      <label className="field">Task<select value={v.task} onChange={e => setV({ ...v, task: e.target.value as Task })}>{Object.entries(TASKS).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label>
+      {host && <label className="field">Host<input value={v.host} spellCheck={false} onChange={e => setV({ ...v, host: e.target.value })} /></label>}
+      <label className="field">Port<input value={v.port} inputMode="numeric" onChange={e => setV({ ...v, port: e.target.value })} /></label>
+      {files && <label className="field">File<input value={v.file} spellCheck={false} onChange={e => setV({ ...v, file: e.target.value })} /></label>}
+      <label><input type="checkbox" checked={v.udp} onChange={e => setV({ ...v, udp: e.target.checked })} /> UDP instead of TCP</label>
+      <Err msg={bad} />
+      {r?.map(x => (
+        <div key={x.name} className="card stack"><b>{x.name}</b>
+          {x.code && <div className="ex-line"><pre className="code">{x.code}</pre><Link className="btn small" to={`/explain?c=${encodeURIComponent(x.code)}&env=${x.env}`}>Explain</Link><button onClick={() => navigator.clipboard?.writeText(x.code!)}>Copy</button></div>}
+          {x.notes.map(n => <p key={n} className="muted"><InlineMarkdown source={n} /></p>)}
+        </div>
+      ))}
+      <p className="muted">CMDUS only writes the command. It does not connect to anything. Netcat does not encrypt: do not send secrets this way. Test only computers where you are allowed to. <Link to="/cheatsheets/netcat">Netcat cheat sheet</Link></p>
+    </div>
+  );
+}
+
 const PEM = `-----BEGIN CERTIFICATE-----
 MIIC5zCCAc+gAwIBAgIUHo6zpWBiakSWLb5OOQiGJTjCaKIwDQYJKoZIhvcNAQEL
 BQAwNjELMAkGA1UEBhMCREUxFTATBgNVBAoMDEV4YW1wbGUgw5ZyZzEQMA4GA1UE
@@ -745,7 +769,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, netcat: Netcat, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

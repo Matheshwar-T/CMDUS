@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.44.0 — 2026-12-24
+
+- Netcat everywhere: `nc` (OpenBSD version of Debian), `nc.traditional`, `ncat` and `socat` with all their options.
+- The addresses of `socat` are explained part by part: type, host, port, options, and the command inside of `EXEC:` and `SYSTEM:`.
+- Hints about mistakes, such as `-k` without `-l`, `-l` without `-p` in the traditional version, UDP port tests, file transfers that do not end, and TLS without a check of the certificate.
+- Clear warnings if a command connects a shell with the network.
+- `/dev/tcp/host/port` in Bash is explained as a network connection. `timeout` and `ss` are explained, and so are the commands inside of `bash -c` and `sh -c`.
+- Toolbox: writes the same task for each version of Netcat, `socat`, PowerShell and plain Bash.
+- Netcat cheat sheet, and a tip about the versions.
+
 ## 0.43.0 — 2026-12-24
 
 - OpenSSL everywhere: `openssl` with all commands and options of version 3.5, the digests and ciphers included.

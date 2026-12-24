@@ -11,6 +11,7 @@ import type { ArgSpec, ArgType, CommandSpec, OptionSpec, SubSpec } from '../know
 import { parseBash } from './bash';
 import { cmdVariable, parseCmd } from './cmd';
 import { detect } from './detect';
+import { READERS, hints as modeHints, parseMode, readAce, readStat, type Reading } from './mode';
 import { explainPath, explainSpecial } from './values';
 import { parsePowerShell } from './powershell';
 import { explainSql } from './sql';
@@ -1114,6 +1115,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
     risks.add('unknown');
     if (/^[ef]?grep(\.exe)?$/i.test(name) && (ctx.env === 'powershell' || ctx.env === 'cmd')) ctx.diagnostics.push({ severity: 'info', message: `Windows has no ${code('grep')} of its own. ${ctx.env === 'cmd' ? '`findstr`' : '`Select-String`'} does a similar job. Git for Windows brings a real grep along.`, start: first.start, end: first.end });
     for (const w of words.slice(1)) out.push(unknownWord(ctx, w, name, parent));
+    if (/^(chmod|chown|chgrp)$/i.test(name) && (ctx.env === 'powershell' || ctx.env === 'cmd')) ctx.diagnostics.push({ severity: 'info', message: `Windows has no ${code(name)}. ${name === 'chmod' ? `Permissions are access lists there: ${code('icacls file /grant name:R')}. For a file that nobody should change: ${code('attrib +r file')}.` : `The owner is changed with ${code('takeown')} or ${code('icacls file /setowner name')}.`}`, start: first.start, end: first.end });
     if (/^sed(\.exe)?$/i.test(name) && (ctx.env === 'powershell' || ctx.env === 'cmd')) ctx.diagnostics.push({ severity: 'info', message: `Windows has no ${code('sed')} of its own. In PowerShell, ${code("(Get-Content a.txt) -replace 'old', 'new'")} does a similar job. Git for Windows brings a real sed along.`, start: first.start, end: first.end });
     finishRisks(ctx, summary, risks);
     return out;
@@ -1132,6 +1134,8 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   let handedOver = false;
   /** The rest of the line was explained as a command of its own. */
   let started = false;
+  /** There is no mode or owner among the arguments: `chmod --reference=a b`. */
+  let onlyFiles = false;
   // jar tf x.jar, jar -cvfe x.jar Main .
   const isJar = spec.name === 'jar' && /^(-?[cutxifvmeM0]{2,}|[cutx])$/.test(words[1]?.raw ?? '');
   const isTarOld = spec.name === 'tar' && words[1] && /^[ctxrujJzvfpC]+$/.test(words[1].raw) && !words[1].raw.startsWith('-');
@@ -1161,6 +1165,24 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
       risks.delete('unknown');
       out.push(...explainStart(ctx, words.slice(i), parent));
       break;
+    }
+    // On macOS, `chmod +a "admin allow read" file` changes the access control list.
+    const list = spec.name === 'chmod' && !positionals.length && /^(?:[-+=]a#|\+ai#?|[-+]a)$/.exec(raw)?.[0], entry = words[i + (list && list.endsWith('#') ? 2 : 1)];
+    if (list && entry && (list !== '-a' && list !== '+a' || /\b(?:allow|deny)\b/.test(entry.value))) {
+      const number = list.endsWith('#');
+      out.push(node(ctx, 'option', w.start, w.end, raw, `${list[0] === '+' ? 'Adds an entry to' : list[0] === '-' ? 'Deletes an entry from' : 'Replaces an entry of'} the access control list${list.includes('i') ? ', as an inherited one' : ''}. Only on macOS.`, 'verified', { parent, command: name }));
+      if (number) out.push(typedValue(ctx, words[i + 1], 'number', 'Place of the entry. `ls -le` shows it.', parent, name));
+      i += number ? 2 : 1;
+      if (list !== '-a#') { const n = typedValue(ctx, entry, 'text', 'Entry of the access control list.', parent, name); explainReading(ctx, entry, n, readAce); out.push(n); i++; }
+      onlyFiles = true;
+      continue;
+    }
+    // Modes can start with a minus: `chmod -x file`, `chattr -i file`.
+    if (!ended && !positionals.length && !onlyFiles && (spec.name === 'chmod' && /^-[rwxXstugoa0-7,+=-]+$/.test(raw) && raw !== '--' || spec.name === 'chattr' && /^-[aAcCdDeFijmPsStTux]+$/.test(raw))) { positionals.push(w); i++; continue; }
+    // `stat -f %Lp file` of macOS and BSD, where GNU has `stat -c %a file`.
+    if (spec.name === 'stat' && raw === '-f' && words[i + 1]?.value.includes('%')) {
+      out.push(node(ctx, 'option', w.start, w.end, raw, 'Form of the output on macOS and BSD. On Linux, this is `-c`, with other letters.', 'verified', { parent, command: name }), node(ctx, words[i + 1].quoted ? 'string' : 'argument', words[i + 1].start, words[i + 1].end, words[i + 1].raw, 'Form of the output, in the letters of macOS and BSD. `%Lp` shows the permissions in digits, `%Sp` in letters, `%Su` the owner, `%N` the name.', 'verified', { parent, command: name }));
+      i += 2; continue;
     }
     // `tmux new-window \; split-window -h`: the language of tmux begins here.
     if (spec.name === 'tmux' && !/^-./.test(raw)) {
@@ -1306,7 +1328,8 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   // With `perl -e code` there is no script file: every word is an argument.
   const inline = /^(perl|ruby)$/.test(spec.name) && levels.length === 1 && out.some(n => n.kind === 'option' && [n, ...n.children].some(c => /^-?[eE]$/.test(c.raw) || /^-[eE][^A-Za-z]/.test(c.raw)));
   const elsewhere = Object.hasOwn(PATTERN_ELSEWHERE, spec.name) && PATTERN_ELSEWHERE[spec.name].some(f => usedFlags(out).has(f));
-  const argSpecs = inline || elsewhere ? level.args.filter(a => !(spec.name === 'findstr' ? ['text'] : ['script', 'pattern']).includes(a.name)) : level.args.length ? level.args : levels.slice(0, -1).flatMap(l => l.args).filter(a => !a.topLevel);
+  if (/^(chmod|chown|chgrp)$/.test(spec.name) && ['--reference', '-E', '-C', '-N', '-i', '-I'].some(f => usedFlags(out).has(f)) || spec.name === 'setcap' && usedFlags(out).has('-r')) onlyFiles = true;
+  const argSpecs = onlyFiles ? level.args.slice(-1) : inline || elsewhere ? level.args.filter(a => !(spec.name === 'findstr' ? ['text'] : ['script', 'pattern']).includes(a.name)) : level.args.length ? level.args : levels.slice(0, -1).flatMap(l => l.args).filter(a => !a.topLevel);
   const after = argSpecs.find(a => a.afterDashes);
   const cut = after ? Math.min(dashes, positionals.length) : positionals.length;
   const plain = argSpecs.filter(a => !a.afterDashes), before = positionals.slice(0, cut);
@@ -1351,6 +1374,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   else if (spec.name === 'netstat' || spec.name === 'ss') explainNetstat(ctx, spec.name, out, words);
   else if (spec.name === 'openssl') explainOpenssl(ctx, spec, words);
   else if (NETCATS.has(spec.name)) explainNetcat(ctx, spec.name, out, words);
+  else if (/^(chmod|chown|chgrp|setfacl|chattr|find|umask)$/.test(spec.name)) explainModes(ctx, spec.name, out, words, risks);
   else if (spec.name === 'socat') explainSocat(ctx, out, risks);
   else if (Object.hasOwn(SSH_TAKES, spec.name)) explainSsh(ctx, spec.name, out, words);
   else if (spec.name === 'git') explainGit(ctx, out, words, risks, dashes);
@@ -1362,6 +1386,34 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   if (name === 'sudo' || name === 'doas') risks.add('elevated');
   finishRisks(ctx, summary, risks);
   return out.sort((a, b) => a.start - b.start);
+}
+
+/** Mistakes with permissions: modes that are too open, `-R` on folders of the system, entries without rights. */
+function explainModes(ctx: Ctx, name: string, out: SyntaxNode[], words: Word[], risks: Set<RiskTag>) {
+  const used = usedFlags(out), files = out.filter(n => n.role === 'file').map(n => words.findIndex(w => w.start === n.start)).filter(i => i >= 0);
+  const mode = words.findIndex(w => out.some(n => n.start === w.start && (n.role === 'mode' || n.role === 'owner')));
+  for (const h of modeHints(name, words, mode, files, used.has('-R') || used.has('--recursive'))) {
+    const w = words[h.word] ?? words[0];
+    // The mode and the file are swapped: that says more than an error about a letter.
+    if (h.severity === 'error') ctx.diagnostics = ctx.diagnostics.filter(d => d.start !== w.start || d.end !== w.end);
+    ctx.diagnostics.push({ severity: h.severity, message: h.message, start: w.start, end: w.end });
+    if (h.risk) risks.add(h.risk);
+  }
+  if (name === 'umask' && !words.slice(1).some(w => !/^-[pS]+$/.test(w.raw))) { risks.clear(); risks.add('read-only'); }
+  if (name === 'umask' && mode > 0) {
+    const m = parseMode(words[mode].value);
+    if (m && /^\d/.test(words[mode].value)) {
+      if (m[0].value & 0o700) ctx.diagnostics.push({ severity: 'warning', message: `This takes rights away from you too. A umask says what new files do not get: ${code('022')} gives ${code('644')} and ${code('755')}.`, start: words[mode].start, end: words[mode].end });
+      else if (!(m[0].value & 2)) ctx.diagnostics.push({ severity: 'warning', message: 'New files can then be changed by everybody on this computer.', start: words[mode].start, end: words[mode].end });
+    }
+  }
+  if (name === 'setfacl') words.forEach((w, i) => {
+    const flag = words[i - 1]?.raw ?? '', gives = /^(-[a-zA-Z]*m|--modify|--set)$/.test(flag), takes = /^(-[a-zA-Z]*x|--remove)$/.test(flag);
+    if (!gives && !takes || /[$<{]/.test(w.value)) return;
+    const full = (e: string) => /^\s*(?:d(?:efault)?:)?(?:(?:u(?:ser)?|g(?:roup)?):[^:]*|m(?:ask)?:?|o(?:ther)?:?|[^:]+):[rwxX0-7-]+\s*$/.test(e), entries = w.value.split(',');
+    if (gives && entries.some(e => !full(e))) ctx.diagnostics.push({ severity: 'error', message: `Each entry needs its rights at the end, for example ${code('u:lisa:rw')}.`, start: w.start, end: w.end });
+    if (takes && entries.some(e => /^(?:d(?:efault)?:)?[a-z]+:[^:]+:/.test(e.trim()))) ctx.diagnostics.push({ severity: 'error', message: `To remove an entry, write it without the rights: ${code(entries.map(e => e.replace(/:[^:]*$/, '')).join(','))}.`, start: w.start, end: w.end });
+  });
 }
 
 function finishRisks(ctx: Ctx, summary: CommandSummary, risks: Set<RiskTag>) {
@@ -1566,8 +1618,10 @@ function expandBundle(ctx: Ctx, w: Word, dash: number, levels: Level[], program:
   const letters = w.raw.slice(dash);
   const n = node(ctx, 'option', w.start, w.end, w.raw, oldStyle ? `Bundled option letters (old tar style, no dash): ${letters.split('').map(c => `-${c}`).join(' ')}.` : `Combined short options: ${letters.split('').map(c => `-${c}`).join(' ')}.`, 'verified', { parent, command: program, role: 'combined flags' });
   let unknown = false;
+  const seen: string[] = [];
   for (let k = 0; k < letters.length; k++) {
     const flag = `-${letters[k]}`;
+    seen.push(flag);
     const o = findOption(levels, flag, false) ?? (levels[0].anySwitch ? findOption(levels, flag, true) : undefined);
     const s = w.start + dash + k;
     if (!o) { unknown = true; n.children.push(node(ctx, 'option', s, s + 1, letters[k], unknownOption(program, flag), 'unknown', { parent: n.id, command: program })); continue; }
@@ -1580,8 +1634,18 @@ function expandBundle(ctx: Ctx, w: Word, dash: number, levels: Level[], program:
       k += len;
     }
   }
+  if (!oldStyle) n.explanation = `Combined short options: ${seen.join(' ')}.`;
   if (unknown) { n.confidence = 'inferred'; risks.add('unknown'); }
   return n;
+}
+
+/** Explains a mode, an owner or a similar value, with a node for each part. */
+function explainReading(ctx: Ctx, w: Word, n: SyntaxNode, read: (s: string) => Reading) {
+  if (w.value.length > 500 || !w.value || w.parts.some(p => /^(variable|subst|backtick|placeholder|arith|procsubst)$/.test(p.kind)) || /[<{$]/.test(w.value)) return;
+  const r = read(w.value), at = w.raw === w.value ? w.start : w.raw.slice(1, -1) === w.value ? w.start + 1 : -1;
+  if (r.error) ctx.diagnostics.push({ severity: 'error', message: r.error, start: w.start, end: w.end });
+  else n.explanation += ` ${r.text}`;
+  if (at >= 0) n.children.push(...(r.parts ?? []).map(p => node(ctx, 'argument', at + p.start, at + p.end, w.raw.slice(at - w.start + p.start, at - w.start + p.end), p.text, 'verified', { parent: n.id })));
 }
 
 function typedValue(ctx: Ctx, w: Word, type: ArgType, text: string, parent: string | undefined, program?: string): SyntaxNode {
@@ -1595,6 +1659,7 @@ function typedValue(ctx: Ctx, w: Word, type: ArgType, text: string, parent: stri
   if (['path', 'file', 'directory'].includes(type) && !w.parts.some(p => p.kind === 'placeholder' || p.kind === 'subst' || p.kind === 'backtick')) {
     n.children = explainPath(w, ctx.env).map(p => node(ctx, 'path-part', p.start, p.end, p.raw, p.text, 'verified', { parent: n.id }));
   }
+  if (Object.hasOwn(READERS, type)) explainReading(ctx, w, n, type === 'stat-format' && /\s(?:-[a-zA-Z]*f|--file-system)(?=\s)/.test(ctx.src.slice(ctx.src.lastIndexOf('stat', w.start), w.start)) ? s => readStat(s, true) : READERS[type]);
   if ((type === 'regex' || type === 'sed') && program) (ctx.patterns ??= []).push({ n, w, program, type });
   if (w.quoted && !w.parts.some(p => p.kind === 'subst')) {
     const q = w.parts.find(p => p.kind === 'single' || p.kind === 'double');

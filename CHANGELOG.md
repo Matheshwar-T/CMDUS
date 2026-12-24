@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.49.0 — 2026-12-24
+
+- Chmod everywhere: `chmod`, `chown`, `chgrp`, `umask`, `stat`, `install`, `getfacl`, `setfacl`, `chattr`, `lsattr`, `setcap`, `getcap` and `namei`.
+- Modes are explained digit by digit and letter by letter, also with `X`, `s`, `t`, `g=u` and a minus at the start as in `chmod -x`, and also after `mkdir -m`, `install -m` and `find -perm`. Owners, entries of access control lists, attributes, capabilities and the values of `stat -c` are explained too.
+- Hints about mistakes: `chmod file 755`, `chmod -r` instead of `-R`, digits above 7, `777`, `-R 644` and `-R 755` on folders, `-R` on folders of the system, private keys that others can read, `chown user.group` and a umask that takes away your own rights.
+- Toolbox: the permission calculator reads modes in every form, knows special bits and folders, and writes the commands. It also shows what a change such as `u+x,go-w` does, what new files get with a umask, and what lines of `ls -l` mean.
+- Chmod cheat sheet, and a tip about the capital `X`.
+- Fixed: joined options with a value, such as `-Dm755`, listed the value as options.
+
 ## 0.48.0 — 2026-12-24
 
 - Tmux everywhere: all 92 commands of tmux 3.8 with their options and short names, also several in one line with `\;`.

@@ -23,6 +23,7 @@ import { translate } from '../toolbox/grep';
 import { TASKS, netcat, type Task } from '../toolbox/netcat';
 import { type Side } from '../engine/ssh';
 import { TUNNELS, fingerprint as keyPrint, readConfig, readKeys, tunnel, type Tunnel } from '../toolbox/ssh';
+import { anyMode, describe, letters, modeCommands, modeNotes, octal, readList, simulate, umaskResult } from '../toolbox/chmod';
 import { LAYOUT_NAMES, checkConfig, keyName, keysOf, sessionScript } from '../toolbox/tmux';
 import { REACH, portName, readNetstat, type Socket } from '../toolbox/netstat';
 import { FIELDS, TASKS as SED_TASKS, sedCommands, type Edit } from '../toolbox/sed';
@@ -41,11 +42,11 @@ import { jsonToKotlin } from '../toolbox/kotlin';
 import { jsonToRust } from '../toolbox/rust';
 import { jsonToCsharp } from '../toolbox/csharp';
 import { jsonToDart } from '../toolbox/dart';
-import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../toolbox/tools';
+import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, subnet } from '../toolbox/tools';
 
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'RegEx tester & explainer'],
-  ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
+  ['cron', 'Cron explainer'], ['chmod', 'Chmod & permissions'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
   ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['netstat', 'Netstat reader'], ['ssh', 'SSH tunnels, config, keys'], ['tmux', 'Tmux keys, config, sessions'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
@@ -183,23 +184,96 @@ function Cron() {
   );
 }
 
+const LISTING = `drwxrwxrwt 12 root root   4096 Dec 24 10:00 tmp
+-rwxr-xr-x  1 anna dev    8192 Dec 24 10:00 run.sh
+-rw-r-----  1 root shadow 1234 Dec 24 10:00 shadow
+-rwsr-xr-x  1 root root  59976 Feb  6  2024 passwd`;
 function Chmod() {
-  const [bits, setBits] = useState([[true, true, false], [true, false, false], [true, false, false]]);
-  const [txt, setTxt] = useState('');
-  const oct = bits.map(b => (b[0] ? 4 : 0) + (b[1] ? 2 : 0) + (b[2] ? 1 : 0)).join('');
-  const sym = octalToSymbolic(oct);
-  const apply = (v: string) => {
-    setTxt(v);
-    const [o] = attempt(() => (/^[0-7]{3}$/.test(v) ? v : symbolicToOctal(v)));
-    if (o && o.length === 3) setBits(o.split('').map(d => [!!(+d & 4), !!(+d & 2), !!(+d & 1)]));
-  };
+  const [part, setPart] = useState('calc');
   return (
     <div className="stack">
-      <table><thead><tr><th></th><th>Read</th><th>Write</th><th>Execute</th></tr></thead>
-        <tbody>{['Owner', 'Group', 'Others'].map((w, i) => <tr key={w}><th scope="row">{w}</th>{[0, 1, 2].map(j => <td key={j}><input type="checkbox" aria-label={`${w} ${['read', 'write', 'execute'][j]}`} checked={bits[i][j]} onChange={e => setBits(b => b.map((r, ri) => r.map((c, ci) => (ri === i && ci === j ? e.target.checked : c))))} /></td>)}</tr>)}</tbody></table>
-      <p className="summary">Octal <code>{oct}</code> · Symbolic <code>{sym}</code> · <Link to={`/explain?c=${encodeURIComponent(`chmod ${oct} file`)}&env=bash`}>chmod {oct} file</Link></p>
-      <div className="row"><label htmlFor="ch-in">Convert</label><input id="ch-in" className="mono" placeholder="755 or rwxr-xr-x" value={txt} onChange={e => apply(e.target.value)} /></div>
+      <label className="field">What do you need?<select value={part} onChange={e => setPart(e.target.value)}><option value="calc">Calculate a mode</option><option value="change">Try a change such as u+x</option><option value="umask">Permissions of new files (umask)</option><option value="list">Read the output of ls -l</option></select></label>
+      {part === 'calc' ? <ChmodCalc /> : part === 'change' ? <ChmodChange /> : part === 'umask' ? <UmaskCalc /> : <ChmodList />}
+      <p className="muted">CMDUS changes no files. The rules are those of GNU chmod. <Link to="/cheatsheets/chmod">Chmod cheat sheet</Link></p>
     </div>
+  );
+}
+const CodeLine = ({ c, text }: { c: string; text?: string }) => <div>{text && <p className="muted">{text}</p>}<div className="ex-line"><pre className="code">{c}</pre><Link className="btn small" to={`/explain?c=${encodeURIComponent(c)}&env=bash`}>Explain</Link><button onClick={() => navigator.clipboard?.writeText(c)}>Copy</button></div></div>;
+function ChmodCalc() {
+  const [mode, setMode] = useState(0o644);
+  const [txt, setTxt] = useState('');
+  const [target, setTarget] = useState('');
+  const [folder, setFolder] = useState(false);
+  const [, bad] = attempt(() => (txt.trim() ? anyMode(txt) : 0));
+  const apply = (v: string) => { setTxt(v); const [m] = attempt(() => anyMode(v)); if (v.trim() && m !== null) setMode(m); };
+  const box = (bit: number, label: string) => <input type="checkbox" aria-label={label} checked={!!(mode & bit)} onChange={() => { setMode(mode ^ bit); setTxt(''); }} />;
+  return (
+    <>
+      <label className="field">Mode in any form<input className="mono" placeholder="755, rwxr-xr-x or u=rwx,go=rx" value={txt} spellCheck={false} onChange={e => apply(e.target.value)} /></label>
+      <Err msg={bad} />
+      <table><thead><tr><th></th><th>Read</th><th>Write</th><th>Execute</th></tr></thead>
+        <tbody>{['Owner', 'Group', 'Others'].map((w, i) => <tr key={w}><th scope="row">{w}</th>{[4, 2, 1].map((n, j) => <td key={n}>{box(n << (6 - 3 * i), `${w} ${['read', 'write', 'execute'][j]}`)}</td>)}</tr>)}</tbody></table>
+      <div className="row"><label>{box(0o4000, 'Setuid')} Setuid</label><label>{box(0o2000, 'Setgid')} Setgid</label><label>{box(0o1000, 'Sticky bit')} Sticky bit</label></div>
+      <p className="summary" role="status">Digits <code>{octal(mode)}</code> · Letters <code>{letters(mode)}</code></p>
+      <p><InlineMarkdown source={describe(mode)} /></p>
+      <div className="row"><label><input type="radio" name="ch-kind" checked={!folder} onChange={() => setFolder(false)} /> File</label><label><input type="radio" name="ch-kind" checked={folder} onChange={() => setFolder(true)} /> Folder</label></div>
+      {modeNotes(mode, folder).map(n => <p key={n}><InlineMarkdown source={n} /></p>)}
+      <label className="field">Name (can stay empty)<input value={target} spellCheck={false} onChange={e => setTarget(e.target.value)} /></label>
+      {modeCommands(mode, target, folder).map(l => <CodeLine key={l.text} c={l.code} text={l.text} />)}
+    </>
+  );
+}
+function ChmodChange() {
+  const [v, setV] = useState({ start: '644', change: 'u+x,g=u,o-r', mask: '022', folder: false });
+  const [r, bad] = attempt(() => simulate(v.start, v.change, v.folder, v.mask));
+  const field = (label: string, k: 'start' | 'change' | 'mask') => <label className="field">{label}<input className="mono" value={v[k]} spellCheck={false} onChange={e => setV({ ...v, [k]: e.target.value })} /></label>;
+  return (
+    <>
+      {field('Mode now', 'start')}
+      {field('Change', 'change')}
+      {field('Umask (counts only for changes without u, g, o or a)', 'mask')}
+      <label><input type="checkbox" checked={v.folder} onChange={e => setV({ ...v, folder: e.target.checked })} /> It is a folder</label>
+      <Err msg={bad} />
+      {r && <>
+        <div className="table-wrap"><table><thead><tr><th>Step</th><th>Letters</th><th>Digits</th></tr></thead><tbody>
+          <tr><td>Now</td><td><code>{letters(r.from)}</code></td><td><code>{octal(r.from)}</code></td></tr>
+          {r.steps.map((x, i) => <tr key={i}><td><code>{x.text}</code></td><td><code>{letters(x.mode)}</code></td><td><code>{octal(x.mode)}</code></td></tr>)}
+        </tbody></table></div>
+        <p role="status"><InlineMarkdown source={describe(r.to)} /></p>
+        <CodeLine c={`chmod ${v.change.trim()} ${v.folder ? 'folder' : 'file'}`} />
+      </>}
+    </>
+  );
+}
+function UmaskCalc() {
+  const [t, setT] = useState('022');
+  const [r, bad] = attempt(() => umaskResult(t));
+  return (
+    <>
+      <label className="field">Umask<input className="mono" value={t} inputMode="numeric" onChange={e => setT(e.target.value)} /></label>
+      <Err msg={bad} />
+      {r && <>
+        <p role="status"><InlineMarkdown source={r.text} /></p>
+        <p className="muted">Programs can ask for fewer rights. For new files, they never ask for the right to execute, except for compilers and similar tools.</p>
+        <CodeLine c={`umask ${t.trim()}`} />
+      </>}
+      <p>Common values: {['022', '027', '077', '002'].map(m => <button key={m} onClick={() => setT(m)}>{m}</button>)}</p>
+    </>
+  );
+}
+function ChmodList() {
+  const [t, setT] = useState(LISTING);
+  const [r, bad] = useMemo(() => attempt(() => readList(t)), [t]);
+  return (
+    <>
+      <label className="field">Output of <code>ls -l</code><textarea rows={6} value={t} spellCheck={false} onChange={e => setT(e.target.value)} /></label>
+      <Err msg={bad} />
+      {r && <p role="status">{r.length} {r.length === 1 ? 'entry' : 'entries'} found.</p>}
+      {r && r.length > 0 && <div className="table-wrap"><table><thead><tr><th>Name</th><th>Mode</th><th>Meaning</th></tr></thead><tbody>
+        {r.slice(0, 500).map(x => <tr key={x.line}><td>{x.item.name ?? `Line ${x.line}`}<div className="muted">{x.item.type}{x.item.owner && `, ${x.item.owner}:${x.item.group}`}</div></td><td><code>{octal(x.item.mode)}</code></td><td><InlineMarkdown source={x.text} />{x.notes.map(n => <div key={n} className="muted"><InlineMarkdown source={n} /></div>)}</td></tr>)}
+      </tbody></table></div>}
+      {r && r.length > 500 && <p className="muted">Only the first 500 entries are shown.</p>}
+    </>
   );
 }
 

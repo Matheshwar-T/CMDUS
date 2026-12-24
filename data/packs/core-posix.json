@@ -218,6 +218,32 @@
     ],
     "arg": "when",
     "description": "Colorize output: always, auto or never."
+   },
+   {
+    "flags": [
+     "-n",
+     "--numeric-uid-gid"
+    ],
+    "description": "Like `-l`, with numbers for owner and group."
+   },
+   {
+    "flags": [
+     "-Z",
+     "--context"
+    ],
+    "description": "Shows the SELinux context. Only on Linux."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Only on macOS: also shows the access control list, together with `-l`."
+   },
+   {
+    "flags": [
+     "-@"
+    ],
+    "description": "Only on macOS: also shows extended attributes, together with `-l`."
    }
   ],
   "args": [
@@ -1656,8 +1682,8 @@
      "-perm"
     ],
     "arg": "mode",
-    "argType": "mode",
-    "description": "Permission bits match the mode."
+    "argType": "perm",
+    "description": "Files with these permissions."
    },
    {
     "flags": [
@@ -1778,10 +1804,11 @@
  },
  {
   "name": "chmod",
-  "title": "Change file mode",
-  "description": "Changes file permission bits.",
+  "title": "Change permissions",
+  "description": "Changes who may read, write and execute a file. Only the owner of the file and root can do this.",
   "synopsis": [
-   "chmod [options] mode file..."
+   "chmod [options] mode file...",
+   "chmod --reference=other file..."
   ],
   "envs": [
    "bash"
@@ -1793,39 +1820,141 @@
   ],
   "implementation": "GNU coreutils",
   "category": "files-folders",
+  "combinable": true,
   "options": [
    {
     "flags": [
-     "-R",
-     "--recursive"
+     "-c",
+     "--changes"
     ],
-    "description": "Change files and directories recursively."
+    "description": "Shows only the files that change."
+   },
+   {
+    "flags": [
+     "-f",
+     "--silent",
+     "--quiet"
+    ],
+    "description": "Hides most error messages."
    },
    {
     "flags": [
      "-v",
      "--verbose"
     ],
-    "description": "Report every file processed."
+    "description": "Shows each file."
    },
    {
     "flags": [
-     "-c",
-     "--changes"
+     "-R",
+     "--recursive"
     ],
-    "description": "Report only when a change is made."
+    "description": "Also changes everything inside of folders."
+   },
+   {
+    "flags": [
+     "--dereference"
+    ],
+    "description": "Changes the target of a symbolic link. This is the default."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-dereference"
+    ],
+    "description": "Changes the symbolic link itself and not its target."
+   },
+   {
+    "flags": [
+     "-H"
+    ],
+    "description": "With `-R`: follows a link to a folder only if it stands on the command line. This is the default."
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "description": "With `-R`: follows all links to folders."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "description": "With `-R`: follows no links."
+   },
+   {
+    "flags": [
+     "--preserve-root"
+    ],
+    "description": "Refuses `-R` on `/`."
+   },
+   {
+    "flags": [
+     "--no-preserve-root"
+    ],
+    "description": "Does not treat `/` in a special way. This is the default."
+   },
+   {
+    "flags": [
+     "--reference"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Takes the mode of this file. Then no mode stands before the files."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Only on macOS: reads the access control list from the standard input."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Only on macOS: checks the order of the access control list."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Only on macOS: removes the access control list."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Only on macOS: turns inherited entries of the access control list into normal ones."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Only on macOS: removes inherited entries of the access control list."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
    }
   ],
   "args": [
    {
     "name": "mode",
     "type": "mode",
-    "description": "Octal mode (e.g. 644) or symbolic mode (e.g. u+x)."
+    "description": "New permissions."
    },
    {
     "name": "file",
     "type": "path",
-    "description": "File whose mode changes.",
+    "description": "File or folder that changes.",
     "variadic": true
    }
   ],
@@ -1834,20 +1963,27 @@
   ],
   "related": [
    "chown",
+   "chgrp",
    "umask",
+   "stat",
+   "setfacl",
    "ls"
   ],
   "docs": "https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html",
   "verification": {
    "status": "curated",
-   "source": "GNU coreutils manual",
-   "lastVerified": "2026-12-11"
+   "source": "GNU coreutils 9 manual and modechange.c, macOS manual chmod(1)",
+   "lastVerified": "2026-12-24"
   }
  },
  {
   "name": "chown",
-  "title": "Change file owner",
-  "description": "Changes the user and/or group that owns files.",
+  "title": "Change owner",
+  "description": "Gives files to another user or group.",
+  "synopsis": [
+   "chown [options] user[:group] file...",
+   "chown --reference=other file..."
+  ],
   "envs": [
    "bash"
   ],
@@ -1858,32 +1994,119 @@
   ],
   "implementation": "GNU coreutils",
   "category": "files-folders",
+  "combinable": true,
   "options": [
    {
     "flags": [
-     "-R",
-     "--recursive"
+     "-c",
+     "--changes"
     ],
-    "description": "Operate recursively."
+    "description": "Shows only the files that change."
+   },
+   {
+    "flags": [
+     "-f",
+     "--silent",
+     "--quiet"
+    ],
+    "description": "Hides most error messages."
    },
    {
     "flags": [
      "-v",
      "--verbose"
     ],
-    "description": "Report every file processed."
+    "description": "Shows each file."
+   },
+   {
+    "flags": [
+     "-R",
+     "--recursive"
+    ],
+    "description": "Also changes everything inside of folders."
+   },
+   {
+    "flags": [
+     "--dereference"
+    ],
+    "description": "Changes the target of a symbolic link. This is the default."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-dereference"
+    ],
+    "description": "Changes the symbolic link itself and not its target."
+   },
+   {
+    "flags": [
+     "-H"
+    ],
+    "description": "With `-R`: follows a link to a folder only if it stands on the command line."
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "description": "With `-R`: follows all links to folders."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "description": "With `-R`: follows no links. This is the default."
+   },
+   {
+    "flags": [
+     "--preserve-root"
+    ],
+    "description": "Refuses `-R` on `/`."
+   },
+   {
+    "flags": [
+     "--no-preserve-root"
+    ],
+    "description": "Does not treat `/` in a special way. This is the default."
+   },
+   {
+    "flags": [
+     "--from"
+    ],
+    "arg": "owner:group",
+    "argType": "text",
+    "description": "Changes only files that have this owner and group now. One of the two can be missing."
+   },
+   {
+    "flags": [
+     "--reference"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Takes the owner and group of this file. Then no owner stands before the files."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
    }
   ],
   "args": [
    {
-    "name": "owner[:group]",
-    "type": "name",
-    "description": "New owner, optionally followed by :group."
+    "name": "owner",
+    "type": "owner",
+    "description": "Owner and group."
    },
    {
     "name": "file",
     "type": "path",
-    "description": "File to change.",
+    "description": "File or folder that changes.",
     "variadic": true
    }
   ],
@@ -1891,16 +2114,17 @@
    "file-modification",
    "elevated"
   ],
-  "privileges": "Changing the owner normally requires root.",
   "related": [
    "chmod",
-   "chgrp"
+   "chgrp",
+   "id"
   ],
+  "privileges": "Only root can give a file to another user. The owner can change the group to one of their own groups.",
   "docs": "https://www.gnu.org/software/coreutils/manual/html_node/chown-invocation.html",
   "verification": {
    "status": "curated",
-   "source": "GNU coreutils manual",
-   "lastVerified": "2026-12-11"
+   "source": "GNU coreutils 9 manual",
+   "lastVerified": "2026-12-24"
   }
  },
  {
@@ -241917,6 +242141,1237 @@
   "verification": {
    "status": "curated",
    "source": "POSIX and Bash manual: eval",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "chgrp",
+  "title": "Change group",
+  "description": "Changes the group of files. The owner can choose only groups that they are in.",
+  "synopsis": [
+   "chgrp [options] group file...",
+   "chgrp --reference=other file..."
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU coreutils",
+  "category": "files-folders",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-c",
+     "--changes"
+    ],
+    "description": "Shows only the files that change."
+   },
+   {
+    "flags": [
+     "-f",
+     "--silent",
+     "--quiet"
+    ],
+    "description": "Hides most error messages."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Shows each file."
+   },
+   {
+    "flags": [
+     "-R",
+     "--recursive"
+    ],
+    "description": "Also changes everything inside of folders."
+   },
+   {
+    "flags": [
+     "--dereference"
+    ],
+    "description": "Changes the target of a symbolic link. This is the default."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-dereference"
+    ],
+    "description": "Changes the symbolic link itself and not its target."
+   },
+   {
+    "flags": [
+     "-H"
+    ],
+    "description": "With `-R`: follows a link to a folder only if it stands on the command line."
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "description": "With `-R`: follows all links to folders."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "description": "With `-R`: follows no links. This is the default."
+   },
+   {
+    "flags": [
+     "--preserve-root"
+    ],
+    "description": "Refuses `-R` on `/`."
+   },
+   {
+    "flags": [
+     "--no-preserve-root"
+    ],
+    "description": "Does not treat `/` in a special way. This is the default."
+   },
+   {
+    "flags": [
+     "--from"
+    ],
+    "arg": "owner:group",
+    "argType": "text",
+    "description": "Changes only files that have this owner and group now. One of the two can be missing."
+   },
+   {
+    "flags": [
+     "--reference"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Takes the group of this file. Then no group stands before the files."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "group",
+    "type": "name",
+    "description": "New group, as a name or number."
+   },
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File or folder that changes.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "chown",
+   "chmod",
+   "newgrp"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/manual/html_node/chgrp-invocation.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU coreutils 9 manual",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "umask",
+  "title": "Permissions of new files",
+  "description": "Shows or sets the bits that new files and folders do not get. It counts for this shell and the programs that it starts. For always, write it into a file such as `~/.bashrc`.",
+  "synopsis": [
+   "umask [-p] [-S] [mask]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "Bash builtin",
+  "category": "files-folders",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-S"
+    ],
+    "description": "Shows the allowed rights in letters, for example `u=rwx,g=rx,o=rx`."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "Shows the mask as a command that can be used again."
+   }
+  ],
+  "args": [
+   {
+    "name": "mode",
+    "type": "umask",
+    "description": "Bits that new files do not get.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "system-modification"
+  ],
+  "related": [
+   "chmod",
+   "mkdir"
+  ],
+  "docs": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+  "verification": {
+   "status": "curated",
+   "source": "POSIX and Bash manual: umask",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "stat",
+  "title": "Details of a file",
+  "description": "Shows size, permissions, owner, times and inode of a file.",
+  "synopsis": [
+   "stat [options] file...",
+   "stat -c '%a %n' file..."
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU coreutils",
+  "category": "files-folders",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-L",
+     "--dereference"
+    ],
+    "description": "Shows the target of a symbolic link and not the link."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file-system"
+    ],
+    "description": "Shows the file system that holds the file. On macOS and BSD, `-f` sets the form of the output."
+   },
+   {
+    "flags": [
+     "--cached"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "For network folders: `always`, `never` or `default` use of saved values."
+   },
+   {
+    "flags": [
+     "-c",
+     "--format"
+    ],
+    "arg": "format",
+    "argType": "stat-format",
+    "description": "Shows only these values, with a line break after each file. `%a` is the mode in digits."
+   },
+   {
+    "flags": [
+     "--printf"
+    ],
+    "arg": "format",
+    "argType": "stat-format",
+    "description": "Like `--format`, but without a line break. It knows `\\n` and similar signs."
+   },
+   {
+    "flags": [
+     "-t",
+     "--terse"
+    ],
+    "description": "Shows all values in one line."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Only on macOS and BSD: shows the details in the long form of Linux."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File or folder.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "ls",
+   "chmod",
+   "file"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/manual/html_node/stat-invocation.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU coreutils 9 manual, macOS manual stat(1)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "install",
+  "title": "Copy with permissions",
+  "description": "Copies files and sets their permissions and owner in one step. Typical in Makefiles. It does not install packages.",
+  "synopsis": [
+   "install [options] source target",
+   "install -d folder..."
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU coreutils",
+  "category": "files-folders",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Keeps a copy of each file that would be replaced."
+   },
+   {
+    "flags": [
+     "--backup"
+    ],
+    "arg": "method",
+    "argType": "text",
+    "description": "Keeps a copy of each file that would be replaced: `numbered`, `existing`, `simple` or `none`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "description": "Has no effect. Only for old scripts."
+   },
+   {
+    "flags": [
+     "-C",
+     "--compare"
+    ],
+    "description": "Leaves files alone that are the same already."
+   },
+   {
+    "flags": [
+     "-d",
+     "--directory"
+    ],
+    "description": "Makes these folders, with all folders above them."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Makes the missing folders above the target first."
+   },
+   {
+    "flags": [
+     "-g",
+     "--group"
+    ],
+    "arg": "group",
+    "argType": "name",
+    "description": "Group of the copy."
+   },
+   {
+    "flags": [
+     "-m",
+     "--mode"
+    ],
+    "arg": "mode",
+    "argType": "mode",
+    "description": "Permissions of the copy. Without it, `755`."
+   },
+   {
+    "flags": [
+     "-o",
+     "--owner"
+    ],
+    "arg": "user",
+    "argType": "name",
+    "description": "Owner of the copy. Only for root."
+   },
+   {
+    "flags": [
+     "-p",
+     "--preserve-timestamps"
+    ],
+    "description": "Keeps the times of the files."
+   },
+   {
+    "flags": [
+     "-s",
+     "--strip"
+    ],
+    "description": "Removes the symbol table from programs."
+   },
+   {
+    "flags": [
+     "--strip-program"
+    ],
+    "arg": "program",
+    "argType": "name",
+    "description": "Program that removes the symbol table."
+   },
+   {
+    "flags": [
+     "-S",
+     "--suffix"
+    ],
+    "arg": "ending",
+    "argType": "text",
+    "description": "Ending of the kept copies instead of `~`."
+   },
+   {
+    "flags": [
+     "-t",
+     "--target-directory"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Copies everything into this folder."
+   },
+   {
+    "flags": [
+     "-T",
+     "--no-target-directory"
+    ],
+    "description": "The target is a file and not a folder."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Shows each folder that it makes."
+   },
+   {
+    "flags": [
+     "--preserve-context"
+    ],
+    "description": "Keeps the SELinux context."
+   },
+   {
+    "flags": [
+     "-Z"
+    ],
+    "description": "Sets the default SELinux context."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "source",
+    "type": "path",
+    "description": "File to copy, or folder to make with `-d`.",
+    "variadic": true
+   },
+   {
+    "name": "target",
+    "type": "path",
+    "description": "Where the copy goes."
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "cp",
+   "chmod",
+   "mkdir"
+  ],
+  "docs": "https://www.gnu.org/software/coreutils/manual/html_node/install-invocation.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU coreutils 8.32 help, manual",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "getfacl",
+  "title": "Show access control lists",
+  "description": "Shows the permissions of a file with the entries for single users and groups.",
+  "synopsis": [
+   "getfacl [options] file..."
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "acl",
+  "category": "files-folders",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-a",
+     "--access"
+    ],
+    "description": "Shows only the normal list."
+   },
+   {
+    "flags": [
+     "-d",
+     "--default"
+    ],
+    "description": "Shows only the default list of a folder. New files in it get these rights."
+   },
+   {
+    "flags": [
+     "-c",
+     "--omit-header"
+    ],
+    "description": "Leaves out the lines with name, owner and group."
+   },
+   {
+    "flags": [
+     "-e",
+     "--all-effective"
+    ],
+    "description": "Shows the rights that count for every entry."
+   },
+   {
+    "flags": [
+     "-E",
+     "--no-effective"
+    ],
+    "description": "Does not show which rights count."
+   },
+   {
+    "flags": [
+     "-s",
+     "--skip-base"
+    ],
+    "description": "Leaves out files without additional entries."
+   },
+   {
+    "flags": [
+     "-R",
+     "--recursive"
+    ],
+    "description": "Also works on everything inside of folders."
+   },
+   {
+    "flags": [
+     "-L",
+     "--logical"
+    ],
+    "description": "Follows all symbolic links."
+   },
+   {
+    "flags": [
+     "-P",
+     "--physical"
+    ],
+    "description": "Follows no symbolic links."
+   },
+   {
+    "flags": [
+     "-t",
+     "--tabular"
+    ],
+    "description": "Shows a table."
+   },
+   {
+    "flags": [
+     "-p",
+     "--absolute-names"
+    ],
+    "description": "Keeps the `/` at the start of names."
+   },
+   {
+    "flags": [
+     "-n",
+     "--numeric"
+    ],
+    "description": "Shows numbers instead of names."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Shows the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File or folder. `-` reads the names from the standard input.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "setfacl",
+   "chmod"
+  ],
+  "docs": "https://man7.org/linux/man-pages/man1/getfacl.1.html",
+  "verification": {
+   "status": "curated",
+   "source": "man-pages: getfacl(1)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "setfacl",
+  "title": "Change access control lists",
+  "description": "Gives rights to single users and groups, in addition to owner, group and others.",
+  "synopsis": [
+   "setfacl -m u:name:rw file...",
+   "setfacl -x u:name file..."
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "acl",
+  "category": "files-folders",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-m",
+     "--modify"
+    ],
+    "arg": "entries",
+    "argType": "acl",
+    "description": "Adds or changes entries."
+   },
+   {
+    "flags": [
+     "-x",
+     "--remove"
+    ],
+    "arg": "entries",
+    "argType": "acl",
+    "description": "Removes entries. Write them without the rights."
+   },
+   {
+    "flags": [
+     "-M",
+     "--modify-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Adds or changes the entries from this file."
+   },
+   {
+    "flags": [
+     "-X",
+     "--remove-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Removes the entries that stand in this file."
+   },
+   {
+    "flags": [
+     "--set"
+    ],
+    "arg": "entries",
+    "argType": "acl",
+    "description": "Replaces the whole list. It must have the entries for owner, group and others."
+   },
+   {
+    "flags": [
+     "--set-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Replaces the whole list by the one in this file. `-` is the standard input."
+   },
+   {
+    "flags": [
+     "-b",
+     "--remove-all"
+    ],
+    "description": "Removes all additional entries."
+   },
+   {
+    "flags": [
+     "-k",
+     "--remove-default"
+    ],
+    "description": "Removes the default list."
+   },
+   {
+    "flags": [
+     "-n",
+     "--no-mask"
+    ],
+    "description": "Does not calculate the mask again."
+   },
+   {
+    "flags": [
+     "--mask"
+    ],
+    "description": "Calculates the mask again, even if one is given."
+   },
+   {
+    "flags": [
+     "-d",
+     "--default"
+    ],
+    "description": "Works on the default list of a folder. New files in it get these rights."
+   },
+   {
+    "flags": [
+     "--restore"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Restores the rights from a file of `getfacl -R`."
+   },
+   {
+    "flags": [
+     "--test"
+    ],
+    "description": "Only shows the result and changes nothing."
+   },
+   {
+    "flags": [
+     "-R",
+     "--recursive"
+    ],
+    "description": "Also works on everything inside of folders."
+   },
+   {
+    "flags": [
+     "-L",
+     "--logical"
+    ],
+    "description": "Follows all symbolic links."
+   },
+   {
+    "flags": [
+     "-P",
+     "--physical"
+    ],
+    "description": "Follows no symbolic links."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Shows the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File or folder that changes.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "getfacl",
+   "chmod"
+  ],
+  "docs": "https://man7.org/linux/man-pages/man1/setfacl.1.html",
+  "verification": {
+   "status": "curated",
+   "source": "man-pages: setfacl(1)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "chattr",
+  "title": "Change attributes",
+  "description": "Changes special attributes of files on Linux file systems, such as `i`: nobody can change or delete the file, not even root.",
+  "synopsis": [
+   "chattr [-RVf] +i file..."
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "e2fsprogs",
+  "category": "files-folders",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-R"
+    ],
+    "description": "Also changes everything inside of folders."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "description": "Shows what it does, and the version."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Hides most error messages."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Sets the version number of the file."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "project",
+    "argType": "number",
+    "description": "Sets the project number of the file."
+   }
+  ],
+  "args": [
+   {
+    "name": "mode",
+    "type": "attributes",
+    "description": "Attributes that change."
+   },
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File or folder that changes.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "file-modification",
+   "elevated"
+  ],
+  "related": [
+   "lsattr",
+   "chmod"
+  ],
+  "privileges": "The attributes `i` and `a` need root.",
+  "docs": "https://man7.org/linux/man-pages/man1/chattr.1.html",
+  "verification": {
+   "status": "curated",
+   "source": "man-pages: chattr(1)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "lsattr",
+  "title": "Show attributes",
+  "description": "Shows the special attributes that `chattr` sets.",
+  "synopsis": [
+   "lsattr [-RVadlpv] [file...]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "e2fsprogs",
+  "category": "files-folders",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-R"
+    ],
+    "description": "Also shows everything inside of folders."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "description": "Shows the version."
+   },
+   {
+    "flags": [
+     "-a"
+    ],
+    "description": "Also shows files that start with a dot."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Shows the folder itself and not its content."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Shows long names instead of letters."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "Shows the project number."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Shows the version number of the file."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File or folder. Without it, the current folder.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "chattr",
+   "ls"
+  ],
+  "docs": "https://man7.org/linux/man-pages/man1/lsattr.1.html",
+  "verification": {
+   "status": "curated",
+   "source": "man-pages: lsattr(1)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "setcap",
+  "title": "Give single rights of root",
+  "description": "Gives a program single rights of root, for example for ports below 1024. This is safer than setuid.",
+  "synopsis": [
+   "setcap capabilities file",
+   "setcap -r file"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "libcap",
+  "category": "files-folders",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-q"
+    ],
+    "description": "Shows less."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "arg": "user",
+    "argType": "number",
+    "description": "Counts only in user namespaces with this root user."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Only checks whether the file has these capabilities."
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "description": "Removes all capabilities from the file."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Does it even if it looks wrong."
+   }
+  ],
+  "args": [
+   {
+    "name": "capabilities",
+    "type": "capabilities",
+    "description": "Rights of the program."
+   },
+   {
+    "name": "file",
+    "type": "path",
+    "description": "Program that gets the rights.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "file-modification",
+   "elevated"
+  ],
+  "related": [
+   "getcap",
+   "chmod"
+  ],
+  "privileges": "Needs root.",
+  "docs": "https://man7.org/linux/man-pages/man8/setcap.8.html",
+  "verification": {
+   "status": "curated",
+   "source": "man-pages: setcap(8), capabilities(7)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "getcap",
+  "title": "Show single rights of root",
+  "description": "Shows the capabilities of programs.",
+  "synopsis": [
+   "getcap [-v] [-r] file..."
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "libcap",
+  "category": "files-folders",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-r"
+    ],
+    "description": "Also searches inside of folders."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Also shows files without capabilities."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Shows the root user of the namespace, if there is one."
+   },
+   {
+    "flags": [
+     "-h"
+    ],
+    "description": "Shows a short help."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "Program or folder.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "setcap"
+  ],
+  "docs": "https://man7.org/linux/man-pages/man8/getcap.8.html",
+  "verification": {
+   "status": "curated",
+   "source": "man-pages: getcap(8)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "namei",
+  "title": "Permissions along a path",
+  "description": "Shows each folder of a path. With `-l`, you see which folder blocks the way.",
+  "synopsis": [
+   "namei [options] path..."
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "util-linux",
+  "category": "files-folders",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-l",
+     "--long"
+    ],
+    "description": "Shows permissions and owners in columns. Same as `-m -o -v`."
+   },
+   {
+    "flags": [
+     "-m",
+     "--modes"
+    ],
+    "description": "Shows the permissions."
+   },
+   {
+    "flags": [
+     "-n",
+     "--nosymlinks"
+    ],
+    "description": "Does not follow symbolic links."
+   },
+   {
+    "flags": [
+     "-o",
+     "--owners"
+    ],
+    "description": "Shows owner and group."
+   },
+   {
+    "flags": [
+     "-v",
+     "--vertical"
+    ],
+    "description": "Puts permissions and owners in columns."
+   },
+   {
+    "flags": [
+     "-x",
+     "--mountpoints"
+    ],
+    "description": "Shows a mount point with `D` instead of `d`."
+   },
+   {
+    "flags": [
+     "-Z",
+     "--context"
+    ],
+    "description": "Shows the SELinux context."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "path",
+    "type": "path",
+    "description": "Path to follow.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "ls",
+   "stat",
+   "chmod"
+  ],
+  "docs": "https://man7.org/linux/man-pages/man1/namei.1.html",
+  "verification": {
+   "status": "curated",
+   "source": "man-pages: namei(1)",
    "lastVerified": "2026-12-24"
   }
  }

@@ -72,28 +72,6 @@ export function explainCron(expr: string, from = new Date()): CronResult {
   return { fields, summary, next };
 }
 
-// ---------- permissions ----------
-export function octalToSymbolic(oct: string): string {
-  if (!/^[0-7]{3,4}$/.test(oct)) throw new Error('Use 3 or 4 octal digits, e.g. 755.');
-  const o = oct.padStart(4, '0').split('').map(Number);
-  const [sp, ...ugo] = o;
-  const chars = ugo.map(n => `${n & 4 ? 'r' : '-'}${n & 2 ? 'w' : '-'}${n & 1 ? 'x' : '-'}`.split(''));
-  if (sp & 4) chars[0][2] = chars[0][2] === 'x' ? 's' : 'S';
-  if (sp & 2) chars[1][2] = chars[1][2] === 'x' ? 's' : 'S';
-  if (sp & 1) chars[2][2] = chars[2][2] === 'x' ? 't' : 'T';
-  return chars.map(c => c.join('')).join('');
-}
-export function symbolicToOctal(sym: string): string {
-  if (!/^[r-][w-][xsS-][r-][w-][xsS-][r-][w-][xtT-]$/.test(sym)) throw new Error('Use 9 characters like rwxr-xr-x.');
-  let special = 0;
-  const digits = [0, 3, 6].map((i, k) => {
-    const s = sym.slice(i, i + 3);
-    if (/[sStT]/.test(s[2])) special |= [4, 2, 1][k];
-    return (s[0] === 'r' ? 4 : 0) + (s[1] === 'w' ? 2 : 0) + (/[xst]/.test(s[2]) ? 1 : 0);
-  });
-  return (special ? String(special) : '') + digits.join('');
-}
-
 // ---------- subnet ----------
 export interface SubnetInfo { network: string; broadcast: string; mask: string; wildcard: string; first: string; last: string; hosts: number; prefix: number; total: number }
 const ipToInt = (ip: string) => {

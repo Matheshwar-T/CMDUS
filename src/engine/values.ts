@@ -78,15 +78,6 @@ export function explainPath(w: Word, env: Environment): PathPart[] {
 }
 
 export function explainSpecial(value: string, type: ArgType, env: Environment): string | null {
-  if (type === 'mode') {
-    if (/^[0-7]{3,4}$/.test(value)) {
-      const d = value.slice(-3).split('').map(Number);
-      const who = ['owner', 'group', 'others'];
-      const perm = (n: number) => [n & 4 ? 'read' : '', n & 2 ? 'write' : '', n & 1 ? 'execute' : ''].filter(Boolean).join('+') || 'no access';
-      return `Octal ${value}: ${d.map((n, k) => `${who[k]} ${perm(n)}`).join(', ')}.`;
-    }
-    if (/^[ugoa]*[+=-][rwxXst]+/.test(value)) return 'Symbolic mode: who (u owner, g group, o others, a all), then + add, - remove or = set, then permissions (r w x).';
-  }
   if (type === 'user-host') {
     const m = /^(?:([^@:]+)@)([^:]+)(?::(.*))?$/.exec(value);
     if (m) return `Logs in as user '${m[1]}' on host '${m[2]}'${m[3] && !/^\d+$/.test(m[3]) ? `, path '${m[3]}'` : ''}.`;

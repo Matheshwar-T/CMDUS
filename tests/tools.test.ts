@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, octalToSymbolic, subnet, symbolicToOctal } from '../src/toolbox/tools';
+import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss, minifyCss, explainRegex, fromTimestamp, subnet } from '../src/toolbox/tools';
 import { redact } from '../src/engine/secrets';
 import { validate } from '../src/store';
 
@@ -9,10 +9,6 @@ describe('toolbox', () => {
     expect(r.next[0].getHours()).toBe(9);
     expect(r.next[0].getMinutes()).toBe(0);
     expect(() => explainCron('61 * * * *')).toThrow();
-  });
-  it('chmod', () => {
-    expect(octalToSymbolic('755')).toBe('rwxr-xr-x');
-    expect(symbolicToOctal('rw-r--r--')).toBe('644');
   });
   it('subnet', () => {
     const s = subnet('192.168.1.10/24');

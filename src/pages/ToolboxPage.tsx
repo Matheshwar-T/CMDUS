@@ -24,6 +24,7 @@ import { jsonToPerl } from '../toolbox/perl';
 import { jsonToRuby } from '../toolbox/ruby';
 import { CODE_LANGS, EXAMPLES, regexCode, type CodeLang } from '../toolbox/regex';
 import { jsonToLua } from '../toolbox/lua';
+import { vimrcToLua } from '../toolbox/vim';
 import { jsonToNix } from '../toolbox/nix';
 import { jsonToKotlin } from '../toolbox/kotlin';
 import { jsonToRust } from '../toolbox/rust';
@@ -34,7 +35,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'RegEx tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -499,6 +500,37 @@ function Nix() {
   );
 }
 
+const VIMRC = `" Settings
+set number relativenumber
+set tabstop=4 shiftwidth=4 expandtab
+set clipboard+=unnamedplus
+
+let mapleader = " "
+nnoremap <silent> <leader>w :w<CR>
+inoremap jk <Esc>
+
+augroup python
+  autocmd!
+  autocmd FileType python setlocal colorcolumn=88
+augroup END
+
+command! -nargs=1 Hello echo "Hello " . <q-args>
+colorscheme habamax`;
+function Vimrc() {
+  const [t, setT] = useState(VIMRC);
+  const [r, bad] = attempt(() => vimrcToLua(t));
+  return (
+    <div className="stack">
+      <textarea rows={12} aria-label="vimrc input" value={t} spellCheck={false} onChange={e => setT(e.target.value)} />
+      {r && <div className="row"><button onClick={() => navigator.clipboard?.writeText(r.code)}>Copy</button><Link className="btn" to={`/explain?c=${encodeURIComponent(r.code)}&env=lua`}>Explain</Link></div>}
+      <p className="muted">For Neovim. Save the result as <code>~/.config/nvim/init.lua</code>. Options, variables, mappings, automatic commands and color schemes become Lua. {r && r.kept > 0 && <>{r.kept} {r.kept === 1 ? 'line stays' : 'lines stay'} Vim script inside of <code>vim.cmd</code>, which works the same.</>}</p>
+      <Err msg={bad} />
+      {r?.notes.map(n => <p key={n} className="diag warning">{n}</p>)}
+      {r && <pre className="code out">{r.code}</pre>}
+    </div>
+  );
+}
+
 function Lua() {
   const [t, setT] = useState(SAMPLE);
   const problems = useMemo(() => jsonProblems(t), [t]);
@@ -566,7 +598,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

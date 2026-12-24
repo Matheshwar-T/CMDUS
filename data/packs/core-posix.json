@@ -175220,5 +175220,4669 @@
    "source": "pdfgrep source (src/pdfgrep.cc)",
    "lastVerified": "2026-12-24"
   }
+ },
+ {
+  "name": "vim",
+  "title": "Text editor Vim",
+  "description": "Edits text in the terminal. You start in Normal mode, where keys are commands. `i` starts to insert text, `Esc` ends that, `:wq` saves and quits, `:q!` quits without saving. `vim +42 file` starts at line 42.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "vim",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command of Vim after the first file is open. Repeat it for more commands."
+   },
+   {
+    "flags": [
+     "--cmd"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command of Vim before your vimrc is read."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Run this Vim script after the first file is open, for example a saved session. Without a name, it is `Session.vim`."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "arg": "vimrc",
+    "argType": "file",
+    "description": "Read this file instead of your vimrc. `NONE` reads no vimrc and no plugins, `NORC` reads only the plugins."
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "arg": "gvimrc",
+    "argType": "file",
+    "description": "Read this file instead of your gvimrc. `NONE` reads none."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "viminfo",
+    "argType": "file",
+    "description": "Use this file instead of `.viminfo` for the history, marks and registers. `NONE` uses none."
+   },
+   {
+    "flags": [
+     "--clean"
+    ],
+    "description": "Start with the defaults of Vim: no vimrc, no plugins of yours, no viminfo."
+   },
+   {
+    "flags": [
+     "--noplugin"
+    ],
+    "description": "Load no plugins."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "description": "Open the files read-only. `:w!` can still save them."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Do not allow to save files."
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "description": "Do not allow to change the text or to save files."
+   },
+   {
+    "flags": [
+     "-Z"
+    ],
+    "description": "Restricted mode: Vim cannot start a shell or other programs."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Binary mode: change no line ends and add no line break at the end."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Compare the files side by side (diff mode)."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, one above the other, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, side by side, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a tab page for each file, or this number of tab pages.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "tag",
+    "argType": "text",
+    "description": "Open the file in which this tag is defined, and go to it."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read a list of errors from this file and go to the first one."
+   },
+   {
+    "flags": [
+     "-r",
+     "-L"
+    ],
+    "description": "Recover a file from its swap file after a crash. Without a file name, show the swap files."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Use no swap file. After a crash, the text is lost."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Start in Ex mode: commands and no screen."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Start in the improved Ex mode, with editing of the command line."
+   },
+   {
+    "flags": [
+     "-es"
+    ],
+    "description": "Run commands from the standard input without a screen, for scripts."
+   },
+   {
+    "flags": [
+     "-Es"
+    ],
+    "description": "Like `-es`, but reads the standard input as text of the file."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read keys of Normal mode from this file. After `-e`, it means silent mode and takes no file."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Add all keys that you type to this file. A number instead sets the option `window`."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write all keys that you type to this file, and replace the file."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Start in the mode of Vi, not in Ex mode."
+   },
+   {
+    "flags": [
+     "-y"
+    ],
+    "description": "Easy mode: you type at once, without modes."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Behave as much like the old Vi as possible."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Do not behave like the old Vi. This is the default if you have a vimrc."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Settings for Lisp."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "description": "Start in Arabic mode."
+   },
+   {
+    "flags": [
+     "-H"
+    ],
+    "description": "Start in Hebrew mode."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "arg": "terminal",
+    "argType": "text",
+    "description": "Use this terminal type."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Go through scripts step by step, to find errors."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Show what Vim does. A number sets the level, a file name after it saves the messages.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Edit encrypted files. Vim asks for a key."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "description": "Do not connect to the X server. Vim starts faster, but without the clipboard."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "description": "Start with its own window (GUI)."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Do not go to the background when Vim has its own window (GUI)."
+   },
+   {
+    "flags": [
+     "--not-a-term"
+    ],
+    "description": "Hide the warning that the input or output is not a terminal."
+   },
+   {
+    "flags": [
+     "--ttyfail"
+    ],
+    "description": "Stop if the input or output is not a terminal."
+   },
+   {
+    "flags": [
+     "--literal"
+    ],
+    "description": "Read wildcards in file names as plain signs."
+   },
+   {
+    "flags": [
+     "--startuptime"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write to this file how long each step of the start takes."
+   },
+   {
+    "flags": [
+     "--log"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write a log of internal events to this file."
+   },
+   {
+    "flags": [
+     "--servername"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name of the Vim server to use or to become."
+   },
+   {
+    "flags": [
+     "--serverlist"
+    ],
+    "description": "Show the names of the running Vim servers."
+   },
+   {
+    "flags": [
+     "--remote"
+    ],
+    "description": "Open the files in a running Vim."
+   },
+   {
+    "flags": [
+     "--remote-silent"
+    ],
+    "description": "Like `--remote`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-wait"
+    ],
+    "description": "Like `--remote`, and wait until the files are closed."
+   },
+   {
+    "flags": [
+     "--remote-wait-silent"
+    ],
+    "description": "Like `--remote-wait`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-tab"
+    ],
+    "description": "Like `--remote`, with a tab page for each file."
+   },
+   {
+    "flags": [
+     "--remote-tab-silent"
+    ],
+    "description": "Like `--remote-tab`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-tab-wait"
+    ],
+    "description": "Like `--remote-tab`, and wait until the files are closed."
+   },
+   {
+    "flags": [
+     "--remote-tab-wait-silent"
+    ],
+    "description": "Like `--remote-tab-wait`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-send"
+    ],
+    "arg": "keys",
+    "argType": "text",
+    "description": "Send these keys to a running Vim."
+   },
+   {
+    "flags": [
+     "--remote-expr"
+    ],
+    "arg": "expression",
+    "argType": "text",
+    "description": "Run this expression in a running Vim and show the result."
+   },
+   {
+    "flags": [
+     "--socketid"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Put the window of GTK gvim into another window."
+   },
+   {
+    "flags": [
+     "--windowid"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Put the window of gvim into another window (Windows)."
+   },
+   {
+    "flags": [
+     "--stdio-channel"
+    ],
+    "description": "Use the standard input and output as a channel for another program."
+   },
+   {
+    "flags": [
+     "--echo-wid"
+    ],
+    "description": "Show the number of the window (GTK GUI)."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show the options."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version and the features that Vim was built with."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File to edit. `-` reads the text from the standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "implementation": "Vim 9.2",
+  "synopsis": [
+   "vim [options] [file...]",
+   "vim [options] -",
+   "vim [options] -t tag",
+   "vim [options] -q [errorfile]"
+  ],
+  "related": [
+   "nvim",
+   "vimdiff",
+   "vimtutor",
+   "nano",
+   "xxd"
+  ],
+  "aliases": [
+   "mvim"
+  ],
+  "examples": [
+   {
+    "command": "vim +42 app.py",
+    "description": "Open a file at line 42"
+   },
+   {
+    "command": "vim -d old.txt new.txt",
+    "description": "Compare two files"
+   },
+   {
+    "command": "vim -es -c '%s/foo/bar/ge' -c 'wq' a.txt",
+    "description": "Replace text without a screen"
+   },
+   {
+    "command": "vim --clean a.txt",
+    "description": "Start without your settings, to find a problem in them"
+   }
+  ],
+  "docs": "https://vimhelp.org/starting.txt.html",
+  "verification": {
+   "status": "curated",
+   "source": "Vim 9.2 manual (starting.txt) and `vim -h`",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "vi",
+  "title": "Text editor Vi",
+  "description": "Edits text in the terminal. On most Linux systems and on macOS, `vi` starts Vim, often in a small version. The options here are those of Vim.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "vim",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command of Vim after the first file is open. Repeat it for more commands."
+   },
+   {
+    "flags": [
+     "--cmd"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command of Vim before your vimrc is read."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Run this Vim script after the first file is open, for example a saved session. Without a name, it is `Session.vim`."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "arg": "vimrc",
+    "argType": "file",
+    "description": "Read this file instead of your vimrc. `NONE` reads no vimrc and no plugins, `NORC` reads only the plugins."
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "arg": "gvimrc",
+    "argType": "file",
+    "description": "Read this file instead of your gvimrc. `NONE` reads none."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "viminfo",
+    "argType": "file",
+    "description": "Use this file instead of `.viminfo` for the history, marks and registers. `NONE` uses none."
+   },
+   {
+    "flags": [
+     "--clean"
+    ],
+    "description": "Start with the defaults of Vim: no vimrc, no plugins of yours, no viminfo."
+   },
+   {
+    "flags": [
+     "--noplugin"
+    ],
+    "description": "Load no plugins."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "description": "Open the files read-only. `:w!` can still save them."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Do not allow to save files."
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "description": "Do not allow to change the text or to save files."
+   },
+   {
+    "flags": [
+     "-Z"
+    ],
+    "description": "Restricted mode: Vim cannot start a shell or other programs."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Binary mode: change no line ends and add no line break at the end."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Compare the files side by side (diff mode)."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, one above the other, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, side by side, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a tab page for each file, or this number of tab pages.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "tag",
+    "argType": "text",
+    "description": "Open the file in which this tag is defined, and go to it."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read a list of errors from this file and go to the first one."
+   },
+   {
+    "flags": [
+     "-r",
+     "-L"
+    ],
+    "description": "Recover a file from its swap file after a crash. Without a file name, show the swap files."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Use no swap file. After a crash, the text is lost."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Start in Ex mode: commands and no screen."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Start in the improved Ex mode, with editing of the command line."
+   },
+   {
+    "flags": [
+     "-es"
+    ],
+    "description": "Run commands from the standard input without a screen, for scripts."
+   },
+   {
+    "flags": [
+     "-Es"
+    ],
+    "description": "Like `-es`, but reads the standard input as text of the file."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read keys of Normal mode from this file. After `-e`, it means silent mode and takes no file."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Add all keys that you type to this file. A number instead sets the option `window`."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write all keys that you type to this file, and replace the file."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Start in the mode of Vi, not in Ex mode."
+   },
+   {
+    "flags": [
+     "-y"
+    ],
+    "description": "Easy mode: you type at once, without modes."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Behave as much like the old Vi as possible."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Do not behave like the old Vi. This is the default if you have a vimrc."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Settings for Lisp."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "description": "Start in Arabic mode."
+   },
+   {
+    "flags": [
+     "-H"
+    ],
+    "description": "Start in Hebrew mode."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "arg": "terminal",
+    "argType": "text",
+    "description": "Use this terminal type."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Go through scripts step by step, to find errors."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Show what Vim does. A number sets the level, a file name after it saves the messages.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Edit encrypted files. Vim asks for a key."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "description": "Do not connect to the X server. Vim starts faster, but without the clipboard."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "description": "Start with its own window (GUI)."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Do not go to the background when Vim has its own window (GUI)."
+   },
+   {
+    "flags": [
+     "--not-a-term"
+    ],
+    "description": "Hide the warning that the input or output is not a terminal."
+   },
+   {
+    "flags": [
+     "--ttyfail"
+    ],
+    "description": "Stop if the input or output is not a terminal."
+   },
+   {
+    "flags": [
+     "--literal"
+    ],
+    "description": "Read wildcards in file names as plain signs."
+   },
+   {
+    "flags": [
+     "--startuptime"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write to this file how long each step of the start takes."
+   },
+   {
+    "flags": [
+     "--log"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write a log of internal events to this file."
+   },
+   {
+    "flags": [
+     "--servername"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name of the Vim server to use or to become."
+   },
+   {
+    "flags": [
+     "--serverlist"
+    ],
+    "description": "Show the names of the running Vim servers."
+   },
+   {
+    "flags": [
+     "--remote"
+    ],
+    "description": "Open the files in a running Vim."
+   },
+   {
+    "flags": [
+     "--remote-silent"
+    ],
+    "description": "Like `--remote`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-wait"
+    ],
+    "description": "Like `--remote`, and wait until the files are closed."
+   },
+   {
+    "flags": [
+     "--remote-wait-silent"
+    ],
+    "description": "Like `--remote-wait`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-tab"
+    ],
+    "description": "Like `--remote`, with a tab page for each file."
+   },
+   {
+    "flags": [
+     "--remote-tab-silent"
+    ],
+    "description": "Like `--remote-tab`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-tab-wait"
+    ],
+    "description": "Like `--remote-tab`, and wait until the files are closed."
+   },
+   {
+    "flags": [
+     "--remote-tab-wait-silent"
+    ],
+    "description": "Like `--remote-tab-wait`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-send"
+    ],
+    "arg": "keys",
+    "argType": "text",
+    "description": "Send these keys to a running Vim."
+   },
+   {
+    "flags": [
+     "--remote-expr"
+    ],
+    "arg": "expression",
+    "argType": "text",
+    "description": "Run this expression in a running Vim and show the result."
+   },
+   {
+    "flags": [
+     "--socketid"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Put the window of GTK gvim into another window."
+   },
+   {
+    "flags": [
+     "--windowid"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Put the window of gvim into another window (Windows)."
+   },
+   {
+    "flags": [
+     "--stdio-channel"
+    ],
+    "description": "Use the standard input and output as a channel for another program."
+   },
+   {
+    "flags": [
+     "--echo-wid"
+    ],
+    "description": "Show the number of the window (GTK GUI)."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show the options."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version and the features that Vim was built with."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File to edit. `-` reads the text from the standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "implementation": "Vim 9.2",
+  "synopsis": [
+   "vi [options] [file...]"
+  ],
+  "related": [
+   "vim",
+   "nano"
+  ],
+  "docs": "https://vimhelp.org/starting.txt.html",
+  "verification": {
+   "status": "curated",
+   "source": "Vim 9.2 manual (starting.txt) and `vim -h`",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "view",
+  "title": "Read files with Vim",
+  "description": "Same as `vim -R`: opens files read-only. `:w!` can still save them.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "vim",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command of Vim after the first file is open. Repeat it for more commands."
+   },
+   {
+    "flags": [
+     "--cmd"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command of Vim before your vimrc is read."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Run this Vim script after the first file is open, for example a saved session. Without a name, it is `Session.vim`."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "arg": "vimrc",
+    "argType": "file",
+    "description": "Read this file instead of your vimrc. `NONE` reads no vimrc and no plugins, `NORC` reads only the plugins."
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "arg": "gvimrc",
+    "argType": "file",
+    "description": "Read this file instead of your gvimrc. `NONE` reads none."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "viminfo",
+    "argType": "file",
+    "description": "Use this file instead of `.viminfo` for the history, marks and registers. `NONE` uses none."
+   },
+   {
+    "flags": [
+     "--clean"
+    ],
+    "description": "Start with the defaults of Vim: no vimrc, no plugins of yours, no viminfo."
+   },
+   {
+    "flags": [
+     "--noplugin"
+    ],
+    "description": "Load no plugins."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "description": "Open the files read-only. `:w!` can still save them."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Do not allow to save files."
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "description": "Do not allow to change the text or to save files."
+   },
+   {
+    "flags": [
+     "-Z"
+    ],
+    "description": "Restricted mode: Vim cannot start a shell or other programs."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Binary mode: change no line ends and add no line break at the end."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Compare the files side by side (diff mode)."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, one above the other, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, side by side, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a tab page for each file, or this number of tab pages.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "tag",
+    "argType": "text",
+    "description": "Open the file in which this tag is defined, and go to it."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read a list of errors from this file and go to the first one."
+   },
+   {
+    "flags": [
+     "-r",
+     "-L"
+    ],
+    "description": "Recover a file from its swap file after a crash. Without a file name, show the swap files."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Use no swap file. After a crash, the text is lost."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Start in Ex mode: commands and no screen."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Start in the improved Ex mode, with editing of the command line."
+   },
+   {
+    "flags": [
+     "-es"
+    ],
+    "description": "Run commands from the standard input without a screen, for scripts."
+   },
+   {
+    "flags": [
+     "-Es"
+    ],
+    "description": "Like `-es`, but reads the standard input as text of the file."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read keys of Normal mode from this file. After `-e`, it means silent mode and takes no file."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Add all keys that you type to this file. A number instead sets the option `window`."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write all keys that you type to this file, and replace the file."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Start in the mode of Vi, not in Ex mode."
+   },
+   {
+    "flags": [
+     "-y"
+    ],
+    "description": "Easy mode: you type at once, without modes."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Behave as much like the old Vi as possible."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Do not behave like the old Vi. This is the default if you have a vimrc."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Settings for Lisp."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "description": "Start in Arabic mode."
+   },
+   {
+    "flags": [
+     "-H"
+    ],
+    "description": "Start in Hebrew mode."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "arg": "terminal",
+    "argType": "text",
+    "description": "Use this terminal type."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Go through scripts step by step, to find errors."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Show what Vim does. A number sets the level, a file name after it saves the messages.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Edit encrypted files. Vim asks for a key."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "description": "Do not connect to the X server. Vim starts faster, but without the clipboard."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "description": "Start with its own window (GUI)."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Do not go to the background when Vim has its own window (GUI)."
+   },
+   {
+    "flags": [
+     "--not-a-term"
+    ],
+    "description": "Hide the warning that the input or output is not a terminal."
+   },
+   {
+    "flags": [
+     "--ttyfail"
+    ],
+    "description": "Stop if the input or output is not a terminal."
+   },
+   {
+    "flags": [
+     "--literal"
+    ],
+    "description": "Read wildcards in file names as plain signs."
+   },
+   {
+    "flags": [
+     "--startuptime"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write to this file how long each step of the start takes."
+   },
+   {
+    "flags": [
+     "--log"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write a log of internal events to this file."
+   },
+   {
+    "flags": [
+     "--servername"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name of the Vim server to use or to become."
+   },
+   {
+    "flags": [
+     "--serverlist"
+    ],
+    "description": "Show the names of the running Vim servers."
+   },
+   {
+    "flags": [
+     "--remote"
+    ],
+    "description": "Open the files in a running Vim."
+   },
+   {
+    "flags": [
+     "--remote-silent"
+    ],
+    "description": "Like `--remote`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-wait"
+    ],
+    "description": "Like `--remote`, and wait until the files are closed."
+   },
+   {
+    "flags": [
+     "--remote-wait-silent"
+    ],
+    "description": "Like `--remote-wait`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-tab"
+    ],
+    "description": "Like `--remote`, with a tab page for each file."
+   },
+   {
+    "flags": [
+     "--remote-tab-silent"
+    ],
+    "description": "Like `--remote-tab`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-tab-wait"
+    ],
+    "description": "Like `--remote-tab`, and wait until the files are closed."
+   },
+   {
+    "flags": [
+     "--remote-tab-wait-silent"
+    ],
+    "description": "Like `--remote-tab-wait`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-send"
+    ],
+    "arg": "keys",
+    "argType": "text",
+    "description": "Send these keys to a running Vim."
+   },
+   {
+    "flags": [
+     "--remote-expr"
+    ],
+    "arg": "expression",
+    "argType": "text",
+    "description": "Run this expression in a running Vim and show the result."
+   },
+   {
+    "flags": [
+     "--socketid"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Put the window of GTK gvim into another window."
+   },
+   {
+    "flags": [
+     "--windowid"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Put the window of gvim into another window (Windows)."
+   },
+   {
+    "flags": [
+     "--stdio-channel"
+    ],
+    "description": "Use the standard input and output as a channel for another program."
+   },
+   {
+    "flags": [
+     "--echo-wid"
+    ],
+    "description": "Show the number of the window (GTK GUI)."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show the options."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version and the features that Vim was built with."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File to edit. `-` reads the text from the standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "implementation": "Vim 9.2",
+  "synopsis": [
+   "view [options] [file...]"
+  ],
+  "related": [
+   "vim",
+   "less"
+  ],
+  "docs": "https://vimhelp.org/starting.txt.html",
+  "verification": {
+   "status": "curated",
+   "source": "Vim 9.2 manual (starting.txt) and `vim -h`",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "gvim",
+  "title": "Vim in its own window",
+  "description": "Same as `vim -g`: opens Vim in a window of its own, with menus. Give `-f` to wait until it is closed.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "vim",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command of Vim after the first file is open. Repeat it for more commands."
+   },
+   {
+    "flags": [
+     "--cmd"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command of Vim before your vimrc is read."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Run this Vim script after the first file is open, for example a saved session. Without a name, it is `Session.vim`."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "arg": "vimrc",
+    "argType": "file",
+    "description": "Read this file instead of your vimrc. `NONE` reads no vimrc and no plugins, `NORC` reads only the plugins."
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "arg": "gvimrc",
+    "argType": "file",
+    "description": "Read this file instead of your gvimrc. `NONE` reads none."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "viminfo",
+    "argType": "file",
+    "description": "Use this file instead of `.viminfo` for the history, marks and registers. `NONE` uses none."
+   },
+   {
+    "flags": [
+     "--clean"
+    ],
+    "description": "Start with the defaults of Vim: no vimrc, no plugins of yours, no viminfo."
+   },
+   {
+    "flags": [
+     "--noplugin"
+    ],
+    "description": "Load no plugins."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "description": "Open the files read-only. `:w!` can still save them."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Do not allow to save files."
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "description": "Do not allow to change the text or to save files."
+   },
+   {
+    "flags": [
+     "-Z"
+    ],
+    "description": "Restricted mode: Vim cannot start a shell or other programs."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Binary mode: change no line ends and add no line break at the end."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Compare the files side by side (diff mode)."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, one above the other, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, side by side, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a tab page for each file, or this number of tab pages.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "tag",
+    "argType": "text",
+    "description": "Open the file in which this tag is defined, and go to it."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read a list of errors from this file and go to the first one."
+   },
+   {
+    "flags": [
+     "-r",
+     "-L"
+    ],
+    "description": "Recover a file from its swap file after a crash. Without a file name, show the swap files."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Use no swap file. After a crash, the text is lost."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Start in Ex mode: commands and no screen."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Start in the improved Ex mode, with editing of the command line."
+   },
+   {
+    "flags": [
+     "-es"
+    ],
+    "description": "Run commands from the standard input without a screen, for scripts."
+   },
+   {
+    "flags": [
+     "-Es"
+    ],
+    "description": "Like `-es`, but reads the standard input as text of the file."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read keys of Normal mode from this file. After `-e`, it means silent mode and takes no file."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Add all keys that you type to this file. A number instead sets the option `window`."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write all keys that you type to this file, and replace the file."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Start in the mode of Vi, not in Ex mode."
+   },
+   {
+    "flags": [
+     "-y"
+    ],
+    "description": "Easy mode: you type at once, without modes."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Behave as much like the old Vi as possible."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Do not behave like the old Vi. This is the default if you have a vimrc."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Settings for Lisp."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "description": "Start in Arabic mode."
+   },
+   {
+    "flags": [
+     "-H"
+    ],
+    "description": "Start in Hebrew mode."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "arg": "terminal",
+    "argType": "text",
+    "description": "Use this terminal type."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Go through scripts step by step, to find errors."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Show what Vim does. A number sets the level, a file name after it saves the messages.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Edit encrypted files. Vim asks for a key."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "description": "Do not connect to the X server. Vim starts faster, but without the clipboard."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "description": "Start with its own window (GUI)."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Do not go to the background when Vim has its own window (GUI)."
+   },
+   {
+    "flags": [
+     "--not-a-term"
+    ],
+    "description": "Hide the warning that the input or output is not a terminal."
+   },
+   {
+    "flags": [
+     "--ttyfail"
+    ],
+    "description": "Stop if the input or output is not a terminal."
+   },
+   {
+    "flags": [
+     "--literal"
+    ],
+    "description": "Read wildcards in file names as plain signs."
+   },
+   {
+    "flags": [
+     "--startuptime"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write to this file how long each step of the start takes."
+   },
+   {
+    "flags": [
+     "--log"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write a log of internal events to this file."
+   },
+   {
+    "flags": [
+     "--servername"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name of the Vim server to use or to become."
+   },
+   {
+    "flags": [
+     "--serverlist"
+    ],
+    "description": "Show the names of the running Vim servers."
+   },
+   {
+    "flags": [
+     "--remote"
+    ],
+    "description": "Open the files in a running Vim."
+   },
+   {
+    "flags": [
+     "--remote-silent"
+    ],
+    "description": "Like `--remote`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-wait"
+    ],
+    "description": "Like `--remote`, and wait until the files are closed."
+   },
+   {
+    "flags": [
+     "--remote-wait-silent"
+    ],
+    "description": "Like `--remote-wait`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-tab"
+    ],
+    "description": "Like `--remote`, with a tab page for each file."
+   },
+   {
+    "flags": [
+     "--remote-tab-silent"
+    ],
+    "description": "Like `--remote-tab`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-tab-wait"
+    ],
+    "description": "Like `--remote-tab`, and wait until the files are closed."
+   },
+   {
+    "flags": [
+     "--remote-tab-wait-silent"
+    ],
+    "description": "Like `--remote-tab-wait`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-send"
+    ],
+    "arg": "keys",
+    "argType": "text",
+    "description": "Send these keys to a running Vim."
+   },
+   {
+    "flags": [
+     "--remote-expr"
+    ],
+    "arg": "expression",
+    "argType": "text",
+    "description": "Run this expression in a running Vim and show the result."
+   },
+   {
+    "flags": [
+     "--socketid"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Put the window of GTK gvim into another window."
+   },
+   {
+    "flags": [
+     "--windowid"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Put the window of gvim into another window (Windows)."
+   },
+   {
+    "flags": [
+     "--stdio-channel"
+    ],
+    "description": "Use the standard input and output as a channel for another program."
+   },
+   {
+    "flags": [
+     "--echo-wid"
+    ],
+    "description": "Show the number of the window (GTK GUI)."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show the options."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version and the features that Vim was built with."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File to edit. `-` reads the text from the standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "implementation": "Vim 9.2",
+  "synopsis": [
+   "gvim [options] [file...]"
+  ],
+  "related": [
+   "vim",
+   "nvim"
+  ],
+  "docs": "https://vimhelp.org/starting.txt.html",
+  "verification": {
+   "status": "curated",
+   "source": "Vim 9.2 manual (starting.txt) and `vim -h`",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "vimdiff",
+  "title": "Compare files in Vim",
+  "description": "Same as `vim -d`: shows two or more files side by side and marks the differences. `]c` goes to the next one, `do` takes it from the other file, `dp` puts it there.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "vim",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command of Vim after the first file is open. Repeat it for more commands."
+   },
+   {
+    "flags": [
+     "--cmd"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command of Vim before your vimrc is read."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Run this Vim script after the first file is open, for example a saved session. Without a name, it is `Session.vim`."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "arg": "vimrc",
+    "argType": "file",
+    "description": "Read this file instead of your vimrc. `NONE` reads no vimrc and no plugins, `NORC` reads only the plugins."
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "arg": "gvimrc",
+    "argType": "file",
+    "description": "Read this file instead of your gvimrc. `NONE` reads none."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "viminfo",
+    "argType": "file",
+    "description": "Use this file instead of `.viminfo` for the history, marks and registers. `NONE` uses none."
+   },
+   {
+    "flags": [
+     "--clean"
+    ],
+    "description": "Start with the defaults of Vim: no vimrc, no plugins of yours, no viminfo."
+   },
+   {
+    "flags": [
+     "--noplugin"
+    ],
+    "description": "Load no plugins."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "description": "Open the files read-only. `:w!` can still save them."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Do not allow to save files."
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "description": "Do not allow to change the text or to save files."
+   },
+   {
+    "flags": [
+     "-Z"
+    ],
+    "description": "Restricted mode: Vim cannot start a shell or other programs."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Binary mode: change no line ends and add no line break at the end."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Compare the files side by side (diff mode)."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, one above the other, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, side by side, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a tab page for each file, or this number of tab pages.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "tag",
+    "argType": "text",
+    "description": "Open the file in which this tag is defined, and go to it."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read a list of errors from this file and go to the first one."
+   },
+   {
+    "flags": [
+     "-r",
+     "-L"
+    ],
+    "description": "Recover a file from its swap file after a crash. Without a file name, show the swap files."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Use no swap file. After a crash, the text is lost."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Start in Ex mode: commands and no screen."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Start in the improved Ex mode, with editing of the command line."
+   },
+   {
+    "flags": [
+     "-es"
+    ],
+    "description": "Run commands from the standard input without a screen, for scripts."
+   },
+   {
+    "flags": [
+     "-Es"
+    ],
+    "description": "Like `-es`, but reads the standard input as text of the file."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read keys of Normal mode from this file. After `-e`, it means silent mode and takes no file."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Add all keys that you type to this file. A number instead sets the option `window`."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write all keys that you type to this file, and replace the file."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Start in the mode of Vi, not in Ex mode."
+   },
+   {
+    "flags": [
+     "-y"
+    ],
+    "description": "Easy mode: you type at once, without modes."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Behave as much like the old Vi as possible."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Do not behave like the old Vi. This is the default if you have a vimrc."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Settings for Lisp."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "description": "Start in Arabic mode."
+   },
+   {
+    "flags": [
+     "-H"
+    ],
+    "description": "Start in Hebrew mode."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "arg": "terminal",
+    "argType": "text",
+    "description": "Use this terminal type."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Go through scripts step by step, to find errors."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Show what Vim does. A number sets the level, a file name after it saves the messages.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Edit encrypted files. Vim asks for a key."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "description": "Do not connect to the X server. Vim starts faster, but without the clipboard."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "description": "Start with its own window (GUI)."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Do not go to the background when Vim has its own window (GUI)."
+   },
+   {
+    "flags": [
+     "--not-a-term"
+    ],
+    "description": "Hide the warning that the input or output is not a terminal."
+   },
+   {
+    "flags": [
+     "--ttyfail"
+    ],
+    "description": "Stop if the input or output is not a terminal."
+   },
+   {
+    "flags": [
+     "--literal"
+    ],
+    "description": "Read wildcards in file names as plain signs."
+   },
+   {
+    "flags": [
+     "--startuptime"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write to this file how long each step of the start takes."
+   },
+   {
+    "flags": [
+     "--log"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write a log of internal events to this file."
+   },
+   {
+    "flags": [
+     "--servername"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name of the Vim server to use or to become."
+   },
+   {
+    "flags": [
+     "--serverlist"
+    ],
+    "description": "Show the names of the running Vim servers."
+   },
+   {
+    "flags": [
+     "--remote"
+    ],
+    "description": "Open the files in a running Vim."
+   },
+   {
+    "flags": [
+     "--remote-silent"
+    ],
+    "description": "Like `--remote`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-wait"
+    ],
+    "description": "Like `--remote`, and wait until the files are closed."
+   },
+   {
+    "flags": [
+     "--remote-wait-silent"
+    ],
+    "description": "Like `--remote-wait`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-tab"
+    ],
+    "description": "Like `--remote`, with a tab page for each file."
+   },
+   {
+    "flags": [
+     "--remote-tab-silent"
+    ],
+    "description": "Like `--remote-tab`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-tab-wait"
+    ],
+    "description": "Like `--remote-tab`, and wait until the files are closed."
+   },
+   {
+    "flags": [
+     "--remote-tab-wait-silent"
+    ],
+    "description": "Like `--remote-tab-wait`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-send"
+    ],
+    "arg": "keys",
+    "argType": "text",
+    "description": "Send these keys to a running Vim."
+   },
+   {
+    "flags": [
+     "--remote-expr"
+    ],
+    "arg": "expression",
+    "argType": "text",
+    "description": "Run this expression in a running Vim and show the result."
+   },
+   {
+    "flags": [
+     "--socketid"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Put the window of GTK gvim into another window."
+   },
+   {
+    "flags": [
+     "--windowid"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Put the window of gvim into another window (Windows)."
+   },
+   {
+    "flags": [
+     "--stdio-channel"
+    ],
+    "description": "Use the standard input and output as a channel for another program."
+   },
+   {
+    "flags": [
+     "--echo-wid"
+    ],
+    "description": "Show the number of the window (GTK GUI)."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show the options."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version and the features that Vim was built with."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "Files to compare, two to eight.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "implementation": "Vim 9.2",
+  "synopsis": [
+   "vimdiff [options] [file...]"
+  ],
+  "related": [
+   "vim",
+   "diff"
+  ],
+  "docs": "https://vimhelp.org/starting.txt.html",
+  "verification": {
+   "status": "curated",
+   "source": "Vim 9.2 manual (starting.txt) and `vim -h`",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "ex",
+  "title": "Vim in Ex mode",
+  "description": "Same as `vim -e`: reads commands without a screen. Scripts use `ex -s`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "vim",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command of Vim after the first file is open. Repeat it for more commands."
+   },
+   {
+    "flags": [
+     "--cmd"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command of Vim before your vimrc is read."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Run this Vim script after the first file is open, for example a saved session. Without a name, it is `Session.vim`."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "arg": "vimrc",
+    "argType": "file",
+    "description": "Read this file instead of your vimrc. `NONE` reads no vimrc and no plugins, `NORC` reads only the plugins."
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "arg": "gvimrc",
+    "argType": "file",
+    "description": "Read this file instead of your gvimrc. `NONE` reads none."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "viminfo",
+    "argType": "file",
+    "description": "Use this file instead of `.viminfo` for the history, marks and registers. `NONE` uses none."
+   },
+   {
+    "flags": [
+     "--clean"
+    ],
+    "description": "Start with the defaults of Vim: no vimrc, no plugins of yours, no viminfo."
+   },
+   {
+    "flags": [
+     "--noplugin"
+    ],
+    "description": "Load no plugins."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "description": "Open the files read-only. `:w!` can still save them."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Do not allow to save files."
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "description": "Do not allow to change the text or to save files."
+   },
+   {
+    "flags": [
+     "-Z"
+    ],
+    "description": "Restricted mode: Vim cannot start a shell or other programs."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Binary mode: change no line ends and add no line break at the end."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Compare the files side by side (diff mode)."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, one above the other, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, side by side, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a tab page for each file, or this number of tab pages.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "tag",
+    "argType": "text",
+    "description": "Open the file in which this tag is defined, and go to it."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read a list of errors from this file and go to the first one."
+   },
+   {
+    "flags": [
+     "-r",
+     "-L"
+    ],
+    "description": "Recover a file from its swap file after a crash. Without a file name, show the swap files."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Use no swap file. After a crash, the text is lost."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Start in Ex mode: commands and no screen."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Start in the improved Ex mode, with editing of the command line."
+   },
+   {
+    "flags": [
+     "-es"
+    ],
+    "description": "Run commands from the standard input without a screen, for scripts."
+   },
+   {
+    "flags": [
+     "-Es"
+    ],
+    "description": "Like `-es`, but reads the standard input as text of the file."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Silent mode for scripts: show no messages."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Add all keys that you type to this file. A number instead sets the option `window`."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write all keys that you type to this file, and replace the file."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Start in the mode of Vi, not in Ex mode."
+   },
+   {
+    "flags": [
+     "-y"
+    ],
+    "description": "Easy mode: you type at once, without modes."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Behave as much like the old Vi as possible."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Do not behave like the old Vi. This is the default if you have a vimrc."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Settings for Lisp."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "description": "Start in Arabic mode."
+   },
+   {
+    "flags": [
+     "-H"
+    ],
+    "description": "Start in Hebrew mode."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "arg": "terminal",
+    "argType": "text",
+    "description": "Use this terminal type."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Go through scripts step by step, to find errors."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Show what Vim does. A number sets the level, a file name after it saves the messages.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Edit encrypted files. Vim asks for a key."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "description": "Do not connect to the X server. Vim starts faster, but without the clipboard."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "description": "Start with its own window (GUI)."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Do not go to the background when Vim has its own window (GUI)."
+   },
+   {
+    "flags": [
+     "--not-a-term"
+    ],
+    "description": "Hide the warning that the input or output is not a terminal."
+   },
+   {
+    "flags": [
+     "--ttyfail"
+    ],
+    "description": "Stop if the input or output is not a terminal."
+   },
+   {
+    "flags": [
+     "--literal"
+    ],
+    "description": "Read wildcards in file names as plain signs."
+   },
+   {
+    "flags": [
+     "--startuptime"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write to this file how long each step of the start takes."
+   },
+   {
+    "flags": [
+     "--log"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write a log of internal events to this file."
+   },
+   {
+    "flags": [
+     "--servername"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name of the Vim server to use or to become."
+   },
+   {
+    "flags": [
+     "--serverlist"
+    ],
+    "description": "Show the names of the running Vim servers."
+   },
+   {
+    "flags": [
+     "--remote"
+    ],
+    "description": "Open the files in a running Vim."
+   },
+   {
+    "flags": [
+     "--remote-silent"
+    ],
+    "description": "Like `--remote`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-wait"
+    ],
+    "description": "Like `--remote`, and wait until the files are closed."
+   },
+   {
+    "flags": [
+     "--remote-wait-silent"
+    ],
+    "description": "Like `--remote-wait`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-tab"
+    ],
+    "description": "Like `--remote`, with a tab page for each file."
+   },
+   {
+    "flags": [
+     "--remote-tab-silent"
+    ],
+    "description": "Like `--remote-tab`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-tab-wait"
+    ],
+    "description": "Like `--remote-tab`, and wait until the files are closed."
+   },
+   {
+    "flags": [
+     "--remote-tab-wait-silent"
+    ],
+    "description": "Like `--remote-tab-wait`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-send"
+    ],
+    "arg": "keys",
+    "argType": "text",
+    "description": "Send these keys to a running Vim."
+   },
+   {
+    "flags": [
+     "--remote-expr"
+    ],
+    "arg": "expression",
+    "argType": "text",
+    "description": "Run this expression in a running Vim and show the result."
+   },
+   {
+    "flags": [
+     "--socketid"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Put the window of GTK gvim into another window."
+   },
+   {
+    "flags": [
+     "--windowid"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Put the window of gvim into another window (Windows)."
+   },
+   {
+    "flags": [
+     "--stdio-channel"
+    ],
+    "description": "Use the standard input and output as a channel for another program."
+   },
+   {
+    "flags": [
+     "--echo-wid"
+    ],
+    "description": "Show the number of the window (GTK GUI)."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show the options."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version and the features that Vim was built with."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File to edit. `-` reads the text from the standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "implementation": "Vim 9.2",
+  "synopsis": [
+   "ex [options] [file...]"
+  ],
+  "related": [
+   "vim",
+   "ed",
+   "sed"
+  ],
+  "docs": "https://vimhelp.org/starting.txt.html",
+  "verification": {
+   "status": "curated",
+   "source": "Vim 9.2 manual (starting.txt) and `vim -h`",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "rvim",
+  "title": "Vim in restricted mode",
+  "description": "Same as `vim -Z`: Vim cannot start a shell or other programs. This is not a safe jail.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "vim",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command of Vim after the first file is open. Repeat it for more commands."
+   },
+   {
+    "flags": [
+     "--cmd"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command of Vim before your vimrc is read."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Run this Vim script after the first file is open, for example a saved session. Without a name, it is `Session.vim`."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "arg": "vimrc",
+    "argType": "file",
+    "description": "Read this file instead of your vimrc. `NONE` reads no vimrc and no plugins, `NORC` reads only the plugins."
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "arg": "gvimrc",
+    "argType": "file",
+    "description": "Read this file instead of your gvimrc. `NONE` reads none."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "viminfo",
+    "argType": "file",
+    "description": "Use this file instead of `.viminfo` for the history, marks and registers. `NONE` uses none."
+   },
+   {
+    "flags": [
+     "--clean"
+    ],
+    "description": "Start with the defaults of Vim: no vimrc, no plugins of yours, no viminfo."
+   },
+   {
+    "flags": [
+     "--noplugin"
+    ],
+    "description": "Load no plugins."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "description": "Open the files read-only. `:w!` can still save them."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Do not allow to save files."
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "description": "Do not allow to change the text or to save files."
+   },
+   {
+    "flags": [
+     "-Z"
+    ],
+    "description": "Restricted mode: Vim cannot start a shell or other programs."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Binary mode: change no line ends and add no line break at the end."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Compare the files side by side (diff mode)."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, one above the other, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, side by side, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a tab page for each file, or this number of tab pages.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "tag",
+    "argType": "text",
+    "description": "Open the file in which this tag is defined, and go to it."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read a list of errors from this file and go to the first one."
+   },
+   {
+    "flags": [
+     "-r",
+     "-L"
+    ],
+    "description": "Recover a file from its swap file after a crash. Without a file name, show the swap files."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Use no swap file. After a crash, the text is lost."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Start in Ex mode: commands and no screen."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Start in the improved Ex mode, with editing of the command line."
+   },
+   {
+    "flags": [
+     "-es"
+    ],
+    "description": "Run commands from the standard input without a screen, for scripts."
+   },
+   {
+    "flags": [
+     "-Es"
+    ],
+    "description": "Like `-es`, but reads the standard input as text of the file."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read keys of Normal mode from this file. After `-e`, it means silent mode and takes no file."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Add all keys that you type to this file. A number instead sets the option `window`."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write all keys that you type to this file, and replace the file."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Start in the mode of Vi, not in Ex mode."
+   },
+   {
+    "flags": [
+     "-y"
+    ],
+    "description": "Easy mode: you type at once, without modes."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Behave as much like the old Vi as possible."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Do not behave like the old Vi. This is the default if you have a vimrc."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Settings for Lisp."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "description": "Start in Arabic mode."
+   },
+   {
+    "flags": [
+     "-H"
+    ],
+    "description": "Start in Hebrew mode."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "arg": "terminal",
+    "argType": "text",
+    "description": "Use this terminal type."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Go through scripts step by step, to find errors."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Show what Vim does. A number sets the level, a file name after it saves the messages.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Edit encrypted files. Vim asks for a key."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "description": "Do not connect to the X server. Vim starts faster, but without the clipboard."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "description": "Start with its own window (GUI)."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Do not go to the background when Vim has its own window (GUI)."
+   },
+   {
+    "flags": [
+     "--not-a-term"
+    ],
+    "description": "Hide the warning that the input or output is not a terminal."
+   },
+   {
+    "flags": [
+     "--ttyfail"
+    ],
+    "description": "Stop if the input or output is not a terminal."
+   },
+   {
+    "flags": [
+     "--literal"
+    ],
+    "description": "Read wildcards in file names as plain signs."
+   },
+   {
+    "flags": [
+     "--startuptime"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write to this file how long each step of the start takes."
+   },
+   {
+    "flags": [
+     "--log"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write a log of internal events to this file."
+   },
+   {
+    "flags": [
+     "--servername"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name of the Vim server to use or to become."
+   },
+   {
+    "flags": [
+     "--serverlist"
+    ],
+    "description": "Show the names of the running Vim servers."
+   },
+   {
+    "flags": [
+     "--remote"
+    ],
+    "description": "Open the files in a running Vim."
+   },
+   {
+    "flags": [
+     "--remote-silent"
+    ],
+    "description": "Like `--remote`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-wait"
+    ],
+    "description": "Like `--remote`, and wait until the files are closed."
+   },
+   {
+    "flags": [
+     "--remote-wait-silent"
+    ],
+    "description": "Like `--remote-wait`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-tab"
+    ],
+    "description": "Like `--remote`, with a tab page for each file."
+   },
+   {
+    "flags": [
+     "--remote-tab-silent"
+    ],
+    "description": "Like `--remote-tab`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-tab-wait"
+    ],
+    "description": "Like `--remote-tab`, and wait until the files are closed."
+   },
+   {
+    "flags": [
+     "--remote-tab-wait-silent"
+    ],
+    "description": "Like `--remote-tab-wait`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-send"
+    ],
+    "arg": "keys",
+    "argType": "text",
+    "description": "Send these keys to a running Vim."
+   },
+   {
+    "flags": [
+     "--remote-expr"
+    ],
+    "arg": "expression",
+    "argType": "text",
+    "description": "Run this expression in a running Vim and show the result."
+   },
+   {
+    "flags": [
+     "--socketid"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Put the window of GTK gvim into another window."
+   },
+   {
+    "flags": [
+     "--windowid"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Put the window of gvim into another window (Windows)."
+   },
+   {
+    "flags": [
+     "--stdio-channel"
+    ],
+    "description": "Use the standard input and output as a channel for another program."
+   },
+   {
+    "flags": [
+     "--echo-wid"
+    ],
+    "description": "Show the number of the window (GTK GUI)."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show the options."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version and the features that Vim was built with."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File to edit. `-` reads the text from the standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "implementation": "Vim 9.2",
+  "synopsis": [
+   "rvim [options] [file...]"
+  ],
+  "related": [
+   "vim",
+   "nvim"
+  ],
+  "aliases": [
+   "rview",
+   "rgvim",
+   "rgview"
+  ],
+  "docs": "https://vimhelp.org/starting.txt.html",
+  "verification": {
+   "status": "curated",
+   "source": "Vim 9.2 manual (starting.txt) and `vim -h`",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "evim",
+  "title": "Vim in easy mode",
+  "description": "Same as `vim -y`: a window in which you type at once, without modes. `Ctrl+L` goes to Normal mode for a moment.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "vim",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command of Vim after the first file is open. Repeat it for more commands."
+   },
+   {
+    "flags": [
+     "--cmd"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command of Vim before your vimrc is read."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Run this Vim script after the first file is open, for example a saved session. Without a name, it is `Session.vim`."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "arg": "vimrc",
+    "argType": "file",
+    "description": "Read this file instead of your vimrc. `NONE` reads no vimrc and no plugins, `NORC` reads only the plugins."
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "arg": "gvimrc",
+    "argType": "file",
+    "description": "Read this file instead of your gvimrc. `NONE` reads none."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "viminfo",
+    "argType": "file",
+    "description": "Use this file instead of `.viminfo` for the history, marks and registers. `NONE` uses none."
+   },
+   {
+    "flags": [
+     "--clean"
+    ],
+    "description": "Start with the defaults of Vim: no vimrc, no plugins of yours, no viminfo."
+   },
+   {
+    "flags": [
+     "--noplugin"
+    ],
+    "description": "Load no plugins."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "description": "Open the files read-only. `:w!` can still save them."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Do not allow to save files."
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "description": "Do not allow to change the text or to save files."
+   },
+   {
+    "flags": [
+     "-Z"
+    ],
+    "description": "Restricted mode: Vim cannot start a shell or other programs."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Binary mode: change no line ends and add no line break at the end."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Compare the files side by side (diff mode)."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, one above the other, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, side by side, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a tab page for each file, or this number of tab pages.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "tag",
+    "argType": "text",
+    "description": "Open the file in which this tag is defined, and go to it."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read a list of errors from this file and go to the first one."
+   },
+   {
+    "flags": [
+     "-r",
+     "-L"
+    ],
+    "description": "Recover a file from its swap file after a crash. Without a file name, show the swap files."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Use no swap file. After a crash, the text is lost."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Start in Ex mode: commands and no screen."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Start in the improved Ex mode, with editing of the command line."
+   },
+   {
+    "flags": [
+     "-es"
+    ],
+    "description": "Run commands from the standard input without a screen, for scripts."
+   },
+   {
+    "flags": [
+     "-Es"
+    ],
+    "description": "Like `-es`, but reads the standard input as text of the file."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read keys of Normal mode from this file. After `-e`, it means silent mode and takes no file."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Add all keys that you type to this file. A number instead sets the option `window`."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write all keys that you type to this file, and replace the file."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Start in the mode of Vi, not in Ex mode."
+   },
+   {
+    "flags": [
+     "-y"
+    ],
+    "description": "Easy mode: you type at once, without modes."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Behave as much like the old Vi as possible."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Do not behave like the old Vi. This is the default if you have a vimrc."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Settings for Lisp."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "description": "Start in Arabic mode."
+   },
+   {
+    "flags": [
+     "-H"
+    ],
+    "description": "Start in Hebrew mode."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "arg": "terminal",
+    "argType": "text",
+    "description": "Use this terminal type."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Go through scripts step by step, to find errors."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Show what Vim does. A number sets the level, a file name after it saves the messages.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Edit encrypted files. Vim asks for a key."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "description": "Do not connect to the X server. Vim starts faster, but without the clipboard."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "description": "Start with its own window (GUI)."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Do not go to the background when Vim has its own window (GUI)."
+   },
+   {
+    "flags": [
+     "--not-a-term"
+    ],
+    "description": "Hide the warning that the input or output is not a terminal."
+   },
+   {
+    "flags": [
+     "--ttyfail"
+    ],
+    "description": "Stop if the input or output is not a terminal."
+   },
+   {
+    "flags": [
+     "--literal"
+    ],
+    "description": "Read wildcards in file names as plain signs."
+   },
+   {
+    "flags": [
+     "--startuptime"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write to this file how long each step of the start takes."
+   },
+   {
+    "flags": [
+     "--log"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write a log of internal events to this file."
+   },
+   {
+    "flags": [
+     "--servername"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name of the Vim server to use or to become."
+   },
+   {
+    "flags": [
+     "--serverlist"
+    ],
+    "description": "Show the names of the running Vim servers."
+   },
+   {
+    "flags": [
+     "--remote"
+    ],
+    "description": "Open the files in a running Vim."
+   },
+   {
+    "flags": [
+     "--remote-silent"
+    ],
+    "description": "Like `--remote`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-wait"
+    ],
+    "description": "Like `--remote`, and wait until the files are closed."
+   },
+   {
+    "flags": [
+     "--remote-wait-silent"
+    ],
+    "description": "Like `--remote-wait`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-tab"
+    ],
+    "description": "Like `--remote`, with a tab page for each file."
+   },
+   {
+    "flags": [
+     "--remote-tab-silent"
+    ],
+    "description": "Like `--remote-tab`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-tab-wait"
+    ],
+    "description": "Like `--remote-tab`, and wait until the files are closed."
+   },
+   {
+    "flags": [
+     "--remote-tab-wait-silent"
+    ],
+    "description": "Like `--remote-tab-wait`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-send"
+    ],
+    "arg": "keys",
+    "argType": "text",
+    "description": "Send these keys to a running Vim."
+   },
+   {
+    "flags": [
+     "--remote-expr"
+    ],
+    "arg": "expression",
+    "argType": "text",
+    "description": "Run this expression in a running Vim and show the result."
+   },
+   {
+    "flags": [
+     "--socketid"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Put the window of GTK gvim into another window."
+   },
+   {
+    "flags": [
+     "--windowid"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Put the window of gvim into another window (Windows)."
+   },
+   {
+    "flags": [
+     "--stdio-channel"
+    ],
+    "description": "Use the standard input and output as a channel for another program."
+   },
+   {
+    "flags": [
+     "--echo-wid"
+    ],
+    "description": "Show the number of the window (GTK GUI)."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show the options."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version and the features that Vim was built with."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File to edit. `-` reads the text from the standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "implementation": "Vim 9.2",
+  "synopsis": [
+   "evim [options] [file...]"
+  ],
+  "related": [
+   "vim",
+   "nvim"
+  ],
+  "aliases": [
+   "eview"
+  ],
+  "docs": "https://vimhelp.org/starting.txt.html",
+  "verification": {
+   "status": "curated",
+   "source": "Vim 9.2 manual (starting.txt) and `vim -h`",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "vimtutor",
+  "title": "Lessons for Vim",
+  "description": "Opens a copy of the lessons for Vim. They take about 30 minutes, and you learn by editing the text.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "vim",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-g",
+     "--gui"
+    ],
+    "description": "Open the lessons in gvim."
+   },
+   {
+    "flags": [
+     "-c",
+     "--chapter"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open this chapter: 1 or 2."
+   },
+   {
+    "flags": [
+     "-l",
+     "--language"
+    ],
+    "arg": "language",
+    "argType": "text",
+    "description": "Open the lessons in this language."
+   },
+   {
+    "flags": [
+     "--list"
+    ],
+    "description": "Show the languages."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show the options."
+   }
+  ],
+  "args": [
+   {
+    "name": "language",
+    "type": "text",
+    "description": "Two letters of the language, e.g. `de`.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "vim"
+  ],
+  "synopsis": [
+   "vimtutor [options] [language]"
+  ],
+  "docs": "https://vimhelp.org/usr_01.txt.html",
+  "verification": {
+   "status": "curated",
+   "source": "Vim 9.2 vimtutor script",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "nvim",
+  "title": "Text editor Neovim",
+  "description": "Edits text in the terminal. Neovim is a newer form of Vim with Lua, language servers and a tree of the syntax built in. The keys are those of Vim.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "vim",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command after the first file is open. Repeat it for more commands."
+   },
+   {
+    "flags": [
+     "--cmd"
+    ],
+    "arg": "cmd",
+    "argType": "text",
+    "description": "Run this command before your configuration is read."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "arg": "script",
+    "argType": "file",
+    "description": "Run this Lua script without a screen, and end. What follows goes to the script."
+   },
+   {
+    "flags": [
+     "-ll"
+    ],
+    "arg": "script",
+    "argType": "file",
+    "description": "Like `-l`, but without the editor, only with the Lua of Neovim."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Run this script after the first file is open, for example a saved session. Without a name, it is `Session.vim`."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "arg": "config",
+    "argType": "file",
+    "description": "Read this file instead of `init.lua` or `init.vim`. `NONE` reads no configuration and no plugins, `NORC` reads only the plugins."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "shada",
+    "argType": "file",
+    "description": "Use this file for the history, marks and registers. `NONE` uses none."
+   },
+   {
+    "flags": [
+     "--clean"
+    ],
+    "description": "Start with the defaults: no configuration, no plugins of yours, no shada file."
+   },
+   {
+    "flags": [
+     "--noplugin"
+    ],
+    "description": "Load no plugins."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "description": "Open the files read-only. `:w!` can still save them."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Do not allow to save files."
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "description": "Do not allow to change the text or to save files."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Binary mode: change no line ends and add no line break at the end."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Compare the files side by side (diff mode)."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, one above the other, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a window for each file, side by side, or this number of windows.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Open a tab page for each file, or this number of tab pages.",
+    "attached": "only",
+    "optionalNumber": true
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "tag",
+    "argType": "text",
+    "description": "Open the file in which this tag is defined, and go to it."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read a list of errors from this file and go to the first one."
+   },
+   {
+    "flags": [
+     "-r",
+     "-L"
+    ],
+    "description": "Recover a file from its swap file after a crash. Without a file name, show the swap files."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Use no swap file. After a crash, the text is lost."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Start in Ex mode: commands and no screen."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Like `-e`, but reads the standard input as text of the file."
+   },
+   {
+    "flags": [
+     "-es"
+    ],
+    "description": "Run commands from the standard input without a screen, for scripts."
+   },
+   {
+    "flags": [
+     "-Es"
+    ],
+    "description": "Like `-es`, but reads the standard input as text of the file."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read keys of Normal mode from this file. After `-e`, it means silent mode and takes no file."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Add all keys that you type to this file. A number instead sets the option `window`."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write all keys that you type to this file, and replace the file."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "description": "Start in Arabic mode."
+   },
+   {
+    "flags": [
+     "-H"
+    ],
+    "description": "Start in Hebrew mode."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Go through scripts step by step, to find errors."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Show what Neovim does. A number sets the level, a file name after it saves the messages.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--headless"
+    ],
+    "description": "Start without a screen, for scripts and tests. End with the command `qa`."
+   },
+   {
+    "flags": [
+     "--embed"
+    ],
+    "description": "Use the standard input and output as a channel for another program, such as a GUI."
+   },
+   {
+    "flags": [
+     "--listen"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Accept connections at this address: a socket, or a host with a port."
+   },
+   {
+    "flags": [
+     "--server"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Connect to the Neovim at this address. Use it with one of the `--remote` options."
+   },
+   {
+    "flags": [
+     "--remote"
+    ],
+    "description": "Open the files in the Neovim of `--server`."
+   },
+   {
+    "flags": [
+     "--remote-silent"
+    ],
+    "description": "Like `--remote`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-tab"
+    ],
+    "description": "Like `--remote`, with a tab page for each file."
+   },
+   {
+    "flags": [
+     "--remote-tab-silent"
+    ],
+    "description": "Like `--remote-tab`, but do not complain if no server runs."
+   },
+   {
+    "flags": [
+     "--remote-send"
+    ],
+    "arg": "keys",
+    "argType": "text",
+    "description": "Send these keys to the Neovim of `--server`."
+   },
+   {
+    "flags": [
+     "--remote-expr"
+    ],
+    "arg": "expression",
+    "argType": "text",
+    "description": "Run this expression in the Neovim of `--server` and show the result."
+   },
+   {
+    "flags": [
+     "--remote-ui"
+    ],
+    "description": "Show the screen of the Neovim of `--server` in this terminal."
+   },
+   {
+    "flags": [
+     "--startuptime"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write to this file how long each step of the start takes."
+   },
+   {
+    "flags": [
+     "--api-info"
+    ],
+    "description": "Write the description of the API as binary msgpack."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show the options."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File to edit. `-` reads the text from the standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "vim",
+   "lua"
+  ],
+  "implementation": "Neovim 0.11",
+  "synopsis": [
+   "nvim [options] [file...]"
+  ],
+  "examples": [
+   {
+    "command": "nvim +'set number' a.txt",
+    "description": "Run a command after the start"
+   },
+   {
+    "command": "nvim --headless +'checkhealth' +'qa'",
+    "description": "Run a command without a screen"
+   },
+   {
+    "command": "nvim -l build.lua",
+    "description": "Run a Lua script"
+   }
+  ],
+  "docs": "https://neovim.io/doc/user/starting.html",
+  "verification": {
+   "status": "curated",
+   "source": "Neovim 0.11 manual (starting.txt) and main.c",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "xxd",
+  "title": "Hex dump and back",
+  "description": "Shows the bytes of a file as hexadecimal numbers, or makes a file from such a list. It comes with Vim.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "vim",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-a",
+     "-autoskip"
+    ],
+    "description": "Show one `*` for many lines that contain only zero bytes."
+   },
+   {
+    "flags": [
+     "-b",
+     "-bits"
+    ],
+    "description": "Show the bits and not hexadecimal numbers."
+   },
+   {
+    "flags": [
+     "-c",
+     "-cols"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Bytes per line. The default is 16."
+   },
+   {
+    "flags": [
+     "-C",
+     "-capitalize"
+    ],
+    "description": "Write the name in capital letters, with `-i`."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Show the position as a decimal number."
+   },
+   {
+    "flags": [
+     "-E",
+     "-EBCDIC"
+    ],
+    "description": "Read the characters as EBCDIC."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Show the bytes of each group in reverse order (little-endian)."
+   },
+   {
+    "flags": [
+     "-g",
+     "-groupsize"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Bytes per group. The default is 2. 0 makes no groups."
+   },
+   {
+    "flags": [
+     "-h",
+     "-help"
+    ],
+    "description": "Show the options."
+   },
+   {
+    "flags": [
+     "-i",
+     "-include"
+    ],
+    "description": "Write the bytes as an array for C."
+   },
+   {
+    "flags": [
+     "-l",
+     "-len"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop after this many bytes."
+   },
+   {
+    "flags": [
+     "-n",
+     "-name"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name of the array, with `-i`."
+   },
+   {
+    "flags": [
+     "-o",
+     "-offset"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Add this number to the shown position."
+   },
+   {
+    "flags": [
+     "-p",
+     "-ps",
+     "-postscript",
+     "-plain"
+    ],
+    "description": "Show only the hexadecimal numbers, without positions and text."
+   },
+   {
+    "flags": [
+     "-r",
+     "-revert"
+    ],
+    "description": "Go back: make the bytes from a hex dump. An existing output file keeps its other bytes.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "description": "Color the output: `always`, `auto` or `never`."
+   },
+   {
+    "flags": [
+     "-s",
+     "-skip",
+     "-seek"
+    ],
+    "arg": "position",
+    "argType": "text",
+    "description": "Start at this position. `-` before it counts from the end."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "Add a zero byte at the end, with `-i`."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "description": "Write the hexadecimal numbers in capital letters."
+   },
+   {
+    "flags": [
+     "-v",
+     "-version"
+    ],
+    "description": "Show the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "infile",
+    "type": "file",
+    "description": "File to read. Without it, or with `-`, xxd reads the standard input.",
+    "optional": true
+   },
+   {
+    "name": "outfile",
+    "type": "file",
+    "description": "File to write. Without it, the result goes to the standard output.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "vim"
+  ],
+  "synopsis": [
+   "xxd [options] [infile [outfile]]",
+   "xxd -r [options] [infile [outfile]]"
+  ],
+  "examples": [
+   {
+    "command": "xxd -l 64 a.bin",
+    "description": "Show the first 64 bytes"
+   },
+   {
+    "command": "xxd -p a.bin",
+    "description": "Show only the hexadecimal numbers"
+   },
+   {
+    "command": "xxd -r -p a.hex a.bin",
+    "description": "Make a file from hexadecimal numbers"
+   }
+  ],
+  "docs": "https://github.com/vim/vim/blob/master/runtime/doc/xxd.man",
+  "verification": {
+   "status": "curated",
+   "source": "Vim 9.2 `xxd -h`",
+   "lastVerified": "2026-12-24"
+  }
  }
 ]

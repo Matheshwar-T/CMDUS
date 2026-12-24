@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.38.0 — 2026-12-24
+
+- Vim everywhere: a new explainer reads keys (`ci"`, `3dw`, `<C-w>v`), commands after `:` with ranges and patterns, vimrc files, Vim script and Vim9 script. It follows the mode, so `x` means something else after `v` or `i`. The names are checked against the manual of Vim 9.2, and the parser against the script files that come with Vim. Neovim additions are included. Vim is detected automatically.
+- It finds common mistakes: spaces around `=` in `set`, `no` before an option that is not a switch, a mapping without `<CR>` or one that runs forever, a comment after a mapping, automatic commands without `autocmd!`, `mapleader` set too late, `=` in a condition, `else if`, missing `endif`, `call` or `let`, joining texts with `+`, and `\n` in the new text of `:s`.
+- The commands in `vim -c`, `--cmd` and `+command` are explained part by part.
+- Specs for `vim`, `vi`, `view`, `gvim`, `vimdiff`, `ex`, `rvim`, `evim`, `vimtutor`, `nvim` and `xxd`.
+- Toolbox: rewrites a vimrc as `init.lua` for Neovim.
+- Full Vim cheat sheet, a tip about the dot, and more tools in the VIM Text Editor category.
+
 ## 0.37.0 — 2026-12-24
 
 - RegEx everywhere: a new explainer reads nested groups, sets, look-around, named groups, flags and references. It knows basic, extended, Perl and Rust syntax. Patterns are detected automatically.

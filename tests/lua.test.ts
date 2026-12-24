@@ -94,7 +94,7 @@ describe('Detection of Lua', () => {
   it('detects its own cheat sheet and no other', () => {
     for (const sheet of sheets) for (const s of sheet.sections) for (const b of s.blocks as { type: string; code?: string }[]) {
       if (b.type !== 'code') continue;
-      const mine = sheet.id === 'lua' && ((s as { env?: string }).env ?? 'lua') === 'lua';
+      const mine = ((s as { env?: string }).env ?? (sheet as { env?: string }).env) === 'lua';
       if (!mine) expect(looksLikeLua(b.code!), b.code).toBe(false);
       else expect(explain(b.code!, 'lua').diagnostics, b.code).toEqual([]);
     }

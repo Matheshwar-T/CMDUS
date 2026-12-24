@@ -19,6 +19,7 @@ import { Builder, type Out } from './builder';
 import { lua } from './lua';
 import { readRegex, type Flavor } from './regex';
 import { sed } from './sed';
+import { ex } from './vim';
 import { MAX_INPUT, isCommand, type Part, type Script, type SimpleCommand, type Token, type Word } from './script';
 import type { CommandSummary, Confidence, Diagnostic, Environment, Explanation, RiskTag, SyntaxKind, SyntaxNode } from './types';
 
@@ -285,6 +286,8 @@ const RUNS_CMD = new Set(['forfiles', 'runas', 'schtasks']);
 const RUNS_SH = new Set(['nix-shell', 'nixos-enter', 'nixpkgs-review']);
 /** Programs whose option `-e` takes Lua code. */
 const RUNS_LUA = new Set(['lua', 'luajit', 'busted']);
+/** Programs of the Vim family. */
+const RUNS_VIM = new Set(['vim', 'vi', 'view', 'gvim', 'vimdiff', 'ex', 'nvim', 'rvim', 'gview', 'mvim']);
 /** Programs that run a command in a Linux container or node, whatever shell started them. */
 const IN_LINUX = new Set(['kubectl', 'minikube', 'docker', 'podman']);
 function explainInner(ctx: Ctx, outer: string, words: Word[], parent: string | undefined): SyntaxNode[] {
@@ -310,6 +313,14 @@ function explainLua(ctx: Ctx, w: Word, parent: string): SyntaxNode {
   if (text !== w.value || !w.raw.startsWith("'") && /[\\$`]/.test(text)) return out;
   embed(ctx, lua(text), start, out);
   return out;
+}
+
+/** `vim -c 'set number'` and `vim +'set number'`: explains the command if the shell does not change it. */
+function explainVim(ctx: Ctx, w: Word, start: number, out: SyntaxNode) {
+  const quote = /^['"]/.test(ctx.src[start]) && ctx.src[w.end - 1] === ctx.src[start] && w.end - start > 1 ? ctx.src[start] : '';
+  const text = ctx.src.slice(start + quote.length, w.end - quote.length);
+  if (!text || text.includes('{{') || /['"]/.test(quote ? '' : text) || quote !== "'" && ctx.env === 'bash' && /[\\$`]/.test(text) || quote === "'" && text.includes("'")) return;
+  embed(ctx, ex(text), start + quote.length, out);
 }
 
 /** Puts the parts of an inner language below the word that contains it. */
@@ -557,6 +568,13 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
       out.push(node(ctx, 'argument', w.start, w.end, raw, `Argument for the program, not for ${name}.`, 'verified', { parent, command: name }));
       i++; continue;
     }
+    // `vim +42 file`, `vim +/text file`, `vim +'set number' file`.
+    if (RUNS_VIM.has(spec.name) && raw.startsWith('+') && !ended) {
+      const to = /^\+(\d*)$/.exec(raw), find = /^\+\/(.+)$/.exec(raw);
+      const n = node(ctx, 'option', w.start, w.end, raw, to ? (to[1] ? `Goes to line ${to[1]} of the first file.` : 'Goes to the last line of the first file.') : find ? `Goes to the first match of ${code(find[1])}.` : 'Runs this command after the first file is open.', 'verified', { parent, command: name });
+      if (!to && !find) explainVim(ctx, w, w.start + 1, n);
+      out.push(n); i++; continue;
+    }
     // `prove t/a.t :: --url x`: everything after the colons goes to the tests.
     if (spec.name === 'prove' && raw === '::') {
       out.push(node(ctx, 'operator', w.start, w.end, raw, 'Every following word goes to the test programs.', 'verified', { parent, command: name }));
@@ -769,6 +787,7 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
       if (o.argType === 'command' && vw.quoted && RUNS_CMD.has(program.toLowerCase())) out.push(...explainCmdLine(ctx, [vw], n.id));
       else if (o.restCommand) { out.push(...explainInner(ctx, program, words.slice(i + 1), parent)); return words.length - i; }
       else if (o.arg === 'code' && RUNS_LUA.has(program)) out.push(explainLua(ctx, vw, n.id));
+      else if (o.arg === 'cmd' && RUNS_VIM.has(program)) { const v = valueNode(o, vw, n.id); out.push(v); explainVim(ctx, vw, vw.start, v); }
       else if (o.argType === 'command' && RUNS_SH.has(program)) out.push(...explainCmdLine(ctx, [vw], n.id, 'bash'));
       else out.push(valueNode(o, vw, n.id));
       let used = 2;

@@ -124,7 +124,7 @@ pre.code { background: var(--surface); border: 1px solid var(--border); border-r
 .ex-line { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
 .ex-line pre { flex: 1; }
 .btn.small, button.small { padding: 2px 8px; font-size: 12px; flex: none; }
-.table-wrap { overflow-x: auto; }
+.table-wrap { position: relative; overflow-x: auto; }
 td.act { text-align: right; width: 1%; }
 td.row-note { background: var(--surface-2); }
 [hidden] { display: none !important; }

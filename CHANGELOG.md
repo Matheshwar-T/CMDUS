@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.32.0 — 2026-12-24
+
+- Flask everywhere: new specs for `flask` with `flask db` from Flask-Migrate, `gunicorn` and `waitress-serve`, also as `python -m ...`. All option names are checked against the sources.
+- `flask db downgrade` is marked as possible data loss.
+- Toolbox: JSON to Flask-SQLAlchemy models, with column types, foreign keys and relationships.
+- Flask category, cheat sheet and a tip about debug mode.
+- Cheat sheets with wide tables no longer make the whole page wider than the window.
+
 ## 0.31.0 — 2026-12-24
 
 - The explainer reads Arduino sketches (C++): pins, time, serial port, interrupts, classes and the common libraries. Sketches are detected automatically, and `arduino` and `ino` code blocks in Markdown get an Explain button.

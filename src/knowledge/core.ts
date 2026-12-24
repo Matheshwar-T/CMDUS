@@ -6,9 +6,11 @@ import type { CommandSpec } from './schema';
 
 export const CORE: CommandSpec[] = [...(posix as CommandSpec[]), ...(windows as CommandSpec[])];
 
-// `python -m django` is the same program as django-admin.
-const django = CORE.find(c => c.name === 'django-admin');
-if (django) for (const c of CORE) if (c.modules && /^py(thon)?$/.test(c.name)) c.modules = { ...c.modules, django };
+// Programs that also run as a module: `python -m django` is the same as django-admin.
+for (const [module, name] of [['django', 'django-admin'], ['flask', 'flask'], ['gunicorn', 'gunicorn'], ['waitress', 'waitress-serve']]) {
+  const spec = CORE.find(c => c.name === name);
+  if (spec) for (const c of CORE) if (c.modules && /^py(thon)?$/.test(c.name)) c.modules = { ...c.modules, [module]: spec };
+}
 
 const byEnv = new Map<Environment, Map<string, CommandSpec>>();
 for (const spec of CORE) {

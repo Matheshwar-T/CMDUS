@@ -131243,5 +131243,1945 @@
    "source": "PlatformIO Core source (platformio/)",
    "lastVerified": "2026-12-24"
   }
+ },
+ {
+  "name": "flask",
+  "title": "Flask",
+  "description": "Runs a Flask app while you develop it, and starts commands of the app and its extensions.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "flask",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-A",
+     "--app"
+    ],
+    "arg": "module",
+    "argType": "name",
+    "description": "The app, e.g. `hello`, `hello:app` or `\"shop:create_app('test')\"`. Not needed for `app.py` or `wsgi.py`."
+   },
+   {
+    "flags": [
+     "-e",
+     "--env-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read environment variables from this file too. Needs `python-dotenv`."
+   },
+   {
+    "flags": [
+     "--debug"
+    ],
+    "description": "Turn debug mode on: restart after changes, and show errors in the browser. Never use it on a public site."
+   },
+   {
+    "flags": [
+     "--no-debug"
+    ],
+    "description": "Turn debug mode off."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the versions of Python, Flask and Werkzeug."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "command",
+    "type": "name",
+    "description": "Command that the app or an extension defines, e.g. with `@app.cli.command`.",
+    "optional": true,
+    "topLevel": true
+   }
+  ],
+  "related": [
+   "python",
+   "pip",
+   "gunicorn",
+   "waitress-serve"
+  ],
+  "subcommands": {
+   "run": {
+    "description": "Run the development server. It is not made for a public site.",
+    "options": [
+     {
+      "flags": [
+       "--debug"
+      ],
+      "description": "Turn debug mode on: restart after changes, and show errors in the browser. Never use it on a public site."
+     },
+     {
+      "flags": [
+       "--no-debug"
+      ],
+      "description": "Turn debug mode off."
+     },
+     {
+      "flags": [
+       "-h",
+       "--host"
+      ],
+      "arg": "address",
+      "argType": "host",
+      "description": "Address to listen on. The default 127.0.0.1 allows only this computer; `0.0.0.0` allows the whole network."
+     },
+     {
+      "flags": [
+       "-p",
+       "--port"
+      ],
+      "arg": "number",
+      "argType": "port",
+      "description": "Port. The default is 5000."
+     },
+     {
+      "flags": [
+       "--cert"
+      ],
+      "arg": "file",
+      "argType": "text",
+      "description": "Certificate file for HTTPS, or `adhoc` for a temporary one."
+     },
+     {
+      "flags": [
+       "--key"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Key file of the certificate."
+     },
+     {
+      "flags": [
+       "--reload"
+      ],
+      "description": "Restart after changes to the code. On in debug mode."
+     },
+     {
+      "flags": [
+       "--no-reload"
+      ],
+      "description": "Do not restart after changes."
+     },
+     {
+      "flags": [
+       "--debugger"
+      ],
+      "description": "Show errors in the browser, with a console that can run code. On in debug mode."
+     },
+     {
+      "flags": [
+       "--no-debugger"
+      ],
+      "description": "Do not show errors in the browser."
+     },
+     {
+      "flags": [
+       "--with-threads"
+      ],
+      "description": "Answer several requests at the same time. This is the default."
+     },
+     {
+      "flags": [
+       "--without-threads"
+      ],
+      "description": "Answer one request after the other."
+     },
+     {
+      "flags": [
+       "--extra-files"
+      ],
+      "arg": "files",
+      "argType": "text",
+      "description": "More files that cause a restart, separated by `:` (`;` on Windows)."
+     },
+     {
+      "flags": [
+       "--exclude-patterns"
+      ],
+      "arg": "patterns",
+      "argType": "text",
+      "description": "Files that never cause a restart, separated by `:` (`;` on Windows)."
+     },
+     {
+      "flags": [
+       "--help"
+      ],
+      "description": "Show help."
+     }
+    ]
+   },
+   "shell": {
+    "description": "Open a Python shell in which the app is loaded.",
+    "options": [
+     {
+      "flags": [
+       "--help"
+      ],
+      "description": "Show help."
+     }
+    ]
+   },
+   "routes": {
+    "description": "List all addresses of the app with their functions.",
+    "options": [
+     {
+      "flags": [
+       "-s",
+       "--sort"
+      ],
+      "arg": "order",
+      "argType": "text",
+      "description": "Order: `endpoint`, `methods`, `domain`, `rule` or `match`."
+     },
+     {
+      "flags": [
+       "--all-methods"
+      ],
+      "description": "Also show HEAD and OPTIONS."
+     },
+     {
+      "flags": [
+       "--help"
+      ],
+      "description": "Show help."
+     }
+    ]
+   },
+   "db": {
+    "description": "Change the tables of the database step by step. This command comes from the extension Flask-Migrate.",
+    "options": [
+     {
+      "flags": [
+       "-d",
+       "--directory"
+      ],
+      "arg": "directory",
+      "argType": "directory",
+      "description": "Directory with the migrations. The default is `migrations`."
+     },
+     {
+      "flags": [
+       "-x",
+       "--x-arg"
+      ],
+      "arg": "name=value",
+      "argType": "text",
+      "description": "Value for your own `env.py` script. Repeat it for more."
+     }
+    ],
+    "subcommands": {
+     "init": {
+      "description": "Create the directory for the migrations. Needed once.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the migrations. The default is `migrations`."
+       },
+       {
+        "flags": [
+         "--multidb"
+        ],
+        "description": "Prepare for several databases."
+       },
+       {
+        "flags": [
+         "-t",
+         "--template"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Template for the files. The default is `flask`."
+       },
+       {
+        "flags": [
+         "--package"
+        ],
+        "description": "Add empty `__init__.py` files."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "migrate": {
+      "description": "Compare the models with the database and write a new migration. It does not change the database. Read the file before you use it.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the migrations. The default is `migrations`."
+       },
+       {
+        "flags": [
+         "-m",
+         "--message"
+        ],
+        "arg": "text",
+        "argType": "text",
+        "description": "Short description. It becomes part of the file name."
+       },
+       {
+        "flags": [
+         "--sql"
+        ],
+        "description": "Print the SQL and do not change the database."
+       },
+       {
+        "flags": [
+         "--head"
+        ],
+        "arg": "revision",
+        "argType": "text",
+        "description": "Revision that the new one follows. The default is `head`."
+       },
+       {
+        "flags": [
+         "--splice"
+        ],
+        "description": "Also allow a revision that is not the newest one."
+       },
+       {
+        "flags": [
+         "--branch-label"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Name for this branch of revisions."
+       },
+       {
+        "flags": [
+         "--version-path"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory for the new file."
+       },
+       {
+        "flags": [
+         "--rev-id"
+        ],
+        "arg": "id",
+        "argType": "text",
+        "description": "Use this ID instead of a random one."
+       },
+       {
+        "flags": [
+         "-x",
+         "--x-arg"
+        ],
+        "arg": "name=value",
+        "argType": "text",
+        "description": "Value for your own `env.py` script. Repeat it for more."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "revision": {
+      "description": "Write a new, empty migration.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the migrations. The default is `migrations`."
+       },
+       {
+        "flags": [
+         "-m",
+         "--message"
+        ],
+        "arg": "text",
+        "argType": "text",
+        "description": "Short description. It becomes part of the file name."
+       },
+       {
+        "flags": [
+         "--autogenerate"
+        ],
+        "description": "Fill it with the differences between models and database."
+       },
+       {
+        "flags": [
+         "--sql"
+        ],
+        "description": "Print the SQL and do not change the database."
+       },
+       {
+        "flags": [
+         "--head"
+        ],
+        "arg": "revision",
+        "argType": "text",
+        "description": "Revision that the new one follows. The default is `head`."
+       },
+       {
+        "flags": [
+         "--splice"
+        ],
+        "description": "Also allow a revision that is not the newest one."
+       },
+       {
+        "flags": [
+         "--branch-label"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Name for this branch of revisions."
+       },
+       {
+        "flags": [
+         "--version-path"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory for the new file."
+       },
+       {
+        "flags": [
+         "--rev-id"
+        ],
+        "arg": "id",
+        "argType": "text",
+        "description": "Use this ID instead of a random one."
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "upgrade": {
+      "description": "Run the new migrations on the database.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the migrations. The default is `migrations`."
+       },
+       {
+        "flags": [
+         "--sql"
+        ],
+        "description": "Print the SQL and do not change the database."
+       },
+       {
+        "flags": [
+         "--tag"
+        ],
+        "arg": "text",
+        "argType": "text",
+        "description": "Text for your own `env.py` script."
+       },
+       {
+        "flags": [
+         "-x",
+         "--x-arg"
+        ],
+        "arg": "name=value",
+        "argType": "text",
+        "description": "Value for your own `env.py` script. Repeat it for more."
+       }
+      ],
+      "args": [
+       {
+        "name": "revision",
+        "type": "name",
+        "description": "Revision. The default is `head`, the newest one.",
+        "optional": true
+       }
+      ]
+     },
+     "downgrade": {
+      "description": "Take migrations back. New columns and tables are deleted, with their data.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the migrations. The default is `migrations`."
+       },
+       {
+        "flags": [
+         "--sql"
+        ],
+        "description": "Print the SQL and do not change the database."
+       },
+       {
+        "flags": [
+         "--tag"
+        ],
+        "arg": "text",
+        "argType": "text",
+        "description": "Text for your own `env.py` script."
+       },
+       {
+        "flags": [
+         "-x",
+         "--x-arg"
+        ],
+        "arg": "name=value",
+        "argType": "text",
+        "description": "Value for your own `env.py` script. Repeat it for more."
+       }
+      ],
+      "args": [
+       {
+        "name": "revision",
+        "type": "name",
+        "description": "Revision to go back to. The default is `-1`, one step. `base` takes back all.",
+        "optional": true
+       }
+      ],
+      "risks": [
+       "data-loss"
+      ]
+     },
+     "edit": {
+      "description": "Open a migration in the editor.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the migrations. The default is `migrations`."
+       }
+      ],
+      "args": [
+       {
+        "name": "revision",
+        "type": "name",
+        "description": "Revision. The default is `head`, the newest one.",
+        "optional": true
+       }
+      ]
+     },
+     "merge": {
+      "description": "Join two branches of migrations with a new one.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the migrations. The default is `migrations`."
+       },
+       {
+        "flags": [
+         "-m",
+         "--message"
+        ],
+        "arg": "text",
+        "argType": "text",
+        "description": "Short description. It becomes part of the file name."
+       },
+       {
+        "flags": [
+         "--branch-label"
+        ],
+        "arg": "name",
+        "argType": "text",
+        "description": "Name for this branch of revisions."
+       },
+       {
+        "flags": [
+         "--rev-id"
+        ],
+        "arg": "id",
+        "argType": "text",
+        "description": "Use this ID instead of a random one."
+       }
+      ],
+      "args": [
+       {
+        "name": "revisions",
+        "type": "name",
+        "description": "Revisions to join, e.g. `heads`.",
+        "variadic": true
+       }
+      ],
+      "risks": [
+       "file-modification"
+      ]
+     },
+     "show": {
+      "description": "Show one migration.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the migrations. The default is `migrations`."
+       }
+      ],
+      "args": [
+       {
+        "name": "revision",
+        "type": "name",
+        "description": "Revision. The default is `head`, the newest one.",
+        "optional": true
+       }
+      ]
+     },
+     "history": {
+      "description": "List all migrations.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the migrations. The default is `migrations`."
+       },
+       {
+        "flags": [
+         "-r",
+         "--rev-range"
+        ],
+        "arg": "start",
+        "argType": "end",
+        "description": "Only this range."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbose"
+        ],
+        "description": "Show more."
+       },
+       {
+        "flags": [
+         "-i",
+         "--indicate-current"
+        ],
+        "description": "Mark the one that the database has now."
+       }
+      ]
+     },
+     "heads": {
+      "description": "Show the newest migration of each branch.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the migrations. The default is `migrations`."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbose"
+        ],
+        "description": "Show more."
+       },
+       {
+        "flags": [
+         "--resolve-dependencies"
+        ],
+        "description": "Also follow dependencies."
+       }
+      ]
+     },
+     "branches": {
+      "description": "Show where the migrations split.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the migrations. The default is `migrations`."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbose"
+        ],
+        "description": "Show more."
+       }
+      ]
+     },
+     "current": {
+      "description": "Show which migration the database has now.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the migrations. The default is `migrations`."
+       },
+       {
+        "flags": [
+         "-v",
+         "--verbose"
+        ],
+        "description": "Show more."
+       }
+      ]
+     },
+     "stamp": {
+      "description": "Only note in the database that it has this revision, without running migrations.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the migrations. The default is `migrations`."
+       },
+       {
+        "flags": [
+         "--sql"
+        ],
+        "description": "Print the SQL and do not change the database."
+       },
+       {
+        "flags": [
+         "--tag"
+        ],
+        "arg": "text",
+        "argType": "text",
+        "description": "Text for your own `env.py` script."
+       },
+       {
+        "flags": [
+         "--purge"
+        ],
+        "description": "Delete the old note first."
+       }
+      ],
+      "args": [
+       {
+        "name": "revision",
+        "type": "name",
+        "description": "Revision. The default is `head`, the newest one.",
+        "optional": true
+       }
+      ]
+     },
+     "check": {
+      "description": "Check whether the models need a new migration.",
+      "options": [
+       {
+        "flags": [
+         "-d",
+         "--directory"
+        ],
+        "arg": "directory",
+        "argType": "directory",
+        "description": "Directory with the migrations. The default is `migrations`."
+       }
+      ]
+     },
+     "list-templates": {
+      "description": "List the templates for `init`."
+     }
+    }
+   }
+  },
+  "docs": "https://flask.palletsprojects.com/cli/",
+  "verification": {
+   "status": "curated",
+   "source": "Flask source (src/flask/cli.py) and Flask-Migrate source (src/flask_migrate/cli.py)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "gunicorn",
+  "title": "Gunicorn web server",
+  "description": "Runs Python web apps such as Flask and Django on a public server. It does not run on Windows.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "category": "flask",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-c",
+     "--config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Use this configuration file. The default is `gunicorn.conf.py`."
+   },
+   {
+    "flags": [
+     "-b",
+     "--bind"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Address to listen on, e.g. `0.0.0.0:8000` or `unix:/run/app.sock`. Repeat it for more."
+   },
+   {
+    "flags": [
+     "--backlog"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many connections may wait."
+   },
+   {
+    "flags": [
+     "-w",
+     "--workers"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Number of processes. A usual value is 2 × processor cores + 1."
+   },
+   {
+    "flags": [
+     "-k",
+     "--worker-class"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "Type of the processes, e.g. `sync`, `gthread`, `gevent` or `uvicorn.workers.UvicornWorker`."
+   },
+   {
+    "flags": [
+     "--threads"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Threads of each process."
+   },
+   {
+    "flags": [
+     "--worker-connections"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Most connections at the same time for each process."
+   },
+   {
+    "flags": [
+     "--max-requests"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Restart a process after this many requests. Helps when it needs more and more memory."
+   },
+   {
+    "flags": [
+     "--max-requests-jitter"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Random addition to `--max-requests`, so that not all restart together."
+   },
+   {
+    "flags": [
+     "-t",
+     "--timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Stop and restart a process that is silent for this long. The default is 30."
+   },
+   {
+    "flags": [
+     "--graceful-timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Time to finish open requests before a restart."
+   },
+   {
+    "flags": [
+     "--keep-alive"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait for the next request of a connection."
+   },
+   {
+    "flags": [
+     "--limit-request-line"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "Longest first line of a request."
+   },
+   {
+    "flags": [
+     "--limit-request-fields"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Most headers in a request."
+   },
+   {
+    "flags": [
+     "--limit-request-field_size"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "Largest header of a request."
+   },
+   {
+    "flags": [
+     "--reload"
+    ],
+    "description": "Restart after changes to the code. For development."
+   },
+   {
+    "flags": [
+     "--reload-engine"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "How to notice changes: `auto`, `poll` or `inotify`."
+   },
+   {
+    "flags": [
+     "--reload-extra-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "One more file that causes a restart. Repeat it for more."
+   },
+   {
+    "flags": [
+     "--spew"
+    ],
+    "description": "Print every line of code that runs. Very slow."
+   },
+   {
+    "flags": [
+     "--check-config"
+    ],
+    "description": "Check the settings and stop."
+   },
+   {
+    "flags": [
+     "--print-config"
+    ],
+    "description": "Print all settings and stop."
+   },
+   {
+    "flags": [
+     "--preload"
+    ],
+    "description": "Load the app once, before the processes start. Saves memory."
+   },
+   {
+    "flags": [
+     "--no-sendfile"
+    ],
+    "description": "Do not use `sendfile()`."
+   },
+   {
+    "flags": [
+     "--reuse-port"
+    ],
+    "description": "Let several programs listen on the same port."
+   },
+   {
+    "flags": [
+     "--chdir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Change to this directory first."
+   },
+   {
+    "flags": [
+     "-D",
+     "--daemon"
+    ],
+    "description": "Run in the background."
+   },
+   {
+    "flags": [
+     "-e",
+     "--env"
+    ],
+    "arg": "NAME=value",
+    "argType": "text",
+    "description": "Set an environment variable for the app. Repeat it for more."
+   },
+   {
+    "flags": [
+     "-p",
+     "--pid"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the process ID to this file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--worker-tmp-dir"
+    ],
+    "arg": "directory",
+    "argType": "directory",
+    "description": "Directory for small files that show that the processes are alive."
+   },
+   {
+    "flags": [
+     "-u",
+     "--user"
+    ],
+    "arg": "user",
+    "argType": "text",
+    "description": "Run the processes as this user."
+   },
+   {
+    "flags": [
+     "-g",
+     "--group"
+    ],
+    "arg": "group",
+    "argType": "text",
+    "description": "Run the processes as this group."
+   },
+   {
+    "flags": [
+     "-m",
+     "--umask"
+    ],
+    "arg": "mask",
+    "argType": "text",
+    "description": "Permissions that new files do not get."
+   },
+   {
+    "flags": [
+     "--initgroups"
+    ],
+    "description": "Also use the other groups of the user."
+   },
+   {
+    "flags": [
+     "--forwarded-allow-ips"
+    ],
+    "arg": "addresses",
+    "argType": "text",
+    "description": "Proxies whose headers about HTTPS are trusted. `*` trusts everyone."
+   },
+   {
+    "flags": [
+     "--access-logfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write each request to this file. `-` means the screen."
+   },
+   {
+    "flags": [
+     "--disable-redirect-access-to-syslog"
+    ],
+    "description": "Do not send the access log to syslog."
+   },
+   {
+    "flags": [
+     "--access-logformat"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "Format of the lines in the access log."
+   },
+   {
+    "flags": [
+     "--error-logfile",
+     "--log-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write messages and errors to this file. `-` means the screen."
+   },
+   {
+    "flags": [
+     "--log-level"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Lowest level to log: `debug`, `info`, `warning`, `error` or `critical`."
+   },
+   {
+    "flags": [
+     "--capture-output"
+    ],
+    "description": "Also write the output of the app to the error log."
+   },
+   {
+    "flags": [
+     "--logger-class"
+    ],
+    "arg": "class",
+    "argType": "text",
+    "description": "Python class for the log."
+   },
+   {
+    "flags": [
+     "--log-config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Settings for Python logging."
+   },
+   {
+    "flags": [
+     "--log-config-json"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Settings for Python logging as JSON."
+   },
+   {
+    "flags": [
+     "--log-syslog-to"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Address of syslog."
+   },
+   {
+    "flags": [
+     "--log-syslog"
+    ],
+    "description": "Send the logs to syslog."
+   },
+   {
+    "flags": [
+     "--log-syslog-prefix"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Name of the program in syslog."
+   },
+   {
+    "flags": [
+     "--log-syslog-facility"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Facility in syslog."
+   },
+   {
+    "flags": [
+     "-R",
+     "--enable-stdio-inheritance"
+    ],
+    "description": "Let a process in the background use the same input and output."
+   },
+   {
+    "flags": [
+     "--statsd-host"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Send numbers about the server to this StatsD server.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "--dogstatsd-tags"
+    ],
+    "arg": "tags",
+    "argType": "text",
+    "description": "Tags for Datadog, separated by commas."
+   },
+   {
+    "flags": [
+     "--statsd-prefix"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text in front of the StatsD names."
+   },
+   {
+    "flags": [
+     "--enable-backlog-metric"
+    ],
+    "description": "Also report the number of waiting connections (Linux)."
+   },
+   {
+    "flags": [
+     "-n",
+     "--name"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name of the processes, e.g. for `ps`."
+   },
+   {
+    "flags": [
+     "--pythonpath"
+    ],
+    "arg": "directories",
+    "argType": "text",
+    "description": "More directories for Python modules, separated by commas."
+   },
+   {
+    "flags": [
+     "--paste",
+     "--paster"
+    ],
+    "arg": "file",
+    "argType": "text",
+    "description": "Load the app from a PasteDeploy file."
+   },
+   {
+    "flags": [
+     "--proxy-protocol"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "Read the PROXY protocol of a load balancer.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--proxy-allow-from"
+    ],
+    "arg": "addresses",
+    "argType": "text",
+    "description": "Who may use the PROXY protocol."
+   },
+   {
+    "flags": [
+     "--protocol"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Protocol of the connections: `http` or `uwsgi`."
+   },
+   {
+    "flags": [
+     "--uwsgi-allow-from"
+    ],
+    "arg": "addresses",
+    "argType": "text",
+    "description": "Who may use the uWSGI protocol."
+   },
+   {
+    "flags": [
+     "--keyfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Key file for HTTPS."
+   },
+   {
+    "flags": [
+     "--certfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Certificate file for HTTPS."
+   },
+   {
+    "flags": [
+     "--ssl-version"
+    ],
+    "arg": "version",
+    "argType": "text",
+    "description": "Old setting for the version of TLS."
+   },
+   {
+    "flags": [
+     "--cert-reqs"
+    ],
+    "arg": "number",
+    "argType": "text",
+    "description": "Whether clients need a certificate: `0` no, `1` optional, `2` yes."
+   },
+   {
+    "flags": [
+     "--ca-certs"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Certificates of trusted authorities."
+   },
+   {
+    "flags": [
+     "--suppress-ragged-eofs"
+    ],
+    "description": "Ignore connections that end without a proper TLS close."
+   },
+   {
+    "flags": [
+     "--do-handshake-on-connect"
+    ],
+    "description": "Do the TLS handshake at once."
+   },
+   {
+    "flags": [
+     "--ciphers"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Allowed TLS ciphers."
+   },
+   {
+    "flags": [
+     "--http-protocols"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "HTTP versions, e.g. `h2,h1`."
+   },
+   {
+    "flags": [
+     "--http2-cleartext"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "Allow HTTP/2 without TLS."
+   },
+   {
+    "flags": [
+     "--http2-max-concurrent-streams"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Most HTTP/2 streams in a connection."
+   },
+   {
+    "flags": [
+     "--http2-initial-window-size"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "First size of the HTTP/2 window."
+   },
+   {
+    "flags": [
+     "--http2-max-frame-size"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "Largest HTTP/2 frame."
+   },
+   {
+    "flags": [
+     "--http2-max-header-list-size"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "Largest HTTP/2 header list."
+   },
+   {
+    "flags": [
+     "--paste-global"
+    ],
+    "arg": "name=value",
+    "argType": "text",
+    "description": "Set a variable for PasteDeploy."
+   },
+   {
+    "flags": [
+     "--permit-obsolete-folding"
+    ],
+    "description": "Allow old headers over several lines. Can be unsafe."
+   },
+   {
+    "flags": [
+     "--strip-header-spaces"
+    ],
+    "description": "Remove spaces before the `:` of a header. Can be unsafe."
+   },
+   {
+    "flags": [
+     "--permit-unconventional-http-method"
+    ],
+    "description": "Allow unusual HTTP methods."
+   },
+   {
+    "flags": [
+     "--permit-unconventional-http-version"
+    ],
+    "description": "Allow unusual HTTP versions."
+   },
+   {
+    "flags": [
+     "--casefold-http-method"
+    ],
+    "description": "Change HTTP methods to capital letters."
+   },
+   {
+    "flags": [
+     "--forwarder-headers"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Headers that a trusted proxy may set."
+   },
+   {
+    "flags": [
+     "--header-map"
+    ],
+    "arg": "way",
+    "argType": "text",
+    "description": "What to do with unclear header names: `drop`, `refuse` or `dangerous`."
+   },
+   {
+    "flags": [
+     "--asgi-loop"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Event loop for ASGI apps: `auto`, `asyncio` or `uvloop`."
+   },
+   {
+    "flags": [
+     "--asgi-lifespan"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "Start and stop events of ASGI apps: `auto`, `on` or `off`."
+   },
+   {
+    "flags": [
+     "--asgi-disconnect-grace-period"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Time for an ASGI app after the client has left."
+   },
+   {
+    "flags": [
+     "--websocket-max-message-size"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "Largest WebSocket message."
+   },
+   {
+    "flags": [
+     "--http-parser"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Program part that reads HTTP: `auto`, `fast` or `python`."
+   },
+   {
+    "flags": [
+     "--root-path"
+    ],
+    "arg": "path",
+    "argType": "text",
+    "description": "Path of an ASGI app behind a proxy."
+   },
+   {
+    "flags": [
+     "--dirty-app"
+    ],
+    "arg": "module",
+    "argType": "text",
+    "description": "App for long tasks in processes of their own. Repeat it for more."
+   },
+   {
+    "flags": [
+     "--dirty-workers"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Number of processes for long tasks."
+   },
+   {
+    "flags": [
+     "--dirty-timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Longest time for a long task."
+   },
+   {
+    "flags": [
+     "--dirty-threads"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Threads of each process for long tasks."
+   },
+   {
+    "flags": [
+     "--dirty-graceful-timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Time to finish long tasks at the end."
+   },
+   {
+    "flags": [
+     "--control-socket"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Socket to control the server."
+   },
+   {
+    "flags": [
+     "--control-socket-mode"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "Permissions of this socket."
+   },
+   {
+    "flags": [
+     "--no-control-socket"
+    ],
+    "description": "Do not create this socket."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "app",
+    "type": "name",
+    "description": "The app as `module:name`, e.g. `wsgi:app`. A function works too: `\"shop:create_app()\"`.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "flask",
+   "waitress-serve",
+   "uvicorn",
+   "nginx"
+  ],
+  "docs": "https://docs.gunicorn.org/en/stable/settings.html",
+  "verification": {
+   "status": "curated",
+   "source": "Gunicorn source (gunicorn/config.py)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "waitress-serve",
+  "title": "Waitress web server",
+  "description": "Runs Python web apps such as Flask and Django. It also works on Windows.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "category": "flask",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "--app"
+    ],
+    "arg": "module",
+    "argType": "name",
+    "description": "The app. It can also stand alone at the end."
+   },
+   {
+    "flags": [
+     "--call"
+    ],
+    "description": "The name is a function that makes the app, e.g. `create_app`."
+   },
+   {
+    "flags": [
+     "--host"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Address to listen on. The default `0.0.0.0` means all networks."
+   },
+   {
+    "flags": [
+     "--port"
+    ],
+    "arg": "number",
+    "argType": "port",
+    "description": "Port. The default is 8080."
+   },
+   {
+    "flags": [
+     "--listen"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Address and port, e.g. `127.0.0.1:8080` or `*:8080`. Repeat it for more."
+   },
+   {
+    "flags": [
+     "--server-name"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name of the server when the request has none."
+   },
+   {
+    "flags": [
+     "--ipv4"
+    ],
+    "description": "Use IPv4. This is the default."
+   },
+   {
+    "flags": [
+     "--no-ipv4"
+    ],
+    "description": "Do not use IPv4."
+   },
+   {
+    "flags": [
+     "--ipv6"
+    ],
+    "description": "Use IPv6. This is the default."
+   },
+   {
+    "flags": [
+     "--no-ipv6"
+    ],
+    "description": "Do not use IPv6."
+   },
+   {
+    "flags": [
+     "--unix-socket"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Listen on this Unix socket. Not on Windows."
+   },
+   {
+    "flags": [
+     "--unix-socket-perms"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "Permissions of the socket. The default is 600."
+   },
+   {
+    "flags": [
+     "--url-scheme"
+    ],
+    "arg": "scheme",
+    "argType": "text",
+    "description": "`http` or `https`, for addresses that the app makes."
+   },
+   {
+    "flags": [
+     "--url-prefix"
+    ],
+    "arg": "path",
+    "argType": "text",
+    "description": "Part of the address in front of the app, e.g. `/shop`."
+   },
+   {
+    "flags": [
+     "--ident"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Name in the `Server` header."
+   },
+   {
+    "flags": [
+     "--trusted-proxy"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Proxy whose headers are trusted. `*` trusts everyone."
+   },
+   {
+    "flags": [
+     "--trusted-proxy-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Number of trusted proxies in a row."
+   },
+   {
+    "flags": [
+     "--trusted-proxy-headers"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Headers of the proxy to trust, e.g. `x-forwarded-for`."
+   },
+   {
+    "flags": [
+     "--log-untrusted-proxy-headers"
+    ],
+    "description": "Log headers that are not trusted."
+   },
+   {
+    "flags": [
+     "--no-log-untrusted-proxy-headers"
+    ],
+    "description": "Do not log headers that are not trusted."
+   },
+   {
+    "flags": [
+     "--clear-untrusted-proxy-headers"
+    ],
+    "description": "Remove headers that are not trusted. This is the default."
+   },
+   {
+    "flags": [
+     "--no-clear-untrusted-proxy-headers"
+    ],
+    "description": "Keep headers that are not trusted."
+   },
+   {
+    "flags": [
+     "--threads"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Number of threads. The default is 4."
+   },
+   {
+    "flags": [
+     "--backlog"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many connections may wait."
+   },
+   {
+    "flags": [
+     "--recv-bytes"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "How much to read at once."
+   },
+   {
+    "flags": [
+     "--send-bytes"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "How much to send at once."
+   },
+   {
+    "flags": [
+     "--outbuf-overflow"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "Larger answers go to a temporary file."
+   },
+   {
+    "flags": [
+     "--outbuf-high-watermark"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "The app waits when more than this is not sent yet."
+   },
+   {
+    "flags": [
+     "--inbuf-overflow"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "Larger requests go to a temporary file."
+   },
+   {
+    "flags": [
+     "--connection-limit"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Most connections at the same time. The default is 100."
+   },
+   {
+    "flags": [
+     "--cleanup-interval"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Time between two searches for unused connections."
+   },
+   {
+    "flags": [
+     "--channel-timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Close an unused connection after this time."
+   },
+   {
+    "flags": [
+     "--channel-request-lookahead"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Requests to read ahead, to notice that a client has left."
+   },
+   {
+    "flags": [
+     "--log-socket-errors"
+    ],
+    "description": "Log clients that leave too early. This is the default."
+   },
+   {
+    "flags": [
+     "--no-log-socket-errors"
+    ],
+    "description": "Do not log clients that leave too early."
+   },
+   {
+    "flags": [
+     "--max-request-header-size"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "Largest request header."
+   },
+   {
+    "flags": [
+     "--max-request-body-size"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "Largest request body. The default is 1 GB."
+   },
+   {
+    "flags": [
+     "--expose-tracebacks"
+    ],
+    "description": "Show errors of the app to visitors. Never use it on a public site."
+   },
+   {
+    "flags": [
+     "--no-expose-tracebacks"
+    ],
+    "description": "Do not show errors to visitors. This is the default."
+   },
+   {
+    "flags": [
+     "--asyncore-loop-timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Longest wait in the main loop."
+   },
+   {
+    "flags": [
+     "--asyncore-use-poll"
+    ],
+    "description": "Use `poll()`, for very many connections."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "app",
+    "type": "name",
+    "description": "The app as `module:name`, e.g. `wsgi:app`. With `--call`, a function: `shop:create_app`.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "flask",
+   "gunicorn"
+  ],
+  "docs": "https://docs.pylonsproject.org/projects/waitress/",
+  "verification": {
+   "status": "curated",
+   "source": "Waitress source (src/waitress/runner.py)",
+   "lastVerified": "2026-12-24"
+  }
  }
 ]

@@ -285,7 +285,7 @@ function explainRedirect(ctx: Ctx, op: string, start: number, end: number, targe
 function asLevel(s: CommandSpec | SubSpec, root?: CommandSpec): Level {
   return {
     oneDash: root?.name === 'openssl', options: s.options ?? [], args: s.args ?? [], subcommands: s.subcommands,
-    combinable: root ? root.combinable !== false && !root.caseInsensitive : true,
+    combinable: root ? root.combinable !== false && (!root.caseInsensitive || !!root.anySwitch && !!root.combinable) : true,
     ci: root?.caseInsensitive ?? false, bools: root?.booleanValues, anySwitch: root?.anySwitch, docs: s.docs, programArgs: s.programArgs, leadingArg: s.leadingArg,
   };
 }
@@ -597,6 +597,32 @@ function explainGrep(ctx: Ctx, name: string, out: SyntaxNode[], words: Word[], d
 }
 
 /** `findstr "two words"` looks for either word. */
+/** The same letters mean other things in the versions for Windows, Linux and macOS. The Windows part was checked with Windows 11. */
+function explainNetstat(ctx: Ctx, name: string, out: SyntaxNode[], words: Word[]) {
+  const report = (severity: Diagnostic['severity'], message: string, n: { start: number; end: number }) => ctx.diagnostics.push({ severity, message, start: n.start, end: n.end });
+  const last = words[words.length - 1], rest = ctx.src.slice(last.end).split('\n', 1)[0], filter = /^\s*\|\s*(findstr|find|grep)\b([^|]*?)(["']?)(?<![\d:])(:?\d{1,4})( ?)\3\s*(?:$|[|;&>])/i.exec(rest);
+  if (filter && !(filter[5] && (filter[1].toLowerCase() !== 'findstr' || /\/c:$/i.test(filter[2])))) {
+    const at = last.end + filter[0].lastIndexOf(filter[4]), port = filter[4].replace(':', '');
+    const better = filter[1].toLowerCase() === 'findstr' ? `findstr /c:":${port} "` : `${filter[1]} ":${port} "`;
+    report('info', `This also finds longer numbers, such as port ${port}0. Better: \`${better}\`, with a space after the number.${filter[1].toLowerCase() === 'findstr' ? ' Without `/c:`, findstr ignores the space.' : ''}`, { start: at, end: at + filter[4].length });
+  }
+  if (name === 'ss') return;
+  const used = usedFlags(out), on = (f: string) => used.has(f), letters = words.slice(1).filter(w => /^-[A-Za-z0-9]+$/.test(w.raw));
+  if (ctx.env !== 'bash') {
+    const linux = letters.find(w => /[lu46]/i.test(w.raw)) ?? words.slice(1).find(w => w.raw.startsWith('--'));
+    if (linux) report('error', `${code(linux.raw)} is for Linux. On Windows, netstat prints only its help then. Use ${code('netstat -ano')}.`, linux);
+    const p = words.findIndex(w => /^[-/][a-z]*p$/i.test(w.raw)), v = words[p + 1];
+    if (p > 0 && !linux && (!v || /^\w+$/.test(v.raw) && !(on('-s') ? /^(ip|icmp|tcp|udp)(v6)?$/i : /^(tcp|udp)(v6)?$/i).test(v.raw))) report('error', `After ${code('-p')}, a protocol must follow: ${code('TCP')}, ${code('UDP')}, ${code('TCPv6')} or ${code('UDPv6')}.`, v ?? words[p]);
+    return;
+  }
+  const value = out.find(n => n.role === 'value');
+  if (value) report('info', `This is the form of macOS and BSD. On Linux, ${code('-p')} and ${code('-f')} take no value.`, value);
+  const ano = letters.find(w => /^-(?=.*a)(?=.*n)(?=.*o)[ano]+$/.test(w.raw));
+  if (ano) report('info', `On Linux, ${code('-o')} shows timers. The process number comes with ${code('-p')}: ${code('netstat -anp')}. Only on Windows, ${code('-o')} shows it.`, ano);
+  const views = ['-r', '-i', '-s', '-g', '-M'].filter(on);
+  if (views.length > 1 && !value && !on('-I') && !on('-b')) report('warning', `On Linux, only one of ${views.map(code).join(' and ')} works at a time.`, words[1]);
+}
+
 function explainFindstr(ctx: Ctx, out: SyntaxNode[], words: Word[]) {
   const n = out.find(x => x.role === 'text'), w = n && words.find(x => x.start === n.start);
   if (!n || !w || !/\S \S/.test(w.value) || usedFlags(out).has('/g:')) return;
@@ -764,7 +790,7 @@ const PATTERNS: Record<string, [Flavor, Record<string, Flavor | ''>]> = {
   ag: ['pcre', { '-Q': '' }], ack: ['pcre', { '-Q': '' }], pcre2grep: ['pcre', { '-F': '' }], 'Select-String': ['pcre', { '-SimpleMatch': '' }],
 };
 /** With these options, the first argument is a file and not the pattern. */
-const PATTERN_ELSEWHERE: Record<string, string[]> = { ...Object.fromEntries(['rgrep', ...['z', 'bz', 'xz', 'lz'].flatMap(k => ['grep', 'egrep', 'fgrep'].map(g => k + g)), 'zipgrep', 'ugrep', 'ug'].map(n => [n, ['-e', '-f']])), grep: ['-e', '-f'], egrep: ['-e', '-f'], fgrep: ['-e', '-f'], zgrep: ['-e', '-f'], pdfgrep: ['-e', '-f'], pcre2grep: ['-e', '-f'], sed: ['-e', '-f'], rg: ['-e', '-f', '--files', '--type-list'], rga: ['-e', '-f', '--files', '--type-list', '--rga-list-adapters'], ag: ['-g', '--list-file-types'], ack: ['--match', '-f', '-g', '--help-types'], 'Select-String': ['-Pattern'] };
+const PATTERN_ELSEWHERE: Record<string, string[]> = { findstr: ['/c:', '/g:'], ...Object.fromEntries(['rgrep', ...['z', 'bz', 'xz', 'lz'].flatMap(k => ['grep', 'egrep', 'fgrep'].map(g => k + g)), 'zipgrep', 'ugrep', 'ug'].map(n => [n, ['-e', '-f']])), grep: ['-e', '-f'], egrep: ['-e', '-f'], fgrep: ['-e', '-f'], zgrep: ['-e', '-f'], pdfgrep: ['-e', '-f'], pcre2grep: ['-e', '-f'], sed: ['-e', '-f'], rg: ['-e', '-f', '--files', '--type-list'], rga: ['-e', '-f', '--files', '--type-list', '--rga-list-adapters'], ag: ['-g', '--list-file-types'], ack: ['--match', '-f', '-g', '--help-types'], 'Select-String': ['-Pattern'] };
 /** All spellings of the options that were used. */
 const usedFlags = (out: SyntaxNode[]) => new Set(out.flatMap(n => (n.kind === 'option' ? [n, ...n.children] : [])).flatMap(n => (n.kind === 'option' ? (n.role && n.role !== 'combined flags' ? n.role.split(', ') : [n.raw.replace(/=.*/s, '')]) : [])));
 
@@ -1029,6 +1055,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
       i++; continue;
     }
     // `vim +42 file`, `vim +/text file`, `vim +'set number' file`.
+    if (spec.name === 'lsof' && /^\+[dD]$/.test(raw) && !ended) { i += explainOption(ctx, words, i, levels, name, parent, risks, out) - 1; continue; }
     if (RUNS_VIM.has(spec.name) && raw.startsWith('+') && !ended) {
       const to = /^\+(\d*)$/.exec(raw), find = /^\+\/(.+)$/.exec(raw);
       const n = node(ctx, 'option', w.start, w.end, raw, to ? (to[1] ? `Goes to line ${to[1]} of the first file.` : 'Goes to the last line of the first file.') : find ? `Goes to the first match of ${code(find[1])}.` : 'Runs this command after the first file is open.', 'verified', { parent, command: name });
@@ -1079,7 +1106,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   // With `perl -e code` there is no script file: every word is an argument.
   const inline = /^(perl|ruby)$/.test(spec.name) && levels.length === 1 && out.some(n => n.kind === 'option' && [n, ...n.children].some(c => /^-?[eE]$/.test(c.raw) || /^-[eE][^A-Za-z]/.test(c.raw)));
   const elsewhere = Object.hasOwn(PATTERN_ELSEWHERE, spec.name) && PATTERN_ELSEWHERE[spec.name].some(f => usedFlags(out).has(f));
-  const argSpecs = inline || elsewhere ? level.args.filter(a => !['script', 'pattern'].includes(a.name)) : level.args.length ? level.args : levels.slice(0, -1).flatMap(l => l.args).filter(a => !a.topLevel);
+  const argSpecs = inline || elsewhere ? level.args.filter(a => !(spec.name === 'findstr' ? ['text'] : ['script', 'pattern']).includes(a.name)) : level.args.length ? level.args : levels.slice(0, -1).flatMap(l => l.args).filter(a => !a.topLevel);
   const after = argSpecs.find(a => a.afterDashes);
   const cut = after ? Math.min(dashes, positionals.length) : positionals.length;
   const plain = argSpecs.filter(a => !a.afterDashes), before = positionals.slice(0, cut);
@@ -1121,6 +1148,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   if (spec.name === 'gh') explainGh(ctx, spec, out);
   else if (GREPS.test(spec.name)) explainGrep(ctx, spec.name, out, words, dashes);
   else if (spec.name === 'findstr') explainFindstr(ctx, out, words);
+  else if (spec.name === 'netstat' || spec.name === 'ss') explainNetstat(ctx, spec.name, out, words);
   else if (spec.name === 'openssl') explainOpenssl(ctx, spec, words);
   else if (NETCATS.has(spec.name)) explainNetcat(ctx, spec.name, out, words);
   else if (spec.name === 'socat') explainSocat(ctx, out, risks);
@@ -1312,7 +1340,7 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
     }
   }
   // Tools such as docker and kubectl read -it in every shell.
-  const combinable = bundle || levels[0].combinable && (/^-[A-Za-z0-9]{2,}$/.test(raw) || levels[0].anySwitch && /^\/[A-Za-z]{2,}$/.test(raw) || /^-[a-z]+i\.\w+$/.test(raw) && findOption(levels, '-i', false)?.attached === 'only') && (ctx.env === 'bash' || [...raw.slice(1).replace(/\..*/, '')].every(c => findOption(levels, `-${c}`, false)));
+  const combinable = bundle || levels[0].combinable && (/^-[A-Za-z0-9]{2,}$/.test(raw) || levels[0].anySwitch && /^\/[A-Za-z]{2,}$/.test(raw) || /^-[a-z]+i\.\w+$/.test(raw) && findOption(levels, '-i', false)?.attached === 'only') && (ctx.env === 'bash' || [...raw.slice(1).replace(/\..*/, '')].every(c => findOption(levels, `-${c}`, false) ?? (levels[0].anySwitch && findOption(levels, `-${c}`, true))));
   if (combinable) {
     const n = expandBundle(ctx, w, 1, levels, program, parent, risks, false);
     out.push(n);
@@ -1339,7 +1367,7 @@ function expandBundle(ctx: Ctx, w: Word, dash: number, levels: Level[], program:
   let unknown = false;
   for (let k = 0; k < letters.length; k++) {
     const flag = `-${letters[k]}`;
-    const o = findOption(levels, flag, false);
+    const o = findOption(levels, flag, false) ?? (levels[0].anySwitch ? findOption(levels, flag, true) : undefined);
     const s = w.start + dash + k;
     if (!o) { unknown = true; n.children.push(node(ctx, 'option', s, s + 1, letters[k], unknownOption(program, flag), 'unknown', { parent: n.id, command: program })); continue; }
     o.risks?.forEach(r => { risks.add(r); risks.delete('read-only'); });

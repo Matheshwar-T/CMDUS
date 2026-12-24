@@ -15476,7 +15476,7 @@
   ],
   "implementation": "Windows",
   "category": "network",
-  "caseInsensitive": false,
+  "caseInsensitive": true,
   "combinable": true,
   "options": [
    {
@@ -15489,7 +15489,7 @@
     "flags": [
      "-b"
     ],
-    "description": "Show the program of each connection.",
+    "description": "Show the program of each connection. Needs an administrator, and is slow.",
     "risks": [
      "elevated"
     ]
@@ -15534,7 +15534,7 @@
     "flags": [
      "-o"
     ],
-    "description": "Show the process number."
+    "description": "Show the process number (PID). `tasklist /fi \"PID eq 1234\"` shows its name."
    },
    {
     "flags": [
@@ -15542,7 +15542,7 @@
     ],
     "arg": "protocol",
     "argType": "name",
-    "description": "Only this protocol: `TCP`, `UDP`, `TCPv6` or `UDPv6`."
+    "description": "Only this protocol: `TCP`, `UDP`, `TCPv6` or `UDPv6`. With `-s` also `IP`, `IPv6`, `ICMP` and `ICMPv6`."
    },
    {
     "flags": [
@@ -15598,7 +15598,251 @@
    "source": "netstat /? (Windows 11); Microsoft Learn: netstat",
    "lastVerified": "2026-12-24"
   },
-  "anySwitch": true
+  "anySwitch": true,
+  "related": [
+   "tasklist",
+   "taskkill",
+   "findstr",
+   "Get-NetTCPConnection"
+  ]
+ },
+ {
+  "name": "Get-NetTCPConnection",
+  "title": "TCP connections",
+  "description": "Shows TCP connections and open ports as objects.",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows"
+  ],
+  "implementation": "PowerShell",
+  "category": "powershell",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-LocalAddress"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Only this own address."
+   },
+   {
+    "flags": [
+     "-LocalPort"
+    ],
+    "arg": "port",
+    "argType": "text",
+    "description": "Only this own port."
+   },
+   {
+    "flags": [
+     "-RemoteAddress"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Only connections to this address."
+   },
+   {
+    "flags": [
+     "-RemotePort"
+    ],
+    "arg": "port",
+    "argType": "text",
+    "description": "Only connections to this port."
+   },
+   {
+    "flags": [
+     "-State"
+    ],
+    "arg": "state",
+    "argType": "text",
+    "description": "Only this state, e.g. `Listen` or `Established`."
+   },
+   {
+    "flags": [
+     "-AppliedSetting"
+    ],
+    "arg": "setting",
+    "argType": "text",
+    "description": "Only connections with this TCP setting."
+   },
+   {
+    "flags": [
+     "-OffloadState"
+    ],
+    "arg": "state",
+    "argType": "text",
+    "description": "Only this offload state."
+   },
+   {
+    "flags": [
+     "-OwningProcess"
+    ],
+    "arg": "pid",
+    "argType": "number",
+    "description": "Only connections of this process number."
+   },
+   {
+    "flags": [
+     "-CreationTime"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Only connections that began at this time."
+   },
+   {
+    "flags": [
+     "-CimSession"
+    ],
+    "arg": "session",
+    "argType": "text",
+    "description": "Ask another computer."
+   },
+   {
+    "flags": [
+     "-ThrottleLimit"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many requests run at once."
+   },
+   {
+    "flags": [
+     "-AsJob"
+    ],
+    "description": "Run in the background."
+   }
+  ],
+  "args": [
+   {
+    "name": "address",
+    "type": "text",
+    "description": "Own address.",
+    "optional": true
+   },
+   {
+    "name": "port",
+    "type": "text",
+    "description": "Own port.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "netstat",
+   "Test-NetConnection",
+   "Get-Process"
+  ],
+  "docs": "https://learn.microsoft.com/powershell/module/nettcpip/get-nettcpconnection",
+  "verification": {
+   "status": "curated",
+   "source": "Get-Command Get-NetTCPConnection (Windows 11)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "Get-NetUDPEndpoint",
+  "title": "Open UDP ports",
+  "description": "Shows open UDP ports as objects.",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows"
+  ],
+  "implementation": "PowerShell",
+  "category": "powershell",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-LocalAddress"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Only this own address."
+   },
+   {
+    "flags": [
+     "-LocalPort"
+    ],
+    "arg": "port",
+    "argType": "text",
+    "description": "Only this own port."
+   },
+   {
+    "flags": [
+     "-OwningProcess"
+    ],
+    "arg": "pid",
+    "argType": "number",
+    "description": "Only connections of this process number."
+   },
+   {
+    "flags": [
+     "-CreationTime"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Only connections that began at this time."
+   },
+   {
+    "flags": [
+     "-CimSession"
+    ],
+    "arg": "session",
+    "argType": "text",
+    "description": "Ask another computer."
+   },
+   {
+    "flags": [
+     "-ThrottleLimit"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many requests run at once."
+   },
+   {
+    "flags": [
+     "-AsJob"
+    ],
+    "description": "Run in the background."
+   }
+  ],
+  "args": [
+   {
+    "name": "address",
+    "type": "text",
+    "description": "Own address.",
+    "optional": true
+   },
+   {
+    "name": "port",
+    "type": "text",
+    "description": "Own port.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "netstat",
+   "Test-NetConnection",
+   "Get-Process"
+  ],
+  "docs": "https://learn.microsoft.com/powershell/module/nettcpip/get-netudpendpoint",
+  "verification": {
+   "status": "curated",
+   "source": "Get-Command Get-NetUDPEndpoint (Windows 11)",
+   "lastVerified": "2026-12-24"
+  }
  },
  {
   "name": "nslookup",

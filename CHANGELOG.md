@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.46.0 — 2026-12-24
+
+- Netstat everywhere: `netstat` for Linux with notes for macOS, next to the version for Windows, plus `lsof`, `Get-NetTCPConnection` and `Get-NetUDPEndpoint`.
+- Hints when options belong to another system, such as `netstat -tulpn` on Windows or `netstat -ano` on Linux, and when a search for `:80` also finds `:8080`.
+- Toolbox: reads the output of `netstat` (Windows in every language, Linux, macOS) and `ss`. It shows which ports are open, who can reach them, and what the states mean.
+- Netstat cheat sheet, and a tip about finding the program that uses a port.
+- Fixed: `findstr /c:"text"` was reported as incomplete, and its file as search text. `netstat -ANO` in capital letters was unknown.
+
 ## 0.45.0 — 2026-12-24
 
 - Sed everywhere: every command of GNU sed scripts is explained, now also `e`, `v` and `#n`.

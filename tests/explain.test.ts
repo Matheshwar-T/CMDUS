@@ -107,13 +107,13 @@ describe('robustness', () => {
     const src = 'echo ' + '$('.repeat(200) + 'x' + ')'.repeat(200);
     expect(() => explain(src)).not.toThrow();
   });
-  it('random garbage never throws', () => {
+  it.each(['bash', 'cmd', 'powershell', 'sql'] as const)('random garbage never throws in %s', env => {
     const chars = 'ab -|&;<>()$`"\'\\{}[]*?~=/%^@:';
     let seed = 7;
     for (let i = 0; i < 2000; i++) {
       let s = '';
       for (let j = 0; j < 40; j++) { seed = (seed * 1103515245 + 12345) & 0x7fffffff; s += chars[seed % chars.length]; }
-      for (const env of ['bash', 'cmd', 'powershell', 'sql'] as const) { const r = explain(s, env); rangesExact(r); }
+      rangesExact(explain(s, env));
     }
   });
 });

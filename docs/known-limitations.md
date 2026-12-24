@@ -1,6 +1,6 @@
 # Known limitations
 
-- Option-level explanations written from official documentation exist only for the 417 curated commands. For other programs, a flag is explained by quoting a tldr example that uses it, which shows its use but not its exact meaning. Flags that no example uses are marked *unknown*.
+- Option-level explanations written from official documentation exist only for the 421 curated commands. For other programs, a flag is explained by quoting a tldr example that uses it, which shows its use but not its exact meaning. Flags that no example uses are marked *unknown*.
 - The YAML, TOML, HTML, CSS and Markdown explainers describe syntax. They are not validators; use the Toolbox to validate YAML and TOML. CSS properties outside the built-in list are named but not described.
 - Bash: the values of an array and the text of a here-document are shown as one part. A call of a function that the script defines itself is named as an unknown program.
 - Zsh and fish-specific syntax is parsed with the POSIX rules. Cisco IOS has library pages but no dedicated parser.
@@ -15,6 +15,7 @@
 - JavaScript: package.json script names used as bare commands (`yarn dev`, `pnpm build`, `bun dev`) are identified as scripts, but what they do is project-specific. Arguments after `npm run <script> --` are passed through unexplained.
 - jq: the parts of a filter are explained one by one, not as a whole, and the values inside of `\(…)` in a text are not broken down. Own functions are marked *unknown*. A filter in double quotes with escaped quotes stays one text.
 - GitHub CLI: the specs follow version 2.92; other versions can differ. Extensions such as `gh dash` and your own aliases are named as unknown. Go templates, GraphQL questions and the inputs of a workflow are not explained. For paths of the API, the common parts have a description, but it is not checked whether a path exists. The address tool guesses that the first part after `tree/` or `blob/` is the branch, so a branch with `/` in its name needs a correction by hand.
+- Netstat: in Bash, the options of Linux (net-tools) are explained, with notes for macOS. Some options of macOS and BSD are missing. Texts for Linux, macOS and `lsof` come from their manuals; only the Windows version was run. The reader knows the usual lists of TCP and UDP connections, not routing tables, interfaces or Unix sockets. The use of a port is a guess from its number.
 - Sed: scripts are read with the rules of GNU sed 4.9. Commands that only GNU sed knows are not marked, and the options `-a` and `-l` of the versions in macOS and BSD are missing. Scripts in files (`-f`) and scripts with shell variables are not explained. The commands for macOS from the toolbox were not run; those for GNU sed, Perl and Windows PowerShell 5.1 were checked with test files.
 - Netcat: CMDUS cannot see which version `nc` is on your computer, so it explains the options of the Debian and the traditional version together and says where they differ. The special options of the versions in macOS, OpenBSD and BusyBox are missing. Texts and hints for `nc`, `ncat`, `socat` and `ss` come from their manuals; the programs were not run. For `socat`, rare address types and options are marked as unknown, and the commands of the toolbox cover TCP and UDP only.
 - OpenSSL: options and hints follow OpenSSL 3.5. Older versions, and LibreSSL on macOS, lack some options, such as `-noenc` and `-copy_extensions`. Many of the rarer options have the short text from the help of OpenSSL. Values such as cipher strings, `-sigopt` and `-pkeyopt` are not taken apart, and configuration files are not explained. The certificate reader shows fields only: it does not check signatures, trust or revocation, does not read private keys, PKCS#12, PKCS#7 or DER files, and leaves out extensions that it does not know.
@@ -48,7 +49,7 @@
 - CSS: the toolbox formatter keeps a space before `:` (it cannot tell selectors from declarations without a full parser) and does not reorder or shorten values.
 - YAML: `yq` options follow the Go yq v4 by Mike Farah; the Python `yq` (a jq wrapper) is not described. The toolbox parses YAML 1.2, so results can differ from YAML 1.1 tools such as PyYAML.
 - TOML: `taplo` and `tombi` have manuals and explanations but no library pages, because tldr-pages does not cover them. The toolbox converter drops comments.
-- Only 2,293 of the 7,729 imported pages have a category. The rest appear under their platform.
+- Only 2,295 of the 7,729 imported pages have a category. The rest appear under their platform.
 - Environment detection is heuristic. Short, ambiguous inputs (such as `cd ..`) may need the environment picked by hand.
 - No Playwright end-to-end suite yet. The UI was checked by hand in desktop and mobile viewports.
 - The workspace uses `localStorage` (about 5 MB limit), not IndexedDB.

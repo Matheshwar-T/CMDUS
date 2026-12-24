@@ -21,6 +21,7 @@ import { textToBatch } from '../toolbox/batch';
 import { check, readRules } from '../engine/gitignore';
 import { translate } from '../toolbox/grep';
 import { TASKS, netcat, type Task } from '../toolbox/netcat';
+import { REACH, portName, readNetstat, type Socket } from '../toolbox/netstat';
 import { FIELDS, TASKS as SED_TASKS, sedCommands, type Edit } from '../toolbox/sed';
 import { fingerprint, readPem, type PemItem } from '../toolbox/pem';
 import { analogVoltage, ledResistor, timer1 } from '../toolbox/arduino';
@@ -42,7 +43,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'RegEx tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['netstat', 'Netstat reader'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -610,6 +611,43 @@ function GrepTranslator() {
   );
 }
 
+const NETSTAT = `  Proto  Local Address          Foreign Address        State           PID
+  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       1284
+  TCP    0.0.0.0:3306           0.0.0.0:0              LISTENING       5120
+  TCP    127.0.0.1:5173         0.0.0.0:0              LISTENING       9044
+  TCP    192.168.1.20:52114     93.184.215.14:443      ESTABLISHED     7712
+  TCP    192.168.1.20:52120     93.184.215.14:443      TIME_WAIT       0
+  UDP    0.0.0.0:5353           *:*                                    2208`;
+const owner = (s: Socket) => [s.program, s.pid && `PID ${s.pid}`].filter(Boolean).join(', ') || '–';
+function Netstat() {
+  const [t, setT] = useState(NETSTAT);
+  const [r, bad] = useMemo(() => attempt(() => readNetstat(t)), [t]);
+  return (
+    <div className="stack">
+      <label className="field">Output of <code>netstat</code> or <code>ss</code><textarea rows={8} value={t} spellCheck={false} onChange={e => setT(e.target.value)} /></label>
+      <p className="muted">Read in this browser, never sent. CMDUS does not look at your computer: run the command yourself and paste its output.</p>
+      <div className="row"><Link className="btn small" to={`/explain?c=${encodeURIComponent('netstat -ano')}&env=cmd`}>Windows: netstat -ano</Link><Link className="btn small" to={`/explain?c=${encodeURIComponent('sudo netstat -tulpn')}&env=bash`}>Linux: sudo netstat -tulpn</Link><Link className="btn small" to={`/explain?c=${encodeURIComponent('netstat -an -p tcp')}&env=bash`}>macOS: netstat -an -p tcp</Link></div>
+      <Err msg={bad} />
+      {r && <>
+        {r.notes.map(n => <p key={n} className="muted"><InlineMarkdown source={n} /></p>)}
+        {r.listening.length > 0 && <><h3>Open ports ({r.listening.length})</h3>
+          <div className="table-wrap"><table><thead><tr><th>Port</th><th>Often used for</th><th>Reachable from</th><th>Program</th></tr></thead><tbody>
+            {r.listening.slice(0, 300).map((s, i) => <tr key={i}><td><code>{s.proto} {s.port}</code></td><td>{portName(s.port) || '–'}</td><td>{REACH[s.reach!]}{s.reach === 'address' && <> <code>{s.address}</code></>}</td><td>{owner(s)}</td></tr>)}
+          </tbody></table></div>
+          <p className="muted">A firewall can still block a port. The use is only a guess from the number.</p></>}
+        {r.states.length > 0 && <><h3>States</h3>
+          <div className="table-wrap"><table><thead><tr><th>State</th><th>Count</th><th>Meaning</th></tr></thead><tbody>{r.states.slice(0, 30).map(s => <tr key={s.name}><td><code>{s.name}</code></td><td>{s.count}</td><td>{s.text}</td></tr>)}</tbody></table></div></>}
+        {r.open.length > 0 && <><h3>Connections ({r.open.length})</h3>
+          <div className="table-wrap"><table><thead><tr><th>Other side</th><th>Own port</th><th>State</th><th>Program</th></tr></thead><tbody>
+            {r.open.slice(0, 300).map((s, i) => <tr key={i}><td><code>{s.remote}:{s.remotePort}</code>{portName(s.remotePort) && ` ${portName(s.remotePort)}`}</td><td><code>{s.proto} {s.port}</code></td><td>{s.state || '–'}</td><td>{owner(s)}</td></tr>)}
+          </tbody></table></div></>}
+        {Math.max(r.listening.length, r.open.length) > 300 && <p className="muted">Each table shows only the first 300 lines.</p>}
+      </>}
+      <div className="row"><Link className="btn" to="/cheatsheets/netstat">Netstat cheat sheet</Link></div>
+    </div>
+  );
+}
+
 const SED_LABELS = { find: 'Text to look for', text: 'New text', from: 'First line', to: 'Last line ($ is the end of the file)' } as const;
 function Sed() {
   const [v, setV] = useState<Edit>({ task: 'replace', find: 'old.example.com/a', text: 'new.example.com/b', from: '5', to: '10', file: 'config.txt', save: false });
@@ -792,7 +830,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, netcat: Netcat, sed: Sed, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, netcat: Netcat, sed: Sed, netstat: Netstat, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

@@ -215579,6 +215579,531 @@
   }
  },
  {
+  "name": "lsof",
+  "title": "List open files",
+  "description": "Lists open files and the programs that use them. Network connections and ports count as files, too. Files of other users need root.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "lsof",
+  "category": "network",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Show only network files. An address can follow directly or as the next word: `:8080`, `TCP`, `TCP:22`, `@10.0.0.1` or `4` for IPv4.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Show numbers instead of host names. This is faster."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "description": "Show port numbers instead of names of services."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "pids",
+    "argType": "text",
+    "description": "Only these process numbers, with commas between them. `^` leaves one out."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Only programs whose name begins with this text."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "arg": "users",
+    "argType": "text",
+    "description": "Only files of these users, with commas between them. `^` leaves one out."
+   },
+   {
+    "flags": [
+     "-a"
+    ],
+    "description": "All conditions must be true. Without it, one is enough."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "Show only process numbers, for example for `kill`."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "state",
+    "argType": "text",
+    "description": "With a protocol and state, such as `-sTCP:LISTEN`: only connections in this state. Alone: show sizes.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "arg": "descriptors",
+    "argType": "text",
+    "description": "Only these file descriptors, e.g. `0-2` or `cwd`."
+   },
+   {
+    "flags": [
+     "+D"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Search for open files in this folder and all folders below. This can be slow."
+   },
+   {
+    "flags": [
+     "+d"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Search for open files directly in this folder."
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "description": "Show only Unix sockets."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Show only files on NFS."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Show user numbers instead of names."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "description": "Show the number of the parent process."
+   },
+   {
+    "flags": [
+     "-H"
+    ],
+    "description": "Show sizes such as `1.5M`."
+   },
+   {
+    "flags": [
+     "-F"
+    ],
+    "arg": "fields",
+    "argType": "text",
+    "description": "Write the output for other programs, with these fields.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "arg": "seconds",
+    "argType": "text",
+    "description": "Show it again and again, with this pause.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Avoid parts of the system that can block."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "description": "Hide warnings."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "description": "Say what was not found."
+   },
+   {
+    "flags": [
+     "-Q"
+    ],
+    "description": "Do not count a search without result as an error."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "-?"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "path",
+    "description": "File, folder or device: show who uses it.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "ss",
+   "netstat",
+   "fuser",
+   "kill"
+  ],
+  "docs": "https://man7.org/linux/man-pages/man8/lsof.8.html",
+  "verification": {
+   "status": "curated",
+   "source": "lsof(8)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "netstat",
+  "title": "Show network connections and open ports",
+  "description": "Lists connections, ports, routes and interfaces. On Linux, it is part of the old net-tools; `ss` and `ip` replace it.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "net-tools",
+  "category": "network",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-a",
+     "--all"
+    ],
+    "description": "Show open connections and ports that listen."
+   },
+   {
+    "flags": [
+     "-l",
+     "--listening"
+    ],
+    "description": "Show only ports that listen."
+   },
+   {
+    "flags": [
+     "-t",
+     "--tcp"
+    ],
+    "description": "Show TCP."
+   },
+   {
+    "flags": [
+     "-u",
+     "--udp"
+    ],
+    "description": "Show UDP."
+   },
+   {
+    "flags": [
+     "-U",
+     "--udplite"
+    ],
+    "description": "Show UDP-Lite."
+   },
+   {
+    "flags": [
+     "-S",
+     "--sctp"
+    ],
+    "description": "Show SCTP."
+   },
+   {
+    "flags": [
+     "-w",
+     "--raw"
+    ],
+    "description": "Show raw sockets."
+   },
+   {
+    "flags": [
+     "-x",
+     "--unix"
+    ],
+    "description": "Show Unix sockets, which connect programs on the same computer."
+   },
+   {
+    "flags": [
+     "-2",
+     "--l2cap"
+    ],
+    "description": "Show L2CAP connections of Bluetooth."
+   },
+   {
+    "flags": [
+     "-f",
+     "--rfcomm"
+    ],
+    "description": "Show RFCOMM connections of Bluetooth. On macOS, `-f inet` shows only this kind of address."
+   },
+   {
+    "flags": [
+     "-4",
+     "--inet",
+     "--ip"
+    ],
+    "description": "Show only IPv4."
+   },
+   {
+    "flags": [
+     "-6",
+     "--inet6"
+    ],
+    "description": "Show only IPv6."
+   },
+   {
+    "flags": [
+     "-A",
+     "--protocol"
+    ],
+    "arg": "family",
+    "argType": "name",
+    "description": "Show only these families, with commas between them: `inet`, `inet6`, `unix`, `bluetooth` and others."
+   },
+   {
+    "flags": [
+     "-n",
+     "--numeric"
+    ],
+    "description": "Show numbers instead of names. This is much faster."
+   },
+   {
+    "flags": [
+     "--numeric-hosts"
+    ],
+    "description": "Show numbers for addresses only."
+   },
+   {
+    "flags": [
+     "--numeric-ports"
+    ],
+    "description": "Show numbers for ports only."
+   },
+   {
+    "flags": [
+     "--numeric-users"
+    ],
+    "description": "Show numbers for users only."
+   },
+   {
+    "flags": [
+     "-N",
+     "--symbolic"
+    ],
+    "description": "Show names of the hardware where possible."
+   },
+   {
+    "flags": [
+     "-p",
+     "--program",
+     "--programs"
+    ],
+    "description": "Show the process number and the program. For programs of other users, this needs root. On macOS, `-p tcp` shows only this protocol."
+   },
+   {
+    "flags": [
+     "-e",
+     "--extend"
+    ],
+    "description": "Show more, such as the user. Use it twice for even more."
+   },
+   {
+    "flags": [
+     "-o",
+     "--timers"
+    ],
+    "description": "Show timers."
+   },
+   {
+    "flags": [
+     "-c",
+     "--continuous"
+    ],
+    "description": "Show it again every second, until Ctrl+C."
+   },
+   {
+    "flags": [
+     "-W",
+     "-T",
+     "--wide",
+     "--notrim"
+    ],
+    "description": "Do not cut long addresses."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Say more about what happens."
+   },
+   {
+    "flags": [
+     "-r",
+     "--route"
+    ],
+    "description": "Show the routing table."
+   },
+   {
+    "flags": [
+     "-i",
+     "--interfaces"
+    ],
+    "description": "Show the network interfaces with their packets and errors."
+   },
+   {
+    "flags": [
+     "-g",
+     "--groups"
+    ],
+    "description": "Show the multicast groups."
+   },
+   {
+    "flags": [
+     "-s",
+     "--statistics"
+    ],
+    "description": "Show numbers for each protocol."
+   },
+   {
+    "flags": [
+     "-M",
+     "--masquerade"
+    ],
+    "description": "Show connections with changed addresses (NAT). Most systems no longer support this."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fib"
+    ],
+    "description": "With `-r`: read the routes from the FIB. This is the default."
+   },
+   {
+    "flags": [
+     "-C",
+     "--cache"
+    ],
+    "description": "With `-r`: read the routes from the cache. Linux has no such cache since version 3.6."
+   },
+   {
+    "flags": [
+     "-Z",
+     "--context"
+    ],
+    "description": "Show the SELinux context of the program."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Only on macOS and BSD: with `-i`, also show bytes."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "interface",
+    "argType": "name",
+    "description": "Only on macOS and BSD: show this interface."
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "description": "Only on macOS and BSD: show how full the queues of listening ports are."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Only on macOS and BSD: show the memory of the network."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "value",
+    "type": "name",
+    "description": "Only on macOS and BSD: the protocol for `-p`, or the family for `-f`.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "ss",
+   "lsof",
+   "ip",
+   "nc"
+  ],
+  "docs": "https://man7.org/linux/man-pages/man8/netstat.8.html",
+  "verification": {
+   "status": "curated",
+   "source": "netstat(8) and source of net-tools; netstat(1) of macOS",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
   "name": "ss",
   "title": "Show network connections and open ports",
   "description": "Lists connections and the ports on which programs listen. Without options, it shows only open connections. It replaces `netstat` on Linux.",

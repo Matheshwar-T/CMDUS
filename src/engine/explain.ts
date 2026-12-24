@@ -275,6 +275,8 @@ const INTERPRETERS = new Map<string, string[]>([['php', []], ['node', []], ['pyt
 
 /** Programs of Windows that start a command line in quotes. */
 const RUNS_CMD = new Set(['forfiles', 'runas', 'schtasks']);
+/** Nix tools with an option that takes a shell command line: `nix-shell --run "make test"`. */
+const RUNS_SH = new Set(['nix-shell', 'nixos-enter', 'nixpkgs-review']);
 /** Programs that run a command in a Linux container or node, whatever shell started them. */
 const IN_LINUX = new Set(['kubectl', 'minikube', 'docker', 'podman']);
 function explainInner(ctx: Ctx, outer: string, words: Word[], parent: string | undefined): SyntaxNode[] {
@@ -294,16 +296,17 @@ function explainInner(ctx: Ctx, outer: string, words: Word[], parent: string | u
 }
 
 /** `cmd /c "dir /s & cls"`: the rest of the line is a command line of its own. */
-function explainCmdLine(ctx: Ctx, words: Word[], parent: string | undefined): SyntaxNode[] {
+function explainCmdLine(ctx: Ctx, words: Word[], parent: string | undefined, shell: 'cmd' | 'bash' = 'cmd'): SyntaxNode[] {
   const env = ctx.env, start = words[0].start, end = words[words.length - 1].end, text = ctx.src.slice(start, end);
   const quoted = text.length > 2 && /^["']/.test(text) && text.endsWith(text[0]);
-  ctx.env = 'cmd';
+  ctx.env = shell;
   ctx.nested = (ctx.nested ?? 0) + 1;
   try {
     if (!quoted) return explainWords(ctx, words, parent);
     if (ctx.nested > 4) return [node(ctx, 'string', start, end, text, 'Another command line inside this one.', 'structural', { parent })];
     // The spaces keep every position the same as in the source.
-    const script = parseCmd(' '.repeat(start + 1) + text.slice(1, -1));
+    const inner = ' '.repeat(start + 1) + text.slice(1, -1);
+    const script = shell === 'cmd' ? parseCmd(inner) : parseBash(inner);
     ctx.diagnostics.push(...script.diagnostics);
     const n = node(ctx, 'string', start, end, text, 'Command line that runs.', 'verified', { parent });
     n.children = walkScript(ctx, script, n.id);
@@ -565,7 +568,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
     if (a.type === 'url' || a.type === 'host' || a.type === 'user-host') risks.add('network');
   }
   for (const l of levels) for (const a of l.args) {
-    if (!a.optional && !a.variadic && positionals.length === 0 && !started && spec.name !== 'start' && l === level && level.args.length && !out.some(n => n.kind === 'option-value')) {
+    if (!a.optional && !a.variadic && positionals.length === 0 && !started && spec.name !== 'start' && l === level && level.args.length && !out.some(n => n.kind === 'option-value' || n.raw === '--version' || n.raw === '--help')) {
       ctx.diagnostics.push({ severity: 'warning', message: `${name}: missing required argument '${a.name}'.`, start: first.start, end: words[words.length - 1].end });
       break;
     }
@@ -698,6 +701,8 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
       if (o.optionalValue && (!vw || vw.raw.startsWith('-') || ctx.env !== 'bash' && ci && vw.raw.startsWith('/'))) return 1;
       if (!vw) { ctx.diagnostics.push({ severity: 'warning', message: `${raw} expects a value (${o.arg}) but none follows.`, start: w.start, end: w.end }); return 1; }
       if (o.argType === 'command' && vw.quoted && RUNS_CMD.has(program.toLowerCase())) out.push(...explainCmdLine(ctx, [vw], n.id));
+      else if (o.restCommand) { out.push(...explainInner(ctx, program, words.slice(i + 1), parent)); return words.length - i; }
+      else if (o.argType === 'command' && RUNS_SH.has(program)) out.push(...explainCmdLine(ctx, [vw], n.id, 'bash'));
       else out.push(valueNode(o, vw, n.id));
       let used = 2;
       for (const m of o.moreArgs ?? []) {

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.35.0 — 2026-12-24
+
+- Nix everywhere: specs for 30 commands, from `nix` with all its subcommands, `nix-shell`, `nix-env` and `nix-store` to `nixos-rebuild`, `home-manager`, `darwin-rebuild`, `nh`, `cachix` and `nixfmt`. A command inside `nix develop -c`, `nix shell -c` or `nix-shell --run` is explained too.
+- Explainer for the Nix language: packages, development shells, flakes, overlays, and modules of NixOS, Home Manager and nix-darwin.
+- It finds common mistakes: a missing `;`, commas in lists, `=` instead of `==`, `if` without `else`, function calls in a list without parentheses, names that refer to themselves, `true` in quotes, passwords in the configuration, downloads without a hash and more.
+- Toolbox: JSON to Nix.
+- Nix cheat sheet, a tip about lists, and a Nix category with all Nix pages of tldr.
+- A command with `--version` or `--help` no longer gets a warning about a missing argument.
+
 ## 0.34.0 — 2026-12-24
 
 - Windows CMD everywhere: specs for 96 more commands, from `copy`, `robocopy` and `findstr` to `schtasks`, `sc`, `net`, `netsh`, `reg` and `powercfg`. Their options are compared with the help texts of Windows 11. `dir`, `del`, `ipconfig` and `ping` got their missing options.

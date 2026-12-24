@@ -25,6 +25,8 @@ export interface OptionSpec {
   optionalValue?: boolean;
   /** The option takes all words up to the next option (robocopy /xf a b). */
   manyValues?: boolean;
+  /** All words after the option are a command of their own (nix develop -c make test). */
+  restCommand?: boolean;
 }
 
 export interface ArgSpec {

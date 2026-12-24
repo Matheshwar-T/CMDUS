@@ -55,12 +55,15 @@ def parse_page(text: str) -> dict:
     return {"name": name, "description": " ".join(desc), "url": more, "examples": examples, "related": see_also}
 
 
-def categorize(name: str) -> str | None:
+def categorize(name: str, platform: str) -> str | None:
     base = name.split()[0]
-    for cat in CATEGORIES:
+    # A category with platforms takes only pages of these, and comes first for them.
+    own = [c for c in CATEGORIES if platform in c.get("platforms", [])]
+    order = own + [c for c in CATEGORIES if "platforms" not in c]
+    for cat in order:
         if base in cat.get("commands", []):
             return cat["id"]
-    for cat in CATEGORIES:
+    for cat in order:
         for prefix in cat.get("prefixes", []):
             if base.startswith(prefix):
                 return cat["id"]
@@ -85,7 +88,7 @@ def main() -> None:
                 continue
             rec["id"] = f"{platform}/{f.stem}"
             rec["platform"] = platform
-            rec["category"] = categorize(f.stem)
+            rec["category"] = categorize(f.stem, platform)
             rec["source"] = {"repo": "tldr-pages/tldr", "path": f"pages/{folder.name}/{f.name}", "commit": commit,
                              "sha256": hashlib.sha256(raw.encode()).hexdigest()[:16], "license": "CC-BY-4.0"}
             seen[rec["id"]].append(rec["source"]["path"])

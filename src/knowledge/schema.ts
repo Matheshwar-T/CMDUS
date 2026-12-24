@@ -23,6 +23,8 @@ export interface OptionSpec {
   optionalNumber?: boolean;
   /** The value may be left out; the next word is the value unless it is an option (vite --host --port 80). */
   optionalValue?: boolean;
+  /** The option takes all words up to the next option (robocopy /xf a b). */
+  manyValues?: boolean;
 }
 
 export interface ArgSpec {
@@ -71,6 +73,8 @@ export interface CommandSpec {
   combinable?: boolean;
   /** Options are case-insensitive (cmd, powershell). */
   caseInsensitive?: boolean;
+  /** Windows program that reads - and / alike. */
+  anySwitch?: boolean;
   /** Options without a value can be followed by `true` or `false`, as in `tsc --strict false`. */
   booleanValues?: boolean;
   verification: { status: 'curated' | 'imported'; source: string; lastVerified: string };

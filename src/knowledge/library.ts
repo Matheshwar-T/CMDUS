@@ -13,7 +13,7 @@ export interface LibraryRecord {
   source: { repo: string; path: string; commit: string; sha256: string; license: string };
 }
 export type IndexEntry = [id: string, description: string, category: string];
-export interface Category { id: string; title: string; group: string; commands?: string[]; prefixes?: string[] }
+export interface Category { id: string; title: string; group: string; commands?: string[]; prefixes?: string[]; platforms?: string[] }
 export interface Manifest { id: string; title: string; version: string; license: string; attribution: string; counts: { commands: number; uniqueNames: number; examples: number; categorized: number; byPlatform: Record<string, number> } }
 
 export const CATEGORIES = categories as Category[];

@@ -17,6 +17,7 @@ import { jsonToSwift } from '../toolbox/swift';
 import { jsonToDjango } from '../toolbox/django';
 import { jsonToFlask } from '../toolbox/flask';
 import { jsonToVue } from '../toolbox/vue';
+import { textToBatch } from '../toolbox/batch';
 import { analogVoltage, ledResistor, timer1 } from '../toolbox/arduino';
 import { jsonToTypeScript } from '../toolbox/typescript';
 import { jsonToPerl } from '../toolbox/perl';
@@ -30,7 +31,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'Regex tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -431,6 +432,21 @@ function Locators() {
   );
 }
 
+function Batch() {
+  const [t, setT] = useState('{\n  "user": "Ann & Bob",\n  "discount": "20%"\n}');
+  const [file, setFile] = useState('config.json');
+  const [res, err] = attempt(() => textToBatch(t, file));
+  return (
+    <div className="stack">
+      <textarea rows={6} aria-label="Text" value={t} spellCheck={false} onChange={e => setT(e.target.value)} />
+      <div className="row"><label htmlFor="bat-file">File name</label><input id="bat-file" className="mono" value={file} spellCheck={false} onChange={e => setFile(e.target.value)} />{res !== null && <button onClick={() => navigator.clipboard?.writeText(res)}>Copy</button>}</div>
+      <p className="muted">The batch file creates a text file with this content and replaces a file of the same name. Signs with a special meaning, such as <code>%</code>, <code>&amp;</code> and <code>&gt;</code>, are escaped. Save the batch file as UTF-8 with Windows line ends (CRLF), as Notepad does.</p>
+      <Err msg={err} />
+      {res !== null && <pre className="code out">{res.replace(/\r/g, '')}</pre>}
+    </div>
+  );
+}
+
 const Dart = () => <JsonClass convert={jsonToDart}>JSON does not tell <code>1.0</code> from <code>1</code>: change <code>int</code> to <code>double</code> where fractions are possible. Dates stay <code>String</code>.</JsonClass>;
 const C = () => <JsonClass convert={jsonToC}>C cannot read JSON by itself, so the result has the types and also the data as constants. It needs C99 or later. JSON does not tell <code>1.0</code> from <code>1</code>: change <code>int</code> to <code>double</code> where fractions are possible. Whole numbers above 2<sup>53</sup> are rounded.</JsonClass>;
 const Django = () => <JsonClass convert={jsonToDjango}>For <code>models.py</code>. Items of a list point to their parent with a <code>ForeignKey</code>. Use a <code>ManyToManyField</code> instead if several parents share them. Check <code>on_delete</code> and the lengths before you run <code>makemigrations</code>.</JsonClass>;
@@ -496,7 +512,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

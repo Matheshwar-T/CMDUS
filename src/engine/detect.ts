@@ -1,4 +1,5 @@
 import { looksLikeArduino } from './arduino';
+import { looksLikeBatch } from './cmd';
 import { looksLikeDockerfile } from './dockerfile';
 import { looksLikeHtml } from './html';
 import { looksLikeJs } from './js';
@@ -11,6 +12,8 @@ import { looksLikeVue } from './vue';
 const PS_VERBS = 'Get|Set|New|Remove|Start|Stop|Invoke|Test|Add|Clear|Copy|Move|Out|Select|Where|ForEach|Sort|Measure|Import|Export|ConvertTo|ConvertFrom|Write|Enable|Disable|Restart|Update|Install|Uninstall|Format|Compare|Group|Rename|Join|Split|Wait|Expand|Compress|Find|Resolve|Read|Enter|Exit';
 const PS_CMDLET = new RegExp(`(^|[|;(\\s])(${PS_VERBS})-[A-Z][A-Za-z]+`);
 const CMD_ONLY = /^\s*(ipconfig|dir|cls|xcopy|robocopy|tasklist|taskkill|systeminfo|chkdsk|sfc|diskpart|bcdedit|reg|schtasks|wmic|setx|findstr|attrib|icacls|tracert|pathping|netsh|mklink|ver|vol|type|copy|move|del|erase|ren|md|rd|cd|chdir|echo|set)\b/i;
+/** Programs that only Windows has, or that only Windows starts like this. */
+const WINDOWS = /^\s*(assoc|certutil|chcp|chkntfs|cipher|cmd|cmdkey|compact|dism|doskey|driverquery|forfiles|ftype|getmac|gpresult|gpupdate|net\s+(accounts|config|continue|file|group|localgroup|pause|session|share|start|statistics|stop|time|use|user|view)|netstat\s+-(ano|nao|aon)|pause\s*$|pnputil|powercfg|rem|runas|sc\s+(\\\\|query|queryex|create|config|delete|start|stop|qc|failure|description)|start|subst|takeown|title|tzutil|w32tm|waitfor|wevtutil)(\.exe)?(?![\w.-])/i;
 const SQL = /^\s*(SELECT|INSERT\s+INTO|UPDATE\s+\w+\s+SET|DELETE\s+FROM|CREATE\s+(TABLE|INDEX|VIEW|DATABASE)|ALTER\s+TABLE|DROP\s+(TABLE|INDEX|VIEW|DATABASE)|WITH\s+\w+\s+AS|TRUNCATE\s+TABLE)\b/i;
 
 export function detect(src: string): EnvironmentGuess[] {
@@ -31,6 +34,7 @@ export function detect(src: string): EnvironmentGuess[] {
   if (PS_CMDLET.test(src)) add('powershell', 6, 'Verb-Noun cmdlet name');
   if (/\$_\b|\$PSItem|\$true|\$false|\$null/i.test(src)) add('powershell', 3, 'PowerShell automatic variable');
   if (/\s-(eq|ne|gt|lt|ge|le|like|match|contains)\s/i.test(src)) add('powershell', 2, 'PowerShell comparison operator');
+  if (looksLikeBatch(src)) add('cmd', 6, 'batch file syntax');
   if (/%\w+%/.test(src)) add('cmd', 3, '%VARIABLE% expansion');
   if (/(^|\s)\/[a-z?]{1,12}(\s|$|:)/i.test(src) && !/(^|\s)\/[a-z]+\//i.test(src)) add('cmd', 2, '/switch style options');
   if (/\b[A-Z]:\\/i.test(src)) { add('cmd', 2, 'Windows drive path'); add('powershell', 2, 'Windows drive path'); }
@@ -40,6 +44,7 @@ export function detect(src: string): EnvironmentGuess[] {
     if (['cd', 'chdir', 'echo', 'set', 'type', 'dir'].includes(name)) { if (/\s\/[a-z?]+(\s|$|:)/i.test(src) || /[A-Za-z]:\\|\s\\\\\w/.test(src)) add('cmd', 2, `'${name}' with Windows-style arguments`); }
     else add('cmd', 3, `'${name}' is a Windows command`);
   }
+  if (WINDOWS.test(src)) add('cmd', 4, 'a command of Windows');
   if (/\$\(|`|\|\||&&|~\/|\$\{?\w|(^|\s)-{1,2}[a-z]/.test(src)) add('bash', 2, 'POSIX shell syntax (options, expansions or operators)');
   if (/(^|\s)\/(home|usr|etc|var|tmp|opt|dev|bin)\b/.test(src)) add('bash', 2, 'Unix path');
   if (/^\s*(sudo|apt|ls|grep|cat|chmod|chown|tar|find|ssh|export)\b/.test(src)) add('bash', 2, 'Unix command');

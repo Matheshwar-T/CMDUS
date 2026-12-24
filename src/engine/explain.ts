@@ -8,14 +8,14 @@ import { explainLang, isKeySequence, isLang } from './langs';
 import { lookup } from '../knowledge/core';
 import type { ArgSpec, ArgType, CommandSpec, OptionSpec, SubSpec } from '../knowledge/schema';
 import { parseBash } from './bash';
-import { parseCmd } from './cmd';
+import { cmdVariable, parseCmd } from './cmd';
 import { detect } from './detect';
 import { explainPath, explainSpecial } from './values';
 import { parsePowerShell } from './powershell';
 import { explainSql } from './sql';
 import { findSecrets } from './secrets';
 import { code } from './builder';
-import { MAX_INPUT, isCommand, type Part, type Script, type SimpleCommand, type Word } from './script';
+import { MAX_INPUT, isCommand, type Part, type Script, type SimpleCommand, type Token, type Word } from './script';
 import type { CommandSummary, Confidence, Diagnostic, Environment, Explanation, RiskTag, SyntaxKind, SyntaxNode } from './types';
 
 const OPERATOR_TEXT: Record<string, string> = {
@@ -131,6 +131,8 @@ interface Ctx {
   risks: Set<RiskTag>;
   flow: string[];
   n: number;
+  /** How many `cmd /c "..."` surround this place. */
+  nested?: number;
 }
 
 function node(ctx: Ctx, kind: SyntaxKind, start: number, end: number, raw: string, explanation: string, confidence: Confidence, extra: Partial<SyntaxNode> = {}): SyntaxNode {
@@ -198,6 +200,11 @@ function walkScript(ctx: Ctx, script: Script, parent: string | undefined): Synta
       prevName = nodes.find(n => n.kind === 'program')?.raw ?? prevName;
       continue;
     }
+    if (it.text) {
+      const make = (t: Token, up: string | undefined): SyntaxNode => { const n = node(ctx, t.as ?? 'argument', t.start, t.end, t.raw, t.text!, t.conf ?? 'verified', { parent: up }); n.children = (t.children ?? []).map(c => make(c, n.id)); return n; };
+      out.push(make(it, parent));
+      continue;
+    }
     if (it.kind === 'comment') { out.push(node(ctx, 'comment', it.start, it.end, it.raw, 'Comment: ignored by the shell.', 'verified', { parent })); continue; }
     if (it.kind === 'arith') { out.push(node(ctx, 'substitution', it.start, it.end, it.raw, arithText(it.raw), 'verified', { parent })); continue; }
     if (it.raw === '[[') inTest = true;
@@ -220,7 +227,7 @@ function walkScript(ctx: Ctx, script: Script, parent: string | undefined): Synta
 }
 
 /** Spec at the current level: program, subcommand or module. */
-type Level = { options: OptionSpec[]; args: ArgSpec[]; subcommands?: Record<string, SubSpec>; combinable: boolean; ci: boolean; bools?: boolean; programArgs?: boolean; leadingArg?: ArgSpec; docs?: string };
+type Level = { options: OptionSpec[]; args: ArgSpec[]; subcommands?: Record<string, SubSpec>; combinable: boolean; ci: boolean; bools?: boolean; anySwitch?: boolean; programArgs?: boolean; leadingArg?: ArgSpec; docs?: string };
 
 function explainCommand(ctx: Ctx, cmd: SimpleCommand, parent: string | undefined): SyntaxNode[] {
   const out: SyntaxNode[] = [];
@@ -238,6 +245,8 @@ function explainCommand(ctx: Ctx, cmd: SimpleCommand, parent: string | undefined
   return out;
 }
 
+const isNull = (ctx: Ctx, w: Word | undefined) => (ctx.env === 'cmd' ? /^"?nul:?"?$/i.test(w?.raw ?? '') : w?.raw === '/dev/null');
+
 function explainRedirect(ctx: Ctx, op: string, start: number, end: number, target: Word | undefined, parent: string | undefined): SyntaxNode {
   const key = op.replace(/^1(?=>)/, '');
   const full = target && /^\d$/.test(target.raw) ? `${key}${target.raw}` : key;
@@ -245,9 +254,9 @@ function explainRedirect(ctx: Ctx, op: string, start: number, end: number, targe
   if (/^\d+/.test(key) && !REDIRECT_TEXT[full] && !REDIRECT_TEXT[key]) text = `File descriptor ${key.match(/^\d+/)![0]}: ${text}`;
   if (ctx.env === 'powershell' && key.startsWith('*')) text = 'Redirects all output streams.';
   const n = node(ctx, 'redirect', start, target?.end ?? end, op + (target ? ` ${target.raw}` : ''), text, REDIRECT_TEXT[full] || REDIRECT_TEXT[key] ? 'verified' : 'structural', { parent });
-  if (/>/.test(op) && !/&\d|>&/.test(full) && target?.raw !== '/dev/null') ctx.risks.add('file-modification');
+  if (/>/.test(op) && !/&\d|>&/.test(full) && !isNull(ctx, target)) ctx.risks.add('file-modification');
   if (target && !/^\d|-$/.test(target.raw)) {
-    const t = typedValue(ctx, target, 'file', target.raw === '/dev/null' ? 'The null device: anything written here is discarded.' : 'Redirection target file.', n.id);
+    const t = typedValue(ctx, target, 'file', isNull(ctx, target) ? 'The null device: anything written here is discarded.' : 'Redirection target file.', n.id);
     n.children.push(t);
   }
   return n;
@@ -257,13 +266,15 @@ function asLevel(s: CommandSpec | SubSpec, root?: CommandSpec): Level {
   return {
     options: s.options ?? [], args: s.args ?? [], subcommands: s.subcommands,
     combinable: root ? root.combinable !== false && !root.caseInsensitive : true,
-    ci: root?.caseInsensitive ?? false, bools: root?.booleanValues, docs: s.docs, programArgs: s.programArgs, leadingArg: s.leadingArg,
+    ci: root?.caseInsensitive ?? false, bools: root?.booleanValues, anySwitch: root?.anySwitch, docs: s.docs, programArgs: s.programArgs, leadingArg: s.leadingArg,
   };
 }
 
 /** Programs that stop reading their own options at the script name, or after one of these options. */
 const INTERPRETERS = new Map<string, string[]>([['php', []], ['node', []], ['python', ['-c', '-m']], ['java', ['-jar', '-m', '--module']]]);
 
+/** Programs of Windows that start a command line in quotes. */
+const RUNS_CMD = new Set(['forfiles', 'runas', 'schtasks']);
 /** Programs that run a command in a Linux container or node, whatever shell started them. */
 const IN_LINUX = new Set(['kubectl', 'minikube', 'docker', 'podman']);
 function explainInner(ctx: Ctx, outer: string, words: Word[], parent: string | undefined): SyntaxNode[] {
@@ -275,10 +286,37 @@ function explainInner(ctx: Ctx, outer: string, words: Word[], parent: string | u
     const versions = own.map(w => node(ctx, 'argument', w.start, w.end, w.raw, w.raw === '++' ? 'Later words that start with + belong to the command.' : `Swift version for this command: ${code(w.raw.slice(1))}.`, 'verified', { parent, command: outer }));
     return [...(rest.length ? explainWords(ctx, rest, parent) : []), ...versions].sort((x, y) => x.start - y.start);
   }
+  if (RUNS_CMD.has(outer)) return explainCmdLine(ctx, words, parent);
   if (ctx.env === 'bash' || !IN_LINUX.has(outer) || !lookup(words[0].value, 'bash')) return explainWords(ctx, words, parent);
   const env = ctx.env;
   ctx.env = 'bash';
   try { return explainWords(ctx, words, parent); } finally { ctx.env = env; }
+}
+
+/** `cmd /c "dir /s & cls"`: the rest of the line is a command line of its own. */
+function explainCmdLine(ctx: Ctx, words: Word[], parent: string | undefined): SyntaxNode[] {
+  const env = ctx.env, start = words[0].start, end = words[words.length - 1].end, text = ctx.src.slice(start, end);
+  const quoted = text.length > 2 && /^["']/.test(text) && text.endsWith(text[0]);
+  ctx.env = 'cmd';
+  ctx.nested = (ctx.nested ?? 0) + 1;
+  try {
+    if (!quoted) return explainWords(ctx, words, parent);
+    if (ctx.nested > 4) return [node(ctx, 'string', start, end, text, 'Another command line inside this one.', 'structural', { parent })];
+    // The spaces keep every position the same as in the source.
+    const script = parseCmd(' '.repeat(start + 1) + text.slice(1, -1));
+    ctx.diagnostics.push(...script.diagnostics);
+    const n = node(ctx, 'string', start, end, text, 'Command line that runs.', 'verified', { parent });
+    n.children = walkScript(ctx, script, n.id);
+    return [n];
+  } finally { ctx.env = env; ctx.nested--; }
+}
+
+/** What `start` opens: a program with arguments, or an address, file or folder. */
+function explainStart(ctx: Ctx, words: Word[], parent: string | undefined): SyntaxNode[] {
+  const w = words[0];
+  if (/^[a-z][a-z\d+.-]+:(?!\\)/i.test(w.value)) return [typedValue(ctx, w, 'url', 'Opens this address with its usual program.', parent, 'start'), ...words.slice(1).map(x => unknownWord(ctx, x, 'start', parent))];
+  if (words.length === 1 && !w.parts.some(p => p.kind === 'variable') && !lookup(w.value, 'cmd')) return [typedValue(ctx, w, 'path', /\.(exe|com|bat|cmd)$/i.test(w.value) ? 'Program to start.' : 'Opens this with its usual program.', parent, 'start')];
+  return explainWords(ctx, words, parent);
 }
 
 /** `npm create vite@latest app -- --template react` runs create-vite. Other starters are not known. */
@@ -340,16 +378,41 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   const ci = level.ci;
   /** Set after `java -jar app.jar`: the rest belongs to the program. */
   let handedOver = false;
+  /** The rest of the line was explained as a command of its own. */
+  let started = false;
   // jar tf x.jar, jar -cvfe x.jar Main .
   const isJar = spec.name === 'jar' && /^(-?[cutxifvmeM0]{2,}|[cutx])$/.test(words[1]?.raw ?? '');
   const isTarOld = spec.name === 'tar' && words[1] && /^[ctxrujJzvfpC]+$/.test(words[1].raw) && !words[1].raw.startsWith('-');
 
+  /** Programs of Windows read /switches in PowerShell too. */
+  const slashes = ctx.env === 'cmd' || ctx.env === 'powershell' && spec.envs.includes('cmd') && spec.platforms.length === 1;
   while (i < words.length) {
     const w = words[i];
     const raw = w.raw;
+    if (slashes && raw === '/?') {
+      out.push(node(ctx, 'option', w.start, w.end, raw, 'Shows the help of the command and does nothing else.', 'verified', { parent, command: name }));
+      risks.clear(); risks.add('read-only');
+      i++; continue;
+    }
+    if (spec.name === 'cmd' && slashes && /^\/[ckr]$/i.test(raw)) {
+      out.push(node(ctx, 'option', w.start, w.end, raw, findOption(levels, raw, true)!.description, 'verified', { parent, command: name }));
+      if (words[i + 1]) { risks.delete('unknown'); out.push(...explainCmdLine(ctx, words.slice(i + 1), parent)); }
+      break;
+    }
+    if (spec.name === 'start' && !/^\/[^/]/.test(raw)) {
+      const title = raw.startsWith('"') && !out.some(n => n.role === 'title');
+      if (title) {
+        out.push(node(ctx, 'string', w.start, w.end, raw, raw === '""' ? 'Empty title. It keeps `start` from taking the next quoted text as the title.' : 'Title of the new window. The first text in quotes is always the title.', 'verified', { parent, command: name, role: 'title' }));
+        if (i === words.length - 1 && /[\\/:.]/.test(w.value)) ctx.diagnostics.push({ severity: 'warning', message: `Windows takes the quoted text as the title and opens only a new Command Prompt. Write ${code(`start "" ${raw}`)}.`, start: w.start, end: w.end });
+        i++; continue;
+      }
+      risks.delete('unknown');
+      out.push(...explainStart(ctx, words.slice(i), parent));
+      break;
+    }
     // A positional of type "command" swallows the rest: it is a nested command line.
     if (!ended && positionals.length === 0 && level.subcommands) {
-      const subName = Object.keys(level.subcommands).find(k => (ci ? k.toLowerCase() === raw.toLowerCase() : k === raw)) ?? Object.keys(level.subcommands).find(k => level.subcommands![k].aliases?.includes(raw));
+      const subName = Object.keys(level.subcommands).find(k => (ci ? k.toLowerCase() === raw.toLowerCase() : k === raw)) ?? Object.keys(level.subcommands).find(k => level.subcommands![k].aliases?.some(x => (ci ? x.toLowerCase() === raw.toLowerCase() : x === raw))) ?? (level.anySwitch && raw.startsWith('-') ? Object.keys(level.subcommands).find(k => [k, ...level.subcommands![k].aliases ?? []].some(x => x.toLowerCase() === `/${raw.slice(1).toLowerCase()}`)) : undefined);
       if (subName) {
         const sub = level.subcommands[subName];
         const n = node(ctx, 'subcommand', w.start, w.end, raw, sub.description, 'verified', { parent, command: name, role: `${name} ${subName}`, docUrl: sub.docs });
@@ -410,7 +473,9 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
       i++;
       continue;
     }
-    const optionLike = !ended && (!w.quoted || w.raw.startsWith('-')) && (raw.startsWith('-') && raw.length > 1 || (ctx.env === 'cmd' && /^\/[^/]/.test(raw)) || (spec.name === 'ps' && raw === 'aux'));
+    // `sc create x start= auto` and `netsh ... name="x"`: the names end in an equals sign.
+    const named = slashes && /^[\w-]+=/.exec(raw)?.[0];
+    const optionLike = !ended && (!w.quoted || /^[-/\w]/.test(raw)) && (raw.startsWith('-') && raw.length > 1 || (slashes && /^\/[^/]/.test(raw)) || (!!named && !!findOption(levels, named, ci)) || (slashes && /^\+\w/.test(raw) && !!(findOption(levels, raw, true) ?? findAttached(levels, raw))) || (spec.name === 'ps' && raw === 'aux'));
     if (raw === '--' && !ended && !(level.programArgs && positionals.length) && (ctx.env === 'bash' || level.args.some(a => a.afterDashes || a.type === 'command')) && !((positionals.length || handedOver) && levels.length === 1 && INTERPRETERS.has(spec.name))) {
       out.push(node(ctx, 'operator', w.start, w.end, raw, 'End of options: every following word is treated as an argument, even if it starts with -.', 'verified', { parent, command: name }));
       ended = true; dashes = positionals.length; i++; continue;
@@ -456,6 +521,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
     const pending = level.args.length ? level.args : levels.flatMap(l => l.args);
     const nextSpec = pending[positionals.length] ?? pending.find(a => a.variadic && pending.indexOf(a) <= positionals.length);
     if (nextSpec?.type === 'command') {
+      started = true;
       out.push(...explainInner(ctx, spec.name, words.slice(i), parent));
       break;
     }
@@ -499,7 +565,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
     if (a.type === 'url' || a.type === 'host' || a.type === 'user-host') risks.add('network');
   }
   for (const l of levels) for (const a of l.args) {
-    if (!a.optional && !a.variadic && positionals.length === 0 && l === level && level.args.length && !out.some(n => n.kind === 'option-value')) {
+    if (!a.optional && !a.variadic && positionals.length === 0 && !started && spec.name !== 'start' && l === level && level.args.length && !out.some(n => n.kind === 'option-value')) {
       ctx.diagnostics.push({ severity: 'warning', message: `${name}: missing required argument '${a.name}'.`, start: first.start, end: words[words.length - 1].end });
       break;
     }
@@ -561,13 +627,14 @@ function isBundle(levels: Level[], raw: string): boolean {
 /** The longest flag that the word starts with and that takes its value directly: -Xmx2g, -Dname=value. */
 function findAttached(levels: Level[], raw: string): [OptionSpec, string] | undefined {
   let best: [OptionSpec, string] | undefined;
-  for (const l of levels) for (const o of l.options) if (o.attached) for (const f of o.flags) if ((!f.startsWith('--') || /[:.]$/.test(f)) && raw.length > f.length && raw.startsWith(f) && f.length > (best?.[1].length ?? 0) && valueLength(o, raw.slice(f.length)) === raw.length - f.length) best = [o, f];
+  for (const l of levels) for (const o of l.options) if (o.attached) for (const f of o.flags) if ((!f.startsWith('--') || /[:.]$/.test(f)) && raw.length > f.length && (levels[0].ci ? raw.toLowerCase().startsWith(f.toLowerCase()) : raw.startsWith(f)) && f.length > (best?.[1].length ?? 0) && valueLength(o, raw.slice(f.length)) === raw.length - f.length) best = [o, f];
   return best;
 }
 
 function findOption(levels: Level[], flag: string, ci: boolean): OptionSpec | undefined {
   for (let k = levels.length - 1; k >= 0; k--) {
-    const o = levels[k].options.find(op => op.flags.some(f => (ci ? f.toLowerCase() === flag.toLowerCase() : f === flag)));
+    const same = (f: string, x: string) => (ci ? f.toLowerCase() === x.toLowerCase() : f === x);
+    const o = levels[k].options.find(op => op.flags.some(f => same(f, flag))) ?? (levels[0].anySwitch ? levels[k].options.find(op => op.flags.some(f => same(f.replace(/^\//, '-'), flag.replace(/^\//, '-')))) : undefined);
     if (o) return o;
   }
   return undefined;
@@ -588,7 +655,7 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
   const raw = w.raw;
   const ci = levels[0].ci;
   const addRisk = (o: OptionSpec) => o.risks?.forEach(r => { risks.add(r); risks.delete('read-only'); });
-  const valueNode = (o: OptionSpec, vw: Word, pid: string) => typedValue(ctx, vw, o.argType ?? 'text', `Value for ${o.flags[0]}: ${o.arg ?? 'value'}.`, pid, program);
+  const valueNode = (o: OptionSpec, vw: Word, pid: string) => typedValue(ctx, vw, o.argType ?? 'text', `Value for ${o.flags[0].replace(/=$/, '')}: ${o.arg ?? 'value'}.`, pid, program);
 
   // --name=value / -Param:value / /switch:value
   const eq = raw.indexOf('=');
@@ -611,12 +678,12 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
     out.push(n);
     return 1;
   }
-  const o = ctx.env === 'powershell' ? findPsParam(levels, raw) : findOption(levels, raw, ci);
+  const o = ctx.env === 'powershell' && !raw.startsWith('/') ? findPsParam(levels, raw) : findOption(levels, raw, ci);
   if (o?.attached === 'only' || (!o && att)) {
     const [ao, flag] = o ? [o, raw] : att!;
     const n = node(ctx, 'option', w.start, w.end, raw, ao.description, 'verified', { parent, command: program, role: ao.flags.join(', ') });
     const vs = w.start + flag.length, v = raw.slice(flag.length);
-    if (v) n.children.push(typedValue(ctx, { start: vs, end: w.end, raw: v, value: v, quoted: false, parts: [{ kind: 'literal', start: vs, end: w.end, raw: v }] }, ao.argType ?? 'text', `Value for ${flag}: ${ao.arg ?? 'value'}.`, n.id, program));
+    if (v) n.children.push(typedValue(ctx, { start: vs, end: w.end, raw: v, value: v, quoted: false, parts: [{ kind: 'literal', start: vs, end: w.end, raw: v }] }, ao.argType ?? 'text', `Value for ${flag.replace(/(\w)[:=]$/, '$1')}: ${ao.arg ?? 'value'}.`, n.id, program));
     addRisk(ao);
     out.push(n);
     return 1;
@@ -628,9 +695,10 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
     if (o.arg) {
       const vw = words[i + 1];
       if (o.optionalNumber && !/^\d+(\.\d+)?$/.test(vw?.value ?? '') && !vw?.parts.some(p => p.kind !== 'literal')) return 1;
-      if (o.optionalValue && (!vw || vw.raw.startsWith('-'))) return 1;
+      if (o.optionalValue && (!vw || vw.raw.startsWith('-') || ctx.env !== 'bash' && ci && vw.raw.startsWith('/'))) return 1;
       if (!vw) { ctx.diagnostics.push({ severity: 'warning', message: `${raw} expects a value (${o.arg}) but none follows.`, start: w.start, end: w.end }); return 1; }
-      out.push(valueNode(o, vw, n.id));
+      if (o.argType === 'command' && vw.quoted && RUNS_CMD.has(program.toLowerCase())) out.push(...explainCmdLine(ctx, [vw], n.id));
+      else out.push(valueNode(o, vw, n.id));
       let used = 2;
       for (const m of o.moreArgs ?? []) {
         const mw = words[i + used];
@@ -638,6 +706,7 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
         out.push(typedValue(ctx, mw, m.type, `Value for ${o.flags[0]}: ${m.name}.`, n.id, program));
         used++;
       }
+      if (o.manyValues) for (; words[i + used] && !/^[-/]/.test(words[i + used].raw); used++) out.push(valueNode(o, words[i + used], n.id));
       return used;
     }
     const next = words[i + 1];
@@ -656,7 +725,7 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
     }
   }
   // Tools such as docker and kubectl read -it in every shell.
-  const combinable = bundle || levels[0].combinable && (/^-[A-Za-z0-9]{2,}$/.test(raw) || /^-[a-z]+i\.\w+$/.test(raw) && findOption(levels, '-i', false)?.attached === 'only') && (ctx.env === 'bash' || [...raw.slice(1).replace(/\..*/, '')].every(c => findOption(levels, `-${c}`, false)));
+  const combinable = bundle || levels[0].combinable && (/^-[A-Za-z0-9]{2,}$/.test(raw) || levels[0].anySwitch && /^\/[A-Za-z]{2,}$/.test(raw) || /^-[a-z]+i\.\w+$/.test(raw) && findOption(levels, '-i', false)?.attached === 'only') && (ctx.env === 'bash' || [...raw.slice(1).replace(/\..*/, '')].every(c => findOption(levels, `-${c}`, false)));
   if (combinable) {
     const n = expandBundle(ctx, w, 1, levels, program, parent, risks, false);
     out.push(n);
@@ -712,7 +781,7 @@ function typedValue(ctx: Ctx, w: Word, type: ArgType, text: string, parent: stri
   }
   if (w.quoted && !w.parts.some(p => p.kind === 'subst')) {
     const q = w.parts.find(p => p.kind === 'single' || p.kind === 'double');
-    if (q) n.explanation += q.kind === 'single' ? ' Single quotes keep the text exactly as written.' : ctx.env === 'powershell' ? ' Double quotes allow $variable expansion inside.' : ' Double quotes keep spaces together while still expanding $variables.';
+    if (q) n.explanation += q.kind === 'single' ? ' Single quotes keep the text exactly as written.' : ctx.env === 'powershell' ? ' Double quotes allow $variable expansion inside.' : ctx.env === 'cmd' ? ' Double quotes keep spaces together.' : ' Double quotes keep spaces together while still expanding $variables.';
   }
   n.children.push(...wordParts(ctx, w, n.id).filter(c => c.kind !== 'path-part'));
   if (/[*?]/.test(w.raw) && !w.quoted && w.parts.some(p => p.kind === 'glob') && ctx.env === 'bash') n.explanation += ' Unquoted wildcards are expanded by the shell before the command runs.';
@@ -749,7 +818,7 @@ const ENV_VARS: Record<string, string> = {
 const PS_VARS: Record<string, string> = { _: 'the current pipeline object', PSItem: 'the current pipeline object', true: 'Boolean true', false: 'Boolean false', null: 'null', HOME: 'the user\'s home directory', PWD: 'the current location', env: 'environment variables (use $env:NAME)', args: 'arguments passed to a script or function' };
 
 function variableText(raw: string, env: Environment): string {
-  if (env === 'cmd') return `Environment variable ${raw}: replaced with its value when the line is parsed.`;
+  if (env === 'cmd') return cmdVariable(raw);
   const name = raw.replace(/^\$\{?|\}$/g, '').replace(/^env:/i, '');
   if (env === 'powershell') {
     if (/^\$env:/i.test(raw)) return `Environment variable ${name}.`;

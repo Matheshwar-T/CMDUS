@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.34.0 — 2026-12-24
+
+- Windows CMD everywhere: specs for 96 more commands, from `copy`, `robocopy` and `findstr` to `schtasks`, `sc`, `net`, `netsh`, `reg` and `powercfg`. Their options are compared with the help texts of Windows 11. `dir`, `del`, `ipconfig` and `ping` got their missing options.
+- A new parser for batch files: `if` and `else`, all forms of `for`, `goto`, `call`, labels, blocks, `set /a` and `set /p`, `%name:~0,3%`, `%~dp0`, `!name!`, `^` and the command inside `cmd /c`, `forfiles` and `runas`.
+- It finds common mistakes: `%name%` in the block that sets it, spaces around `=` in `set`, `cd` without `/d`, `else` in the wrong place, `%i` instead of `%%i`, missing labels, `start` with only a path in quotes, `find` without quotes and more.
+- Toolbox: text to a batch file that writes this text.
+- Full Windows CMD cheat sheet, a tip about blocks, and all CMD pages of tldr in the Windows CMD category. Pages of Android no longer appear there.
+
 ## 0.33.0 — 2026-12-24
 
 - The explainer reads Vue 3 components: the blocks of a `.vue` file, directives with their short forms and modifiers, `{{ }}`, slots, the Composition and Options API, and Vue's own CSS selectors. They are detected automatically, and `vue` code blocks in Markdown get an Explain button.

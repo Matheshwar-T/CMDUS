@@ -1,5 +1,5 @@
 /** Neutral parse structures produced by every shell adapter (bash, cmd, powershell). */
-import type { Diagnostic } from './types';
+import type { Confidence, Diagnostic, SyntaxKind } from './types';
 
 export type PartKind =
   | 'literal' | 'single' | 'double' | 'escape' | 'variable' | 'subst' | 'backtick'
@@ -43,6 +43,11 @@ export interface Token {
   raw: string;
   start: number;
   end: number;
+  /** A parser that knows the meaning gives it here. */
+  as?: SyntaxKind;
+  text?: string;
+  conf?: Confidence;
+  children?: Token[];
 }
 
 export type Item = SimpleCommand | Token;

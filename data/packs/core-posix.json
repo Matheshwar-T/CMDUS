@@ -1265,7 +1265,10 @@
    "status": "curated",
    "source": "GNU grep (--help)",
    "lastVerified": "2026-12-24"
-  }
+  },
+  "aliases": [
+   "ggrep"
+  ]
  },
  {
   "name": "wc",
@@ -1705,7 +1708,30 @@
     ],
     "arg": "command ;",
     "argType": "command",
-    "description": "Run a command for each match; {} is replaced by the path.",
+    "description": "Run a command for each match. `{}` stands for the path. The command ends with `\\;`, or with `+` to give it many paths at once.",
+    "risks": [
+     "unknown"
+    ]
+   },
+   {
+    "flags": [
+     "-execdir"
+    ],
+    "arg": "command ;",
+    "argType": "command",
+    "description": "Like `-exec`, but run the command in the folder of the match.",
+    "risks": [
+     "unknown"
+    ]
+   },
+   {
+    "flags": [
+     "-ok",
+     "-okdir"
+    ],
+    "arg": "command ;",
+    "argType": "command",
+    "description": "Like `-exec`, but ask before each run.",
     "risks": [
      "unknown"
     ]
@@ -11538,7 +11564,7 @@
        "-e"
       ],
       "arg": "pattern",
-      "argType": "pattern",
+      "argType": "regex",
       "attached": "also",
       "description": "Pattern. It can start with `-`, and the option can be repeated."
      },
@@ -11605,7 +11631,7 @@
     "args": [
      {
       "name": "pattern",
-      "type": "pattern",
+      "type": "regex",
       "description": "Regular expression to look for.",
       "optional": true
      },
@@ -22404,7 +22430,7 @@
       "-G"
      ],
      "arg": "regex",
-     "argType": "text",
+     "argType": "regex",
      "attached": "also",
      "description": "Only changes where an added or removed line matches this regular expression."
     },
@@ -22546,7 +22572,7 @@
       "--author"
      ],
      "arg": "pattern",
-     "argType": "pattern",
+     "argType": "regex",
      "description": "Only commits with an author that matches this regular expression."
     },
     {
@@ -22554,7 +22580,7 @@
       "--committer"
      ],
      "arg": "pattern",
-     "argType": "pattern",
+     "argType": "regex",
      "description": "Only commits with a committer that matches this regular expression."
     },
     {
@@ -22562,7 +22588,7 @@
       "--grep"
      ],
      "arg": "pattern",
-     "argType": "pattern",
+     "argType": "regex",
      "description": "Only commits with a message that matches this regular expression."
     },
     {
@@ -200734,7 +200760,10 @@
    "status": "curated",
    "source": "GNU grep (--help)",
    "lastVerified": "2026-12-24"
-  }
+  },
+  "aliases": [
+   "gegrep"
+  ]
  },
  {
   "name": "fgrep",
@@ -201131,6 +201160,401 @@
    "status": "curated",
    "source": "GNU grep (--help)",
    "lastVerified": "2026-12-24"
+  },
+  "aliases": [
+   "gfgrep"
+  ]
+ },
+ {
+  "name": "rgrep",
+  "title": "Search text in folders",
+  "description": "Same as `grep -r`: searches all files in folders.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "Debian grep",
+  "category": "search-find",
+  "options": [
+   {
+    "flags": [
+     "-E",
+     "--extended-regexp"
+    ],
+    "description": "Read the pattern as extended syntax: `+`, `?`, a vertical bar, `{ }` and `( )` work without a backslash."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fixed-strings"
+    ],
+    "description": "Read the pattern as plain text. No sign has a special meaning."
+   },
+   {
+    "flags": [
+     "-G",
+     "--basic-regexp"
+    ],
+    "description": "Read the pattern as basic syntax. This is the default."
+   },
+   {
+    "flags": [
+     "-P",
+     "--perl-regexp"
+    ],
+    "description": "Read the pattern as Perl syntax, with `\\d`, `.*?` and look-around."
+   },
+   {
+    "flags": [
+     "-e",
+     "--regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Search for this pattern. Repeat it for more patterns."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the patterns from this file, one per line."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "--no-ignore-case"
+    ],
+    "description": "Turn `-i` off again."
+   },
+   {
+    "flags": [
+     "-v",
+     "--invert-match"
+    ],
+    "description": "Show the lines that do not match."
+   },
+   {
+    "flags": [
+     "-w",
+     "--word-regexp"
+    ],
+    "description": "Match whole words only."
+   },
+   {
+    "flags": [
+     "-x",
+     "--line-regexp"
+    ],
+    "description": "Match whole lines only."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Show only the number of matching lines per file."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-matches"
+    ],
+    "description": "Show only the names of files with a match."
+   },
+   {
+    "flags": [
+     "-L",
+     "--files-without-match"
+    ],
+    "description": "Show only the names of files without a match."
+   },
+   {
+    "flags": [
+     "-m",
+     "--max-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop reading a file after this many matching lines."
+   },
+   {
+    "flags": [
+     "-o",
+     "--only-matching"
+    ],
+    "description": "Show only the parts that match, each on its own line."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet",
+     "--silent"
+    ],
+    "description": "Show nothing. The exit status tells whether there is a match."
+   },
+   {
+    "flags": [
+     "-s",
+     "--no-messages"
+    ],
+    "description": "Hide messages about files that are missing or cannot be read."
+   },
+   {
+    "flags": [
+     "-b",
+     "--byte-offset"
+    ],
+    "description": "Show the position in bytes before each line."
+   },
+   {
+    "flags": [
+     "-H",
+     "--with-filename"
+    ],
+    "description": "Show the file name before each line."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-filename"
+    ],
+    "description": "Hide the file names."
+   },
+   {
+    "flags": [
+     "--label"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name to show for the standard input."
+   },
+   {
+    "flags": [
+     "-n",
+     "--line-number"
+    ],
+    "description": "Show line numbers."
+   },
+   {
+    "flags": [
+     "-T",
+     "--initial-tab"
+    ],
+    "description": "Start the text of each line at a tab stop."
+   },
+   {
+    "flags": [
+     "-Z",
+     "--null"
+    ],
+    "description": "Put a zero byte after file names, for `xargs -0`."
+   },
+   {
+    "flags": [
+     "-A",
+     "--after-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines after each match."
+   },
+   {
+    "flags": [
+     "-B",
+     "--before-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines before each match."
+   },
+   {
+    "flags": [
+     "-C",
+     "--context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines around each match."
+   },
+   {
+    "flags": [
+     "--group-separator"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between groups of lines with `-A`, `-B` or `-C`."
+   },
+   {
+    "flags": [
+     "--no-group-separator"
+    ],
+    "description": "Show nothing between groups of lines."
+   },
+   {
+    "flags": [
+     "-a",
+     "--text"
+    ],
+    "description": "Treat binary files as text."
+   },
+   {
+    "flags": [
+     "--binary-files"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "How to treat binary files: `binary`, `text` or `without-match`."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Skip binary files."
+   },
+   {
+    "flags": [
+     "-D",
+     "--devices"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat devices: `read` or `skip`."
+   },
+   {
+    "flags": [
+     "-d",
+     "--directories"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat folders: `read`, `recurse` or `skip`."
+   },
+   {
+    "flags": [
+     "--include"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Search only files whose name matches this form, e.g. `*.py`."
+   },
+   {
+    "flags": [
+     "--exclude"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Skip files whose name matches this form."
+   },
+   {
+    "flags": [
+     "--exclude-from"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Skip files that match a form in this file."
+   },
+   {
+    "flags": [
+     "--exclude-dir"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Skip folders whose name matches this form."
+   },
+   {
+    "flags": [
+     "-r",
+     "--recursive"
+    ],
+    "description": "Search all files in folders. Follow symbolic links only if they are given on the command line."
+   },
+   {
+    "flags": [
+     "-R",
+     "--dereference-recursive"
+    ],
+    "description": "Search all files in folders and follow all symbolic links."
+   },
+   {
+    "flags": [
+     "--line-buffered"
+    ],
+    "description": "Write each line at once, for example in a pipe behind `tail -f`."
+   },
+   {
+    "flags": [
+     "-U",
+     "--binary"
+    ],
+    "description": "Do not remove carriage returns (Windows)."
+   },
+   {
+    "flags": [
+     "-z",
+     "--null-data"
+    ],
+    "description": "Lines end with a zero byte instead of a line break."
+   },
+   {
+    "flags": [
+     "--color",
+     "--colour"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "description": "Color the matches: `always`, `never` or `auto`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "regex",
+    "description": "Regular expression to search for. Without `-E` or `-P` it uses the basic syntax."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File or folder to search. Without one, the current folder.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "grep"
+  ],
+  "docs": "https://manpages.debian.org/stable/grep/rgrep.1.en.html",
+  "verification": {
+   "status": "curated",
+   "source": "Debian grep: rgrep",
+   "lastVerified": "2026-12-24"
   }
  },
  {
@@ -201459,6 +201883,7339 @@
   "verification": {
    "status": "curated",
    "source": "GNU grep (--help)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "ugrep",
+  "title": "Fast search with many formats",
+  "description": "Searches text with patterns, like `grep`, but faster and also in archives, with fuzzy matching and an interactive mode.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "ugrep 7.8",
+  "category": "search-find",
+  "options": [
+   {
+    "flags": [
+     "-A",
+     "--after-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines after each match."
+   },
+   {
+    "flags": [
+     "-a",
+     "--text"
+    ],
+    "description": "Treat binary files as text."
+   },
+   {
+    "flags": [
+     "--all",
+     "-@"
+    ],
+    "description": "Search all files, also binary and ignored ones, but no hidden ones."
+   },
+   {
+    "flags": [
+     "--and"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "The lines, or with `--files` the files, must also match this pattern."
+   },
+   {
+    "flags": [
+     "--andnot"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "The lines must not match this pattern."
+   },
+   {
+    "flags": [
+     "--not"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Also accept lines that do not match this pattern."
+   },
+   {
+    "flags": [
+     "-B",
+     "--before-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines before each match."
+   },
+   {
+    "flags": [
+     "-b",
+     "--byte-offset"
+    ],
+    "description": "Show the position in bytes."
+   },
+   {
+    "flags": [
+     "--binary-files"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "How to treat binary files: `binary`, `text`, `without-match`, `hex` or `with-hex`."
+   },
+   {
+    "flags": [
+     "--bool",
+     "-%"
+    ],
+    "description": "Read the pattern as a condition with `AND`, `OR`, `NOT` and brackets, for each line."
+   },
+   {
+    "flags": [
+     "-%%"
+    ],
+    "description": "Read the pattern as a condition with `AND`, `OR`, `NOT` and brackets, for each file."
+   },
+   {
+    "flags": [
+     "--break"
+    ],
+    "description": "Put an empty line between the results of two files."
+   },
+   {
+    "flags": [
+     "-C",
+     "--context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines around each match."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Show only the number of matching lines per file."
+   },
+   {
+    "flags": [
+     "--color",
+     "--colour"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "attached": "only",
+    "description": "Color the matches: `always`, `never` or `auto`."
+   },
+   {
+    "flags": [
+     "--colors",
+     "--colours"
+    ],
+    "arg": "colors",
+    "argType": "text",
+    "description": "Colors for the parts of the output, in the form of `GREP_COLORS`."
+   },
+   {
+    "flags": [
+     "--config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "attached": "only",
+    "description": "Read this settings file. Default: `.ugrep`."
+   },
+   {
+    "flags": [
+     "--no-config"
+    ],
+    "description": "Do not read the settings file `.ugrep`."
+   },
+   {
+    "flags": [
+     "--no-confirm"
+    ],
+    "description": "Do not ask before actions in the interactive mode."
+   },
+   {
+    "flags": [
+     "--cpp"
+    ],
+    "description": "Print the matches as C++ code."
+   },
+   {
+    "flags": [
+     "--csv"
+    ],
+    "description": "Print the matches as CSV."
+   },
+   {
+    "flags": [
+     "--json"
+    ],
+    "description": "Print the matches as JSON."
+   },
+   {
+    "flags": [
+     "--xml"
+    ],
+    "description": "Print the matches as XML."
+   },
+   {
+    "flags": [
+     "-D",
+     "--devices"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat devices: `read` or `skip`."
+   },
+   {
+    "flags": [
+     "-d",
+     "--directories"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat folders: `read`, `recurse` or `skip`."
+   },
+   {
+    "flags": [
+     "--delay"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How long the interactive mode waits after a key."
+   },
+   {
+    "flags": [
+     "--depth"
+    ],
+    "arg": "levels",
+    "argType": "text",
+    "description": "How many levels of folders to search, such as `2` or `2,3`. `-1` to `-9` are short forms."
+   },
+   {
+    "flags": [
+     "--dotall"
+    ],
+    "description": "`.` also matches line breaks."
+   },
+   {
+    "flags": [
+     "-E",
+     "--extended-regexp"
+    ],
+    "description": "Read the pattern as extended syntax. This is the default."
+   },
+   {
+    "flags": [
+     "-e",
+     "--regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Search for this pattern. Repeat it for more patterns."
+   },
+   {
+    "flags": [
+     "--encoding"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Text encoding of the files."
+   },
+   {
+    "flags": [
+     "--exclude"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Skip files whose name matches this form."
+   },
+   {
+    "flags": [
+     "--exclude-dir"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Skip folders whose name matches this form."
+   },
+   {
+    "flags": [
+     "--exclude-from"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Skip files and folders that match a form in this file."
+   },
+   {
+    "flags": [
+     "--exclude-fs"
+    ],
+    "arg": "mounts",
+    "argType": "text",
+    "description": "Skip these file systems."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fixed-strings"
+    ],
+    "description": "Read the pattern as plain text."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the patterns from this file, one per line."
+   },
+   {
+    "flags": [
+     "--files"
+    ],
+    "description": "With `--bool`, the whole file must fulfil the condition."
+   },
+   {
+    "flags": [
+     "--lines"
+    ],
+    "description": "With `--bool`, a single line must fulfil the condition. This is the default."
+   },
+   {
+    "flags": [
+     "--filter"
+    ],
+    "arg": "commands",
+    "argType": "text",
+    "description": "Convert files with these commands first, for example PDF files to text. ugrep runs the commands."
+   },
+   {
+    "flags": [
+     "--filter-magic-label"
+    ],
+    "arg": "label",
+    "argType": "text",
+    "description": "Name for files with a certain start, for use in `--filter`."
+   },
+   {
+    "flags": [
+     "--format"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "Print the matches in this form, with fields such as `%f` for the file and `%n` for the line."
+   },
+   {
+    "flags": [
+     "--free-space"
+    ],
+    "description": "Ignore spaces in the pattern."
+   },
+   {
+    "flags": [
+     "--from"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the names of the files to search from this file."
+   },
+   {
+    "flags": [
+     "-G",
+     "--basic-regexp"
+    ],
+    "description": "Read the pattern as basic syntax."
+   },
+   {
+    "flags": [
+     "-g",
+     "--glob",
+     "--iglob"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Search only files whose name matches this form. `^` or `!` before it skips them."
+   },
+   {
+    "flags": [
+     "--glob-ignore-case"
+    ],
+    "description": "Ignore capital and small letters in file names."
+   },
+   {
+    "flags": [
+     "--group-separator"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "attached": "only",
+    "description": "Text between groups of lines with `-A`, `-B` or `-C`."
+   },
+   {
+    "flags": [
+     "--no-group-separator"
+    ],
+    "description": "Show nothing between groups of lines."
+   },
+   {
+    "flags": [
+     "-H",
+     "--with-filename"
+    ],
+    "description": "Show the file name before each line."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-filename"
+    ],
+    "description": "Hide the file names."
+   },
+   {
+    "flags": [
+     "--heading",
+     "-+"
+    ],
+    "description": "Show the file name once, above its matches."
+   },
+   {
+    "flags": [
+     "--help",
+     "-?"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "--hexdump"
+    ],
+    "arg": "form",
+    "argType": "text",
+    "attached": "only",
+    "description": "Show matches as hexadecimal numbers, in this form."
+   },
+   {
+    "flags": [
+     "--hidden",
+     "-."
+    ],
+    "description": "Also search hidden files and folders."
+   },
+   {
+    "flags": [
+     "--hyperlink"
+    ],
+    "arg": "prefix",
+    "argType": "text",
+    "attached": "only",
+    "description": "Make the file names clickable."
+   },
+   {
+    "flags": [
+     "-I",
+     "--ignore-binary"
+    ],
+    "description": "Skip binary files."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "--ignore-files"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "attached": "only",
+    "description": "Skip files that `.gitignore`, or the named file, ignores."
+   },
+   {
+    "flags": [
+     "--no-ignore-files"
+    ],
+    "description": "Also search files that `.gitignore` ignores."
+   },
+   {
+    "flags": [
+     "--include"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Search only files whose name matches this form, e.g. `*.py`."
+   },
+   {
+    "flags": [
+     "--include-dir"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Search only folders whose name matches this form."
+   },
+   {
+    "flags": [
+     "--include-from"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Search only files that match a form in this file."
+   },
+   {
+    "flags": [
+     "--include-fs"
+    ],
+    "arg": "mounts",
+    "argType": "text",
+    "description": "Search only these file systems."
+   },
+   {
+    "flags": [
+     "--index"
+    ],
+    "description": "Use the index that `ugrep-indexer` made. This is faster."
+   },
+   {
+    "flags": [
+     "-J",
+     "--jobs"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Number of threads."
+   },
+   {
+    "flags": [
+     "-j",
+     "--smart-case"
+    ],
+    "description": "Ignore capital and small letters, unless the pattern has a capital letter."
+   },
+   {
+    "flags": [
+     "-K",
+     "--range"
+    ],
+    "arg": "lines",
+    "argType": "text",
+    "description": "Search only these lines, such as `1,10`."
+   },
+   {
+    "flags": [
+     "--min-line"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Begin at this line."
+   },
+   {
+    "flags": [
+     "--max-line"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop after this line."
+   },
+   {
+    "flags": [
+     "-k",
+     "--column-number"
+    ],
+    "description": "Show the column of the match."
+   },
+   {
+    "flags": [
+     "-L",
+     "--files-without-match"
+    ],
+    "description": "Show only the names of files without a match."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-matches"
+    ],
+    "description": "Show only the names of files with a match."
+   },
+   {
+    "flags": [
+     "--label"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name to show for the standard input."
+   },
+   {
+    "flags": [
+     "--line-buffered"
+    ],
+    "description": "Write each line at once."
+   },
+   {
+    "flags": [
+     "-M",
+     "--file-magic"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Search only files whose first bytes match this pattern."
+   },
+   {
+    "flags": [
+     "-m",
+     "--max-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop reading a file after this many matches. `2,5` needs at least 2."
+   },
+   {
+    "flags": [
+     "--min-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Show only files with at least this many matches."
+   },
+   {
+    "flags": [
+     "--match"
+    ],
+    "description": "Match every line."
+   },
+   {
+    "flags": [
+     "--max-files"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop after this many files with matches."
+   },
+   {
+    "flags": [
+     "--max-size"
+    ],
+    "arg": "size",
+    "argType": "text",
+    "description": "Search only files up to this size, e.g. `1mb`."
+   },
+   {
+    "flags": [
+     "--min-size"
+    ],
+    "arg": "size",
+    "argType": "text",
+    "description": "Search only files of at least this size."
+   },
+   {
+    "flags": [
+     "--mmap"
+    ],
+    "arg": "size",
+    "argType": "text",
+    "attached": "only",
+    "description": "Read files through memory maps."
+   },
+   {
+    "flags": [
+     "-N",
+     "--neg-regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Leave out matches of this pattern."
+   },
+   {
+    "flags": [
+     "-n",
+     "--line-number"
+    ],
+    "description": "Show line numbers."
+   },
+   {
+    "flags": [
+     "--null",
+     "-0"
+    ],
+    "description": "Put a zero byte after file names, for `xargs -0`."
+   },
+   {
+    "flags": [
+     "--null-data",
+     "-00"
+    ],
+    "description": "Lines end with a zero byte instead of a line break."
+   },
+   {
+    "flags": [
+     "-O",
+     "--file-extension"
+    ],
+    "arg": "extensions",
+    "argType": "text",
+    "description": "Search only files with these endings, e.g. `js,ts`."
+   },
+   {
+    "flags": [
+     "-o",
+     "--only-matching"
+    ],
+    "description": "Show only the parts that match."
+   },
+   {
+    "flags": [
+     "--only-line-number"
+    ],
+    "description": "Show only the line numbers."
+   },
+   {
+    "flags": [
+     "-P",
+     "--perl-regexp"
+    ],
+    "description": "Read the pattern as Perl syntax."
+   },
+   {
+    "flags": [
+     "-p",
+     "--no-dereference"
+    ],
+    "description": "Follow no symbolic links."
+   },
+   {
+    "flags": [
+     "--pager"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "attached": "only",
+    "description": "Show the results in this pager. Default: `less`."
+   },
+   {
+    "flags": [
+     "--pretty"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "attached": "only",
+    "description": "Output for people in a terminal: colors, headings and line numbers."
+   },
+   {
+    "flags": [
+     "-Q",
+     "--query"
+    ],
+    "arg": "delay",
+    "argType": "text",
+    "attached": "only",
+    "description": "Search interactively: the results change while you type."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet",
+     "--silent"
+    ],
+    "description": "Show nothing. The exit status tells whether there is a match."
+   },
+   {
+    "flags": [
+     "-R",
+     "--dereference-recursive"
+    ],
+    "description": "Search all files in folders and follow all symbolic links."
+   },
+   {
+    "flags": [
+     "-r",
+     "--recursive"
+    ],
+    "description": "Search all files in folders. This is the default without file names."
+   },
+   {
+    "flags": [
+     "--replace"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "Show this text in place of each match. The files do not change."
+   },
+   {
+    "flags": [
+     "-S",
+     "--dereference-files"
+    ],
+    "description": "Follow symbolic links to files, but not to folders."
+   },
+   {
+    "flags": [
+     "-s",
+     "--no-messages"
+    ],
+    "description": "Hide messages about files that cannot be read."
+   },
+   {
+    "flags": [
+     "--save-config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "attached": "only",
+    "description": "Write the options into a settings file. Default: `.ugrep`."
+   },
+   {
+    "flags": [
+     "--separator",
+     "--context-separator"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "attached": "only",
+    "description": "Text between file name, line number and line."
+   },
+   {
+    "flags": [
+     "--split"
+    ],
+    "description": "Begin the interactive mode with a preview of the file."
+   },
+   {
+    "flags": [
+     "--sort"
+    ],
+    "arg": "key",
+    "argType": "text",
+    "attached": "only",
+    "description": "Order of the files: `name`, `best`, `size`, `used`, `changed` or `created`. An `r` before it reverses the order."
+   },
+   {
+    "flags": [
+     "--stats"
+    ],
+    "description": "Show how many files were searched."
+   },
+   {
+    "flags": [
+     "-T",
+     "--initial-tab"
+    ],
+    "description": "Put a tab before the text of each line."
+   },
+   {
+    "flags": [
+     "-t",
+     "--file-type"
+    ],
+    "arg": "types",
+    "argType": "text",
+    "description": "Search only files of these types, e.g. `python`. `-tlist` shows all types."
+   },
+   {
+    "flags": [
+     "--tabs"
+    ],
+    "arg": "number",
+    "argType": "text",
+    "attached": "only",
+    "description": "Width of a tab for the columns."
+   },
+   {
+    "flags": [
+     "--tag"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "attached": "only",
+    "description": "Mark matches with this text instead of colors."
+   },
+   {
+    "flags": [
+     "--tree",
+     "-^"
+    ],
+    "description": "Show folders as a tree, together with `-l`, `-L` or `-c`."
+   },
+   {
+    "flags": [
+     "-U",
+     "--ascii",
+     "--binary"
+    ],
+    "description": "Compare bytes, not Unicode characters."
+   },
+   {
+    "flags": [
+     "-u",
+     "--ungroup"
+    ],
+    "description": "Show a line again for each further match in it."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-v",
+     "--invert-match"
+    ],
+    "description": "Show the lines that do not match."
+   },
+   {
+    "flags": [
+     "--view"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "attached": "only",
+    "description": "Command that shows a file in the interactive mode."
+   },
+   {
+    "flags": [
+     "-W",
+     "--with-hex"
+    ],
+    "description": "Show binary matches as hexadecimal numbers."
+   },
+   {
+    "flags": [
+     "-w",
+     "--word-regexp"
+    ],
+    "description": "Match whole words only."
+   },
+   {
+    "flags": [
+     "--width"
+    ],
+    "arg": "number",
+    "argType": "text",
+    "attached": "only",
+    "description": "Cut lines to this width."
+   },
+   {
+    "flags": [
+     "-X",
+     "--hex"
+    ],
+    "description": "Show all matches as hexadecimal numbers."
+   },
+   {
+    "flags": [
+     "-x",
+     "--line-regexp"
+    ],
+    "description": "Match whole lines only."
+   },
+   {
+    "flags": [
+     "-Y",
+     "--empty"
+    ],
+    "description": "Also accept empty matches."
+   },
+   {
+    "flags": [
+     "-y",
+     "--any-line",
+     "--passthru"
+    ],
+    "description": "Show all lines, and mark the ones that match."
+   },
+   {
+    "flags": [
+     "-Z",
+     "--fuzzy"
+    ],
+    "arg": "errors",
+    "argType": "text",
+    "attached": "only",
+    "description": "Also find similar texts, with this many wrong characters. Default: 1."
+   },
+   {
+    "flags": [
+     "-z",
+     "--decompress"
+    ],
+    "description": "Also search in compressed files and archives."
+   },
+   {
+    "flags": [
+     "--zmax"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many archives inside of archives to open."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "regex",
+    "description": "Regular expression in extended syntax."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File or folder to search. Without one, the current folder with all folders in it.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "grep",
+   "rg"
+  ],
+  "docs": "https://ugrep.com/",
+  "verification": {
+   "status": "curated",
+   "source": "ugrep 7.8 manual",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "ngrep",
+  "title": "Search in network traffic",
+  "description": "Shows network packets whose content matches a pattern. It needs the rights of root. Watch only networks where you are allowed to.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "ngrep",
+  "category": "network",
+  "options": [
+   {
+    "flags": [
+     "-h"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "description": "Do not print a `#` for each packet that does not match."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Also show empty packets."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show the packets that do not match."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "description": "Keep the rights of root. By default ngrep gives them up after the start."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Show the content as hexadecimal numbers and as text."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "description": "The pattern is a hexadecimal number."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "description": "Match whole words only."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "Do not switch the network card to promiscuous mode, so it sees only traffic of this computer."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Write each line at once."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Replay a recording with its original pauses."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "Show the time of each match."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "description": "Show the time since the last match. Twice: since the first match."
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "description": "The pattern matches within single lines only."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read packets from this recording (pcap) instead of the network."
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Also write the matching packets into this file (pcap)."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop after this many packets."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many packets after each match."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Read at most this many bytes of each packet."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Search only in this many bytes of each packet."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "form",
+    "argType": "text",
+    "description": "Form of the output: `normal`, `byline`, `single` or `none`."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Width of the output in columns."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Color the matches."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "description": "Show the content as UTF-8 text."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "character",
+    "argType": "text",
+    "description": "Character for bytes that cannot be printed. Default: `.`."
+   },
+   {
+    "flags": [
+     "-F"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the filter for packets from this file."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Show the number of the protocol."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "arg": "device",
+    "argType": "text",
+    "description": "Network device to watch, e.g. `eth0` or `any`."
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "description": "On Windows: list the network devices."
+   },
+   {
+    "flags": [
+     "-K"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Send this many packets that end each matching connection.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "description": "Show names of containers instead of their addresses."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "regex",
+    "description": "Regular expression to search for.",
+    "optional": true
+   },
+   {
+    "name": "filter",
+    "type": "text",
+    "description": "Which packets to read, in the language of `tcpdump`, e.g. `port 80`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only",
+   "privacy"
+  ],
+  "related": [
+   "tcpdump",
+   "grep"
+  ],
+  "docs": "https://github.com/jpr5/ngrep",
+  "verification": {
+   "status": "curated",
+   "source": "ngrep source (ngrep.c)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "pgrep",
+  "title": "Find processes by name",
+  "description": "Shows the IDs of processes whose name matches a pattern. Unlike `ps | grep`, it does not find itself.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "procps-ng",
+  "category": "system-control",
+  "options": [
+   {
+    "flags": [
+     "-d",
+     "--delimiter"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between the process IDs. Default: a line break."
+   },
+   {
+    "flags": [
+     "-l",
+     "--list-name"
+    ],
+    "description": "Also show the name of the process."
+   },
+   {
+    "flags": [
+     "-a",
+     "--list-full"
+    ],
+    "description": "Also show the whole command line."
+   },
+   {
+    "flags": [
+     "-v",
+     "--inverse"
+    ],
+    "description": "Select the processes that do not match."
+   },
+   {
+    "flags": [
+     "-w",
+     "--lightweight"
+    ],
+    "description": "Show the IDs of all threads."
+   },
+   {
+    "flags": [
+     "--quiet"
+    ],
+    "description": "Show nothing. The exit status tells whether there is a match."
+   },
+   {
+    "flags": [
+     "-Q",
+     "--shell-quote"
+    ],
+    "description": "Quote the command line so that a shell can read it."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Show the number of matching processes."
+   },
+   {
+    "flags": [
+     "-f",
+     "--full"
+    ],
+    "description": "Compare the pattern with the whole command line, not only with the name."
+   },
+   {
+    "flags": [
+     "-g",
+     "--pgroup"
+    ],
+    "arg": "ids",
+    "argType": "text",
+    "description": "Only processes of these process groups."
+   },
+   {
+    "flags": [
+     "-G",
+     "--group"
+    ],
+    "arg": "groups",
+    "argType": "text",
+    "description": "Only processes with these real groups."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "-n",
+     "--newest"
+    ],
+    "description": "Only the newest matching process."
+   },
+   {
+    "flags": [
+     "-o",
+     "--oldest"
+    ],
+    "description": "Only the oldest matching process."
+   },
+   {
+    "flags": [
+     "-O",
+     "--older"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Only processes that are older than this many seconds."
+   },
+   {
+    "flags": [
+     "-p",
+     "--pid"
+    ],
+    "arg": "ids",
+    "argType": "text",
+    "description": "Only these process IDs."
+   },
+   {
+    "flags": [
+     "-P",
+     "--parent"
+    ],
+    "arg": "ids",
+    "argType": "text",
+    "description": "Only children of these processes."
+   },
+   {
+    "flags": [
+     "-s",
+     "--session"
+    ],
+    "arg": "ids",
+    "argType": "text",
+    "description": "Only processes of these sessions."
+   },
+   {
+    "flags": [
+     "-t",
+     "--terminal"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Only processes of these terminals."
+   },
+   {
+    "flags": [
+     "-u",
+     "--euid"
+    ],
+    "arg": "users",
+    "argType": "text",
+    "description": "Only processes that run with the rights of these users."
+   },
+   {
+    "flags": [
+     "-U",
+     "--uid"
+    ],
+    "arg": "users",
+    "argType": "text",
+    "description": "Only processes that these users started."
+   },
+   {
+    "flags": [
+     "-x",
+     "--exact"
+    ],
+    "description": "The whole name must match."
+   },
+   {
+    "flags": [
+     "-F",
+     "--pidfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read process IDs from this file."
+   },
+   {
+    "flags": [
+     "-L",
+     "--logpidfile"
+    ],
+    "description": "Fail if the file with the process IDs is not locked."
+   },
+   {
+    "flags": [
+     "-r",
+     "--runstates"
+    ],
+    "arg": "states",
+    "argType": "text",
+    "description": "Only processes in these states, e.g. `S,Z`."
+   },
+   {
+    "flags": [
+     "-A",
+     "--ignore-ancestors"
+    ],
+    "description": "Leave out the programs that started this command."
+   },
+   {
+    "flags": [
+     "--cgroup"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Only processes in these control groups."
+   },
+   {
+    "flags": [
+     "--ns"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Only processes in the same namespaces as this process."
+   },
+   {
+    "flags": [
+     "--nslist"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Namespaces that `--ns` compares."
+   },
+   {
+    "flags": [
+     "--env"
+    ],
+    "arg": "variables",
+    "argType": "text",
+    "description": "Only processes with these environment variables."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "regex",
+    "description": "Regular expression in extended syntax for the name of the process.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "pkill",
+   "ps",
+   "kill"
+  ],
+  "docs": "https://gitlab.com/procps-ng/procps",
+  "verification": {
+   "status": "curated",
+   "source": "procps-ng source (src/pgrep.c)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "pkill",
+  "title": "Stop processes by name",
+  "description": "Sends a signal to all processes whose name matches a pattern. The default signal `TERM` asks them to stop. Test the pattern with `pgrep` first.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "procps-ng",
+  "category": "system-control",
+  "options": [
+   {
+    "flags": [
+     "-9",
+     "-KILL",
+     "-SIGKILL"
+    ],
+    "description": "Send `KILL`: the processes end at once and cannot save anything.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "-15",
+     "-TERM",
+     "-SIGTERM"
+    ],
+    "description": "Send `TERM`: ask the processes to stop. This is the default."
+   },
+   {
+    "flags": [
+     "-1",
+     "-HUP",
+     "-SIGHUP"
+    ],
+    "description": "Send `HUP`: many services read their settings again."
+   },
+   {
+    "flags": [
+     "-2",
+     "-INT",
+     "-SIGINT"
+    ],
+    "description": "Send `INT`, like Ctrl+C."
+   },
+   {
+    "flags": [
+     "-USR1",
+     "-SIGUSR1"
+    ],
+    "description": "Send `USR1`. The program decides what it means."
+   },
+   {
+    "flags": [
+     "-USR2",
+     "-SIGUSR2"
+    ],
+    "description": "Send `USR2`. The program decides what it means."
+   },
+   {
+    "flags": [
+     "-STOP",
+     "-SIGSTOP"
+    ],
+    "description": "Send `STOP`: pause the processes."
+   },
+   {
+    "flags": [
+     "-CONT",
+     "-SIGCONT"
+    ],
+    "description": "Send `CONT`: let paused processes go on."
+   },
+   {
+    "flags": [
+     "--signal"
+    ],
+    "arg": "signal",
+    "argType": "text",
+    "description": "Signal to send. Default: `TERM`."
+   },
+   {
+    "flags": [
+     "-H",
+     "--require-handler"
+    ],
+    "description": "Only processes that handle this signal."
+   },
+   {
+    "flags": [
+     "-q",
+     "--queue"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Send this number along with the signal."
+   },
+   {
+    "flags": [
+     "-e",
+     "--echo"
+    ],
+    "description": "Show what is stopped."
+   },
+   {
+    "flags": [
+     "-m",
+     "--mrelease"
+    ],
+    "description": "Free the memory of the process at once."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Show the number of matching processes."
+   },
+   {
+    "flags": [
+     "-f",
+     "--full"
+    ],
+    "description": "Compare the pattern with the whole command line, not only with the name."
+   },
+   {
+    "flags": [
+     "-g",
+     "--pgroup"
+    ],
+    "arg": "ids",
+    "argType": "text",
+    "description": "Only processes of these process groups."
+   },
+   {
+    "flags": [
+     "-G",
+     "--group"
+    ],
+    "arg": "groups",
+    "argType": "text",
+    "description": "Only processes with these real groups."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "-n",
+     "--newest"
+    ],
+    "description": "Only the newest matching process."
+   },
+   {
+    "flags": [
+     "-o",
+     "--oldest"
+    ],
+    "description": "Only the oldest matching process."
+   },
+   {
+    "flags": [
+     "-O",
+     "--older"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Only processes that are older than this many seconds."
+   },
+   {
+    "flags": [
+     "-p",
+     "--pid"
+    ],
+    "arg": "ids",
+    "argType": "text",
+    "description": "Only these process IDs."
+   },
+   {
+    "flags": [
+     "-P",
+     "--parent"
+    ],
+    "arg": "ids",
+    "argType": "text",
+    "description": "Only children of these processes."
+   },
+   {
+    "flags": [
+     "-s",
+     "--session"
+    ],
+    "arg": "ids",
+    "argType": "text",
+    "description": "Only processes of these sessions."
+   },
+   {
+    "flags": [
+     "-t",
+     "--terminal"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Only processes of these terminals."
+   },
+   {
+    "flags": [
+     "-u",
+     "--euid"
+    ],
+    "arg": "users",
+    "argType": "text",
+    "description": "Only processes that run with the rights of these users."
+   },
+   {
+    "flags": [
+     "-U",
+     "--uid"
+    ],
+    "arg": "users",
+    "argType": "text",
+    "description": "Only processes that these users started."
+   },
+   {
+    "flags": [
+     "-x",
+     "--exact"
+    ],
+    "description": "The whole name must match."
+   },
+   {
+    "flags": [
+     "-F",
+     "--pidfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read process IDs from this file."
+   },
+   {
+    "flags": [
+     "-L",
+     "--logpidfile"
+    ],
+    "description": "Fail if the file with the process IDs is not locked."
+   },
+   {
+    "flags": [
+     "-r",
+     "--runstates"
+    ],
+    "arg": "states",
+    "argType": "text",
+    "description": "Only processes in these states, e.g. `S,Z`."
+   },
+   {
+    "flags": [
+     "-A",
+     "--ignore-ancestors"
+    ],
+    "description": "Leave out the programs that started this command."
+   },
+   {
+    "flags": [
+     "--cgroup"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Only processes in these control groups."
+   },
+   {
+    "flags": [
+     "--ns"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Only processes in the same namespaces as this process."
+   },
+   {
+    "flags": [
+     "--nslist"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Namespaces that `--ns` compares."
+   },
+   {
+    "flags": [
+     "--env"
+    ],
+    "arg": "variables",
+    "argType": "text",
+    "description": "Only processes with these environment variables."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "regex",
+    "description": "Regular expression in extended syntax for the name of the process.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "system-modification"
+  ],
+  "related": [
+   "pgrep",
+   "kill",
+   "killall"
+  ],
+  "docs": "https://gitlab.com/procps-ng/procps",
+  "verification": {
+   "status": "curated",
+   "source": "procps-ng source (src/pgrep.c)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "ug",
+  "title": "Fast search for people",
+  "description": "Same as `ugrep` with output for people: colors, headings, sorted files, and the settings of `.ugrep`.",
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "ugrep 7.8",
+  "category": "search-find",
+  "options": [
+   {
+    "flags": [
+     "-A",
+     "--after-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines after each match."
+   },
+   {
+    "flags": [
+     "-a",
+     "--text"
+    ],
+    "description": "Treat binary files as text."
+   },
+   {
+    "flags": [
+     "--all",
+     "-@"
+    ],
+    "description": "Search all files, also binary and ignored ones, but no hidden ones."
+   },
+   {
+    "flags": [
+     "--and"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "The lines, or with `--files` the files, must also match this pattern."
+   },
+   {
+    "flags": [
+     "--andnot"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "The lines must not match this pattern."
+   },
+   {
+    "flags": [
+     "--not"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Also accept lines that do not match this pattern."
+   },
+   {
+    "flags": [
+     "-B",
+     "--before-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines before each match."
+   },
+   {
+    "flags": [
+     "-b",
+     "--byte-offset"
+    ],
+    "description": "Show the position in bytes."
+   },
+   {
+    "flags": [
+     "--binary-files"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "How to treat binary files: `binary`, `text`, `without-match`, `hex` or `with-hex`."
+   },
+   {
+    "flags": [
+     "--bool",
+     "-%"
+    ],
+    "description": "Read the pattern as a condition with `AND`, `OR`, `NOT` and brackets, for each line."
+   },
+   {
+    "flags": [
+     "-%%"
+    ],
+    "description": "Read the pattern as a condition with `AND`, `OR`, `NOT` and brackets, for each file."
+   },
+   {
+    "flags": [
+     "--break"
+    ],
+    "description": "Put an empty line between the results of two files."
+   },
+   {
+    "flags": [
+     "-C",
+     "--context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines around each match."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Show only the number of matching lines per file."
+   },
+   {
+    "flags": [
+     "--color",
+     "--colour"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "attached": "only",
+    "description": "Color the matches: `always`, `never` or `auto`."
+   },
+   {
+    "flags": [
+     "--colors",
+     "--colours"
+    ],
+    "arg": "colors",
+    "argType": "text",
+    "description": "Colors for the parts of the output, in the form of `GREP_COLORS`."
+   },
+   {
+    "flags": [
+     "--config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "attached": "only",
+    "description": "Read this settings file. Default: `.ugrep`."
+   },
+   {
+    "flags": [
+     "--no-config"
+    ],
+    "description": "Do not read the settings file `.ugrep`."
+   },
+   {
+    "flags": [
+     "--no-confirm"
+    ],
+    "description": "Do not ask before actions in the interactive mode."
+   },
+   {
+    "flags": [
+     "--cpp"
+    ],
+    "description": "Print the matches as C++ code."
+   },
+   {
+    "flags": [
+     "--csv"
+    ],
+    "description": "Print the matches as CSV."
+   },
+   {
+    "flags": [
+     "--json"
+    ],
+    "description": "Print the matches as JSON."
+   },
+   {
+    "flags": [
+     "--xml"
+    ],
+    "description": "Print the matches as XML."
+   },
+   {
+    "flags": [
+     "-D",
+     "--devices"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat devices: `read` or `skip`."
+   },
+   {
+    "flags": [
+     "-d",
+     "--directories"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat folders: `read`, `recurse` or `skip`."
+   },
+   {
+    "flags": [
+     "--delay"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How long the interactive mode waits after a key."
+   },
+   {
+    "flags": [
+     "--depth"
+    ],
+    "arg": "levels",
+    "argType": "text",
+    "description": "How many levels of folders to search, such as `2` or `2,3`. `-1` to `-9` are short forms."
+   },
+   {
+    "flags": [
+     "--dotall"
+    ],
+    "description": "`.` also matches line breaks."
+   },
+   {
+    "flags": [
+     "-E",
+     "--extended-regexp"
+    ],
+    "description": "Read the pattern as extended syntax. This is the default."
+   },
+   {
+    "flags": [
+     "-e",
+     "--regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Search for this pattern. Repeat it for more patterns."
+   },
+   {
+    "flags": [
+     "--encoding"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Text encoding of the files."
+   },
+   {
+    "flags": [
+     "--exclude"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Skip files whose name matches this form."
+   },
+   {
+    "flags": [
+     "--exclude-dir"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Skip folders whose name matches this form."
+   },
+   {
+    "flags": [
+     "--exclude-from"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Skip files and folders that match a form in this file."
+   },
+   {
+    "flags": [
+     "--exclude-fs"
+    ],
+    "arg": "mounts",
+    "argType": "text",
+    "description": "Skip these file systems."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fixed-strings"
+    ],
+    "description": "Read the pattern as plain text."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the patterns from this file, one per line."
+   },
+   {
+    "flags": [
+     "--files"
+    ],
+    "description": "With `--bool`, the whole file must fulfil the condition."
+   },
+   {
+    "flags": [
+     "--lines"
+    ],
+    "description": "With `--bool`, a single line must fulfil the condition. This is the default."
+   },
+   {
+    "flags": [
+     "--filter"
+    ],
+    "arg": "commands",
+    "argType": "text",
+    "description": "Convert files with these commands first, for example PDF files to text. ugrep runs the commands."
+   },
+   {
+    "flags": [
+     "--filter-magic-label"
+    ],
+    "arg": "label",
+    "argType": "text",
+    "description": "Name for files with a certain start, for use in `--filter`."
+   },
+   {
+    "flags": [
+     "--format"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "Print the matches in this form, with fields such as `%f` for the file and `%n` for the line."
+   },
+   {
+    "flags": [
+     "--free-space"
+    ],
+    "description": "Ignore spaces in the pattern."
+   },
+   {
+    "flags": [
+     "--from"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the names of the files to search from this file."
+   },
+   {
+    "flags": [
+     "-G",
+     "--basic-regexp"
+    ],
+    "description": "Read the pattern as basic syntax."
+   },
+   {
+    "flags": [
+     "-g",
+     "--glob",
+     "--iglob"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Search only files whose name matches this form. `^` or `!` before it skips them."
+   },
+   {
+    "flags": [
+     "--glob-ignore-case"
+    ],
+    "description": "Ignore capital and small letters in file names."
+   },
+   {
+    "flags": [
+     "--group-separator"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "attached": "only",
+    "description": "Text between groups of lines with `-A`, `-B` or `-C`."
+   },
+   {
+    "flags": [
+     "--no-group-separator"
+    ],
+    "description": "Show nothing between groups of lines."
+   },
+   {
+    "flags": [
+     "-H",
+     "--with-filename"
+    ],
+    "description": "Show the file name before each line."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-filename"
+    ],
+    "description": "Hide the file names."
+   },
+   {
+    "flags": [
+     "--heading",
+     "-+"
+    ],
+    "description": "Show the file name once, above its matches."
+   },
+   {
+    "flags": [
+     "--help",
+     "-?"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "--hexdump"
+    ],
+    "arg": "form",
+    "argType": "text",
+    "attached": "only",
+    "description": "Show matches as hexadecimal numbers, in this form."
+   },
+   {
+    "flags": [
+     "--hidden",
+     "-."
+    ],
+    "description": "Also search hidden files and folders."
+   },
+   {
+    "flags": [
+     "--hyperlink"
+    ],
+    "arg": "prefix",
+    "argType": "text",
+    "attached": "only",
+    "description": "Make the file names clickable."
+   },
+   {
+    "flags": [
+     "-I",
+     "--ignore-binary"
+    ],
+    "description": "Skip binary files."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "--ignore-files"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "attached": "only",
+    "description": "Skip files that `.gitignore`, or the named file, ignores."
+   },
+   {
+    "flags": [
+     "--no-ignore-files"
+    ],
+    "description": "Also search files that `.gitignore` ignores."
+   },
+   {
+    "flags": [
+     "--include"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Search only files whose name matches this form, e.g. `*.py`."
+   },
+   {
+    "flags": [
+     "--include-dir"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Search only folders whose name matches this form."
+   },
+   {
+    "flags": [
+     "--include-from"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Search only files that match a form in this file."
+   },
+   {
+    "flags": [
+     "--include-fs"
+    ],
+    "arg": "mounts",
+    "argType": "text",
+    "description": "Search only these file systems."
+   },
+   {
+    "flags": [
+     "--index"
+    ],
+    "description": "Use the index that `ugrep-indexer` made. This is faster."
+   },
+   {
+    "flags": [
+     "-J",
+     "--jobs"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Number of threads."
+   },
+   {
+    "flags": [
+     "-j",
+     "--smart-case"
+    ],
+    "description": "Ignore capital and small letters, unless the pattern has a capital letter."
+   },
+   {
+    "flags": [
+     "-K",
+     "--range"
+    ],
+    "arg": "lines",
+    "argType": "text",
+    "description": "Search only these lines, such as `1,10`."
+   },
+   {
+    "flags": [
+     "--min-line"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Begin at this line."
+   },
+   {
+    "flags": [
+     "--max-line"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop after this line."
+   },
+   {
+    "flags": [
+     "-k",
+     "--column-number"
+    ],
+    "description": "Show the column of the match."
+   },
+   {
+    "flags": [
+     "-L",
+     "--files-without-match"
+    ],
+    "description": "Show only the names of files without a match."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-matches"
+    ],
+    "description": "Show only the names of files with a match."
+   },
+   {
+    "flags": [
+     "--label"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name to show for the standard input."
+   },
+   {
+    "flags": [
+     "--line-buffered"
+    ],
+    "description": "Write each line at once."
+   },
+   {
+    "flags": [
+     "-M",
+     "--file-magic"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Search only files whose first bytes match this pattern."
+   },
+   {
+    "flags": [
+     "-m",
+     "--max-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop reading a file after this many matches. `2,5` needs at least 2."
+   },
+   {
+    "flags": [
+     "--min-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Show only files with at least this many matches."
+   },
+   {
+    "flags": [
+     "--match"
+    ],
+    "description": "Match every line."
+   },
+   {
+    "flags": [
+     "--max-files"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop after this many files with matches."
+   },
+   {
+    "flags": [
+     "--max-size"
+    ],
+    "arg": "size",
+    "argType": "text",
+    "description": "Search only files up to this size, e.g. `1mb`."
+   },
+   {
+    "flags": [
+     "--min-size"
+    ],
+    "arg": "size",
+    "argType": "text",
+    "description": "Search only files of at least this size."
+   },
+   {
+    "flags": [
+     "--mmap"
+    ],
+    "arg": "size",
+    "argType": "text",
+    "attached": "only",
+    "description": "Read files through memory maps."
+   },
+   {
+    "flags": [
+     "-N",
+     "--neg-regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Leave out matches of this pattern."
+   },
+   {
+    "flags": [
+     "-n",
+     "--line-number"
+    ],
+    "description": "Show line numbers."
+   },
+   {
+    "flags": [
+     "--null",
+     "-0"
+    ],
+    "description": "Put a zero byte after file names, for `xargs -0`."
+   },
+   {
+    "flags": [
+     "--null-data",
+     "-00"
+    ],
+    "description": "Lines end with a zero byte instead of a line break."
+   },
+   {
+    "flags": [
+     "-O",
+     "--file-extension"
+    ],
+    "arg": "extensions",
+    "argType": "text",
+    "description": "Search only files with these endings, e.g. `js,ts`."
+   },
+   {
+    "flags": [
+     "-o",
+     "--only-matching"
+    ],
+    "description": "Show only the parts that match."
+   },
+   {
+    "flags": [
+     "--only-line-number"
+    ],
+    "description": "Show only the line numbers."
+   },
+   {
+    "flags": [
+     "-P",
+     "--perl-regexp"
+    ],
+    "description": "Read the pattern as Perl syntax."
+   },
+   {
+    "flags": [
+     "-p",
+     "--no-dereference"
+    ],
+    "description": "Follow no symbolic links."
+   },
+   {
+    "flags": [
+     "--pager"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "attached": "only",
+    "description": "Show the results in this pager. Default: `less`."
+   },
+   {
+    "flags": [
+     "--pretty"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "attached": "only",
+    "description": "Output for people in a terminal: colors, headings and line numbers."
+   },
+   {
+    "flags": [
+     "-Q",
+     "--query"
+    ],
+    "arg": "delay",
+    "argType": "text",
+    "attached": "only",
+    "description": "Search interactively: the results change while you type."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet",
+     "--silent"
+    ],
+    "description": "Show nothing. The exit status tells whether there is a match."
+   },
+   {
+    "flags": [
+     "-R",
+     "--dereference-recursive"
+    ],
+    "description": "Search all files in folders and follow all symbolic links."
+   },
+   {
+    "flags": [
+     "-r",
+     "--recursive"
+    ],
+    "description": "Search all files in folders. This is the default without file names."
+   },
+   {
+    "flags": [
+     "--replace"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "Show this text in place of each match. The files do not change."
+   },
+   {
+    "flags": [
+     "-S",
+     "--dereference-files"
+    ],
+    "description": "Follow symbolic links to files, but not to folders."
+   },
+   {
+    "flags": [
+     "-s",
+     "--no-messages"
+    ],
+    "description": "Hide messages about files that cannot be read."
+   },
+   {
+    "flags": [
+     "--save-config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "attached": "only",
+    "description": "Write the options into a settings file. Default: `.ugrep`."
+   },
+   {
+    "flags": [
+     "--separator",
+     "--context-separator"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "attached": "only",
+    "description": "Text between file name, line number and line."
+   },
+   {
+    "flags": [
+     "--split"
+    ],
+    "description": "Begin the interactive mode with a preview of the file."
+   },
+   {
+    "flags": [
+     "--sort"
+    ],
+    "arg": "key",
+    "argType": "text",
+    "attached": "only",
+    "description": "Order of the files: `name`, `best`, `size`, `used`, `changed` or `created`. An `r` before it reverses the order."
+   },
+   {
+    "flags": [
+     "--stats"
+    ],
+    "description": "Show how many files were searched."
+   },
+   {
+    "flags": [
+     "-T",
+     "--initial-tab"
+    ],
+    "description": "Put a tab before the text of each line."
+   },
+   {
+    "flags": [
+     "-t",
+     "--file-type"
+    ],
+    "arg": "types",
+    "argType": "text",
+    "description": "Search only files of these types, e.g. `python`. `-tlist` shows all types."
+   },
+   {
+    "flags": [
+     "--tabs"
+    ],
+    "arg": "number",
+    "argType": "text",
+    "attached": "only",
+    "description": "Width of a tab for the columns."
+   },
+   {
+    "flags": [
+     "--tag"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "attached": "only",
+    "description": "Mark matches with this text instead of colors."
+   },
+   {
+    "flags": [
+     "--tree",
+     "-^"
+    ],
+    "description": "Show folders as a tree, together with `-l`, `-L` or `-c`."
+   },
+   {
+    "flags": [
+     "-U",
+     "--ascii",
+     "--binary"
+    ],
+    "description": "Compare bytes, not Unicode characters."
+   },
+   {
+    "flags": [
+     "-u",
+     "--ungroup"
+    ],
+    "description": "Show a line again for each further match in it."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-v",
+     "--invert-match"
+    ],
+    "description": "Show the lines that do not match."
+   },
+   {
+    "flags": [
+     "--view"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "attached": "only",
+    "description": "Command that shows a file in the interactive mode."
+   },
+   {
+    "flags": [
+     "-W",
+     "--with-hex"
+    ],
+    "description": "Show binary matches as hexadecimal numbers."
+   },
+   {
+    "flags": [
+     "-w",
+     "--word-regexp"
+    ],
+    "description": "Match whole words only."
+   },
+   {
+    "flags": [
+     "--width"
+    ],
+    "arg": "number",
+    "argType": "text",
+    "attached": "only",
+    "description": "Cut lines to this width."
+   },
+   {
+    "flags": [
+     "-X",
+     "--hex"
+    ],
+    "description": "Show all matches as hexadecimal numbers."
+   },
+   {
+    "flags": [
+     "-x",
+     "--line-regexp"
+    ],
+    "description": "Match whole lines only."
+   },
+   {
+    "flags": [
+     "-Y",
+     "--empty"
+    ],
+    "description": "Also accept empty matches."
+   },
+   {
+    "flags": [
+     "-y",
+     "--any-line",
+     "--passthru"
+    ],
+    "description": "Show all lines, and mark the ones that match."
+   },
+   {
+    "flags": [
+     "-Z",
+     "--fuzzy"
+    ],
+    "arg": "errors",
+    "argType": "text",
+    "attached": "only",
+    "description": "Also find similar texts, with this many wrong characters. Default: 1."
+   },
+   {
+    "flags": [
+     "-z",
+     "--decompress"
+    ],
+    "description": "Also search in compressed files and archives."
+   },
+   {
+    "flags": [
+     "--zmax"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many archives inside of archives to open."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "regex",
+    "description": "Regular expression in extended syntax."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File or folder to search. Without one, the current folder with all folders in it.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "ugrep",
+   "rg"
+  ],
+  "docs": "https://ugrep.com/",
+  "verification": {
+   "status": "curated",
+   "source": "ugrep 7.8 manual",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "zipgrep",
+  "title": "Search text in a ZIP file",
+  "description": "Searches in the files of a ZIP archive with `unzip` and `egrep`. The options go to `egrep`.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "Info-ZIP",
+  "category": "search-find",
+  "options": [
+   {
+    "flags": [
+     "-E",
+     "--extended-regexp"
+    ],
+    "description": "Read the pattern as extended syntax: `+`, `?`, a vertical bar, `{ }` and `( )` work without a backslash."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fixed-strings"
+    ],
+    "description": "Read the pattern as plain text. No sign has a special meaning."
+   },
+   {
+    "flags": [
+     "-G",
+     "--basic-regexp"
+    ],
+    "description": "Read the pattern as basic syntax. This is the default."
+   },
+   {
+    "flags": [
+     "-P",
+     "--perl-regexp"
+    ],
+    "description": "Read the pattern as Perl syntax, with `\\d`, `.*?` and look-around."
+   },
+   {
+    "flags": [
+     "-e",
+     "--regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Search for this pattern. Repeat it for more patterns."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the patterns from this file, one per line."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "--no-ignore-case"
+    ],
+    "description": "Turn `-i` off again."
+   },
+   {
+    "flags": [
+     "-v",
+     "--invert-match"
+    ],
+    "description": "Show the lines that do not match."
+   },
+   {
+    "flags": [
+     "-w",
+     "--word-regexp"
+    ],
+    "description": "Match whole words only."
+   },
+   {
+    "flags": [
+     "-x",
+     "--line-regexp"
+    ],
+    "description": "Match whole lines only."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Show only the number of matching lines per file."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-matches"
+    ],
+    "description": "Show only the names of files with a match."
+   },
+   {
+    "flags": [
+     "-L",
+     "--files-without-match"
+    ],
+    "description": "Show only the names of files without a match."
+   },
+   {
+    "flags": [
+     "-m",
+     "--max-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop reading a file after this many matching lines."
+   },
+   {
+    "flags": [
+     "-o",
+     "--only-matching"
+    ],
+    "description": "Show only the parts that match, each on its own line."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet",
+     "--silent"
+    ],
+    "description": "Show nothing. The exit status tells whether there is a match."
+   },
+   {
+    "flags": [
+     "-s",
+     "--no-messages"
+    ],
+    "description": "Hide messages about files that are missing or cannot be read."
+   },
+   {
+    "flags": [
+     "-b",
+     "--byte-offset"
+    ],
+    "description": "Show the position in bytes before each line."
+   },
+   {
+    "flags": [
+     "-H",
+     "--with-filename"
+    ],
+    "description": "Show the file name before each line."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-filename"
+    ],
+    "description": "Hide the file names."
+   },
+   {
+    "flags": [
+     "--label"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name to show for the standard input."
+   },
+   {
+    "flags": [
+     "-n",
+     "--line-number"
+    ],
+    "description": "Show line numbers."
+   },
+   {
+    "flags": [
+     "-T",
+     "--initial-tab"
+    ],
+    "description": "Start the text of each line at a tab stop."
+   },
+   {
+    "flags": [
+     "-Z",
+     "--null"
+    ],
+    "description": "Put a zero byte after file names, for `xargs -0`."
+   },
+   {
+    "flags": [
+     "-A",
+     "--after-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines after each match."
+   },
+   {
+    "flags": [
+     "-B",
+     "--before-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines before each match."
+   },
+   {
+    "flags": [
+     "-C",
+     "--context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines around each match."
+   },
+   {
+    "flags": [
+     "--group-separator"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between groups of lines with `-A`, `-B` or `-C`."
+   },
+   {
+    "flags": [
+     "--no-group-separator"
+    ],
+    "description": "Show nothing between groups of lines."
+   },
+   {
+    "flags": [
+     "-a",
+     "--text"
+    ],
+    "description": "Treat binary files as text."
+   },
+   {
+    "flags": [
+     "--binary-files"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "How to treat binary files: `binary`, `text` or `without-match`."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Skip binary files."
+   },
+   {
+    "flags": [
+     "-D",
+     "--devices"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat devices: `read` or `skip`."
+   },
+   {
+    "flags": [
+     "-d",
+     "--directories"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat folders: `read`, `recurse` or `skip`."
+   },
+   {
+    "flags": [
+     "--include"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Search only files whose name matches this form, e.g. `*.py`."
+   },
+   {
+    "flags": [
+     "--exclude"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Skip files whose name matches this form."
+   },
+   {
+    "flags": [
+     "--exclude-from"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Skip files that match a form in this file."
+   },
+   {
+    "flags": [
+     "--exclude-dir"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "Skip folders whose name matches this form."
+   },
+   {
+    "flags": [
+     "-r",
+     "--recursive"
+    ],
+    "description": "Search all files in folders. Follow symbolic links only if they are given on the command line."
+   },
+   {
+    "flags": [
+     "-R",
+     "--dereference-recursive"
+    ],
+    "description": "Search all files in folders and follow all symbolic links."
+   },
+   {
+    "flags": [
+     "--line-buffered"
+    ],
+    "description": "Write each line at once, for example in a pipe behind `tail -f`."
+   },
+   {
+    "flags": [
+     "-U",
+     "--binary"
+    ],
+    "description": "Do not remove carriage returns (Windows)."
+   },
+   {
+    "flags": [
+     "-z",
+     "--null-data"
+    ],
+    "description": "Lines end with a zero byte instead of a line break."
+   },
+   {
+    "flags": [
+     "--color",
+     "--colour"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "description": "Color the matches: `always`, `never` or `auto`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "regex",
+    "description": "Regular expression in extended syntax."
+   },
+   {
+    "name": "archive",
+    "type": "file",
+    "description": "ZIP file."
+   },
+   {
+    "name": "member",
+    "type": "pattern",
+    "description": "Only these files in the archive. `*` works here.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "unzip",
+   "egrep"
+  ],
+  "docs": "https://infozip.sourceforge.net/",
+  "verification": {
+   "status": "curated",
+   "source": "Info-ZIP: zipgrep",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "lzfgrep",
+  "title": "Search text in lzma files",
+  "description": "Searches in files that `lzma` compressed, without unpacking them on the disk for plain text. Same as `lzgrep -F`.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "XZ Utils",
+  "category": "search-find",
+  "options": [
+   {
+    "flags": [
+     "-E",
+     "--extended-regexp"
+    ],
+    "description": "Read the pattern as extended syntax: `+`, `?`, a vertical bar, `{ }` and `( )` work without a backslash."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fixed-strings"
+    ],
+    "description": "Read the pattern as plain text. No sign has a special meaning."
+   },
+   {
+    "flags": [
+     "-G",
+     "--basic-regexp"
+    ],
+    "description": "Read the pattern as basic syntax. This is the default."
+   },
+   {
+    "flags": [
+     "-P",
+     "--perl-regexp"
+    ],
+    "description": "Read the pattern as Perl syntax, with `\\d`, `.*?` and look-around."
+   },
+   {
+    "flags": [
+     "-e",
+     "--regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Search for this pattern. Repeat it for more patterns."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the patterns from this file, one per line."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "--no-ignore-case"
+    ],
+    "description": "Turn `-i` off again."
+   },
+   {
+    "flags": [
+     "-v",
+     "--invert-match"
+    ],
+    "description": "Show the lines that do not match."
+   },
+   {
+    "flags": [
+     "-w",
+     "--word-regexp"
+    ],
+    "description": "Match whole words only."
+   },
+   {
+    "flags": [
+     "-x",
+     "--line-regexp"
+    ],
+    "description": "Match whole lines only."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Show only the number of matching lines per file."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-matches"
+    ],
+    "description": "Show only the names of files with a match."
+   },
+   {
+    "flags": [
+     "-L",
+     "--files-without-match"
+    ],
+    "description": "Show only the names of files without a match."
+   },
+   {
+    "flags": [
+     "-m",
+     "--max-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop reading a file after this many matching lines."
+   },
+   {
+    "flags": [
+     "-o",
+     "--only-matching"
+    ],
+    "description": "Show only the parts that match, each on its own line."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet",
+     "--silent"
+    ],
+    "description": "Show nothing. The exit status tells whether there is a match."
+   },
+   {
+    "flags": [
+     "-s",
+     "--no-messages"
+    ],
+    "description": "Hide messages about files that are missing or cannot be read."
+   },
+   {
+    "flags": [
+     "-b",
+     "--byte-offset"
+    ],
+    "description": "Show the position in bytes before each line."
+   },
+   {
+    "flags": [
+     "-H",
+     "--with-filename"
+    ],
+    "description": "Show the file name before each line."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-filename"
+    ],
+    "description": "Hide the file names."
+   },
+   {
+    "flags": [
+     "--label"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name to show for the standard input."
+   },
+   {
+    "flags": [
+     "-n",
+     "--line-number"
+    ],
+    "description": "Show line numbers."
+   },
+   {
+    "flags": [
+     "-T",
+     "--initial-tab"
+    ],
+    "description": "Start the text of each line at a tab stop."
+   },
+   {
+    "flags": [
+     "-Z",
+     "--null"
+    ],
+    "description": "Put a zero byte after file names, for `xargs -0`."
+   },
+   {
+    "flags": [
+     "-A",
+     "--after-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines after each match."
+   },
+   {
+    "flags": [
+     "-B",
+     "--before-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines before each match."
+   },
+   {
+    "flags": [
+     "-C",
+     "--context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines around each match."
+   },
+   {
+    "flags": [
+     "--group-separator"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between groups of lines with `-A`, `-B` or `-C`."
+   },
+   {
+    "flags": [
+     "--no-group-separator"
+    ],
+    "description": "Show nothing between groups of lines."
+   },
+   {
+    "flags": [
+     "-a",
+     "--text"
+    ],
+    "description": "Treat binary files as text."
+   },
+   {
+    "flags": [
+     "--binary-files"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "How to treat binary files: `binary`, `text` or `without-match`."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Skip binary files."
+   },
+   {
+    "flags": [
+     "-D",
+     "--devices"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat devices: `read` or `skip`."
+   },
+   {
+    "flags": [
+     "-d",
+     "--directories"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat folders: `read`, `recurse` or `skip`."
+   },
+   {
+    "flags": [
+     "--include"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search only files whose name matches this form, e.g. `*.py`."
+   },
+   {
+    "flags": [
+     "--exclude"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip files whose name matches this form."
+   },
+   {
+    "flags": [
+     "--exclude-from"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip files that match a form in this file."
+   },
+   {
+    "flags": [
+     "--exclude-dir"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip folders whose name matches this form."
+   },
+   {
+    "flags": [
+     "-r",
+     "--recursive"
+    ],
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search all files in folders. Follow symbolic links only if they are given on the command line."
+   },
+   {
+    "flags": [
+     "-R",
+     "--dereference-recursive"
+    ],
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search all files in folders and follow all symbolic links."
+   },
+   {
+    "flags": [
+     "--line-buffered"
+    ],
+    "description": "Write each line at once, for example in a pipe behind `tail -f`."
+   },
+   {
+    "flags": [
+     "-U",
+     "--binary"
+    ],
+    "description": "Do not remove carriage returns (Windows)."
+   },
+   {
+    "flags": [
+     "-z",
+     "--null-data"
+    ],
+    "description": "Lines end with a zero byte instead of a line break."
+   },
+   {
+    "flags": [
+     "--color",
+     "--colour"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "description": "Color the matches: `always`, `never` or `auto`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "text",
+    "description": "Text to search for."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to search. With no file, it reads standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "grep",
+   "lzma",
+   "zgrep"
+  ],
+  "docs": "https://tukaani.org/xz/",
+  "verification": {
+   "status": "curated",
+   "source": "XZ Utils: lzgrep",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "lzegrep",
+  "title": "Search text in lzma files",
+  "description": "Searches in files that `lzma` compressed, without unpacking them on the disk with extended syntax. Same as `lzgrep -E`.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "XZ Utils",
+  "category": "search-find",
+  "options": [
+   {
+    "flags": [
+     "-E",
+     "--extended-regexp"
+    ],
+    "description": "Read the pattern as extended syntax: `+`, `?`, a vertical bar, `{ }` and `( )` work without a backslash."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fixed-strings"
+    ],
+    "description": "Read the pattern as plain text. No sign has a special meaning."
+   },
+   {
+    "flags": [
+     "-G",
+     "--basic-regexp"
+    ],
+    "description": "Read the pattern as basic syntax. This is the default."
+   },
+   {
+    "flags": [
+     "-P",
+     "--perl-regexp"
+    ],
+    "description": "Read the pattern as Perl syntax, with `\\d`, `.*?` and look-around."
+   },
+   {
+    "flags": [
+     "-e",
+     "--regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Search for this pattern. Repeat it for more patterns."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the patterns from this file, one per line."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "--no-ignore-case"
+    ],
+    "description": "Turn `-i` off again."
+   },
+   {
+    "flags": [
+     "-v",
+     "--invert-match"
+    ],
+    "description": "Show the lines that do not match."
+   },
+   {
+    "flags": [
+     "-w",
+     "--word-regexp"
+    ],
+    "description": "Match whole words only."
+   },
+   {
+    "flags": [
+     "-x",
+     "--line-regexp"
+    ],
+    "description": "Match whole lines only."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Show only the number of matching lines per file."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-matches"
+    ],
+    "description": "Show only the names of files with a match."
+   },
+   {
+    "flags": [
+     "-L",
+     "--files-without-match"
+    ],
+    "description": "Show only the names of files without a match."
+   },
+   {
+    "flags": [
+     "-m",
+     "--max-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop reading a file after this many matching lines."
+   },
+   {
+    "flags": [
+     "-o",
+     "--only-matching"
+    ],
+    "description": "Show only the parts that match, each on its own line."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet",
+     "--silent"
+    ],
+    "description": "Show nothing. The exit status tells whether there is a match."
+   },
+   {
+    "flags": [
+     "-s",
+     "--no-messages"
+    ],
+    "description": "Hide messages about files that are missing or cannot be read."
+   },
+   {
+    "flags": [
+     "-b",
+     "--byte-offset"
+    ],
+    "description": "Show the position in bytes before each line."
+   },
+   {
+    "flags": [
+     "-H",
+     "--with-filename"
+    ],
+    "description": "Show the file name before each line."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-filename"
+    ],
+    "description": "Hide the file names."
+   },
+   {
+    "flags": [
+     "--label"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name to show for the standard input."
+   },
+   {
+    "flags": [
+     "-n",
+     "--line-number"
+    ],
+    "description": "Show line numbers."
+   },
+   {
+    "flags": [
+     "-T",
+     "--initial-tab"
+    ],
+    "description": "Start the text of each line at a tab stop."
+   },
+   {
+    "flags": [
+     "-Z",
+     "--null"
+    ],
+    "description": "Put a zero byte after file names, for `xargs -0`."
+   },
+   {
+    "flags": [
+     "-A",
+     "--after-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines after each match."
+   },
+   {
+    "flags": [
+     "-B",
+     "--before-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines before each match."
+   },
+   {
+    "flags": [
+     "-C",
+     "--context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines around each match."
+   },
+   {
+    "flags": [
+     "--group-separator"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between groups of lines with `-A`, `-B` or `-C`."
+   },
+   {
+    "flags": [
+     "--no-group-separator"
+    ],
+    "description": "Show nothing between groups of lines."
+   },
+   {
+    "flags": [
+     "-a",
+     "--text"
+    ],
+    "description": "Treat binary files as text."
+   },
+   {
+    "flags": [
+     "--binary-files"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "How to treat binary files: `binary`, `text` or `without-match`."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Skip binary files."
+   },
+   {
+    "flags": [
+     "-D",
+     "--devices"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat devices: `read` or `skip`."
+   },
+   {
+    "flags": [
+     "-d",
+     "--directories"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat folders: `read`, `recurse` or `skip`."
+   },
+   {
+    "flags": [
+     "--include"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search only files whose name matches this form, e.g. `*.py`."
+   },
+   {
+    "flags": [
+     "--exclude"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip files whose name matches this form."
+   },
+   {
+    "flags": [
+     "--exclude-from"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip files that match a form in this file."
+   },
+   {
+    "flags": [
+     "--exclude-dir"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip folders whose name matches this form."
+   },
+   {
+    "flags": [
+     "-r",
+     "--recursive"
+    ],
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search all files in folders. Follow symbolic links only if they are given on the command line."
+   },
+   {
+    "flags": [
+     "-R",
+     "--dereference-recursive"
+    ],
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search all files in folders and follow all symbolic links."
+   },
+   {
+    "flags": [
+     "--line-buffered"
+    ],
+    "description": "Write each line at once, for example in a pipe behind `tail -f`."
+   },
+   {
+    "flags": [
+     "-U",
+     "--binary"
+    ],
+    "description": "Do not remove carriage returns (Windows)."
+   },
+   {
+    "flags": [
+     "-z",
+     "--null-data"
+    ],
+    "description": "Lines end with a zero byte instead of a line break."
+   },
+   {
+    "flags": [
+     "--color",
+     "--colour"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "description": "Color the matches: `always`, `never` or `auto`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "regex",
+    "description": "Regular expression in extended syntax."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to search. With no file, it reads standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "grep",
+   "lzma",
+   "zgrep"
+  ],
+  "docs": "https://tukaani.org/xz/",
+  "verification": {
+   "status": "curated",
+   "source": "XZ Utils: lzgrep",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "lzgrep",
+  "title": "Search text in lzma files",
+  "description": "Searches in files that `lzma` compressed, without unpacking them on the disk. The options go to `grep`.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "XZ Utils",
+  "category": "search-find",
+  "options": [
+   {
+    "flags": [
+     "-E",
+     "--extended-regexp"
+    ],
+    "description": "Read the pattern as extended syntax: `+`, `?`, a vertical bar, `{ }` and `( )` work without a backslash."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fixed-strings"
+    ],
+    "description": "Read the pattern as plain text. No sign has a special meaning."
+   },
+   {
+    "flags": [
+     "-G",
+     "--basic-regexp"
+    ],
+    "description": "Read the pattern as basic syntax. This is the default."
+   },
+   {
+    "flags": [
+     "-P",
+     "--perl-regexp"
+    ],
+    "description": "Read the pattern as Perl syntax, with `\\d`, `.*?` and look-around."
+   },
+   {
+    "flags": [
+     "-e",
+     "--regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Search for this pattern. Repeat it for more patterns."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the patterns from this file, one per line."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "--no-ignore-case"
+    ],
+    "description": "Turn `-i` off again."
+   },
+   {
+    "flags": [
+     "-v",
+     "--invert-match"
+    ],
+    "description": "Show the lines that do not match."
+   },
+   {
+    "flags": [
+     "-w",
+     "--word-regexp"
+    ],
+    "description": "Match whole words only."
+   },
+   {
+    "flags": [
+     "-x",
+     "--line-regexp"
+    ],
+    "description": "Match whole lines only."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Show only the number of matching lines per file."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-matches"
+    ],
+    "description": "Show only the names of files with a match."
+   },
+   {
+    "flags": [
+     "-L",
+     "--files-without-match"
+    ],
+    "description": "Show only the names of files without a match."
+   },
+   {
+    "flags": [
+     "-m",
+     "--max-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop reading a file after this many matching lines."
+   },
+   {
+    "flags": [
+     "-o",
+     "--only-matching"
+    ],
+    "description": "Show only the parts that match, each on its own line."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet",
+     "--silent"
+    ],
+    "description": "Show nothing. The exit status tells whether there is a match."
+   },
+   {
+    "flags": [
+     "-s",
+     "--no-messages"
+    ],
+    "description": "Hide messages about files that are missing or cannot be read."
+   },
+   {
+    "flags": [
+     "-b",
+     "--byte-offset"
+    ],
+    "description": "Show the position in bytes before each line."
+   },
+   {
+    "flags": [
+     "-H",
+     "--with-filename"
+    ],
+    "description": "Show the file name before each line."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-filename"
+    ],
+    "description": "Hide the file names."
+   },
+   {
+    "flags": [
+     "--label"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name to show for the standard input."
+   },
+   {
+    "flags": [
+     "-n",
+     "--line-number"
+    ],
+    "description": "Show line numbers."
+   },
+   {
+    "flags": [
+     "-T",
+     "--initial-tab"
+    ],
+    "description": "Start the text of each line at a tab stop."
+   },
+   {
+    "flags": [
+     "-Z",
+     "--null"
+    ],
+    "description": "Put a zero byte after file names, for `xargs -0`."
+   },
+   {
+    "flags": [
+     "-A",
+     "--after-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines after each match."
+   },
+   {
+    "flags": [
+     "-B",
+     "--before-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines before each match."
+   },
+   {
+    "flags": [
+     "-C",
+     "--context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines around each match."
+   },
+   {
+    "flags": [
+     "--group-separator"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between groups of lines with `-A`, `-B` or `-C`."
+   },
+   {
+    "flags": [
+     "--no-group-separator"
+    ],
+    "description": "Show nothing between groups of lines."
+   },
+   {
+    "flags": [
+     "-a",
+     "--text"
+    ],
+    "description": "Treat binary files as text."
+   },
+   {
+    "flags": [
+     "--binary-files"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "How to treat binary files: `binary`, `text` or `without-match`."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Skip binary files."
+   },
+   {
+    "flags": [
+     "-D",
+     "--devices"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat devices: `read` or `skip`."
+   },
+   {
+    "flags": [
+     "-d",
+     "--directories"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat folders: `read`, `recurse` or `skip`."
+   },
+   {
+    "flags": [
+     "--include"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search only files whose name matches this form, e.g. `*.py`."
+   },
+   {
+    "flags": [
+     "--exclude"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip files whose name matches this form."
+   },
+   {
+    "flags": [
+     "--exclude-from"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip files that match a form in this file."
+   },
+   {
+    "flags": [
+     "--exclude-dir"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip folders whose name matches this form."
+   },
+   {
+    "flags": [
+     "-r",
+     "--recursive"
+    ],
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search all files in folders. Follow symbolic links only if they are given on the command line."
+   },
+   {
+    "flags": [
+     "-R",
+     "--dereference-recursive"
+    ],
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search all files in folders and follow all symbolic links."
+   },
+   {
+    "flags": [
+     "--line-buffered"
+    ],
+    "description": "Write each line at once, for example in a pipe behind `tail -f`."
+   },
+   {
+    "flags": [
+     "-U",
+     "--binary"
+    ],
+    "description": "Do not remove carriage returns (Windows)."
+   },
+   {
+    "flags": [
+     "-z",
+     "--null-data"
+    ],
+    "description": "Lines end with a zero byte instead of a line break."
+   },
+   {
+    "flags": [
+     "--color",
+     "--colour"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "description": "Color the matches: `always`, `never` or `auto`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "regex",
+    "description": "Regular expression to search for. Without `-E` or `-P` it uses the basic syntax."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to search. With no file, it reads standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "grep",
+   "lzma",
+   "zgrep"
+  ],
+  "docs": "https://tukaani.org/xz/",
+  "verification": {
+   "status": "curated",
+   "source": "XZ Utils: lzgrep",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "xzfgrep",
+  "title": "Search text in xz files",
+  "description": "Searches in files that `xz` compressed, without unpacking them on the disk for plain text. Same as `xzgrep -F`.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "XZ Utils",
+  "category": "search-find",
+  "options": [
+   {
+    "flags": [
+     "-E",
+     "--extended-regexp"
+    ],
+    "description": "Read the pattern as extended syntax: `+`, `?`, a vertical bar, `{ }` and `( )` work without a backslash."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fixed-strings"
+    ],
+    "description": "Read the pattern as plain text. No sign has a special meaning."
+   },
+   {
+    "flags": [
+     "-G",
+     "--basic-regexp"
+    ],
+    "description": "Read the pattern as basic syntax. This is the default."
+   },
+   {
+    "flags": [
+     "-P",
+     "--perl-regexp"
+    ],
+    "description": "Read the pattern as Perl syntax, with `\\d`, `.*?` and look-around."
+   },
+   {
+    "flags": [
+     "-e",
+     "--regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Search for this pattern. Repeat it for more patterns."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the patterns from this file, one per line."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "--no-ignore-case"
+    ],
+    "description": "Turn `-i` off again."
+   },
+   {
+    "flags": [
+     "-v",
+     "--invert-match"
+    ],
+    "description": "Show the lines that do not match."
+   },
+   {
+    "flags": [
+     "-w",
+     "--word-regexp"
+    ],
+    "description": "Match whole words only."
+   },
+   {
+    "flags": [
+     "-x",
+     "--line-regexp"
+    ],
+    "description": "Match whole lines only."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Show only the number of matching lines per file."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-matches"
+    ],
+    "description": "Show only the names of files with a match."
+   },
+   {
+    "flags": [
+     "-L",
+     "--files-without-match"
+    ],
+    "description": "Show only the names of files without a match."
+   },
+   {
+    "flags": [
+     "-m",
+     "--max-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop reading a file after this many matching lines."
+   },
+   {
+    "flags": [
+     "-o",
+     "--only-matching"
+    ],
+    "description": "Show only the parts that match, each on its own line."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet",
+     "--silent"
+    ],
+    "description": "Show nothing. The exit status tells whether there is a match."
+   },
+   {
+    "flags": [
+     "-s",
+     "--no-messages"
+    ],
+    "description": "Hide messages about files that are missing or cannot be read."
+   },
+   {
+    "flags": [
+     "-b",
+     "--byte-offset"
+    ],
+    "description": "Show the position in bytes before each line."
+   },
+   {
+    "flags": [
+     "-H",
+     "--with-filename"
+    ],
+    "description": "Show the file name before each line."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-filename"
+    ],
+    "description": "Hide the file names."
+   },
+   {
+    "flags": [
+     "--label"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name to show for the standard input."
+   },
+   {
+    "flags": [
+     "-n",
+     "--line-number"
+    ],
+    "description": "Show line numbers."
+   },
+   {
+    "flags": [
+     "-T",
+     "--initial-tab"
+    ],
+    "description": "Start the text of each line at a tab stop."
+   },
+   {
+    "flags": [
+     "-A",
+     "--after-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines after each match."
+   },
+   {
+    "flags": [
+     "-B",
+     "--before-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines before each match."
+   },
+   {
+    "flags": [
+     "-C",
+     "--context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines around each match."
+   },
+   {
+    "flags": [
+     "--group-separator"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between groups of lines with `-A`, `-B` or `-C`."
+   },
+   {
+    "flags": [
+     "--no-group-separator"
+    ],
+    "description": "Show nothing between groups of lines."
+   },
+   {
+    "flags": [
+     "-a",
+     "--text"
+    ],
+    "description": "Treat binary files as text."
+   },
+   {
+    "flags": [
+     "--binary-files"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "How to treat binary files: `binary`, `text` or `without-match`."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Skip binary files."
+   },
+   {
+    "flags": [
+     "-D",
+     "--devices"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat devices: `read` or `skip`."
+   },
+   {
+    "flags": [
+     "--line-buffered"
+    ],
+    "description": "Write each line at once, for example in a pipe behind `tail -f`."
+   },
+   {
+    "flags": [
+     "-U",
+     "--binary"
+    ],
+    "description": "Do not remove carriage returns (Windows)."
+   },
+   {
+    "flags": [
+     "--color",
+     "--colour"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "description": "Color the matches: `always`, `never` or `auto`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "text",
+    "description": "Text to search for."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to search. With no file, it reads standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "grep",
+   "xz",
+   "zgrep"
+  ],
+  "docs": "https://tukaani.org/xz/",
+  "verification": {
+   "status": "curated",
+   "source": "XZ Utils: xzgrep",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "xzegrep",
+  "title": "Search text in xz files",
+  "description": "Searches in files that `xz` compressed, without unpacking them on the disk with extended syntax. Same as `xzgrep -E`.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "XZ Utils",
+  "category": "search-find",
+  "options": [
+   {
+    "flags": [
+     "-E",
+     "--extended-regexp"
+    ],
+    "description": "Read the pattern as extended syntax: `+`, `?`, a vertical bar, `{ }` and `( )` work without a backslash."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fixed-strings"
+    ],
+    "description": "Read the pattern as plain text. No sign has a special meaning."
+   },
+   {
+    "flags": [
+     "-G",
+     "--basic-regexp"
+    ],
+    "description": "Read the pattern as basic syntax. This is the default."
+   },
+   {
+    "flags": [
+     "-P",
+     "--perl-regexp"
+    ],
+    "description": "Read the pattern as Perl syntax, with `\\d`, `.*?` and look-around."
+   },
+   {
+    "flags": [
+     "-e",
+     "--regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Search for this pattern. Repeat it for more patterns."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the patterns from this file, one per line."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "--no-ignore-case"
+    ],
+    "description": "Turn `-i` off again."
+   },
+   {
+    "flags": [
+     "-v",
+     "--invert-match"
+    ],
+    "description": "Show the lines that do not match."
+   },
+   {
+    "flags": [
+     "-w",
+     "--word-regexp"
+    ],
+    "description": "Match whole words only."
+   },
+   {
+    "flags": [
+     "-x",
+     "--line-regexp"
+    ],
+    "description": "Match whole lines only."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Show only the number of matching lines per file."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-matches"
+    ],
+    "description": "Show only the names of files with a match."
+   },
+   {
+    "flags": [
+     "-L",
+     "--files-without-match"
+    ],
+    "description": "Show only the names of files without a match."
+   },
+   {
+    "flags": [
+     "-m",
+     "--max-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop reading a file after this many matching lines."
+   },
+   {
+    "flags": [
+     "-o",
+     "--only-matching"
+    ],
+    "description": "Show only the parts that match, each on its own line."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet",
+     "--silent"
+    ],
+    "description": "Show nothing. The exit status tells whether there is a match."
+   },
+   {
+    "flags": [
+     "-s",
+     "--no-messages"
+    ],
+    "description": "Hide messages about files that are missing or cannot be read."
+   },
+   {
+    "flags": [
+     "-b",
+     "--byte-offset"
+    ],
+    "description": "Show the position in bytes before each line."
+   },
+   {
+    "flags": [
+     "-H",
+     "--with-filename"
+    ],
+    "description": "Show the file name before each line."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-filename"
+    ],
+    "description": "Hide the file names."
+   },
+   {
+    "flags": [
+     "--label"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name to show for the standard input."
+   },
+   {
+    "flags": [
+     "-n",
+     "--line-number"
+    ],
+    "description": "Show line numbers."
+   },
+   {
+    "flags": [
+     "-T",
+     "--initial-tab"
+    ],
+    "description": "Start the text of each line at a tab stop."
+   },
+   {
+    "flags": [
+     "-A",
+     "--after-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines after each match."
+   },
+   {
+    "flags": [
+     "-B",
+     "--before-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines before each match."
+   },
+   {
+    "flags": [
+     "-C",
+     "--context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines around each match."
+   },
+   {
+    "flags": [
+     "--group-separator"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between groups of lines with `-A`, `-B` or `-C`."
+   },
+   {
+    "flags": [
+     "--no-group-separator"
+    ],
+    "description": "Show nothing between groups of lines."
+   },
+   {
+    "flags": [
+     "-a",
+     "--text"
+    ],
+    "description": "Treat binary files as text."
+   },
+   {
+    "flags": [
+     "--binary-files"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "How to treat binary files: `binary`, `text` or `without-match`."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Skip binary files."
+   },
+   {
+    "flags": [
+     "-D",
+     "--devices"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat devices: `read` or `skip`."
+   },
+   {
+    "flags": [
+     "--line-buffered"
+    ],
+    "description": "Write each line at once, for example in a pipe behind `tail -f`."
+   },
+   {
+    "flags": [
+     "-U",
+     "--binary"
+    ],
+    "description": "Do not remove carriage returns (Windows)."
+   },
+   {
+    "flags": [
+     "--color",
+     "--colour"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "description": "Color the matches: `always`, `never` or `auto`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "regex",
+    "description": "Regular expression in extended syntax."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to search. With no file, it reads standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "grep",
+   "xz",
+   "zgrep"
+  ],
+  "docs": "https://tukaani.org/xz/",
+  "verification": {
+   "status": "curated",
+   "source": "XZ Utils: xzgrep",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "xzgrep",
+  "title": "Search text in xz files",
+  "description": "Searches in files that `xz` compressed, without unpacking them on the disk. The options go to `grep`.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "XZ Utils",
+  "category": "search-find",
+  "options": [
+   {
+    "flags": [
+     "-E",
+     "--extended-regexp"
+    ],
+    "description": "Read the pattern as extended syntax: `+`, `?`, a vertical bar, `{ }` and `( )` work without a backslash."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fixed-strings"
+    ],
+    "description": "Read the pattern as plain text. No sign has a special meaning."
+   },
+   {
+    "flags": [
+     "-G",
+     "--basic-regexp"
+    ],
+    "description": "Read the pattern as basic syntax. This is the default."
+   },
+   {
+    "flags": [
+     "-P",
+     "--perl-regexp"
+    ],
+    "description": "Read the pattern as Perl syntax, with `\\d`, `.*?` and look-around."
+   },
+   {
+    "flags": [
+     "-e",
+     "--regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Search for this pattern. Repeat it for more patterns."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the patterns from this file, one per line."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "--no-ignore-case"
+    ],
+    "description": "Turn `-i` off again."
+   },
+   {
+    "flags": [
+     "-v",
+     "--invert-match"
+    ],
+    "description": "Show the lines that do not match."
+   },
+   {
+    "flags": [
+     "-w",
+     "--word-regexp"
+    ],
+    "description": "Match whole words only."
+   },
+   {
+    "flags": [
+     "-x",
+     "--line-regexp"
+    ],
+    "description": "Match whole lines only."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Show only the number of matching lines per file."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-matches"
+    ],
+    "description": "Show only the names of files with a match."
+   },
+   {
+    "flags": [
+     "-L",
+     "--files-without-match"
+    ],
+    "description": "Show only the names of files without a match."
+   },
+   {
+    "flags": [
+     "-m",
+     "--max-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop reading a file after this many matching lines."
+   },
+   {
+    "flags": [
+     "-o",
+     "--only-matching"
+    ],
+    "description": "Show only the parts that match, each on its own line."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet",
+     "--silent"
+    ],
+    "description": "Show nothing. The exit status tells whether there is a match."
+   },
+   {
+    "flags": [
+     "-s",
+     "--no-messages"
+    ],
+    "description": "Hide messages about files that are missing or cannot be read."
+   },
+   {
+    "flags": [
+     "-b",
+     "--byte-offset"
+    ],
+    "description": "Show the position in bytes before each line."
+   },
+   {
+    "flags": [
+     "-H",
+     "--with-filename"
+    ],
+    "description": "Show the file name before each line."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-filename"
+    ],
+    "description": "Hide the file names."
+   },
+   {
+    "flags": [
+     "--label"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name to show for the standard input."
+   },
+   {
+    "flags": [
+     "-n",
+     "--line-number"
+    ],
+    "description": "Show line numbers."
+   },
+   {
+    "flags": [
+     "-T",
+     "--initial-tab"
+    ],
+    "description": "Start the text of each line at a tab stop."
+   },
+   {
+    "flags": [
+     "-A",
+     "--after-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines after each match."
+   },
+   {
+    "flags": [
+     "-B",
+     "--before-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines before each match."
+   },
+   {
+    "flags": [
+     "-C",
+     "--context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines around each match."
+   },
+   {
+    "flags": [
+     "--group-separator"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between groups of lines with `-A`, `-B` or `-C`."
+   },
+   {
+    "flags": [
+     "--no-group-separator"
+    ],
+    "description": "Show nothing between groups of lines."
+   },
+   {
+    "flags": [
+     "-a",
+     "--text"
+    ],
+    "description": "Treat binary files as text."
+   },
+   {
+    "flags": [
+     "--binary-files"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "How to treat binary files: `binary`, `text` or `without-match`."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Skip binary files."
+   },
+   {
+    "flags": [
+     "-D",
+     "--devices"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat devices: `read` or `skip`."
+   },
+   {
+    "flags": [
+     "--line-buffered"
+    ],
+    "description": "Write each line at once, for example in a pipe behind `tail -f`."
+   },
+   {
+    "flags": [
+     "-U",
+     "--binary"
+    ],
+    "description": "Do not remove carriage returns (Windows)."
+   },
+   {
+    "flags": [
+     "--color",
+     "--colour"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "description": "Color the matches: `always`, `never` or `auto`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "regex",
+    "description": "Regular expression to search for. Without `-E` or `-P` it uses the basic syntax."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to search. With no file, it reads standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "grep",
+   "xz",
+   "zgrep"
+  ],
+  "docs": "https://tukaani.org/xz/",
+  "verification": {
+   "status": "curated",
+   "source": "XZ Utils: xzgrep",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "bzfgrep",
+  "title": "Search text in bzip2 files",
+  "description": "Searches in files that `bzip2` compressed, without unpacking them on the disk for plain text. Same as `bzgrep -F`.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "bzip2",
+  "category": "search-find",
+  "options": [
+   {
+    "flags": [
+     "-E",
+     "--extended-regexp"
+    ],
+    "description": "Read the pattern as extended syntax: `+`, `?`, a vertical bar, `{ }` and `( )` work without a backslash."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fixed-strings"
+    ],
+    "description": "Read the pattern as plain text. No sign has a special meaning."
+   },
+   {
+    "flags": [
+     "-G",
+     "--basic-regexp"
+    ],
+    "description": "Read the pattern as basic syntax. This is the default."
+   },
+   {
+    "flags": [
+     "-P",
+     "--perl-regexp"
+    ],
+    "description": "Read the pattern as Perl syntax, with `\\d`, `.*?` and look-around."
+   },
+   {
+    "flags": [
+     "-e",
+     "--regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Search for this pattern. Repeat it for more patterns."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the patterns from this file, one per line."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "--no-ignore-case"
+    ],
+    "description": "Turn `-i` off again."
+   },
+   {
+    "flags": [
+     "-v",
+     "--invert-match"
+    ],
+    "description": "Show the lines that do not match."
+   },
+   {
+    "flags": [
+     "-w",
+     "--word-regexp"
+    ],
+    "description": "Match whole words only."
+   },
+   {
+    "flags": [
+     "-x",
+     "--line-regexp"
+    ],
+    "description": "Match whole lines only."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Show only the number of matching lines per file."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-matches"
+    ],
+    "description": "Show only the names of files with a match."
+   },
+   {
+    "flags": [
+     "-L",
+     "--files-without-match"
+    ],
+    "description": "Show only the names of files without a match."
+   },
+   {
+    "flags": [
+     "-m",
+     "--max-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop reading a file after this many matching lines."
+   },
+   {
+    "flags": [
+     "-o",
+     "--only-matching"
+    ],
+    "description": "Show only the parts that match, each on its own line."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet",
+     "--silent"
+    ],
+    "description": "Show nothing. The exit status tells whether there is a match."
+   },
+   {
+    "flags": [
+     "-s",
+     "--no-messages"
+    ],
+    "description": "Hide messages about files that are missing or cannot be read."
+   },
+   {
+    "flags": [
+     "-b",
+     "--byte-offset"
+    ],
+    "description": "Show the position in bytes before each line."
+   },
+   {
+    "flags": [
+     "-H",
+     "--with-filename"
+    ],
+    "description": "Show the file name before each line."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-filename"
+    ],
+    "description": "Hide the file names."
+   },
+   {
+    "flags": [
+     "--label"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name to show for the standard input."
+   },
+   {
+    "flags": [
+     "-n",
+     "--line-number"
+    ],
+    "description": "Show line numbers."
+   },
+   {
+    "flags": [
+     "-T",
+     "--initial-tab"
+    ],
+    "description": "Start the text of each line at a tab stop."
+   },
+   {
+    "flags": [
+     "-Z",
+     "--null"
+    ],
+    "description": "Put a zero byte after file names, for `xargs -0`."
+   },
+   {
+    "flags": [
+     "-A",
+     "--after-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines after each match."
+   },
+   {
+    "flags": [
+     "-B",
+     "--before-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines before each match."
+   },
+   {
+    "flags": [
+     "-C",
+     "--context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines around each match."
+   },
+   {
+    "flags": [
+     "--group-separator"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between groups of lines with `-A`, `-B` or `-C`."
+   },
+   {
+    "flags": [
+     "--no-group-separator"
+    ],
+    "description": "Show nothing between groups of lines."
+   },
+   {
+    "flags": [
+     "-a",
+     "--text"
+    ],
+    "description": "Treat binary files as text."
+   },
+   {
+    "flags": [
+     "--binary-files"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "How to treat binary files: `binary`, `text` or `without-match`."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Skip binary files."
+   },
+   {
+    "flags": [
+     "-D",
+     "--devices"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat devices: `read` or `skip`."
+   },
+   {
+    "flags": [
+     "-d",
+     "--directories"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat folders: `read`, `recurse` or `skip`."
+   },
+   {
+    "flags": [
+     "--include"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search only files whose name matches this form, e.g. `*.py`."
+   },
+   {
+    "flags": [
+     "--exclude"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip files whose name matches this form."
+   },
+   {
+    "flags": [
+     "--exclude-from"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip files that match a form in this file."
+   },
+   {
+    "flags": [
+     "--exclude-dir"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip folders whose name matches this form."
+   },
+   {
+    "flags": [
+     "-r",
+     "--recursive"
+    ],
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search all files in folders. Follow symbolic links only if they are given on the command line."
+   },
+   {
+    "flags": [
+     "-R",
+     "--dereference-recursive"
+    ],
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search all files in folders and follow all symbolic links."
+   },
+   {
+    "flags": [
+     "--line-buffered"
+    ],
+    "description": "Write each line at once, for example in a pipe behind `tail -f`."
+   },
+   {
+    "flags": [
+     "-U",
+     "--binary"
+    ],
+    "description": "Do not remove carriage returns (Windows)."
+   },
+   {
+    "flags": [
+     "-z",
+     "--null-data"
+    ],
+    "description": "Lines end with a zero byte instead of a line break."
+   },
+   {
+    "flags": [
+     "--color",
+     "--colour"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "description": "Color the matches: `always`, `never` or `auto`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "text",
+    "description": "Text to search for."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to search. With no file, it reads standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "grep",
+   "bzip2",
+   "zgrep"
+  ],
+  "docs": "https://sourceware.org/bzip2/",
+  "verification": {
+   "status": "curated",
+   "source": "bzip2: bzgrep",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "bzegrep",
+  "title": "Search text in bzip2 files",
+  "description": "Searches in files that `bzip2` compressed, without unpacking them on the disk with extended syntax. Same as `bzgrep -E`.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "bzip2",
+  "category": "search-find",
+  "options": [
+   {
+    "flags": [
+     "-E",
+     "--extended-regexp"
+    ],
+    "description": "Read the pattern as extended syntax: `+`, `?`, a vertical bar, `{ }` and `( )` work without a backslash."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fixed-strings"
+    ],
+    "description": "Read the pattern as plain text. No sign has a special meaning."
+   },
+   {
+    "flags": [
+     "-G",
+     "--basic-regexp"
+    ],
+    "description": "Read the pattern as basic syntax. This is the default."
+   },
+   {
+    "flags": [
+     "-P",
+     "--perl-regexp"
+    ],
+    "description": "Read the pattern as Perl syntax, with `\\d`, `.*?` and look-around."
+   },
+   {
+    "flags": [
+     "-e",
+     "--regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Search for this pattern. Repeat it for more patterns."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the patterns from this file, one per line."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "--no-ignore-case"
+    ],
+    "description": "Turn `-i` off again."
+   },
+   {
+    "flags": [
+     "-v",
+     "--invert-match"
+    ],
+    "description": "Show the lines that do not match."
+   },
+   {
+    "flags": [
+     "-w",
+     "--word-regexp"
+    ],
+    "description": "Match whole words only."
+   },
+   {
+    "flags": [
+     "-x",
+     "--line-regexp"
+    ],
+    "description": "Match whole lines only."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Show only the number of matching lines per file."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-matches"
+    ],
+    "description": "Show only the names of files with a match."
+   },
+   {
+    "flags": [
+     "-L",
+     "--files-without-match"
+    ],
+    "description": "Show only the names of files without a match."
+   },
+   {
+    "flags": [
+     "-m",
+     "--max-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop reading a file after this many matching lines."
+   },
+   {
+    "flags": [
+     "-o",
+     "--only-matching"
+    ],
+    "description": "Show only the parts that match, each on its own line."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet",
+     "--silent"
+    ],
+    "description": "Show nothing. The exit status tells whether there is a match."
+   },
+   {
+    "flags": [
+     "-s",
+     "--no-messages"
+    ],
+    "description": "Hide messages about files that are missing or cannot be read."
+   },
+   {
+    "flags": [
+     "-b",
+     "--byte-offset"
+    ],
+    "description": "Show the position in bytes before each line."
+   },
+   {
+    "flags": [
+     "-H",
+     "--with-filename"
+    ],
+    "description": "Show the file name before each line."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-filename"
+    ],
+    "description": "Hide the file names."
+   },
+   {
+    "flags": [
+     "--label"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name to show for the standard input."
+   },
+   {
+    "flags": [
+     "-n",
+     "--line-number"
+    ],
+    "description": "Show line numbers."
+   },
+   {
+    "flags": [
+     "-T",
+     "--initial-tab"
+    ],
+    "description": "Start the text of each line at a tab stop."
+   },
+   {
+    "flags": [
+     "-Z",
+     "--null"
+    ],
+    "description": "Put a zero byte after file names, for `xargs -0`."
+   },
+   {
+    "flags": [
+     "-A",
+     "--after-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines after each match."
+   },
+   {
+    "flags": [
+     "-B",
+     "--before-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines before each match."
+   },
+   {
+    "flags": [
+     "-C",
+     "--context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines around each match."
+   },
+   {
+    "flags": [
+     "--group-separator"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between groups of lines with `-A`, `-B` or `-C`."
+   },
+   {
+    "flags": [
+     "--no-group-separator"
+    ],
+    "description": "Show nothing between groups of lines."
+   },
+   {
+    "flags": [
+     "-a",
+     "--text"
+    ],
+    "description": "Treat binary files as text."
+   },
+   {
+    "flags": [
+     "--binary-files"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "How to treat binary files: `binary`, `text` or `without-match`."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Skip binary files."
+   },
+   {
+    "flags": [
+     "-D",
+     "--devices"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat devices: `read` or `skip`."
+   },
+   {
+    "flags": [
+     "-d",
+     "--directories"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat folders: `read`, `recurse` or `skip`."
+   },
+   {
+    "flags": [
+     "--include"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search only files whose name matches this form, e.g. `*.py`."
+   },
+   {
+    "flags": [
+     "--exclude"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip files whose name matches this form."
+   },
+   {
+    "flags": [
+     "--exclude-from"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip files that match a form in this file."
+   },
+   {
+    "flags": [
+     "--exclude-dir"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip folders whose name matches this form."
+   },
+   {
+    "flags": [
+     "-r",
+     "--recursive"
+    ],
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search all files in folders. Follow symbolic links only if they are given on the command line."
+   },
+   {
+    "flags": [
+     "-R",
+     "--dereference-recursive"
+    ],
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search all files in folders and follow all symbolic links."
+   },
+   {
+    "flags": [
+     "--line-buffered"
+    ],
+    "description": "Write each line at once, for example in a pipe behind `tail -f`."
+   },
+   {
+    "flags": [
+     "-U",
+     "--binary"
+    ],
+    "description": "Do not remove carriage returns (Windows)."
+   },
+   {
+    "flags": [
+     "-z",
+     "--null-data"
+    ],
+    "description": "Lines end with a zero byte instead of a line break."
+   },
+   {
+    "flags": [
+     "--color",
+     "--colour"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "description": "Color the matches: `always`, `never` or `auto`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "regex",
+    "description": "Regular expression in extended syntax."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to search. With no file, it reads standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "grep",
+   "bzip2",
+   "zgrep"
+  ],
+  "docs": "https://sourceware.org/bzip2/",
+  "verification": {
+   "status": "curated",
+   "source": "bzip2: bzgrep",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "bzgrep",
+  "title": "Search text in bzip2 files",
+  "description": "Searches in files that `bzip2` compressed, without unpacking them on the disk. The options go to `grep`.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "bzip2",
+  "category": "search-find",
+  "options": [
+   {
+    "flags": [
+     "-E",
+     "--extended-regexp"
+    ],
+    "description": "Read the pattern as extended syntax: `+`, `?`, a vertical bar, `{ }` and `( )` work without a backslash."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fixed-strings"
+    ],
+    "description": "Read the pattern as plain text. No sign has a special meaning."
+   },
+   {
+    "flags": [
+     "-G",
+     "--basic-regexp"
+    ],
+    "description": "Read the pattern as basic syntax. This is the default."
+   },
+   {
+    "flags": [
+     "-P",
+     "--perl-regexp"
+    ],
+    "description": "Read the pattern as Perl syntax, with `\\d`, `.*?` and look-around."
+   },
+   {
+    "flags": [
+     "-e",
+     "--regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Search for this pattern. Repeat it for more patterns."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the patterns from this file, one per line."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "--no-ignore-case"
+    ],
+    "description": "Turn `-i` off again."
+   },
+   {
+    "flags": [
+     "-v",
+     "--invert-match"
+    ],
+    "description": "Show the lines that do not match."
+   },
+   {
+    "flags": [
+     "-w",
+     "--word-regexp"
+    ],
+    "description": "Match whole words only."
+   },
+   {
+    "flags": [
+     "-x",
+     "--line-regexp"
+    ],
+    "description": "Match whole lines only."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Show only the number of matching lines per file."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-matches"
+    ],
+    "description": "Show only the names of files with a match."
+   },
+   {
+    "flags": [
+     "-L",
+     "--files-without-match"
+    ],
+    "description": "Show only the names of files without a match."
+   },
+   {
+    "flags": [
+     "-m",
+     "--max-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop reading a file after this many matching lines."
+   },
+   {
+    "flags": [
+     "-o",
+     "--only-matching"
+    ],
+    "description": "Show only the parts that match, each on its own line."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet",
+     "--silent"
+    ],
+    "description": "Show nothing. The exit status tells whether there is a match."
+   },
+   {
+    "flags": [
+     "-s",
+     "--no-messages"
+    ],
+    "description": "Hide messages about files that are missing or cannot be read."
+   },
+   {
+    "flags": [
+     "-b",
+     "--byte-offset"
+    ],
+    "description": "Show the position in bytes before each line."
+   },
+   {
+    "flags": [
+     "-H",
+     "--with-filename"
+    ],
+    "description": "Show the file name before each line."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-filename"
+    ],
+    "description": "Hide the file names."
+   },
+   {
+    "flags": [
+     "--label"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name to show for the standard input."
+   },
+   {
+    "flags": [
+     "-n",
+     "--line-number"
+    ],
+    "description": "Show line numbers."
+   },
+   {
+    "flags": [
+     "-T",
+     "--initial-tab"
+    ],
+    "description": "Start the text of each line at a tab stop."
+   },
+   {
+    "flags": [
+     "-Z",
+     "--null"
+    ],
+    "description": "Put a zero byte after file names, for `xargs -0`."
+   },
+   {
+    "flags": [
+     "-A",
+     "--after-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines after each match."
+   },
+   {
+    "flags": [
+     "-B",
+     "--before-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines before each match."
+   },
+   {
+    "flags": [
+     "-C",
+     "--context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines around each match."
+   },
+   {
+    "flags": [
+     "--group-separator"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between groups of lines with `-A`, `-B` or `-C`."
+   },
+   {
+    "flags": [
+     "--no-group-separator"
+    ],
+    "description": "Show nothing between groups of lines."
+   },
+   {
+    "flags": [
+     "-a",
+     "--text"
+    ],
+    "description": "Treat binary files as text."
+   },
+   {
+    "flags": [
+     "--binary-files"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "How to treat binary files: `binary`, `text` or `without-match`."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Skip binary files."
+   },
+   {
+    "flags": [
+     "-D",
+     "--devices"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat devices: `read` or `skip`."
+   },
+   {
+    "flags": [
+     "-d",
+     "--directories"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat folders: `read`, `recurse` or `skip`."
+   },
+   {
+    "flags": [
+     "--include"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search only files whose name matches this form, e.g. `*.py`."
+   },
+   {
+    "flags": [
+     "--exclude"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip files whose name matches this form."
+   },
+   {
+    "flags": [
+     "--exclude-from"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip files that match a form in this file."
+   },
+   {
+    "flags": [
+     "--exclude-dir"
+    ],
+    "arg": "glob",
+    "argType": "pattern",
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Skip folders whose name matches this form."
+   },
+   {
+    "flags": [
+     "-r",
+     "--recursive"
+    ],
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search all files in folders. Follow symbolic links only if they are given on the command line."
+   },
+   {
+    "flags": [
+     "-R",
+     "--dereference-recursive"
+    ],
+    "description": "This has little use here: grep only gets the unpacked text and does not see the folders. Search all files in folders and follow all symbolic links."
+   },
+   {
+    "flags": [
+     "--line-buffered"
+    ],
+    "description": "Write each line at once, for example in a pipe behind `tail -f`."
+   },
+   {
+    "flags": [
+     "-U",
+     "--binary"
+    ],
+    "description": "Do not remove carriage returns (Windows)."
+   },
+   {
+    "flags": [
+     "-z",
+     "--null-data"
+    ],
+    "description": "Lines end with a zero byte instead of a line break."
+   },
+   {
+    "flags": [
+     "--color",
+     "--colour"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "description": "Color the matches: `always`, `never` or `auto`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "regex",
+    "description": "Regular expression to search for. Without `-E` or `-P` it uses the basic syntax."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to search. With no file, it reads standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "grep",
+   "bzip2",
+   "zgrep"
+  ],
+  "docs": "https://sourceware.org/bzip2/",
+  "verification": {
+   "status": "curated",
+   "source": "bzip2: bzgrep",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "zfgrep",
+  "title": "Search text in gzip files",
+  "description": "Searches in files that `gzip` compressed, without unpacking them on the disk for plain text. Same as `zgrep -F`.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU gzip",
+  "category": "search-find",
+  "options": [
+   {
+    "flags": [
+     "-E",
+     "--extended-regexp"
+    ],
+    "description": "Read the pattern as extended syntax: `+`, `?`, a vertical bar, `{ }` and `( )` work without a backslash."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fixed-strings"
+    ],
+    "description": "Read the pattern as plain text. No sign has a special meaning."
+   },
+   {
+    "flags": [
+     "-G",
+     "--basic-regexp"
+    ],
+    "description": "Read the pattern as basic syntax. This is the default."
+   },
+   {
+    "flags": [
+     "-P",
+     "--perl-regexp"
+    ],
+    "description": "Read the pattern as Perl syntax, with `\\d`, `.*?` and look-around."
+   },
+   {
+    "flags": [
+     "-e",
+     "--regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Search for this pattern. Repeat it for more patterns."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the patterns from this file, one per line."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "--no-ignore-case"
+    ],
+    "description": "Turn `-i` off again."
+   },
+   {
+    "flags": [
+     "-v",
+     "--invert-match"
+    ],
+    "description": "Show the lines that do not match."
+   },
+   {
+    "flags": [
+     "-w",
+     "--word-regexp"
+    ],
+    "description": "Match whole words only."
+   },
+   {
+    "flags": [
+     "-x",
+     "--line-regexp"
+    ],
+    "description": "Match whole lines only."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Show only the number of matching lines per file."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-matches"
+    ],
+    "description": "Show only the names of files with a match."
+   },
+   {
+    "flags": [
+     "-L",
+     "--files-without-match"
+    ],
+    "description": "Show only the names of files without a match."
+   },
+   {
+    "flags": [
+     "-m",
+     "--max-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop reading a file after this many matching lines."
+   },
+   {
+    "flags": [
+     "-o",
+     "--only-matching"
+    ],
+    "description": "Show only the parts that match, each on its own line."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet",
+     "--silent"
+    ],
+    "description": "Show nothing. The exit status tells whether there is a match."
+   },
+   {
+    "flags": [
+     "-s",
+     "--no-messages"
+    ],
+    "description": "Hide messages about files that are missing or cannot be read."
+   },
+   {
+    "flags": [
+     "-b",
+     "--byte-offset"
+    ],
+    "description": "Show the position in bytes before each line."
+   },
+   {
+    "flags": [
+     "-H",
+     "--with-filename"
+    ],
+    "description": "Show the file name before each line."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-filename"
+    ],
+    "description": "Hide the file names."
+   },
+   {
+    "flags": [
+     "--label"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name to show for the standard input."
+   },
+   {
+    "flags": [
+     "-n",
+     "--line-number"
+    ],
+    "description": "Show line numbers."
+   },
+   {
+    "flags": [
+     "-T",
+     "--initial-tab"
+    ],
+    "description": "Start the text of each line at a tab stop."
+   },
+   {
+    "flags": [
+     "-A",
+     "--after-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines after each match."
+   },
+   {
+    "flags": [
+     "-B",
+     "--before-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines before each match."
+   },
+   {
+    "flags": [
+     "-C",
+     "--context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines around each match."
+   },
+   {
+    "flags": [
+     "--group-separator"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between groups of lines with `-A`, `-B` or `-C`."
+   },
+   {
+    "flags": [
+     "--no-group-separator"
+    ],
+    "description": "Show nothing between groups of lines."
+   },
+   {
+    "flags": [
+     "-a",
+     "--text"
+    ],
+    "description": "Treat binary files as text."
+   },
+   {
+    "flags": [
+     "--binary-files"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "How to treat binary files: `binary`, `text` or `without-match`."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Skip binary files."
+   },
+   {
+    "flags": [
+     "-D",
+     "--devices"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat devices: `read` or `skip`."
+   },
+   {
+    "flags": [
+     "--line-buffered"
+    ],
+    "description": "Write each line at once, for example in a pipe behind `tail -f`."
+   },
+   {
+    "flags": [
+     "-U",
+     "--binary"
+    ],
+    "description": "Do not remove carriage returns (Windows)."
+   },
+   {
+    "flags": [
+     "--color",
+     "--colour"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "description": "Color the matches: `always`, `never` or `auto`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "text",
+    "description": "Text to search for."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to search. With no file, it reads standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "grep",
+   "gzip",
+   "zgrep"
+  ],
+  "docs": "https://www.gnu.org/software/gzip/manual/gzip.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU gzip: zgrep",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "zegrep",
+  "title": "Search text in gzip files",
+  "description": "Searches in files that `gzip` compressed, without unpacking them on the disk with extended syntax. Same as `zgrep -E`.",
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "GNU gzip",
+  "category": "search-find",
+  "options": [
+   {
+    "flags": [
+     "-E",
+     "--extended-regexp"
+    ],
+    "description": "Read the pattern as extended syntax: `+`, `?`, a vertical bar, `{ }` and `( )` work without a backslash."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fixed-strings"
+    ],
+    "description": "Read the pattern as plain text. No sign has a special meaning."
+   },
+   {
+    "flags": [
+     "-G",
+     "--basic-regexp"
+    ],
+    "description": "Read the pattern as basic syntax. This is the default."
+   },
+   {
+    "flags": [
+     "-P",
+     "--perl-regexp"
+    ],
+    "description": "Read the pattern as Perl syntax, with `\\d`, `.*?` and look-around."
+   },
+   {
+    "flags": [
+     "-e",
+     "--regexp"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Search for this pattern. Repeat it for more patterns."
+   },
+   {
+    "flags": [
+     "-f",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the patterns from this file, one per line."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-case"
+    ],
+    "description": "Ignore capital and small letters."
+   },
+   {
+    "flags": [
+     "--no-ignore-case"
+    ],
+    "description": "Turn `-i` off again."
+   },
+   {
+    "flags": [
+     "-v",
+     "--invert-match"
+    ],
+    "description": "Show the lines that do not match."
+   },
+   {
+    "flags": [
+     "-w",
+     "--word-regexp"
+    ],
+    "description": "Match whole words only."
+   },
+   {
+    "flags": [
+     "-x",
+     "--line-regexp"
+    ],
+    "description": "Match whole lines only."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "description": "Show only the number of matching lines per file."
+   },
+   {
+    "flags": [
+     "-l",
+     "--files-with-matches"
+    ],
+    "description": "Show only the names of files with a match."
+   },
+   {
+    "flags": [
+     "-L",
+     "--files-without-match"
+    ],
+    "description": "Show only the names of files without a match."
+   },
+   {
+    "flags": [
+     "-m",
+     "--max-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stop reading a file after this many matching lines."
+   },
+   {
+    "flags": [
+     "-o",
+     "--only-matching"
+    ],
+    "description": "Show only the parts that match, each on its own line."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet",
+     "--silent"
+    ],
+    "description": "Show nothing. The exit status tells whether there is a match."
+   },
+   {
+    "flags": [
+     "-s",
+     "--no-messages"
+    ],
+    "description": "Hide messages about files that are missing or cannot be read."
+   },
+   {
+    "flags": [
+     "-b",
+     "--byte-offset"
+    ],
+    "description": "Show the position in bytes before each line."
+   },
+   {
+    "flags": [
+     "-H",
+     "--with-filename"
+    ],
+    "description": "Show the file name before each line."
+   },
+   {
+    "flags": [
+     "-h",
+     "--no-filename"
+    ],
+    "description": "Hide the file names."
+   },
+   {
+    "flags": [
+     "--label"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name to show for the standard input."
+   },
+   {
+    "flags": [
+     "-n",
+     "--line-number"
+    ],
+    "description": "Show line numbers."
+   },
+   {
+    "flags": [
+     "-T",
+     "--initial-tab"
+    ],
+    "description": "Start the text of each line at a tab stop."
+   },
+   {
+    "flags": [
+     "-A",
+     "--after-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines after each match."
+   },
+   {
+    "flags": [
+     "-B",
+     "--before-context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines before each match."
+   },
+   {
+    "flags": [
+     "-C",
+     "--context"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Also show this many lines around each match."
+   },
+   {
+    "flags": [
+     "--group-separator"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between groups of lines with `-A`, `-B` or `-C`."
+   },
+   {
+    "flags": [
+     "--no-group-separator"
+    ],
+    "description": "Show nothing between groups of lines."
+   },
+   {
+    "flags": [
+     "-a",
+     "--text"
+    ],
+    "description": "Treat binary files as text."
+   },
+   {
+    "flags": [
+     "--binary-files"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "How to treat binary files: `binary`, `text` or `without-match`."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Skip binary files."
+   },
+   {
+    "flags": [
+     "-D",
+     "--devices"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "How to treat devices: `read` or `skip`."
+   },
+   {
+    "flags": [
+     "--line-buffered"
+    ],
+    "description": "Write each line at once, for example in a pipe behind `tail -f`."
+   },
+   {
+    "flags": [
+     "-U",
+     "--binary"
+    ],
+    "description": "Do not remove carriage returns (Windows)."
+   },
+   {
+    "flags": [
+     "--color",
+     "--colour"
+    ],
+    "arg": "when",
+    "argType": "text",
+    "description": "Color the matches: `always`, `never` or `auto`.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   }
+  ],
+  "args": [
+   {
+    "name": "pattern",
+    "type": "regex",
+    "description": "Regular expression in extended syntax."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to search. With no file, it reads standard input.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "grep",
+   "gzip",
+   "zgrep"
+  ],
+  "docs": "https://www.gnu.org/software/gzip/manual/gzip.html",
+  "verification": {
+   "status": "curated",
+   "source": "GNU gzip: zgrep",
    "lastVerified": "2026-12-24"
   }
  },

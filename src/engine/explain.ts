@@ -248,7 +248,7 @@ function explainCommand(ctx: Ctx, cmd: SimpleCommand, parent: string | undefined
   for (const a of cmd.assignments) {
     const eq = a.raw.indexOf('=');
     const n = node(ctx, 'assignment', a.start, a.end, a.raw, cmd.words.length
-      ? `Sets the environment variable ${a.raw.slice(0, eq)} only for this command.`
+      ? `Sets the environment variable ${a.raw.slice(0, eq)} only for this command.${a.raw.startsWith('GREP_COLORS=') ? ` ${grepColors(a.raw.slice(eq + 1).replace(/^(['"])(.*)\1$/s, '$2'))}` : ''}`
       : a.raw[eq + 1] === '(' ? `${a.raw[eq - 1] === '+' ? 'Adds values to' : 'Assigns a list of values to'} the array ${a.raw.slice(0, eq).replace(/\+$/, '')}.` : `Assigns a value to the shell variable ${a.raw.slice(0, eq)}.`, 'verified', { parent });
     n.children = wordParts(ctx, a, n.id);
     out.push(n);
@@ -382,6 +382,66 @@ function explainGh(ctx: Ctx, spec: CommandSpec, out: SyntaxNode[]) {
   if (command === 'pr review') only(['--approve', '--request-changes', '--comment'], 'A review has one result.');
   if (command === 'secret set' && used.has('--body')) report('warning', 'The secret stays in the history of the shell. Leave `--body` out, and `gh` asks for the value.', find('--body')!);
   if (command === 'api' && !used.has('--method') && !used.has('--input') && (used.has('--field') || used.has('--raw-field')) && !out.some(n => n.role === 'endpoint' && /graphql/.test(n.raw))) report('info', 'With `-f` or `-F` the request is a POST and can change data. For a GET request, add `-X GET`.');
+}
+
+const GREPS = /^(?:z|bz|xz|lz)?[ef]?grep$|^(?:rgrep|zipgrep)$/;
+const GREP_PARTS: Record<string, string> = { mt: 'matching text', ms: 'matching text in shown lines', mc: 'matching text in context lines', sl: 'whole shown lines', cx: 'whole context lines', fn: 'file names', ln: 'line numbers', bn: 'byte positions', se: 'separators', rv: 'swaps `sl` and `cx` with `-v`', ne: 'does not clear to the end of the line' };
+const grepColors = (v: string) => v.split(':').slice(0, 20).map(p => p.split('=')[0]).filter(k => Object.hasOwn(GREP_PARTS, k)).map(k => `${code(k)}: ${GREP_PARTS[k]}.`).join(' ');
+
+/** Mistakes with grep that give no result, or another one than expected. Checked with GNU grep. */
+function explainGrep(ctx: Ctx, name: string, out: SyntaxNode[], words: Word[], dashes: number) {
+  const used = usedFlags(out), on = (f: string) => used.has(f);
+  const report = (severity: Diagnostic['severity'], message: string, n: { start: number; end: number }) => ctx.diagnostics.push({ severity, message, start: n.start, end: n.end });
+  const flat = out.flatMap(n => (n.kind === 'option' ? [n, ...n.children] : []));
+  const option = (...f: string[]) => flat.find(n => n.kind === 'option' && (n.role ?? '').split(', ').some(x => f.includes(x))) ?? out[0];
+  if (on('--help') || on('--version') || on('-V')) return;
+  const fixed = (w: Word) => !/\{\{|\$|`/.test(w.raw);
+  const at = new Set(out.filter(n => n.kind !== 'option' && n.role).map(n => n.start)), args = words.slice(1).filter(w => at.has(w.start) && w.raw !== '--');
+  const elsewhere = on('-e') || on('-f'), pattern = elsewhere ? undefined : args[0], files = elsewhere ? args : args.slice(1);
+  const recursive = on('-r') || on('-R') || name === 'rgrep' || flat.some(n => /^(-d|--directories=)recurse$/.test(n.raw));
+  if (!elsewhere && !pattern) return;
+
+  const before = ctx.src.slice(Math.max(0, out[0].start - 2000), out[0].start), piped = /\|&?\s*$/.test(before);
+  if (name === 'grep' && piped && /(?:^|[\n;&|(]\s*)ps(?:\s[^|;&\n]*)?\|&?\s*$/.test(before) && pattern && /^\w/.test(pattern.value) && !on('-v')) report('info', `The result can include this grep itself. ${code('pgrep -af name')} does not, or write ${code(`'[${pattern.value[0]}]${pattern.value.slice(1, 40)}'`)}.`, pattern);
+
+  const kinds = ([['-E', '--extended-regexp'], ['-F', '--fixed-strings'], ['-G', '--basic-regexp'], ['-P', '--perl-regexp']] as const).filter(f => on(f[0]));
+  if (kinds.length > 1) report('warning', `${kinds.map(k => code(k[0])).join(' and ')} do not belong together. Some versions of grep stop, others use only the last one.`, option(kinds[kinds.length - 1][0]));
+  if (on('-o') && on('-v')) report('warning', '`-o` and `-v` together show nothing: a line without a match has no matching part.', option('-v'));
+  if (on('-c') && on('-o')) report('warning', `${code('-c')} counts lines, not matches, also with ${code('-o')}. For the number of matches, use ${code('grep -o … | wc -l')}.`, option('-c'));
+  if (on('-l') && on('-v')) report('info', '`-lv` lists files with any line that does not match. For files without a match, use `-L`.', option('-l'));
+
+  // `-ei` means: search for `i`.
+  const short = flat.find(n => n.kind === 'option' && /^-[A-Za-z]*e[ivnrlcowEHhsx]{1,4}$/.test(n.raw));
+  if (short && on('-e') && args.length) report('warning', `Everything after ${code('e')} is the pattern, here ${code(short.raw.slice(short.raw.indexOf('e') + 1))}. Write ${code('-e')} last.`, short);
+  if (pattern && fixed(pattern)) {
+    const v = pattern.value;
+    if (pattern.quoted && v.length > 1 && v.startsWith('-') && !(dashes < Infinity)) report('error', `grep reads this as an option, also in quotes. Write ${code(`-e ${pattern.raw}`)}, or ${code('--')} before it.`, pattern);
+    else if (/^\*\.\w+$/.test(v) && !on('-F')) report('warning', `This is a form for file names, not a regular expression. To search only in such files, use ${code(`--include='${v}'`)}.`, pattern);
+  }
+  if (recursive) {
+    const star = files.find(w => !w.quoted && /^\*\.\w+$/.test(w.raw));
+    if (star) report('warning', `The shell replaces ${code(star.raw)} with files of this folder only, so grep does not look into other folders. Use ${code(`--include='${star.raw}'`)} and a folder such as ${code('.')}.`, star);
+  } else {
+    const folder = files.find(w => /^\.{1,2}\/?$|\/$/.test(w.value) && fixed(w));
+    if (folder && !on('-d')) report('warning', `${code(folder.value)} is a folder. grep needs ${code('-r')} to search in it.`, folder);
+    const dir = flat.find(n => /^--exclude-dir/.test(n.raw));
+    if (dir) report('warning', '`--exclude-dir` works only together with `-r`.', dir);
+    if (!files.length && /(?:^|[\n;&])[ \t]*$/.test(before) && !/^[^|;&\n]*</.test(ctx.src.slice(words[words.length - 1].end, words[words.length - 1].end + 200)) && !/\b(?:do|then|while|if)\b|[({]/.test(before)) report('info', 'No file is given, so grep waits for text from the keyboard or a pipe.', out[0]);
+  }
+  for (const n of flat) {
+    const m = /^--(include|exclude|exclude-dir)=(.*)$/s.exec(n.raw);
+    if (!m) continue;
+    const quoted = /['"\\]/.test(m[2]), v = m[2].replace(/['"]/g, '');
+    if (quoted && /\{[^{}]*,[^{}]*\}/.test(v)) report('warning', `grep does not know ${code('{a,b}')}. Repeat the option: ${/^([^{}]*)\{([^{},]*),([^{},]*)/.exec(v)!.slice(1).reduce((a, x, i, all) => (i ? [...a, code(`--${m[1]}='${all[0]}${x}'`)] : a), [] as string[]).join(' ')}.`, n);
+    else if (m[1] === 'exclude-dir' && /[^/]\/[^/]|^\.\//.test(v)) report('warning', `grep compares only the name of the folder here, so a path does not match. Use ${code(`--exclude-dir=${v.replace(/\/+$/, '').split('/').pop()}`)}.`, n);
+  }
+}
+
+/** `findstr "two words"` looks for either word. */
+function explainFindstr(ctx: Ctx, out: SyntaxNode[], words: Word[]) {
+  const n = out.find(x => x.role === 'text'), w = n && words.find(x => x.start === n.start);
+  if (!n || !w || !/\S \S/.test(w.value) || usedFlags(out).has('/g:')) return;
+  ctx.diagnostics.push({ severity: 'info', message: `findstr looks for each word on its own here. For the whole text, write ${code(`/c:"${w.value}"`)}.`, start: n.start, end: n.end });
 }
 
 /** Git: revisions, refspecs, paths, formats and settings, and mistakes that Git would report. */
@@ -537,16 +597,19 @@ function embed(ctx: Ctx, r: Out, start: number, out: SyntaxNode) {
 
 /** Programs that read regular expressions: the syntax without options, then options that change it. An empty syntax means plain text. */
 const PATTERNS: Record<string, [Flavor, Record<string, Flavor | ''>]> = {
+  ...Object.fromEntries(['rgrep', 'bzgrep', 'xzgrep', 'lzgrep', 'git'].map(n => [n, ['bre', { '-E': 'ere', '-P': 'pcre', '-F': '' }]])),
+  ...Object.fromEntries(['zegrep', 'bzegrep', 'xzegrep', 'lzegrep', 'zipgrep', 'ngrep', 'pgrep', 'pkill'].map(n => [n, ['ere', {}]])),
+  ugrep: ['ere', { '-G': 'bre', '-P': 'pcre', '-F': '', '--bool': '', '-%%': '' }], ug: ['ere', { '-G': 'bre', '-P': 'pcre', '-F': '', '--bool': '', '-%%': '' }],
   grep: ['bre', { '-E': 'ere', '-P': 'pcre', '-F': '' }], egrep: ['ere', { '-P': 'pcre', '-F': '' }], fgrep: ['ere', { '--regexp': '', '-E': 'ere' }], zgrep: ['bre', { '-E': 'ere', '-P': 'pcre', '-F': '' }], pdfgrep: ['ere', { '-P': 'pcre', '-F': '' }],
   sed: ['bre', { '-E': 'ere' }], rg: ['rust', { '-P': 'pcre', '-F': '' }], rga: ['rust', { '-P': 'pcre', '-F': '' }], fd: ['rust', { '--glob': '', '-F': '', '--exact': '' }], sd: ['rust', { '-F': '' }],
   ag: ['pcre', { '-Q': '' }], ack: ['pcre', { '-Q': '' }], pcre2grep: ['pcre', { '-F': '' }], 'Select-String': ['pcre', { '-SimpleMatch': '' }],
 };
 /** With these options, the first argument is a file and not the pattern. */
-const PATTERN_ELSEWHERE: Record<string, string[]> = { grep: ['-e', '-f'], egrep: ['-e', '-f'], fgrep: ['-e', '-f'], zgrep: ['-e', '-f'], pdfgrep: ['-e', '-f'], pcre2grep: ['-e', '-f'], sed: ['-e', '-f'], rg: ['-e', '-f', '--files', '--type-list'], rga: ['-e', '-f', '--files', '--type-list', '--rga-list-adapters'], ag: ['-g', '--list-file-types'], ack: ['--match', '-f', '-g', '--help-types'], 'Select-String': ['-Pattern'] };
+const PATTERN_ELSEWHERE: Record<string, string[]> = { ...Object.fromEntries(['rgrep', ...['z', 'bz', 'xz', 'lz'].flatMap(k => ['grep', 'egrep', 'fgrep'].map(g => k + g)), 'zipgrep', 'ugrep', 'ug'].map(n => [n, ['-e', '-f']])), grep: ['-e', '-f'], egrep: ['-e', '-f'], fgrep: ['-e', '-f'], zgrep: ['-e', '-f'], pdfgrep: ['-e', '-f'], pcre2grep: ['-e', '-f'], sed: ['-e', '-f'], rg: ['-e', '-f', '--files', '--type-list'], rga: ['-e', '-f', '--files', '--type-list', '--rga-list-adapters'], ag: ['-g', '--list-file-types'], ack: ['--match', '-f', '-g', '--help-types'], 'Select-String': ['-Pattern'] };
 /** All spellings of the options that were used. */
 const usedFlags = (out: SyntaxNode[]) => new Set(out.flatMap(n => (n.kind === 'option' ? [n, ...n.children] : [])).flatMap(n => (n.kind === 'option' ? (n.role && n.role !== 'combined flags' ? n.role.split(', ') : [n.raw.replace(/=.*/s, '')]) : [])));
 
-const CONTEXT_NUMBER = new Set(['grep', 'egrep', 'fgrep', 'zgrep']);
+const CONTEXT_NUMBER = new Set(['grep', 'egrep', 'fgrep', 'rgrep', 'ggrep', ...['z', 'bz', 'xz', 'lz'].flatMap(k => ['grep', 'egrep', 'fgrep'].map(g => k + g))]);
 
 /** Explains the inside of the patterns of a command, unless the shell changes them first. */
 function explainPatterns(ctx: Ctx, program: string, name: string, out: SyntaxNode[]) {
@@ -641,6 +704,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
 
   if (!spec) {
     risks.add('unknown');
+    if (/^[ef]?grep(\.exe)?$/i.test(name) && (ctx.env === 'powershell' || ctx.env === 'cmd')) ctx.diagnostics.push({ severity: 'info', message: `Windows has no ${code('grep')} of its own. ${ctx.env === 'cmd' ? '`findstr`' : '`Select-String`'} does a similar job. Git for Windows brings a real grep along.`, start: first.start, end: first.end });
     for (const w of words.slice(1)) out.push(unknownWord(ctx, w, name, parent));
     finishRisks(ctx, summary, risks);
     return out;
@@ -859,6 +923,8 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   }
   explainPatterns(ctx, name, spec.name, out);
   if (spec.name === 'gh') explainGh(ctx, spec, out);
+  else if (GREPS.test(spec.name)) explainGrep(ctx, spec.name, out, words, dashes);
+  else if (spec.name === 'findstr') explainFindstr(ctx, out, words);
   else if (spec.name === 'git') explainGit(ctx, out, words, risks, dashes);
   else if (spec.name === 'jq') { const n = out.find(x => x.role === 'filter'); if (n && !usedFlags(out).has('--from-file')) explainText(ctx, n, jqFilter); }
   if (spec.name === 'rm' && positionals.some(p => ['/', '/*', '~', '~/', '$HOME', '.', '*'].includes(p.value))) {
@@ -995,7 +1061,13 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
       if (o.optionalValue && (!vw || vw.raw.startsWith('-') || ctx.env !== 'bash' && ci && vw.raw.startsWith('/'))) return 1;
       if (!vw) { ctx.diagnostics.push({ severity: 'warning', message: `${raw} expects a value (${o.arg}) but none follows.`, start: w.start, end: w.end }); return 1; }
       if (o.argType === 'command' && vw.quoted && RUNS_CMD.has(program.toLowerCase())) out.push(...explainCmdLine(ctx, [vw], n.id));
-      else if (o.restCommand) { out.push(...explainInner(ctx, program, words.slice(i + 1), parent)); return words.length - i; }
+      else if (program === 'find' && /^-(exec|ok)(dir)?$/.test(raw)) {
+        const end = words.findIndex((x, k) => k > i && (x.value === ';' || x.raw === '+' && words[k - 1].value === '{}')), stop = end < 0 ? words.length : end;
+        if (stop > i + 1) out.push(...explainInner(ctx, program, words.slice(i + 1, stop), parent));
+        if (end < 0) { ctx.diagnostics.push({ severity: 'warning', message: `The command after ${code(raw)} needs an end: ${code('\\;')} or ${code('+')}.`, start: w.start, end: w.end }); return words.length - i; }
+        out.push(node(ctx, 'operator', words[end].start, words[end].end, words[end].raw, words[end].raw === '+' ? 'End of the command. It gets many paths at once, so it runs fewer times.' : 'End of the command. It runs once for each match.', 'verified', { parent, command: program }));
+        return end - i + 1;
+      } else if (o.restCommand) { out.push(...explainInner(ctx, program, words.slice(i + 1), parent)); return words.length - i; }
       else if (o.arg === 'code' && RUNS_LUA.has(program)) out.push(explainLua(ctx, vw, n.id));
       else if (o.arg === 'cmd' && RUNS_VIM.has(program)) { const v = valueNode(o, vw, n.id); out.push(v); explainVim(ctx, vw, vw.start, v); }
       else if (o.argType === 'command' && RUNS_SH.has(program)) out.push(...explainCmdLine(ctx, [vw], n.id, 'bash'));

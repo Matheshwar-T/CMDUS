@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.42.0 — 2026-12-24
+
+- Grep everywhere: 18 more commands of the family, such as `xzgrep`, `bzgrep`, `zipgrep`, `rgrep`, `ugrep`, `ngrep`, `pgrep` and `pkill`, with all their options.
+- It finds common mistakes that were tried with GNU grep: `-ei`, `-o` with `-v`, `-c` with `-o`, `-r` with `*.py`, a folder without `-r`, `--include` with `{a,b}`, a path in `--exclude-dir`, patterns that begin with `-`, and `ps | grep` that finds itself.
+- `find -exec`, `-execdir` and `-ok`: the command inside is explained like any other command.
+- Patterns in `git grep` and `git log --grep` are explained part by part, and so are the parts of `GREP_COLORS`.
+- `findstr` with two words gets a hint about `/c:`, and `grep` in Windows shells a hint about the replacement.
+- Toolbox: translates a `grep` command to ripgrep, `git grep`, PowerShell and `findstr`, including the pattern.
+- Grep cheat sheet and a tip about the three kinds of patterns.
+
 ## 0.41.0 — 2026-12-24
 
 - Git everywhere: `git` with all everyday commands and their options, checked against the help of Git 2.56. `--no-` forms are explained too.

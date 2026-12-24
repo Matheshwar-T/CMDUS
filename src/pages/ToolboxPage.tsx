@@ -21,6 +21,8 @@ import { textToBatch } from '../toolbox/batch';
 import { check, readRules } from '../engine/gitignore';
 import { translate } from '../toolbox/grep';
 import { TASKS, netcat, type Task } from '../toolbox/netcat';
+import { type Side } from '../engine/ssh';
+import { TUNNELS, fingerprint as keyPrint, readConfig, readKeys, tunnel, type Tunnel } from '../toolbox/ssh';
 import { REACH, portName, readNetstat, type Socket } from '../toolbox/netstat';
 import { FIELDS, TASKS as SED_TASKS, sedCommands, type Edit } from '../toolbox/sed';
 import { fingerprint, readPem, type PemItem } from '../toolbox/pem';
@@ -43,7 +45,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'RegEx tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['netstat', 'Netstat reader'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['netstat', 'Netstat reader'], ['ssh', 'SSH tunnels, config, keys'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -670,6 +672,107 @@ function Sed() {
   );
 }
 
+const SSH_CLIENT = `Host web
+  HostName 203.0.113.10
+  User deploy
+  IdentityFile ~/.ssh/id_ed25519
+  IdentitiesOnly yes
+
+Host db
+  HostName 10.0.0.5
+  ProxyJump web
+  LocalForward 5432 localhost:5432
+
+Host *
+  ServerAliveInterval 60`;
+const SSH_SERVER = `Port 22
+PermitRootLogin yes
+PasswordAuthentication no
+UsePAM yes
+Subsystem sftp internal-sftp
+
+Match Group sftponly
+  ChrootDirectory /srv/sftp/%u
+  ForceCommand internal-sftp
+  AllowTcpForwarding no`;
+function Ssh() {
+  const [part, setPart] = useState('tunnel');
+  return (
+    <div className="stack">
+      <label className="field">What do you need?<select value={part} onChange={e => setPart(e.target.value)}><option value="tunnel">Write a tunnel</option><option value="client">Check ~/.ssh/config</option><option value="server">Check sshd_config</option><option value="key">Read public keys</option></select></label>
+      {part === 'tunnel' ? <SshTunnel /> : part === 'key' ? <SshKeys /> : <SshConfig key={part} side={part as Side} />}
+      <p className="muted">Everything stays in this browser. CMDUS does not connect to any server. <Link to="/cheatsheets/ssh">SSH cheat sheet</Link></p>
+    </div>
+  );
+}
+function SshTunnel() {
+  const [v, setV] = useState<Tunnel>({ kind: 'L', port: '8080', host: 'localhost', hostPort: '80', server: 'user@example.org', sshPort: '', jump: '', all: false, background: false });
+  const [r, bad] = attempt(() => tunnel(v));
+  const field = (label: string, k: 'port' | 'host' | 'hostPort' | 'server' | 'sshPort' | 'jump', numeric = false) => <label className="field">{label}<input value={v[k]} spellCheck={false} inputMode={numeric ? 'numeric' : undefined} onChange={e => setV({ ...v, [k]: e.target.value })} /></label>;
+  return (
+    <>
+      <label className="field">Goal<select value={v.kind} onChange={e => setV({ ...v, kind: e.target.value as Tunnel['kind'] })}>{Object.entries(TUNNELS).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label>
+      {field('SSH server', 'server')}
+      {field(v.kind === 'R' ? 'Port to open on the server' : 'Port to open on your computer', 'port', true)}
+      {v.kind !== 'D' && field(v.kind === 'R' ? 'Target host, as seen from your computer' : 'Target host, as seen from the server', 'host')}
+      {v.kind !== 'D' && field('Target port', 'hostPort', true)}
+      {field('Port of SSH (empty: 22)', 'sshPort', true)}
+      {field('Jump host (can stay empty)', 'jump')}
+      <label><input type="checkbox" checked={v.all} onChange={e => setV({ ...v, all: e.target.checked })} /> Other computers may use the port</label>
+      <label><input type="checkbox" checked={v.background} onChange={e => setV({ ...v, background: e.target.checked })} /> Run in the background</label>
+      <Err msg={bad} />
+      {r && <>
+        <p><InlineMarkdown source={r.text} /></p>
+        <div className="ex-line"><pre className="code">{r.command}</pre><Link className="btn small" to={`/explain?c=${encodeURIComponent(r.command)}&env=bash`}>Explain</Link><button onClick={() => navigator.clipboard?.writeText(r.command)}>Copy</button></div>
+        <h3>For ~/.ssh/config</h3>
+        <div className="ex-line"><pre className="code">{r.config}</pre><button onClick={() => navigator.clipboard?.writeText(r.config)}>Copy</button></div>
+        {r.notes.map(n => <p key={n} className="muted"><InlineMarkdown source={n} /></p>)}
+      </>}
+    </>
+  );
+}
+const SSH_MARK = { error: 'Error', warning: 'Warning', info: 'Note' };
+function SshConfig({ side }: { side: Side }) {
+  const [t, setT] = useState(side === 'client' ? SSH_CLIENT : SSH_SERVER);
+  const [r, bad] = useMemo(() => attempt(() => readConfig(t, side)), [t, side]);
+  const wrong = r?.lines.filter(l => l.hints.some(h => h.severity === 'error')).length ?? 0;
+  return (
+    <>
+      <label className="field">Text of <code>{side === 'client' ? '~/.ssh/config' : '/etc/ssh/sshd_config'}</code><textarea rows={12} value={t} spellCheck={false} onChange={e => setT(e.target.value)} /></label>
+      <Err msg={bad} />
+      {r && r.lines.length > 0 && <>
+        <p role="status">{wrong ? `${wrong} ${wrong === 1 ? 'line has' : 'lines have'} an error.` : 'No errors found.'}</p>
+        {r.notes.map(n => <p key={n.text} className={n.severity === 'info' ? 'muted' : ''}>{n.severity !== 'info' && <b>{SSH_MARK[n.severity]}: </b>}<InlineMarkdown source={n.text} /></p>)}
+        <div className="table-wrap"><table><thead><tr><th>Line</th><th>Setting</th><th>Meaning</th></tr></thead><tbody>
+          {r.lines.slice(0, 500).map(l => <tr key={l.line}><td>{l.line}</td><td><code>{l.name} {l.value}</code>{l.block && <div className="muted">in <code>{l.block}</code></div>}</td><td><InlineMarkdown source={l.text} />{l.hints.map(h => <div key={h.text}><b>{SSH_MARK[h.severity]}:</b> <InlineMarkdown source={h.text} /></div>)}</td></tr>)}
+        </tbody></table></div>
+        {r.lines.length > 500 && <p className="muted">Only the first 500 settings are shown.</p>}
+      </>}
+    </>
+  );
+}
+function SshKeys() {
+  const [t, setT] = useState('ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4f example');
+  const [r, bad] = useMemo(() => attempt(() => readKeys(t)), [t]);
+  const [prints, setPrints] = useState<string[]>([]);
+  useEffect(() => {
+    let live = true;
+    setPrints([]);
+    Promise.all((r ?? []).map(k => keyPrint(k.blob))).then(p => { if (live) setPrints(p); }, () => { if (live) setPrints([]); });
+    return () => { live = false; };
+  }, [r]);
+  return (
+    <>
+      <label className="field">Public keys: a <code>.pub</code> file, <code>authorized_keys</code> or <code>known_hosts</code><textarea rows={5} value={t} spellCheck={false} onChange={e => setT(e.target.value)} /></label>
+      <p className="muted">Never paste a private key. The first key here is only an example.</p>
+      <Err msg={bad} />
+      {r && r.length > 0 && <div className="table-wrap"><table><thead><tr><th>Line</th><th>Kind</th><th>Fingerprint</th><th>Notes</th></tr></thead><tbody>
+        {r.map((k, i) => <tr key={i}><td>{k.line}</td><td>{k.kind}{k.bits ? `, ${k.bits} bits` : ''}{k.comment && <div className="muted">{k.comment}</div>}</td><td>{k.cert ? '–' : <code>{prints[i] ?? '…'}</code>}</td><td>{k.notes.map(n => <div key={n}><InlineMarkdown source={n} /></div>)}</td></tr>)}
+      </tbody></table></div>}
+    </>
+  );
+}
+
 function Netcat() {
   const [v, setV] = useState({ task: 'check' as Task, host: 'example.org', port: '443', file: 'photo.jpg', udp: false });
   const [r, bad] = attempt(() => netcat(v));
@@ -830,7 +933,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, netcat: Netcat, sed: Sed, netstat: Netstat, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, netcat: Netcat, sed: Sed, netstat: Netstat, ssh: Ssh, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

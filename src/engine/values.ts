@@ -88,8 +88,8 @@ export function explainSpecial(value: string, type: ArgType, env: Environment): 
     if (/^[ugoa]*[+=-][rwxXst]+/.test(value)) return 'Symbolic mode: who (u owner, g group, o others, a all), then + add, - remove or = set, then permissions (r w x).';
   }
   if (type === 'user-host') {
-    const m = /^(?:([^@]+)@)?([^:]+)(?::(.*))?$/.exec(value);
-    if (m) return `${m[1] ? `Logs in as user '${m[1]}' ` : ''}on host '${m[2]}'${m[3] ? `, path '${m[3]}'` : ''}.`;
+    const m = /^(?:([^@:]+)@)([^:]+)(?::(.*))?$/.exec(value);
+    if (m) return `Logs in as user '${m[1]}' on host '${m[2]}'${m[3] && !/^\d+$/.test(m[3]) ? `, path '${m[3]}'` : ''}.`;
   }
   if (type === 'url') {
     try {

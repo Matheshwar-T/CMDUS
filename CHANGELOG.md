@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.47.0 — 2026-12-24
+
+- SSH everywhere: `ssh`, `scp`, `sftp`, `sshd`, `ssh-keygen`, `ssh-copy-id`, `ssh-add`, `ssh-agent` and `ssh-keyscan`, plus `sshfs`, `mosh`, `autossh`, `sshpass` and `eval`.
+- Forwardings such as `-L 8080:localhost:80` are explained part by part, and from whose point of view each name counts. So are servers, paths, jump hosts, all settings of `-o`, and the command that runs on the server.
+- Hints about mistakes: `ssh host:22`, `-P` instead of `-p`, `scp` without a colon, `ssh host cd /tmp && ls`, `ssh` inside of a `while read` loop, open tunnels, weak algorithms and short keys.
+- CMDUS warns when a command contains a password, now also for `sshpass -p` and `ssh-keygen -N`.
+- Toolbox: writes tunnels as a command and as a block for `~/.ssh/config`, checks `~/.ssh/config` and `sshd_config` line by line, and shows kind, length and fingerprint of public keys. It refuses private keys.
+- SSH cheat sheet rewritten with 17 sections, and a tip about `~/.ssh/config`.
+
 ## 0.46.0 — 2026-12-24
 
 - Netstat everywhere: `netstat` for Linux with notes for macOS, next to the version for Windows, plus `lsof`, `Get-NetTCPConnection` and `Get-NetUDPEndpoint`.

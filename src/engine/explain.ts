@@ -20,6 +20,8 @@ import { lua } from './lua';
 import { readRegex, type Flavor } from './regex';
 import { sed, type Sed } from './sed';
 import { SOCAT_OPTIONS, readSocat, type SocatAddress } from './socat';
+import { findKey, checkSetting, readForward, readTarget, splitLine, valueText, type Side } from './ssh';
+import { KEY_TYPES, SSHFS_OPTIONS } from './sshdata';
 import { ex } from './vim';
 import { gitFields, gitPath, gitPretty, gitRefspec, gitRev, isRange, settingRisk, settingText } from './git';
 import { ghEndpoint, ghField, ghFields, ghSearch } from './gh';
@@ -294,6 +296,7 @@ function asLevel(s: CommandSpec | SubSpec, root?: CommandSpec): Level {
 const INTERPRETERS = new Map<string, string[]>([['php', []], ['node', []], ['lua', []], ['luajit', []], ['python', ['-c', '-m']], ['java', ['-jar', '-m', '--module']]]);
 
 /** Programs of Windows that start a command line in quotes. */
+const RUNS_REMOTE = new Set(['ssh', 'autossh', 'mosh']);
 const RUNS_CMD = new Set(['forfiles', 'runas', 'schtasks']);
 /** Nix tools with an option that takes a shell command line: `nix-shell --run "make test"`. */
 const RUNS_SH = new Set(['bash', 'sh', 'nc', 'netcat', 'nc.traditional', 'ncat', 'git', 'nix-shell', 'nixos-enter', 'nixpkgs-review']);
@@ -313,6 +316,8 @@ function explainInner(ctx: Ctx, outer: string, words: Word[], parent: string | u
     return [...(rest.length ? explainWords(ctx, rest, parent) : []), ...versions].sort((x, y) => x.start - y.start);
   }
   if (RUNS_CMD.has(outer)) return explainCmdLine(ctx, words, parent);
+  // The command runs on the server, which is normally Linux.
+  if (RUNS_REMOTE.has(outer)) return words.length === 1 || !words[0].quoted ? explainCmdLine(ctx, words, parent, 'bash') : explainWords(ctx, words, parent);
   if (ctx.env === 'bash' || !IN_LINUX.has(outer) || !lookup(words[0].value, 'bash')) return explainWords(ctx, words, parent);
   const env = ctx.env;
   ctx.env = 'bash';
@@ -446,6 +451,179 @@ function explainNetcat(ctx: Ctx, name: string, out: SyntaxNode[], words: Word[])
 }
 
 /** Splits the addresses of socat into type, values and options. */
+/** Options with a value, for reading the words of the SSH programs like getopt does. */
+const SSH_TAKES: Record<string, string> = { ssh: 'BDEFIJLOPQRSWbceilmopw', autossh: 'MBDEFIJLOPQRSWbceilmopw', scp: 'DFJPSXcilo', sftp: 'BDFJPRSXbcilos', 'ssh-copy-id': 'iptFo', 'ssh-keygen': 'CDEFIMNOPRVYZabfgmnrstwz', 'ssh-add': 'EeHhSsTt', 'ssh-agent': 'aAEOPt', 'ssh-keyscan': 'fOpTt', sshfs: 'opF', sshpass: 'pfdP', sshd: 'CEcfghopu' };
+const SSH_CONTROL: Record<string, string> = { check: 'Checks whether the shared connection is open.', conninfo: 'Shows information about the connection.', channels: 'Shows the open channels.', forward: 'Adds the forwardings of this command.', cancel: 'Removes the forwardings of this command.', proxy: 'Uses the connection as a proxy.', exit: 'Ends the shared connection.', stop: 'Accepts no further sessions.' };
+
+/** Explains forwardings, settings after -o and servers of ssh and its relatives, and finds usual mistakes. */
+function explainSsh(ctx: Ctx, name: string, out: SyntaxNode[], words: Word[]) {
+  const report = (severity: Diagnostic['severity'], message: string, n: { start: number; end: number }) => ctx.diagnostics.push({ severity, message, start: n.start, end: n.end });
+  const all: SyntaxNode[] = [], collect = (ns: SyntaxNode[]) => { for (const n of ns) { all.push(n); collect(n.children); } };
+  collect(out);
+  interface Value { flag: string; text: string; at: number; start: number; end: number; plain: boolean }
+  const values: Value[] = [], flags: { flag: string; w: Word }[] = [], rest: Word[] = [], takes = SSH_TAKES[name] ?? '';
+  const isSsh = name === 'ssh' || name === 'autossh';
+  const value = (flag: string, w: Word, from: number): Value => {
+    const raw = ctx.src.slice(from, w.end), q = /^(["'])([^]*)\1$/.exec(raw), text = q ? q[2] : raw;
+    return { flag, text, at: from + (q ? 1 : 0), start: from, end: w.end, plain: flag === 'o' && !q && /^\w+=(['"])[^'"$`\\]*\1$/.test(raw) || !/[$`\\]|\{\{|["']/.test(text) && !/%\w+%/.test(ctx.env === 'cmd' ? text : '') };
+  };
+  let k = 1, ended = false;
+  for (; k < words.length; k++) {
+    const w = words[k];
+    if (!ended && w.raw === '--') { ended = true; continue; }
+    if (ended || w.quoted && !/^-/.test(w.raw) || !/^-[^-]/.test(w.raw)) { rest.push(w); if (isSsh && rest.length === 2 || /^ssh(?:pass|-agent)$/.test(name)) break; continue; }
+    for (let j = 1; j < w.raw.length; j++) {
+      const f = w.raw[j];
+      flags.push({ flag: f, w });
+      if (!takes.includes(f)) continue;
+      if (j + 1 < w.raw.length) values.push(value(f, w, w.start + j + 1));
+      else if (words[k + 1]) values.push(value(f, words[++k], words[k].start));
+      break;
+    }
+  }
+  const has = (f: string) => flags.find(x => x.flag === f)?.w, of = (f: string) => values.find(v => v.flag === f);
+  // `ssh -V` and similar need no server.
+  if (isSsh && !rest.length && (has('V') || has('Q')) || name === 'sshpass' && (has('V') || has('h')) || name === 'ssh-copy-id' && (has('h') || has('?'))) {
+    const i = ctx.diagnostics.findIndex(d => d.start === words[0].start && d.message.includes('missing required argument'));
+    if (i >= 0) ctx.diagnostics.splice(i, 1);
+    return;
+  }
+  const nodeOf = (v: { start: number; end: number }) => all.filter(n => n.start === v.start && n.end === v.end && n.kind !== 'option').pop();
+  const child = (n: SyntaxNode | undefined, kind: SyntaxKind, p: { start: number; end: number; raw: string }, at: number, text: string, sure: Confidence = 'verified') => {
+    if (n && p.raw) n.children.push(node(ctx, kind, at + p.start, at + p.end, p.raw, text, sure, { parent: n.id }));
+  };
+  const target = (v: Value, n: SyntaxNode | undefined, file: boolean) => {
+    if (!v.plain) return undefined;
+    const t = readTarget(v.text, file);
+    if (t && (t.user || t.port || t.path) && n && n.children.every(c => c.kind === 'path-part')) {
+      n.children = [];
+      if (t.user) child(n, 'argument', t.user, v.at, 'User name on the server.');
+      child(n, 'argument', t.host, v.at, 'Name or address of the server, or a name from `~/.ssh/config`.');
+      if (t.port) child(n, 'number', t.port, v.at, 'Port of the server.');
+      if (t.path) child(n, 'path', t.path, v.at, t.path.raw.startsWith('/') || t.path.raw.startsWith('~') ? 'Path on the server.' : 'Path on the server, starting in your home folder.');
+    }
+    return t;
+  };
+  const setting = (v: Value, start: number, text: string, n: SyntaxNode | undefined, side: Side) => {
+    const { name: key, args, open } = splitLine(text);
+    if (!key) return;
+    const found = findKey(key.value, side), spot = { start: v.at + start, end: v.at + start + text.length };
+    if (found.key) {
+      const more = valueText(found.key, args.map(a => a.value));
+      child(n, 'keyword', key, v.at + start, found.key.text);
+      if (args.length) {
+        const a = { start: args[0].start, end: args[args.length - 1].end, raw: text.slice(args[0].start, args[args.length - 1].end) };
+        child(n, 'option-value', a, v.at + start, more || `Value of ${code(found.key.name)}.`);
+        const inner = n?.children[n.children.length - 1];
+        if (inner && found.key.kind === 'c' && a.raw !== 'none' && (ctx.nested ?? 0) < 3) {
+          ctx.nested = (ctx.nested ?? 0) + 1;
+          const quote = /^(["'])[^]*\1$/.test(a.raw) ? 1 : 0;
+          inner.children = walkScript(ctx, parseBash(' '.repeat(inner.start + quote) + a.raw.slice(quote, a.raw.length - quote)), inner.id);
+          ctx.nested--;
+        }
+      }
+      for (const h of open ? [] : checkSetting(found.key, args.map(a => a.value), side)) report(h.severity, h.text, spot);
+    } else if (found.old) { child(n, 'keyword', key, v.at + start, 'Setting without effect.'); report('info', `OpenSSH no longer uses ${code(key.value)}.`, spot); }
+    else if (found.extra) child(n, 'keyword', key, v.at + start, found.extra);
+    else { child(n, 'keyword', key, v.at + start, 'CMDUS does not know this setting.', 'unknown'); report('warning', `${code(key.value)} is not a setting of OpenSSH.`, spot); }
+  };
+
+  for (const v of values) {
+    const n = nodeOf(v), f = v.flag;
+    if (!v.plain || !v.text) { if (f === 'N' && name === 'ssh-keygen' && !v.text) report('info', 'Without a passphrase, everybody who gets the file can use the key. For your own logins, set a passphrase and use `ssh-agent`.', v); continue; }
+    if (isSsh && (f === 'L' || f === 'R' || f === 'D')) {
+      const r = readForward(v.text, f);
+      if (!r) { report('error', f === 'D' ? `${code('-D')} needs a port, such as ${code('1080')}.` : `${code(`-${f}`)} needs the form ${code('port:host:hostport')}, such as ${code('8080:localhost:80')}.`, v); continue; }
+      if (n) { n.explanation = r.text; for (const p of r.parts) child(n, p.port ? 'number' : 'argument', p, v.at, p.text); }
+      if (r.reach === 'all') report(f === 'R' ? 'info' : 'warning', f === 'R' ? `This opens the port for other computers only if the server allows it with ${code('GatewayPorts')}.` : 'Every computer that can reach yours can use this port. Without an address, only your own programs can.', v);
+      else if (f !== 'R' && ctx.env === 'bash' && /^\d+$/.test(r.listen.port ?? '') && +r.listen.port! < 1024) report('info', 'On Linux, ports below 1024 normally need root. Use a higher one, such as 8080.', v);
+    } else if (f === 'W' && isSsh) { if (!/^(?:\[[^\]]+\]|[^:]+):(?:[\w-]+|%p)$/.test(v.text)) report('error', `${code('-W')} needs ${code('host:port')}.`, v); }
+    else if (f === 'O' && isSsh) { if (Object.hasOwn(SSH_CONTROL, v.text)) { if (n) n.explanation = SSH_CONTROL[v.text]; } else report('error', `Possible after ${code('-O')}: ${Object.keys(SSH_CONTROL).map(code).join(', ')}.`, v); }
+    else if (f === 'o' && name === 'sshfs') {
+      let at = 0;
+      for (const o of v.text.split(',')) {
+        const key = o.split('=')[0], low = key.toLowerCase();
+        if (Object.hasOwn(SSHFS_OPTIONS, low)) {
+          child(n, 'keyword', { start: at, end: at + key.length, raw: key }, v.at, SSHFS_OPTIONS[low]);
+          if (o.length > key.length + 1) child(n, 'option-value', { start: at + key.length + 1, end: at + o.length, raw: o.slice(key.length + 1) }, v.at, `Value of ${code(key)}.`);
+        } else if (findKey(key, 'client').key) setting(v, at, o, n, 'client');
+        else child(n, 'keyword', { start: at, end: at + key.length, raw: key }, v.at, 'Mount option of FUSE, or a setting that CMDUS does not know.', 'structural');
+        at += o.length + 1;
+      }
+    } else if (f === 'o' && name !== 'ssh-keygen') setting(v, 0, v.text, n, name === 'sshd' ? 'server' : 'client');
+    else if ((f === 'p' && takes.includes('p') && name !== 'sshpass' || f === 'P' && /^s(?:cp|ftp)$/.test(name)) && !/^(?:\d+|[a-z][a-z\d-]*)$/i.test(v.text) || /^\d+$/.test(v.text) && (f === 'p' && name !== 'sshpass' || f === 'P' && /^s(?:cp|ftp)$/.test(name)) && (+v.text > 65535 || +v.text === 0)) report('error', 'Ports go from 1 to 65535.', v);
+    else if (f === 'P' && isSsh && /^\d+$/.test(v.text)) report('warning', `For ssh, the port is the small ${code('-p')}. The capital ${code('-P')} sets a tag.`, v);
+    else if (f === 'J' && v.text !== 'none') {
+      let at = 0;
+      const many = v.text.includes(',');
+      for (const j of v.text.split(',')) {
+        const m = /^(?:ssh:\/\/)?(?:([^@]*)@)?(\[[^\]]+\]|[^:@/]+)(?::(\d+))?$/.exec(j);
+        if (!m) report('error', `A jump host needs the form ${code('user@host:port')}.`, { start: v.at + at, end: v.at + at + j.length });
+        else if (many) child(n, 'argument', { start: at, end: at + j.length, raw: j }, v.at, at ? 'Next jump host.' : 'First jump host.');
+        at += j.length + 1;
+      }
+    } else if (f === 'e' && isSsh) { if (!/^(?:.|\^.|none)$/i.test(v.text)) report('error', `${code('-e')} needs one character, ${code('^')} and a letter, or ${code('none')}.`, v); }
+    else if ((f === 'c' || f === 'm') && isSsh || f === 'c' && /^s(?:cp|ftp)$/.test(name)) for (const h of checkSetting(findKey(f === 'c' ? 'ciphers' : 'macs', 'client').key!, [v.text], 'client')) report(h.severity, h.text, v);
+    else if (f === 'i' && isSsh && v.text.endsWith('.pub')) report('info', 'This is the public key. It works only if the agent holds the private one. Normally, give the file without `.pub`.', v);
+  }
+
+  if (isSsh) {
+    const [host, first] = rest, dest = host && value('', host, host.start);
+    if (dest) {
+      const t = target(dest, nodeOf(dest), false);
+      const wrong = dest.plain && !t?.uri && !/^\[?[\da-f]*:[\da-f]*:[\da-f:.%\w]*\]?$/i.test(t?.host.raw ?? '') && /^([^:]+):(.*)$/.exec(t?.host.raw ?? '');
+      if (wrong) report('warning', /^\d+$/.test(wrong[2]) ? `ssh takes ${code(wrong[0])} as the whole name of the server. For the port, use ${code(`-p ${wrong[2]}`)}.` : `ssh takes ${code(wrong[0])} as the whole name of the server. Paths work only with ${code('scp')}, ${code('sftp')} and ${code('rsync')}.`, host);
+    }
+    if (has('f') && name === 'ssh' && !has('N') && !first && host && !has('W')) report('error', `${code('-f')} needs a command, or ${code('-N')} for port forwarding only.`, has('f')!);
+    if (has('s') && !first && host) report('error', `${code('-s')} needs the name of a service, such as ${code('sftp')}.`, has('s')!);
+    if (has('A')) report('info', `The administrator of the server can use your keys while you are connected. To go on to another server, ${code('-J')} is safer.`, has('A')!);
+    if (first && has('N')) report('warning', `With ${code('-N')}, the command does not run.`, first);
+    if (first) {
+      const last = words[words.length - 1], after = ctx.src.slice(last.end);
+      if (first.raw === 'cd' && /^\s*(?:&&|;)/.test(after)) report('warning', 'Only `cd` runs on the server. Everything after it runs on your computer. Put the whole command line in quotes.', { start: first.start, end: last.end });
+      if (/^["']?sudo\s/.test(ctx.src.slice(first.start, last.end)) && !has('t') && !/sudo\s+-\w*n/.test(ctx.src.slice(first.start, last.end))) report('info', `If ${code('sudo')} asks for a password, it needs ${code('-t')}.`, first);
+      if (first.raw.startsWith('"') && ctx.env === 'bash' && /(?:^|[^\\])\$[A-Za-z_({]/.test(first.raw)) report('info', 'In double quotes, your own shell replaces `$` values before ssh starts. For values of the server, use single quotes.', first);
+    }
+    if (ctx.env === 'bash' && host && !has('n') && !has('f') && /\bwhile\b[^\n;]*\bread\b(?:(?!\bdone\b)[^])*$/.test(ctx.src.slice(0, words[0].start)) && !/<\s*\/dev\/null/.test(ctx.src.slice(words[words.length - 1].end).split(/[\n;]/, 1)[0])) report('warning', `ssh reads the rest of the list, so the loop ends after one round. Use ${code('ssh -n')}.`, words[0]);
+    if (name === 'autossh' && !of('M') && !/AUTOSSH_PORT/.test(ctx.src)) report('warning', `autossh needs ${code('-M')}, for example ${code('-M 0')}, or the variable ${code('AUTOSSH_PORT')}.`, words[0]);
+  }
+  if (name === 'ssh-copy-id' && rest[0]) { const v = value('', rest[0], rest[0].start); target(v, nodeOf(v), false); }
+  if (name === 'scp' || name === 'sftp' || name === 'sshfs') {
+    const local = (s: string) => ctx.env !== 'bash' && /^[a-z]:/i.test(s);
+    let remote = false, sure = rest.length > 1;
+    for (const w of name === 'scp' ? rest : rest.slice(0, 1)) {
+      if (local(w.raw.replace(/^["']/, ''))) continue;
+      const v = value('', w, w.start);
+      if (!v.plain) { sure = false; continue; }
+      const t = target(v, nodeOf(v), name === 'scp' || v.text.includes(':'));
+      if (t?.path || t?.uri) remote = true;
+      if (name === 'scp' && t && !t.uri && /^\d+(?:\/|$)/.test(t.path!.raw)) report('info', `After the colon comes a path, not a port. For the port, use ${code(`-P ${parseInt(t.path!.raw)}`)}.`, w);
+    }
+    if (name === 'scp' && sure && !remote) report('warning', `No path has a server in front, so scp only copies on your own computer. Write ${code('host:path')}.`, words[0]);
+    if (name === 'sshfs' && sure && !remote && value('', rest[0], 0).plain) report('error', `The folder on the server needs a colon: ${code('host:')} or ${code('host:/folder')}.`, rest[0]);
+    const p = name !== 'sshfs' && has('p');
+    if (p && /^\d+$/.test(words[words.indexOf(p) + 1]?.raw ?? '')) report('warning', `${code('-p')} keeps times and permissions. The port is the capital ${code('-P')}.`, p);
+  }
+  if (name === 'ssh-keygen') {
+    const t = of('t'), type = t?.plain ? t.text.toLowerCase() : '', n = t && nodeOf(t), b = of('b'), bits = b && /^\d+$/.test(b.text) ? +b.text : 0;
+    if (t && n && Object.hasOwn(KEY_TYPES, type)) n.explanation = KEY_TYPES[type];
+    if (type === 'dsa') report('error', 'OpenSSH 10 no longer makes DSA keys, and servers refuse them. Use `ed25519`.', t!);
+    if (type === 'rsa' && bits && bits < 1024) report('error', 'RSA keys need at least 1024 bits. Use 3072 or more.', b!);
+    else if (type === 'rsa' && bits && bits < 3072) report('warning', 'This RSA key is short. Use at least 3072 bits, or `-t ed25519`.', b!);
+    if (type === 'ecdsa' && bits && ![256, 384, 521].includes(bits)) report('error', 'ECDSA keys have 256, 384 or 521 bits.', b!);
+    if (type.startsWith('ed25519') && b) report('info', '`-b` has no effect here: these keys always have the same size.', b);
+    for (const v of values.filter(x => /[NP]/.test(x.flag) && x.text && x.plain)) report('warning', 'The passphrase stays in the history of the shell and is visible in the list of processes. Leave the option out: ssh-keygen asks for it.', v);
+    if (has('R')) for (const v of values.filter(x => x.flag === 'R')) report('info', 'A changed key can also mean an attack. First ask why the key of the server changed.', v);
+  }
+  if (name === 'sshpass') {
+    const v = of('p');
+    if (v?.text) report('warning', `Other users can see this password in the list of processes, and it stays in the history. Safer: a key (${code('ssh-copy-id')}), or at least ${code('-f')} or ${code('-e')}.`, v);
+  }
+  if (name === 'ssh-agent' && ctx.env === 'bash' && !rest.length && !has('V') && !has('u') && !has('D') && !has('d') && !/(?:\$\(|`|<\()\s*$/.test(ctx.src.slice(0, words[0].start))) report('info', `ssh-agent only prints commands. To use them: ${code(`eval "$(${words.map(w => w.raw).join(' ').slice(0, 80)})"`)}.`, words[0]);
+  if (name === 'ssh-agent' && ctx.env !== 'bash' && !rest.length) report('info', `On Windows, the agent is a service: ${code('Start-Service ssh-agent')} in PowerShell as administrator. Once before, ${code('Set-Service ssh-agent -StartupType Manual')}.`, words[0]);
+  if (name === 'ssh-keyscan' && /^[^\n;|&]*>>?\s*\S*known_hosts/.test(ctx.src.slice(words[words.length - 1].end))) report('info', 'This trusts whoever answers now. Compare the fingerprint with one from the administrator: `ssh-keygen -lf file`.', words[0]);
+}
+
 function explainSocat(ctx: Ctx, out: SyntaxNode[], risks: Set<RiskTag>) {
   if (['-h', '-hh', '-hhh', '-V'].some(f => usedFlags(out).has(f))) return;
   const list = out.filter(n => /^address[12]$/.test(n.role ?? '')), read: { n: SyntaxNode; a: SocatAddress }[] = [];
@@ -1152,6 +1330,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   else if (spec.name === 'openssl') explainOpenssl(ctx, spec, words);
   else if (NETCATS.has(spec.name)) explainNetcat(ctx, spec.name, out, words);
   else if (spec.name === 'socat') explainSocat(ctx, out, risks);
+  else if (Object.hasOwn(SSH_TAKES, spec.name)) explainSsh(ctx, spec.name, out, words);
   else if (spec.name === 'git') explainGit(ctx, out, words, risks, dashes);
   else if (spec.name === 'jq') { const n = out.find(x => x.role === 'filter'); if (n && !usedFlags(out).has('--from-file')) explainText(ctx, n, jqFilter); }
   if (spec.name === 'rm' && positionals.some(p => ['/', '/*', '~', '~/', '$HOME', '.', '*'].includes(p.value))) {

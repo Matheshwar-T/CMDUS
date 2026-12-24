@@ -2037,12 +2037,14 @@
  {
   "name": "ssh",
   "title": "OpenSSH client",
-  "description": "Opens an encrypted remote login session or runs a command on a remote host.",
+  "description": "Opens an encrypted login on another computer, or runs one command there. It can also forward ports.",
   "synopsis": [
    "ssh [options] [user@]host [command]"
   ],
   "envs": [
-   "bash"
+   "bash",
+   "cmd",
+   "powershell"
   ],
   "platforms": [
    "linux",
@@ -2052,66 +2054,200 @@
   ],
   "implementation": "OpenSSH",
   "category": "ssh",
+  "combinable": true,
   "options": [
    {
     "flags": [
-     "-p"
+     "-4"
     ],
-    "arg": "port",
-    "argType": "port",
-    "description": "Connect to this port on the remote host (default 22)."
+    "description": "Use only IPv4."
    },
    {
     "flags": [
-     "-i"
+     "-6"
     ],
-    "arg": "identity_file",
-    "argType": "file",
-    "description": "Private key file to authenticate with."
+    "description": "Use only IPv6."
    },
    {
     "flags": [
-     "-L"
+     "-A"
     ],
-    "arg": "spec",
-    "argType": "text",
-    "description": "Forward a local port to a remote address."
+    "description": "Let the server use your key agent (agent forwarding).",
+    "risks": [
+     "privacy"
+    ]
    },
    {
     "flags": [
-     "-R"
+     "-a"
     ],
-    "arg": "spec",
-    "argType": "text",
-    "description": "Forward a remote port to a local address."
+    "description": "Do not forward the key agent."
+   },
+   {
+    "flags": [
+     "-B"
+    ],
+    "arg": "interface",
+    "argType": "name",
+    "description": "Start the connection from this network interface."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Start the connection from this own address."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Compress the data. Helps on slow connections."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "ciphers",
+    "argType": "name",
+    "description": "Allowed encryption methods, with commas between them."
    },
    {
     "flags": [
      "-D"
     ],
-    "arg": "port",
-    "argType": "port",
-    "description": "Open a local SOCKS proxy on this port."
+    "arg": "[address:]port",
+    "argType": "text",
+    "description": "Open a SOCKS proxy on your computer. Its connections go out from the server."
    },
    {
     "flags": [
-     "-N"
+     "-E"
     ],
-    "description": "Do not run a remote command (port forwarding only)."
+    "arg": "file",
+    "argType": "file",
+    "description": "Write messages to this file instead of the screen."
    },
    {
     "flags": [
-     "-v"
+     "-e"
     ],
-    "description": "Verbose debugging output."
+    "arg": "character",
+    "argType": "text",
+    "description": "Key for special functions, normally `~`. `none` turns it off."
+   },
+   {
+    "flags": [
+     "-F"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read this configuration instead of `~/.ssh/config`. The configuration of the system is skipped too."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Go to the background after the login. Needs a command or `-N`."
+   },
+   {
+    "flags": [
+     "-G"
+    ],
+    "description": "Show the settings that apply to this server and end. It does not connect."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "description": "Let other computers use your forwarded local ports."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "library",
+    "argType": "file",
+    "description": "Library for keys on a smart card (PKCS#11)."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "key",
+    "argType": "file",
+    "description": "File with the private key."
    },
    {
     "flags": [
      "-J"
     ],
-    "arg": "jump",
-    "argType": "host",
-    "description": "Connect through this jump host."
+    "arg": "[user@]host[:port]",
+    "argType": "text",
+    "description": "Go through this jump host first. Several with commas between them."
+   },
+   {
+    "flags": [
+     "-K"
+    ],
+    "description": "Allow login with GSSAPI and pass it on to the server."
+   },
+   {
+    "flags": [
+     "-k"
+    ],
+    "description": "Do not pass GSSAPI logins on."
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "arg": "[address:]port:host:hostport",
+    "argType": "text",
+    "description": "Forward a port of your computer through the server."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "arg": "user",
+    "argType": "name",
+    "description": "User name on the server."
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "description": "Share this connection with later sessions."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "arg": "macs",
+    "argType": "name",
+    "description": "Allowed methods that protect the data against changes."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Run no command. For port forwarding only."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Read no input. Needed in the background and in loops."
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "command",
+    "argType": "name",
+    "description": "Control a shared connection that is already open."
    },
    {
     "flags": [
@@ -2119,52 +2255,144 @@
     ],
     "arg": "option",
     "argType": "text",
-    "description": "Set a configuration option, e.g. -o StrictHostKeyChecking=no."
+    "description": "Set an option as in the configuration file, for example `-o ConnectTimeout=5`."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "tag",
+    "argType": "name",
+    "description": "Tag for `Match tagged` in the configuration. The port is `-p`."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the server. Normally 22."
+   },
+   {
+    "flags": [
+     "-Q"
+    ],
+    "arg": "query",
+    "argType": "name",
+    "description": "List what this version supports, for example `cipher` or `key`."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "description": "Show no warnings."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "arg": "[address:]port:host:hostport",
+    "argType": "text",
+    "description": "Forward a port of the server to your side."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "socket",
+    "argType": "path",
+    "description": "Socket file for a shared connection."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "The command is the name of a service of the server, such as `sftp`."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "description": "Open no terminal."
    },
    {
     "flags": [
      "-t"
     ],
-    "description": "Force a pseudo-terminal."
+    "description": "Open a terminal also for a command. Needed for `sudo`, `top` or an editor."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show what ssh does. Up to three times for more."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "host",
+    "argType": "port",
+    "description": "Connect input and output with this target through the server."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "arg": "local:remote",
+    "argType": "text",
+    "description": "Open a network tunnel between these tunnel devices."
    },
    {
     "flags": [
      "-X"
     ],
-    "description": "Enable X11 forwarding."
+    "description": "Show graphical programs of the server on your screen."
    },
    {
     "flags": [
-     "-A"
+     "-x"
     ],
-    "description": "Forward the authentication agent.",
+    "description": "Do not forward X11."
+   },
+   {
+    "flags": [
+     "-Y"
+    ],
+    "description": "Like `-X`, but the programs of the server get full access to your screen.",
     "risks": [
      "privacy"
     ]
    },
    {
     "flags": [
-     "-C"
+     "-y"
     ],
-    "description": "Compress traffic."
+    "description": "Send messages to the system log."
    },
    {
     "flags": [
-     "-q"
+     "-Z"
     ],
-    "description": "Quiet mode."
+    "description": "List the keys that ssh would try, and end."
    }
   ],
   "args": [
    {
     "name": "destination",
     "type": "user-host",
-    "description": "Remote host, optionally as user@host."
+    "description": "Server, as `host`, `user@host` or `ssh://user@host:port`."
    },
    {
     "name": "command",
     "type": "command",
-    "description": "Command to run remotely instead of an interactive shell.",
+    "description": "Command that runs on the server. Without it, you get a shell.",
     "variadic": true,
     "optional": true
    }
@@ -2176,13 +2404,14 @@
    "scp",
    "sftp",
    "ssh-keygen",
-   "ssh-copy-id"
+   "ssh-copy-id",
+   "ssh-agent"
   ],
   "docs": "https://man.openbsd.org/ssh",
   "verification": {
    "status": "curated",
-   "source": "OpenBSD ssh(1)",
-   "lastVerified": "2026-12-11"
+   "source": "OpenSSH: ssh(1) manual and source",
+   "lastVerified": "2026-12-24"
   }
  },
  {
@@ -164439,8 +164668,13 @@
  },
  {
   "name": "ssh-keygen",
-  "title": "Create SSH keys",
-  "description": "Creates, converts and manages SSH authentication keys.",
+  "title": "SSH keys",
+  "description": "Makes, shows, changes and signs SSH keys. Without options, it makes a new key.",
+  "synopsis": [
+   "ssh-keygen [-t type] [-C comment] [-f file]",
+   "ssh-keygen -l -f file",
+   "ssh-keygen -R host"
+  ],
   "envs": [
    "bash",
    "cmd",
@@ -164452,166 +164686,349 @@
    "bsd",
    "windows"
   ],
-  "category": "ssh",
   "implementation": "OpenSSH",
+  "category": "ssh",
+  "combinable": true,
   "options": [
    {
     "flags": [
-     "-t"
+     "-A"
     ],
-    "description": "Key type: `ed25519` (default), `ecdsa`, `rsa`, or `ed25519-sk` and `ecdsa-sk` for security keys.",
-    "arg": "type",
-    "argType": "name"
-   },
-   {
-    "flags": [
-     "-C"
-    ],
-    "description": "Comment stored in the public key.",
-    "arg": "comment",
-    "argType": "text"
-   },
-   {
-    "flags": [
-     "-f"
-    ],
-    "description": "Key file.",
-    "arg": "file",
-    "argType": "file"
-   },
-   {
-    "flags": [
-     "-b"
-    ],
-    "description": "Key size in bits; for RSA the default is 3072.",
-    "arg": "bits",
-    "argType": "number"
+    "description": "Make all missing keys of this computer as a server."
    },
    {
     "flags": [
      "-a"
     ],
-    "description": "Rounds of key derivation for the passphrase; more is slower to guess.",
     "arg": "rounds",
-    "argType": "number"
+    "argType": "number",
+    "description": "Rounds that make guessing the passphrase slower."
    },
    {
     "flags": [
-     "-N"
+     "-B"
     ],
-    "description": "New passphrase. It is visible in shell history.",
-    "arg": "passphrase",
+    "description": "Show the checksum in bubblebabble form."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "arg": "bits",
+    "argType": "number",
+    "description": "Size of the key. Only for RSA and ECDSA."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "arg": "comment",
     "argType": "text",
-    "risks": [
-     "privacy"
-    ]
+    "description": "Comment of the key, for example the name of the computer."
    },
    {
     "flags": [
-     "-P"
+     "-c"
     ],
-    "description": "Current passphrase. It is visible in shell history.",
-    "arg": "passphrase",
-    "argType": "text",
-    "risks": [
-     "privacy"
-    ]
+    "description": "Change the comment of a key."
    },
    {
     "flags": [
-     "-p"
+     "-D"
     ],
-    "description": "Change the passphrase of a private key."
-   },
-   {
-    "flags": [
-     "-y"
-    ],
-    "description": "Print the public key of a private key file."
-   },
-   {
-    "flags": [
-     "-l"
-    ],
-    "description": "Show the fingerprint of a public key."
-   },
-   {
-    "flags": [
-     "-R"
-    ],
-    "description": "Remove all keys of this host from known_hosts.",
-    "arg": "hostname",
-    "argType": "host"
-   },
-   {
-    "flags": [
-     "-F"
-    ],
-    "description": "Search known_hosts for this host.",
-    "arg": "hostname",
-    "argType": "host"
+    "arg": "library",
+    "argType": "file",
+    "description": "Get public keys from a smart card (PKCS#11)."
    },
    {
     "flags": [
      "-E"
     ],
-    "description": "Hash used for fingerprints: `md5` or `sha256`.",
     "arg": "hash",
-    "argType": "name"
-   },
-   {
-    "flags": [
-     "-m"
-    ],
-    "description": "Key format: `RFC4716`, `PKCS8` or `PEM`.",
-    "arg": "format",
-    "argType": "name"
-   },
-   {
-    "flags": [
-     "-i"
-    ],
-    "description": "Import a key in another format."
+    "argType": "name",
+    "description": "Checksum for showing keys: `sha256` or `md5`."
    },
    {
     "flags": [
      "-e"
     ],
-    "description": "Export a key to another format."
+    "description": "Print the public key in another format."
+   },
+   {
+    "flags": [
+     "-F"
+    ],
+    "arg": "host",
+    "argType": "host",
+    "description": "Search for a server in the file of known hosts."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File of the key."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "description": "With `-r`: use the generic form for DNS."
+   },
+   {
+    "flags": [
+     "-H"
+    ],
+    "description": "Hide all names in the file of known hosts. The old file stays as a copy.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-h"
+    ],
+    "description": "Sign as a certificate for a server, not for a user."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name of the certificate, for the log."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Read a key in another format and print it for OpenSSH."
+   },
+   {
+    "flags": [
+     "-K"
+    ],
+    "description": "Load keys that are stored on a security key (FIDO)."
+   },
+   {
+    "flags": [
+     "-k"
+    ],
+    "description": "Make a list of revoked keys (KRL)."
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "description": "Show certificates."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Show the fingerprint of a key."
+   },
+   {
+    "flags": [
+     "-M"
+    ],
+    "arg": "step",
+    "argType": "name",
+    "description": "Work with numbers for the key exchange: `generate` or `screen`."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "arg": "format",
+    "argType": "name",
+    "description": "Format: `RFC4716`, `PKCS8` or `PEM`."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "arg": "passphrase",
+    "argType": "text",
+    "description": "New passphrase. Empty quotes mean no passphrase."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Users or servers for the certificate, with commas between them."
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "option",
+    "argType": "text",
+    "description": "Option for this task, for example `resident` or `verify-required`."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "passphrase",
+    "argType": "text",
+    "description": "Present passphrase."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "Change the passphrase of a key.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-Q"
+    ],
+    "description": "Check whether a key is revoked."
    },
    {
     "flags": [
      "-q"
     ],
-    "description": "Quiet."
+    "description": "Show no messages."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "arg": "host",
+    "argType": "host",
+    "description": "Remove a server from the file of known hosts. Needed after its key changed.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "arg": "host",
+    "argType": "host",
+    "description": "Print DNS records with the fingerprint."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "key",
+    "argType": "file",
+    "description": "Sign with this key of a certificate authority."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "type",
+    "argType": "name",
+    "description": "Kind of key. Without it, the version decides."
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "description": "The key of the authority is in the key agent."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "description": "Add to an existing list of revoked keys."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "How long the certificate is valid, for example `+52w`."
    },
    {
     "flags": [
      "-v"
     ],
-    "description": "Verbose."
+    "description": "Show more. With `-l`, also a small picture of the key."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "arg": "library",
+    "argType": "file",
+    "description": "Library for security keys (FIDO)."
+   },
+   {
+    "flags": [
+     "-Y"
+    ],
+    "arg": "task",
+    "argType": "name",
+    "description": "Work with signatures of files: `sign`, `verify` and others."
+   },
+   {
+    "flags": [
+     "-y"
+    ],
+    "description": "Read a private key and print its public key."
+   },
+   {
+    "flags": [
+     "-Z"
+    ],
+    "arg": "cipher",
+    "argType": "name",
+    "description": "Encryption of the key file."
+   },
+   {
+    "flags": [
+     "-z"
+    ],
+    "arg": "number",
+    "argType": "text",
+    "description": "Serial number of the certificate."
    }
   ],
-  "args": [],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File to sign, check or show.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
   "risks": [
    "file-modification"
   ],
   "related": [
-   "ssh",
-   "ssh-copy-id"
+   "ssh-copy-id",
+   "ssh-add",
+   "ssh"
   ],
-  "combinable": true,
-  "docs": "https://man.openbsd.org/ssh-keygen.1",
+  "docs": "https://man.openbsd.org/ssh-keygen",
   "verification": {
    "status": "curated",
-   "source": "OpenSSH: ssh-keygen(1)",
-   "lastVerified": "2026-12-23"
+   "source": "OpenSSH: ssh-keygen(1) manual and source",
+   "lastVerified": "2026-12-24"
   }
  },
  {
   "name": "ssh-copy-id",
-  "title": "Install your SSH key",
-  "description": "Adds your public key to authorized_keys on a server, so you can log in with the key.",
+  "title": "Install your SSH key on a server",
+  "description": "Adds your public key to the allowed keys on a server, so that you can log in without a password.",
+  "synopsis": [
+   "ssh-copy-id [-i file] [-p port] [user@]host"
+  ],
   "envs": [
    "bash"
   ],
@@ -164620,43 +165037,80 @@
    "macos",
    "bsd"
   ],
+  "implementation": "OpenSSH",
   "category": "ssh",
+  "combinable": true,
   "options": [
    {
     "flags": [
      "-i"
     ],
-    "description": "Public key file to install.",
-    "arg": "identity-file",
-    "argType": "file"
+    "arg": "key",
+    "argType": "file",
+    "description": "Public key to install. `.pub` is added if it is missing."
    },
    {
     "flags": [
      "-p"
     ],
-    "description": "SSH port.",
     "arg": "port",
-    "argType": "port"
+    "argType": "port",
+    "description": "Port of the server."
+   },
+   {
+    "flags": [
+     "-F"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read this configuration for ssh."
    },
    {
     "flags": [
      "-o"
     ],
-    "description": "SSH option in ssh_config format.",
     "arg": "option",
-    "argType": "text"
+    "argType": "text",
+    "description": "Set an option as in the configuration of ssh."
    },
    {
     "flags": [
      "-f"
     ],
-    "description": "Install without checking whether the key is already there."
+    "description": "Do not check whether the key is already there. The private key is not needed."
    },
    {
     "flags": [
      "-n"
     ],
-    "description": "Dry run: show the keys, install nothing."
+    "description": "Only show which keys would be installed."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Use SFTP, for servers that run no commands."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "File on the server for the key, instead of `.ssh/authorized_keys`."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Show each step of the script."
+   },
+   {
+    "flags": [
+     "-h",
+     "-?"
+    ],
+    "description": "Show help."
    }
   ],
   "args": [
@@ -164678,7 +165132,7 @@
   "verification": {
    "status": "curated",
    "source": "ssh-copy-id(1) manual, OpenSSH portable",
-   "lastVerified": "2026-12-23"
+   "lastVerified": "2026-12-24"
   }
  },
  {
@@ -234455,6 +234909,1898 @@
   "verification": {
    "status": "curated",
    "source": "actionlint source v1.7.12 (command.go)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "scp",
+  "title": "Copy files over SSH",
+  "description": "Copies files between computers over an encrypted connection. A path with `host:` in front is on that computer.",
+  "synopsis": [
+   "scp [options] source... target"
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "OpenSSH",
+  "category": "ssh",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-3"
+    ],
+    "description": "Copy between two servers through your computer. This is the default."
+   },
+   {
+    "flags": [
+     "-4"
+    ],
+    "description": "Use only IPv4."
+   },
+   {
+    "flags": [
+     "-6"
+    ],
+    "description": "Use only IPv6."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "description": "Let the server use your key agent.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-B"
+    ],
+    "description": "Never ask for anything. For scripts."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Compress the data."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "cipher",
+    "argType": "name",
+    "description": "Encryption method."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "arg": "server",
+    "argType": "file",
+    "description": "Use this local SFTP server program. For tests."
+   },
+   {
+    "flags": [
+     "-F"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read this configuration for ssh."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "key",
+    "argType": "file",
+    "description": "File with the private key."
+   },
+   {
+    "flags": [
+     "-J"
+    ],
+    "arg": "[user@]host[:port]",
+    "argType": "text",
+    "description": "Go through this jump host first. Several with commas between them."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "arg": "limit",
+    "argType": "number",
+    "description": "Limit the speed, in Kbit per second."
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "description": "Use the old SCP protocol. For servers without SFTP."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "option",
+    "argType": "text",
+    "description": "Set an option as in the configuration of ssh."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the server. A capital letter: `-p` means something else."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "Keep times and permissions of the files."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "description": "Show no progress and no warnings."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "description": "Copy directly from one server to the other."
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "description": "Copy folders with everything in them."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "program",
+    "argType": "file",
+    "description": "Program to use instead of ssh."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "description": "Do not check whether the names of received files fit the request."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show what scp does."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "arg": "option",
+    "argType": "text",
+    "description": "Option for SFTP: `nrequests=` or `buffer=`."
+   }
+  ],
+  "args": [
+   {
+    "name": "source",
+    "type": "path",
+    "description": "File to copy. `host:path` is on that computer.",
+    "variadic": true
+   },
+   {
+    "name": "target",
+    "type": "path",
+    "description": "Where the copy goes. `host:` alone is your home folder there."
+   }
+  ],
+  "risks": [
+   "network",
+   "file-modification"
+  ],
+  "related": [
+   "sftp",
+   "rsync",
+   "ssh"
+  ],
+  "docs": "https://man.openbsd.org/scp",
+  "verification": {
+   "status": "curated",
+   "source": "OpenSSH: scp(1) manual and source",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "sftp",
+  "title": "File transfer over SSH",
+  "description": "Opens a session for browsing and moving files on a server. Commands inside: `ls`, `cd`, `get`, `put`, `help`, `bye`.",
+  "synopsis": [
+   "sftp [options] [user@]host[:path]"
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "OpenSSH",
+  "category": "ssh",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-4"
+    ],
+    "description": "Use only IPv4."
+   },
+   {
+    "flags": [
+     "-6"
+    ],
+    "description": "Use only IPv6."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "description": "Let the server use your key agent.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-a"
+    ],
+    "description": "Continue interrupted transfers."
+   },
+   {
+    "flags": [
+     "-B"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "Size of the buffer."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the commands from this file. `-` reads them from standard input."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Compress the data."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "cipher",
+    "argType": "name",
+    "description": "Encryption method."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Use this local SFTP server program. For tests."
+   },
+   {
+    "flags": [
+     "-F"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read this configuration for ssh."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Write files to the disk at once after the transfer."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "key",
+    "argType": "file",
+    "description": "File with the private key."
+   },
+   {
+    "flags": [
+     "-J"
+    ],
+    "arg": "[user@]host[:port]",
+    "argType": "text",
+    "description": "Go through this jump host first. Several with commas between them."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "arg": "limit",
+    "argType": "number",
+    "description": "Limit the speed, in Kbit per second."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Show messages also with `-b`."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "option",
+    "argType": "text",
+    "description": "Set an option as in the configuration of ssh."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the server. A capital letter: `-p` means something else."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "Keep times and permissions of the files."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "description": "Show no progress and no warnings."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "arg": "requests",
+    "argType": "number",
+    "description": "How many requests may be open at once."
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "description": "Copy folders with everything in them."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "program",
+    "argType": "file",
+    "description": "Program to use instead of ssh."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "service",
+    "argType": "text",
+    "description": "Service or path of the SFTP server."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show what sftp does."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "arg": "option",
+    "argType": "text",
+    "description": "Option for SFTP: `nrequests=` or `buffer=`."
+   }
+  ],
+  "args": [
+   {
+    "name": "destination",
+    "type": "user-host",
+    "description": "Server, as `user@host`, `user@host:path` or `sftp://user@host:port/path`."
+   },
+   {
+    "name": "local",
+    "type": "path",
+    "description": "Folder or name on your computer for the downloaded file.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "network",
+   "file-modification"
+  ],
+  "related": [
+   "scp",
+   "ssh"
+  ],
+  "docs": "https://man.openbsd.org/sftp",
+  "verification": {
+   "status": "curated",
+   "source": "OpenSSH: sftp(1) manual and source",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "ssh-add",
+  "title": "Keys in the SSH agent",
+  "description": "Gives keys to the key agent, so that you type the passphrase only once. Without a file, it adds the usual keys in `~/.ssh`.",
+  "synopsis": [
+   "ssh-add [options] [file...]",
+   "ssh-add -l"
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "OpenSSH",
+  "category": "ssh",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Use only certificates."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "description": "Ask before each use of the key."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Remove all keys from the agent. The files stay."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Remove these keys from the agent. The files stay."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "arg": "hash",
+    "argType": "name",
+    "description": "Checksum for showing keys: `sha256` or `md5`."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "arg": "library",
+    "argType": "file",
+    "description": "Remove the keys of this smart card."
+   },
+   {
+    "flags": [
+     "-H"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File of known hosts for `-h`."
+   },
+   {
+    "flags": [
+     "-h"
+    ],
+    "arg": "rule",
+    "argType": "text",
+    "description": "Allow the key only for this server or this way."
+   },
+   {
+    "flags": [
+     "-K"
+    ],
+    "description": "Load keys that are stored on a security key (FIDO)."
+   },
+   {
+    "flags": [
+     "-k"
+    ],
+    "description": "Use only plain keys, no certificates."
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "description": "Show the public keys in the agent."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Show the fingerprints of the keys in the agent."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Keep certificates also after they expire."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "description": "Do not ask for a PIN."
+   },
+   {
+    "flags": [
+     "-Q"
+    ],
+    "description": "Show which extensions the agent supports."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "description": "Show no message after success."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "library",
+    "argType": "file",
+    "description": "Library for security keys (FIDO)."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "library",
+    "argType": "file",
+    "description": "Add the keys of this smart card."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "description": "Test whether the private keys for these public keys work."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Remove the key after this time, for example `1h`."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show more."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "description": "Unlock the agent."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Lock the agent with a password."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File with the private key.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [],
+  "related": [
+   "ssh-agent",
+   "ssh-keygen"
+  ],
+  "docs": "https://man.openbsd.org/ssh-add",
+  "verification": {
+   "status": "curated",
+   "source": "OpenSSH: ssh-add(1) manual and source",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "ssh-agent",
+  "title": "SSH key agent",
+  "description": "Keeps your private keys in memory, so that ssh can use them without asking for the passphrase each time.",
+  "synopsis": [
+   "eval \"$(ssh-agent -s)\"",
+   "ssh-agent [options] [command]"
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "OpenSSH",
+  "category": "ssh",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-a"
+    ],
+    "arg": "socket",
+    "argType": "path",
+    "description": "Path of the socket."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder for the socket."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "description": "Print commands for the C shell."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Stay in the foreground."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Stay in the foreground and show messages."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "arg": "hash",
+    "argType": "name",
+    "description": "Checksum for showing keys: `sha256` or `md5`."
+   },
+   {
+    "flags": [
+     "-k"
+    ],
+    "description": "End the running agent."
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "option",
+    "argType": "text",
+    "description": "Option, for example `no-restrict-websafe`."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "paths",
+    "argType": "text",
+    "description": "Which libraries for smart cards and security keys are allowed."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Print commands for sh, Bash and similar shells."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "description": "Put the socket in a folder for temporary files."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "How long added keys stay, for example `1h`."
+   },
+   {
+    "flags": [
+     "-U"
+    ],
+    "description": "Do not clean up old sockets."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "description": "Only clean up old sockets."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "description": "Show the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "command",
+    "type": "command",
+    "description": "Command that runs with the agent. The agent ends together with it.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [],
+  "related": [
+   "ssh-add",
+   "ssh"
+  ],
+  "docs": "https://man.openbsd.org/ssh-agent",
+  "verification": {
+   "status": "curated",
+   "source": "OpenSSH: ssh-agent(1) manual and source",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "ssh-keyscan",
+  "title": "Get SSH keys of servers",
+  "description": "Asks servers for their public keys, without a login.",
+  "synopsis": [
+   "ssh-keyscan [options] host..."
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "OpenSSH",
+  "category": "ssh",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-4"
+    ],
+    "description": "Use only IPv4."
+   },
+   {
+    "flags": [
+     "-6"
+    ],
+    "description": "Use only IPv6."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "description": "Ask for certificates instead of keys."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Print records for DNS."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the servers from this file. `-` reads them from standard input."
+   },
+   {
+    "flags": [
+     "-H"
+    ],
+    "description": "Hide the names of the servers in the output."
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "option",
+    "argType": "text",
+    "description": "Option, for example `hashalg=sha256` or `json`."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the servers."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "description": "Leave out the comments."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait for a server."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "types",
+    "argType": "name",
+    "description": "Kinds of keys, with commas between them, for example `ed25519`."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show more."
+   }
+  ],
+  "args": [
+   {
+    "name": "host",
+    "type": "host",
+    "description": "Server to ask. It can also be a range of addresses, such as `192.0.2.0/28`.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "ssh-keygen",
+   "ssh"
+  ],
+  "docs": "https://man.openbsd.org/ssh-keyscan",
+  "verification": {
+   "status": "curated",
+   "source": "OpenSSH: ssh-keyscan(1) manual and source",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "sshd",
+  "title": "OpenSSH server",
+  "description": "The program that accepts SSH logins. The system normally starts it as a service.",
+  "synopsis": [
+   "sshd [options]",
+   "sshd -t"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "OpenSSH",
+  "category": "ssh",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-4"
+    ],
+    "description": "Use only IPv4."
+   },
+   {
+    "flags": [
+     "-6"
+    ],
+    "description": "Use only IPv6."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "arg": "connection",
+    "argType": "text",
+    "description": "Test `Match` blocks for a connection such as `user=bob,addr=192.0.2.5`. For `-T` and `-G`."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Certificate of the server."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Stay in the foreground."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Show what the server does, and end after one connection. Up to three times for more."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write the log to this file."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Write the log to the screen."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Configuration file. Normally `/etc/ssh/sshd_config`."
+   },
+   {
+    "flags": [
+     "-G"
+    ],
+    "description": "Show the settings of the configuration and end."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "How long a login may take."
+   },
+   {
+    "flags": [
+     "-h"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with a private key of the server."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Started by inetd."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "option",
+    "argType": "text",
+    "description": "Set an option as in the configuration file."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port on which the server listens."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "description": "Write nothing to the log."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "description": "Check the configuration, show all settings that apply, and end."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "Check the configuration and the keys, and end."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "arg": "length",
+    "argType": "number",
+    "description": "Length of host names in the login records."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "description": "Show the version."
+   }
+  ],
+  "args": [],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "ssh",
+   "systemctl"
+  ],
+  "docs": "https://man.openbsd.org/sshd",
+  "verification": {
+   "status": "curated",
+   "source": "OpenSSH: sshd(8) manual and source",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "sshfs",
+  "title": "Mount a folder over SSH",
+  "description": "Shows a folder of a server as if it were on your computer.",
+  "synopsis": [
+   "sshfs [user@]host:[folder] mountpoint [options]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "SSHFS",
+  "category": "ssh",
+  "options": [
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "options",
+    "argType": "text",
+    "description": "Options with commas between them. Those of ssh work too."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the server."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Compress the data."
+   },
+   {
+    "flags": [
+     "-F"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read this configuration for ssh."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Stay in the foreground."
+   },
+   {
+    "flags": [
+     "-d",
+     "--debug"
+    ],
+    "description": "Show what sshfs does."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Use only one thread."
+   },
+   {
+    "flags": [
+     "-1"
+    ],
+    "description": "Use the old protocol version 1."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Show the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "remote",
+    "type": "path",
+    "description": "Folder on the server, as `user@host:path`. Without a path, it is your home folder."
+   },
+   {
+    "name": "mountpoint",
+    "type": "directory",
+    "description": "Empty folder on your computer where the files appear."
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "ssh",
+   "umount"
+  ],
+  "docs": "https://github.com/libfuse/sshfs/blob/master/sshfs.rst",
+  "verification": {
+   "status": "curated",
+   "source": "sshfs(1) manual",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "mosh",
+  "title": "Mobile shell",
+  "description": "Login on a server that survives a change of the network and long pauses. It starts with SSH and then uses UDP.",
+  "synopsis": [
+   "mosh [options] [user@]host [-- command]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "Mosh",
+  "category": "ssh",
+  "options": [
+   {
+    "flags": [
+     "--client"
+    ],
+    "arg": "path",
+    "argType": "file",
+    "description": "Program for your side."
+   },
+   {
+    "flags": [
+     "--server"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Program on the server, normally `mosh-server`."
+   },
+   {
+    "flags": [
+     "--ssh"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Command for the first connection, for example `ssh -p 2222`."
+   },
+   {
+    "flags": [
+     "--ssh-pty"
+    ],
+    "description": "Use a terminal for the first connection."
+   },
+   {
+    "flags": [
+     "--no-ssh-pty"
+    ],
+    "description": "Use no terminal for the first connection."
+   },
+   {
+    "flags": [
+     "--predict"
+    ],
+    "arg": "when",
+    "argType": "name",
+    "description": "Show typed text at once: `adaptive`, `always` or `never`."
+   },
+   {
+    "flags": [
+     "-a"
+    ],
+    "description": "Same as `--predict=always`."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Same as `--predict=never`."
+   },
+   {
+    "flags": [
+     "--predict-overwrite",
+     "-o"
+    ],
+    "description": "Predicted text replaces the text at the cursor."
+   },
+   {
+    "flags": [
+     "--family"
+    ],
+    "arg": "kind",
+    "argType": "name",
+    "description": "Kind of address: `inet`, `inet6`, `auto`, `all`, `prefer-inet` or `prefer-inet6`."
+   },
+   {
+    "flags": [
+     "-4"
+    ],
+    "description": "Use only IPv4."
+   },
+   {
+    "flags": [
+     "-6"
+    ],
+    "description": "Use only IPv6."
+   },
+   {
+    "flags": [
+     "-p",
+     "--port"
+    ],
+    "arg": "port",
+    "argType": "text",
+    "description": "UDP port or range on the server, for example `60000:60010`. The port of SSH belongs into `--ssh`."
+   },
+   {
+    "flags": [
+     "--bind-server"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Address on which the server answers: `ssh`, `any` or an IP address."
+   },
+   {
+    "flags": [
+     "--no-init"
+    ],
+    "description": "Leave the screen of the terminal as it is."
+   },
+   {
+    "flags": [
+     "--local"
+    ],
+    "description": "Start the server program on your computer. For tests."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Show the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "destination",
+    "type": "user-host",
+    "description": "Server, as host or user@host."
+   },
+   {
+    "name": "command",
+    "type": "command",
+    "description": "Command that runs on the server. Without it, you get a shell.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "ssh"
+  ],
+  "docs": "https://github.com/mobile-shell/mosh/blob/master/man/mosh.1",
+  "verification": {
+   "status": "curated",
+   "source": "mosh(1) manual",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "autossh",
+  "title": "SSH that connects again",
+  "description": "Starts ssh and starts it again if the connection breaks. All other options go to ssh.",
+  "synopsis": [
+   "autossh -M 0 [ssh options] [user@]host"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "autossh",
+  "category": "ssh",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-M"
+    ],
+    "arg": "port[:echo]",
+    "argType": "text",
+    "description": "Port for testing the connection. `0` turns the test off: then use `ServerAliveInterval` of ssh."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Go to the background before ssh starts, so ssh cannot ask for a password."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "description": "Show the version."
+   },
+   {
+    "flags": [
+     "-4"
+    ],
+    "description": "Use only IPv4."
+   },
+   {
+    "flags": [
+     "-6"
+    ],
+    "description": "Use only IPv6."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "description": "Let the server use your key agent (agent forwarding).",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-a"
+    ],
+    "description": "Do not forward the key agent."
+   },
+   {
+    "flags": [
+     "-B"
+    ],
+    "arg": "interface",
+    "argType": "name",
+    "description": "Start the connection from this network interface."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Start the connection from this own address."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Compress the data. Helps on slow connections."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "ciphers",
+    "argType": "name",
+    "description": "Allowed encryption methods, with commas between them."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "arg": "[address:]port",
+    "argType": "text",
+    "description": "Open a SOCKS proxy on your computer. Its connections go out from the server."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Write messages to this file instead of the screen."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "arg": "character",
+    "argType": "text",
+    "description": "Key for special functions, normally `~`. `none` turns it off."
+   },
+   {
+    "flags": [
+     "-F"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read this configuration instead of `~/.ssh/config`. The configuration of the system is skipped too."
+   },
+   {
+    "flags": [
+     "-G"
+    ],
+    "description": "Show the settings that apply to this server and end. It does not connect."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "description": "Let other computers use your forwarded local ports."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "arg": "library",
+    "argType": "file",
+    "description": "Library for keys on a smart card (PKCS#11)."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "key",
+    "argType": "file",
+    "description": "File with the private key."
+   },
+   {
+    "flags": [
+     "-J"
+    ],
+    "arg": "[user@]host[:port]",
+    "argType": "text",
+    "description": "Go through this jump host first. Several with commas between them."
+   },
+   {
+    "flags": [
+     "-K"
+    ],
+    "description": "Allow login with GSSAPI and pass it on to the server."
+   },
+   {
+    "flags": [
+     "-k"
+    ],
+    "description": "Do not pass GSSAPI logins on."
+   },
+   {
+    "flags": [
+     "-L"
+    ],
+    "arg": "[address:]port:host:hostport",
+    "argType": "text",
+    "description": "Forward a port of your computer through the server."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "arg": "user",
+    "argType": "name",
+    "description": "User name on the server."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "arg": "macs",
+    "argType": "name",
+    "description": "Allowed methods that protect the data against changes."
+   },
+   {
+    "flags": [
+     "-N"
+    ],
+    "description": "Run no command. For port forwarding only."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Read no input. Needed in the background and in loops."
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "command",
+    "argType": "name",
+    "description": "Control a shared connection that is already open."
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "option",
+    "argType": "text",
+    "description": "Set an option as in the configuration file, for example `-o ConnectTimeout=5`."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "tag",
+    "argType": "name",
+    "description": "Tag for `Match tagged` in the configuration. The port is `-p`."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the server. Normally 22."
+   },
+   {
+    "flags": [
+     "-Q"
+    ],
+    "arg": "query",
+    "argType": "name",
+    "description": "List what this version supports, for example `cipher` or `key`."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "description": "Show no warnings."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "arg": "[address:]port:host:hostport",
+    "argType": "text",
+    "description": "Forward a port of the server to your side."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "socket",
+    "argType": "path",
+    "description": "Socket file for a shared connection."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "The command is the name of a service of the server, such as `sftp`."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "description": "Open no terminal."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "Open a terminal also for a command. Needed for `sudo`, `top` or an editor."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show what ssh does. Up to three times for more."
+   },
+   {
+    "flags": [
+     "-W"
+    ],
+    "arg": "host",
+    "argType": "port",
+    "description": "Connect input and output with this target through the server."
+   },
+   {
+    "flags": [
+     "-w"
+    ],
+    "arg": "local:remote",
+    "argType": "text",
+    "description": "Open a network tunnel between these tunnel devices."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "description": "Show graphical programs of the server on your screen."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Do not forward X11."
+   },
+   {
+    "flags": [
+     "-Y"
+    ],
+    "description": "Like `-X`, but the programs of the server get full access to your screen.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-y"
+    ],
+    "description": "Send messages to the system log."
+   },
+   {
+    "flags": [
+     "-Z"
+    ],
+    "description": "List the keys that ssh would try, and end."
+   }
+  ],
+  "args": [
+   {
+    "name": "destination",
+    "type": "user-host",
+    "description": "Server, as `host`, `user@host` or `ssh://user@host:port`."
+   },
+   {
+    "name": "command",
+    "type": "command",
+    "description": "Command that runs on the server. Without it, you get a shell.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "ssh"
+  ],
+  "docs": "https://www.harding.motd.ca/autossh/",
+  "verification": {
+   "status": "curated",
+   "source": "autossh(1) manual; ssh(1) manual",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "sshpass",
+  "title": "Give a password to SSH",
+  "description": "Types a password into the question of ssh. A key is safer and needs no such program.",
+  "synopsis": [
+   "sshpass -f file ssh user@host",
+   "sshpass -e ssh user@host"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "sshpass",
+  "category": "ssh",
+  "options": [
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "The password. Every user of the computer can see it in the list of processes.",
+    "risks": [
+     "privacy"
+    ],
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Read the password from the first line of this file.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Read the password from this open file descriptor.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Take the password from the environment variable `SSHPASS`."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text of the question to wait for, instead of `assword:`."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Show what sshpass does."
+   },
+   {
+    "flags": [
+     "-h"
+    ],
+    "description": "Show help."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "description": "Show the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "command",
+    "type": "command",
+    "description": "Command to run, normally `ssh`, `scp` or `rsync`.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "ssh-copy-id",
+   "ssh"
+  ],
+  "docs": "https://manpages.debian.org/unstable/sshpass/sshpass.1.en.html",
+  "verification": {
+   "status": "curated",
+   "source": "sshpass(1) manual",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "eval",
+  "title": "Run text as a command",
+  "description": "Joins its words with spaces and runs the result as a command of the shell.",
+  "synopsis": [
+   "eval [text...]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "Bash built-in",
+  "category": "shell",
+  "options": [],
+  "args": [
+   {
+    "name": "text",
+    "type": "any",
+    "description": "Text that runs as a command.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [],
+  "related": [
+   "source"
+  ],
+  "docs": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+  "verification": {
+   "status": "curated",
+   "source": "POSIX and Bash manual: eval",
    "lastVerified": "2026-12-24"
   }
  }

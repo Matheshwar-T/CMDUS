@@ -9,6 +9,7 @@ const RULES: { kind: string; re: RegExp }[] = [
   { kind: 'Bearer token', re: /\bBearer\s+[A-Za-z0-9._~+/-]{16,}=*/g },
   { kind: 'JSON Web Token', re: /\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g },
   { kind: 'Password argument', re: /(--password[= ]|\bpassword=|:\/\/[^/\s:@]+:)[^\s@'"]{3,}/gi },
+  { kind: 'Password argument', re: /-pass(?:in|out)?\s+["']?pass:[^\s'"$]{3,}/g },
   { kind: 'Sensitive variable', re: /\b[A-Z0-9_]*(SECRET|TOKEN|PASSWORD|PASSWD|API_KEY|APIKEY)[A-Z0-9_]*=\S+/g },
 ];
 

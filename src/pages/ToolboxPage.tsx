@@ -20,6 +20,7 @@ import { jsonToVue } from '../toolbox/vue';
 import { textToBatch } from '../toolbox/batch';
 import { check, readRules } from '../engine/gitignore';
 import { translate } from '../toolbox/grep';
+import { fingerprint, readPem, type PemItem } from '../toolbox/pem';
 import { analogVoltage, ledResistor, timer1 } from '../toolbox/arduino';
 import { jsonToTypeScript } from '../toolbox/typescript';
 import { jsonToPerl } from '../toolbox/perl';
@@ -39,7 +40,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'RegEx tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -607,6 +608,55 @@ function GrepTranslator() {
   );
 }
 
+const PEM = `-----BEGIN CERTIFICATE-----
+MIIC5zCCAc+gAwIBAgIUHo6zpWBiakSWLb5OOQiGJTjCaKIwDQYJKoZIhvcNAQEL
+BQAwNjELMAkGA1UEBhMCREUxFTATBgNVBAoMDEV4YW1wbGUgw5ZyZzEQMA4GA1UE
+AwwHVGVzdCBDQTAeFw0yNjEyMjQxMDIzMzZaFw0yNzAzMjQxMDIzMzZaMBYxFDAS
+BgNVBAMMC2V4YW1wbGUub3JnMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBV4g
+ELkjmgzXYmwCOtAHkdj2h5LjDQom1o6oekT7Ec225dsDmTVVyiSBgX998fa9UbD5
+XypD7r7YpusdRDb1AaOB1zCB1DBjBgNVHREEXDBaggtleGFtcGxlLm9yZ4INKi5l
+eGFtcGxlLm9yZ4cEwAACB4cQIAENuAAAAAAAAAAAAAAAAYENYUBleGFtcGxlLm9y
+Z4YVaHR0cHM6Ly9leGFtcGxlLm9yZy94MB0GA1UdJQQWMBQGCCsGAQUFBwMBBggr
+BgEFBQcDAjAOBgNVHQ8BAf8EBAMCB4AwHQYDVR0OBBYEFAjUd6KnMrounQdafQRk
+08q6Kh2HMB8GA1UdIwQYMBaAFGCk4ifJa7vhfIPTkd9Hez6rDH9HMA0GCSqGSIb3
+DQEBCwUAA4IBAQCiSsVPD9m2gzX5cYE09w6FICgSDdTBBSwARFUN6ZUdjWGlciax
+WC0kWHZOij7Su2izYMutJVYcP/BQl8MFDcAdQ++Yy2H7xVpK5dKoWue7fItFxkOo
+U+v9PLOmUycGJO5DdVd7gWZKDe/T70PH8IWnk80+wLdy6ykdWqqzZKx7kBU3q34u
+jRi/8EgsPpoVloijyDRt0SUQYxr3RnMA+X0RkHj0YZoFOUKG1n/m6IoosI6uH0GY
+IH5X5GLxaEMMI+udAMLtX2EZsDPI1odhLAXeeoBap34vDvxln016WcKMThSekTGp
+kcmcscHvY3mXFuB1PQuEEAmSz1igUH7F9zZ7
+-----END CERTIFICATE-----`;
+
+function PemCard({ item }: { item: PemItem }) {
+  const [sha, setSha] = useState('');
+  useEffect(() => {
+    let live = true;
+    setSha('');
+    if (item.der && item.title === 'Certificate') fingerprint(item.der).then(x => { if (live) setSha(x); }).catch(() => {});
+    return () => { live = false; };
+  }, [item]);
+  return (
+    <div className="card stack"><b>{item.title}</b>
+      <dl style={{ margin: 0 }}>{[...item.rows, ...(sha ? [['SHA-256 fingerprint', sha]] : [])].map(([k, v]) => <div key={k} style={{ marginBottom: 4 }}><dt className="muted">{k}</dt><dd style={{ margin: 0, overflowWrap: 'anywhere' }}>{v}</dd></div>)}</dl>
+      {item.notes.map(n => <p key={n} className="muted"><InlineMarkdown source={n} /></p>)}
+    </div>
+  );
+}
+
+function Certificates() {
+  const [t, setT] = useState(PEM);
+  const [r, bad] = useMemo(() => attempt(() => readPem(t)), [t]);
+  return (
+    <div className="stack">
+      <label className="field">Certificate, request (CSR) or public key in PEM form<textarea rows={8} value={t} spellCheck={false} onChange={e => setT(e.target.value)} /></label>
+      <p className="muted">Read in this browser, never sent. Do not paste private keys. CMDUS does not check signatures or if a certificate was revoked.</p>
+      <Err msg={bad} />
+      {r?.map((x, i) => <PemCard key={i} item={x} />)}
+      <div className="row"><Link className="btn" to={`/explain?c=${encodeURIComponent('openssl x509 -in cert.pem -noout -text')}&env=bash`}>The same with openssl</Link><Link className="btn" to="/cheatsheets/openssl">OpenSSL cheat sheet</Link></div>
+    </div>
+  );
+}
+
 function Github() {
   const [t, setT] = useState('https://github.com/cli/cli/pull/123');
   const [r, bad] = attempt(() => urlToGh(t));
@@ -695,7 +745,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

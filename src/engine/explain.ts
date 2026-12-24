@@ -241,7 +241,7 @@ function walkScript(ctx: Ctx, script: Script, parent: string | undefined): Synta
 }
 
 /** Spec at the current level: program, subcommand or module. */
-type Level = { options: OptionSpec[]; args: ArgSpec[]; subcommands?: Record<string, SubSpec>; combinable: boolean; ci: boolean; bools?: boolean; anySwitch?: boolean; programArgs?: boolean; leadingArg?: ArgSpec; docs?: string };
+type Level = { oneDash?: boolean; options: OptionSpec[]; args: ArgSpec[]; subcommands?: Record<string, SubSpec>; combinable: boolean; ci: boolean; bools?: boolean; anySwitch?: boolean; programArgs?: boolean; leadingArg?: ArgSpec; docs?: string };
 
 function explainCommand(ctx: Ctx, cmd: SimpleCommand, parent: string | undefined): SyntaxNode[] {
   const out: SyntaxNode[] = [];
@@ -278,7 +278,7 @@ function explainRedirect(ctx: Ctx, op: string, start: number, end: number, targe
 
 function asLevel(s: CommandSpec | SubSpec, root?: CommandSpec): Level {
   return {
-    options: s.options ?? [], args: s.args ?? [], subcommands: s.subcommands,
+    oneDash: root?.name === 'openssl', options: s.options ?? [], args: s.args ?? [], subcommands: s.subcommands,
     combinable: root ? root.combinable !== false && !root.caseInsensitive : true,
     ci: root?.caseInsensitive ?? false, bools: root?.booleanValues, anySwitch: root?.anySwitch, docs: s.docs, programArgs: s.programArgs, leadingArg: s.leadingArg,
   };
@@ -382,6 +382,66 @@ function explainGh(ctx: Ctx, spec: CommandSpec, out: SyntaxNode[]) {
   if (command === 'pr review') only(['--approve', '--request-changes', '--comment'], 'A review has one result.');
   if (command === 'secret set' && used.has('--body')) report('warning', 'The secret stays in the history of the shell. Leave `--body` out, and `gh` asks for the value.', find('--body')!);
   if (command === 'api' && !used.has('--method') && !used.has('--input') && (used.has('--field') || used.has('--raw-field')) && !out.some(n => n.role === 'endpoint' && /graphql/.test(n.raw))) report('info', 'With `-f` or `-F` the request is a POST and can change data. For a GET request, add `-X GET`.');
+}
+
+/** Commands of OpenSSL that take several files; what follows the first file is a file too. */
+const SSL_FILES = /^(?:dgst|verify|md5|sha\d.*|blake.*|rmd160|sm3|shake\d+)$/;
+
+/** Mistakes with openssl. Each was tried with OpenSSL 3.5. */
+function explainOpenssl(ctx: Ctx, spec: CommandSpec, words: Word[]) {
+  const sub = words[1]?.value ?? '', s = Object.hasOwn(spec.subcommands ?? {}, sub) ? spec.subcommands![sub] : undefined;
+  if (!s) return;
+  const report = (severity: Diagnostic['severity'], message: string, n: { start: number; end: number }) => ctx.diagnostics.push({ severity, message, start: n.start, end: n.end });
+  const takes = new Map((s.options ?? []).flatMap(o => o.flags.map(f => [f, !!o.arg] as const)));
+  const used = new Map<string, { flag: Word; value?: Word }>(), rest: Word[] = [];
+  for (let i = 2; i < words.length; i++) {
+    const w = words[i], f = w.raw.replace(/^--(?=.)/, '-');
+    if (!/^-./.test(w.raw)) { rest.push(...words.slice(i)); break; }
+    used.set(f, takes.get(f) ? { flag: w, value: words[++i] } : { flag: w });
+  }
+  const on = (f: string) => used.has(f), val = (f: string) => used.get(f)?.value, fixed = (w?: Word) => !!w && !/\{\{|\$|`|%/.test(w.raw);
+  if (on('-help')) return;
+
+  const late = rest.slice(1).find(w => takes.has(w.raw.replace(/^--/, '-')));
+  if (late) report('error', SSL_FILES.test(sub) ? `Options must stand before the files. Here, OpenSSL takes ${code(late.raw)} for a file.` : `Options must stand before ${code(rest[0].raw)}. OpenSSL stops here with an error.`, late);
+
+  for (const f of ['-pass', '-passin', '-passout']) {
+    const v = val(f);
+    if (!fixed(v)) continue;
+    if (/^pass:./.test(v!.value)) report('info', `Other users can see the password in the list of processes, and the shell saves it. Safer: ${code('env:NAME')} or ${code('file:path')}.`, v!);
+    else if (!/^(?:pass|env|file|fd):|^stdin$/.test(v!.value)) report('error', `The value says where the password comes from. For the password itself, write ${code(`pass:${v!.value}`)}.`, v!);
+  }
+  const subj = val('-subj');
+  if (fixed(subj) && sub !== 'storeutl' && subj!.value && !subj!.value.startsWith('/')) report('error', `The name must begin with ${code('/')}, e.g. ${code('/CN=example.org')}.`, subj!);
+  const size = sub === 'genrsa' ? rest[0] : /^rsa:\d+$/.test(val('-newkey')?.value ?? '') ? val('-newkey') : /^rsa_keygen_bits:\d+$/.test(val('-pkeyopt')?.value ?? '') ? val('-pkeyopt') : undefined;
+  const bits = +(/(\d+)$/.exec(size?.value ?? '')?.[1] ?? 0);
+  if (size && bits && bits < 2048) report('warning', bits < 512 ? 'OpenSSL does not create RSA keys below 512 bits. Use at least 2048.' : 'This RSA key is too short to be safe. Use at least 2048 bits.', size);
+
+  if (sub === 'req') {
+    if (on('-days') && !on('-x509') && !on('-CA')) report('warning', `${code('-days')} has no effect without ${code('-x509')}: a request has no end date. The CA sets it.`, used.get('-days')!.flag);
+    if (on('-x509') && !on('-addext') && !on('-config') && !on('-extensions') && !on('-copy_extensions') && !on('-in')) report('info', `Browsers ignore the name in ${code('CN')}. For a website, add ${code('-addext "subjectAltName=DNS:example.org"')}.`, used.get('-x509')!.flag);
+  }
+  if (sub === 'x509' && on('-req')) {
+    if (!['-CA', '-key', '-signkey', '-CAkey'].some(on)) report('error', `A key to sign with is missing: ${code('-CA')} with ${code('-CAkey')}, or ${code('-key')}.`, used.get('-req')!.flag);
+    else if (!on('-copy_extensions') && !on('-extfile')) report('info', `The host names in the request (subjectAltName) are not taken over. ${code('-copy_extensions copy')} or ${code('-extfile')} does that.`, used.get('-req')!.flag);
+  }
+  const aead = /^(?:enc)$/.test(sub) ? [...used.keys()].find(f => /-(?:gcm|ccm|ocb|siv)$|poly1305$/i.test(f)) : undefined;
+  if (aead) report('error', `${code('openssl enc')} does not support this kind of cipher (AEAD). Use for example ${code('-aes-256-cbc')}, or a program such as ${code('age')} or ${code('gpg')}.`, used.get(aead)!.flag);
+  const encrypts = (sub === 'enc' || /^(?:aes|chacha|des)/.test(sub)) && !aead && (sub !== 'enc' || [...used.keys()].some(f => /^-(?:aes|aria|camellia|chacha|des|bf|rc|sm4|seed|idea|cast)/.test(f)));
+  if (encrypts && !on('-P') && !on('-list') && !on('-ciphers')) {
+    if (on('-K') && !on('-iv') && ![sub, ...used.keys()].some(f => /-ecb$/.test(f))) report('error', `With ${code('-K')}, the start value is missing: ${code('-iv')}.`, used.get('-K')!.flag);
+    if (!on('-K') && !on('-pbkdf2') && !on('-iter')) report('warning', on('-d') ? `Without ${code('-pbkdf2')}, only files open that were encrypted without it.` : `Without ${code('-pbkdf2')}, the password is easy to guess by trying. Decryption then needs ${code('-pbkdf2')} too.`, words[1]);
+    if (!on('-K') && on('-iter') && !on('-d') && fixed(val('-iter')) && +val('-iter')!.value < 10000) report('warning', 'That is few rounds. More rounds make it harder to guess the password: 600000 is a usual number today.', val('-iter')!);
+  }
+  if (sub === 'dgst') {
+    for (const f of ['-verify', '-prverify']) if (on(f) && !on('-signature')) report('error', `The signature to check is missing: ${code('-signature file')}.`, used.get(f)!.flag);
+    if ((on('-sign') || on('-verify')) && !late && rest.length > 1) report('error', 'OpenSSL can sign or check only one file at a time.', rest[1]);
+  }
+  if (sub === 'verify' && rest.length && !['-CAfile', '-CApath', '-CAstore', '-trusted', '-untrusted'].some(on)) report('info', `This checks only against the certificates that the system trusts. For your own CA, add ${code('-CAfile ca.pem')}.`, words[1]);
+  if (sub === 's_client') {
+    const before = ctx.src.slice(Math.max(0, words[0].start - 200), words[0].start), after = ctx.src.slice(words[words.length - 1].end).split('\n', 1)[0];
+    if (ctx.env === 'bash' && !/\|&?\s*$/.test(before) && !/^[^|;&]*</.test(after)) report('info', `The command waits for input after it connected. ${code('</dev/null')} at the end lets it stop.`, words[1]);
+  }
 }
 
 const GREPS = /^(?:z|bz|xz|lz)?[ef]?grep$|^(?:rgrep|zipgrep)$/;
@@ -925,6 +985,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   if (spec.name === 'gh') explainGh(ctx, spec, out);
   else if (GREPS.test(spec.name)) explainGrep(ctx, spec.name, out, words, dashes);
   else if (spec.name === 'findstr') explainFindstr(ctx, out, words);
+  else if (spec.name === 'openssl') explainOpenssl(ctx, spec, words);
   else if (spec.name === 'git') explainGit(ctx, out, words, risks, dashes);
   else if (spec.name === 'jq') { const n = out.find(x => x.role === 'filter'); if (n && !usedFlags(out).has('--from-file')) explainText(ctx, n, jqFilter); }
   if (spec.name === 'rm' && positionals.some(p => ['/', '/*', '~', '~/', '$HOME', '.', '*'].includes(p.value))) {
@@ -994,6 +1055,8 @@ function findOption(levels: Level[], flag: string, ci: boolean): OptionSpec | un
     const o = levels[k].options.find(op => op.flags.some(f => same(f, flag))) ?? (levels[0].anySwitch ? levels[k].options.find(op => op.flags.some(f => same(f.replace(/^\//, '-'), flag.replace(/^\//, '-')))) : undefined);
     if (o) return o;
   }
+  // OpenSSL reads --in like -in.
+  if (levels[0].oneDash && flag.startsWith('--') && flag.length > 2) return findOption(levels, flag.slice(1), ci);
   // git merge --no-stat
   const off = /^--no-(.+)$/.exec(flag);
   if (off) for (let k = levels.length - 1; k >= 0; k--) {

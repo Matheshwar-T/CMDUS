@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.43.0 — 2026-12-24
+
+- OpenSSL everywhere: `openssl` with all commands and options of version 3.5, the digests and ciphers included.
+- It finds mistakes that were tried with OpenSSL: options after a file or number, `-subj` without `/`, a password without `pass:`, short RSA keys, `-days` without `-x509`, `x509 -req` without a key or without the host names, `enc` without `-pbkdf2` or with GCM, and `s_client` that waits for input.
+- Passwords in `-pass pass:…`, `-passin` and `-passout` are recognized as secrets.
+- Toolbox: a certificate reader for certificates, chains, requests and public keys. It works in the browser and does not read private keys.
+- OpenSSL cheat sheet, and a tip about `subjectAltName`.
+
 ## 0.42.0 — 2026-12-24
 
 - Grep everywhere: 18 more commands of the family, such as `xzgrep`, `bzgrep`, `zipgrep`, `rgrep`, `ugrep`, `ngrep`, `pgrep` and `pkill`, with all their options.

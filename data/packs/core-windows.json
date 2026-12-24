@@ -1168,6 +1168,157 @@
   }
  },
  {
+  "name": "Set-Content",
+  "aliases": [
+   "sc"
+  ],
+  "title": "Write a file",
+  "description": "Writes text to a file. What was in the file before is lost.",
+  "envs": [
+   "powershell"
+  ],
+  "platforms": [
+   "windows",
+   "linux",
+   "macos"
+  ],
+  "implementation": "PowerShell",
+  "category": "powershell",
+  "caseInsensitive": true,
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-Path"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "File to write. Wildcards work."
+   },
+   {
+    "flags": [
+     "-LiteralPath"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "File to write, without wildcards."
+   },
+   {
+    "flags": [
+     "-Value"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "The new content."
+   },
+   {
+    "flags": [
+     "-Encoding"
+    ],
+    "arg": "encoding",
+    "argType": "text",
+    "description": "Character encoding, e.g. utf8."
+   },
+   {
+    "flags": [
+     "-NoNewline"
+    ],
+    "description": "Add no line breaks."
+   },
+   {
+    "flags": [
+     "-PassThru"
+    ],
+    "description": "Also return the content."
+   },
+   {
+    "flags": [
+     "-Filter"
+    ],
+    "arg": "pattern",
+    "argType": "pattern",
+    "description": "Write only files that match."
+   },
+   {
+    "flags": [
+     "-Include"
+    ],
+    "arg": "patterns",
+    "argType": "pattern",
+    "description": "Write only these names."
+   },
+   {
+    "flags": [
+     "-Exclude"
+    ],
+    "arg": "patterns",
+    "argType": "pattern",
+    "description": "Leave out these names."
+   },
+   {
+    "flags": [
+     "-Force"
+    ],
+    "description": "Also write to files that are read-only."
+   },
+   {
+    "flags": [
+     "-Credential"
+    ],
+    "arg": "credential",
+    "argType": "text",
+    "description": "Account to use. File systems do not support it."
+   },
+   {
+    "flags": [
+     "-Stream"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Alternate data stream to write."
+   },
+   {
+    "flags": [
+     "-WhatIf"
+    ],
+    "description": "Only show what would happen."
+   },
+   {
+    "flags": [
+     "-Confirm"
+    ],
+    "description": "Ask before the change."
+   }
+  ],
+  "args": [
+   {
+    "name": "path",
+    "type": "path",
+    "description": "File to write.",
+    "optional": true
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "description": "The new content.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "Get-Content",
+   "Out-File"
+  ],
+  "docs": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/set-content",
+  "verification": {
+   "status": "curated",
+   "source": "Get-Command Set-Content (Windows PowerShell 5.1)",
+   "lastVerified": "2026-12-24"
+  }
+ },
+ {
   "name": "ConvertFrom-Json",
   "aliases": [],
   "title": "Read JSON",

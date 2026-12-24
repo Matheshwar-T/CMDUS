@@ -18,7 +18,7 @@ import { code } from './builder';
 import { Builder, type Out } from './builder';
 import { lua } from './lua';
 import { readRegex, type Flavor } from './regex';
-import { sed } from './sed';
+import { sed, type Sed } from './sed';
 import { SOCAT_OPTIONS, readSocat, type SocatAddress } from './socat';
 import { ex } from './vim';
 import { gitFields, gitPath, gitPretty, gitRefspec, gitRev, isRange, settingRisk, settingText } from './git';
@@ -145,6 +145,8 @@ interface Ctx {
   flow: string[];
   n: number;
   /** Patterns of the commands that are being explained. How to read them depends on the options. */
+  /** What the script of a `sed` command can change. */
+  sedRisks?: Set<RiskTag>;
   patterns?: { n: SyntaxNode; w: Word; program: string; type: ArgType }[];
   /** How many `cmd /c "..."` surround this place. */
   nested?: number;
@@ -778,17 +780,52 @@ function explainPatterns(ctx: Ctx, program: string, name: string, out: SyntaxNod
   let flavor: Flavor | '' = name === 'fgrep' ? '' : usual;
   for (const [f, to] of Object.entries(changes)) if (used.has(f)) flavor = to;
   if (!flavor) return;
+  const scripts: Sed[] = [];
   for (const { n, w, type } of list) {
     const quote = /^(['"])[\s\S]*\1$/.test(w.raw) && w.raw.length > 1 ? w.raw[0] : '', start = w.start + quote.length, text = ctx.src.slice(start, w.end - quote.length);
     if (!text || n.children.length || text.includes('{{') || w.parts.some(p => !['literal', 'single', 'double', 'glob'].includes(p.kind) || p.inner)) continue;
     if (quote ? text.includes(quote) || quote === '"' && ctx.env !== 'cmd' && /`|\$[\w({]/.test(text) || quote === '"' && ctx.env === 'bash' && /\\[\\$"\n]/.test(text) : text !== w.value) continue;
-    if (type === 'sed') { const r = sed(text, flavor); if (r) embed(ctx, r, start, n); continue; }
+    if (type === 'sed') {
+      const r = sed(text, flavor, list.length === 1 && !used.has('-f'));
+      if (!r) continue;
+      for (const d of r.diagnostics) d.message = d.message.replace(', or use `grep -P`', '');
+      const warn = (message: string, from: number, end: number) => r.diagnostics.push({ severity: 'warning', message, start: from, end });
+      const plain = flavor === 'bre' ? /(?:(?<!\\)(?:\[[^\]\\]+\]|\.)|\\[wsS])\+|(?<!\\)\{\d+(?:,\d*)?\}/.exec(text) : null, lazy = /(?<!\\)[.\])][*+]\?/.exec(text);
+      if (r.commands.has('s') && lazy) warn(`sed knows no ${code(lazy[0].slice(-2))} for the shortest match. Name the characters instead, e.g. ${code('[^"]*')}.`, lazy.index, lazy.index + lazy[0].length);
+      else if (r.commands.has('s') && plain) warn(`In basic syntax, ${code(plain[0].endsWith('+') ? '+' : plain[0])} is normal text. Use the option ${code('-E')}.`, plain.index, plain.index + plain[0].length);
+      if (r.commands.has('e')) (ctx.sedRisks ??= new Set()).add('system-modification');
+      if (/[wW]/.test([...r.commands].join('')) || r.writes) (ctx.sedRisks ??= new Set()).add('file-modification');
+      embed(ctx, r, start, n);
+      scripts.push(r);
+      const name = quote === "'" ? /(?<!\\)\$(?:\{\w+\}|[A-Z_][A-Z0-9_]+\b)/.exec(text) : null;
+      if (name && ctx.env === 'bash' && (r.commands.has('s') || /[aic]/.test([...r.commands].join('')))) ctx.diagnostics.push({ severity: 'info', message: `In single quotes, the shell does not replace ${code(name[0])} by its value. For that, use double quotes.`, start: start + name.index, end: start + name.index + name[0].length });
+      continue;
+    }
     const b = new Builder(text);
     readRegex(b, 0, text.length, flavor, undefined, '');
     // One plain word needs no part of its own.
     if (/^[\w -]+$/.test(text)) continue;
     embed(ctx, b, start, n);
   }
+  if (name === 'sed') explainSed(ctx, out, used, list, scripts);
+}
+
+/** Mistakes with sed that give no result, or another one than expected. Checked with GNU sed 4.9. */
+function explainSed(ctx: Ctx, out: SyntaxNode[], used: Set<string>, list: { n: SyntaxNode; w: Word }[], scripts: Sed[]) {
+  const report = (severity: Diagnostic['severity'], message: string, n: { start: number; end: number }) => ctx.diagnostics.push({ severity, message, start: n.start, end: n.end });
+  const all = scripts.length === list.length && !used.has('-f'), quiet = used.has('-n') || scripts.some(s => s.silent), inPlace = out.find(n => n.kind === 'option' && /(^|, )-i(,|$)/.test(n.role ?? '') || /^-[A-Za-z]*i/.test(n.raw));
+  const ending = inPlace && /^-(?!-)[A-Za-z]*?i([nEreszu]{1,3})$/.exec(inPlace.raw)?.[1], has = (c: string) => scripts.some(s => [...c].some(x => s.commands.has(x)));
+  if (inPlace && ending) report('warning', `After ${code('-i')}, the rest is the ending of a copy: this makes a copy such as ${code(`file${ending}`)}. Write ${code(`-${ending} -i`)}.`, inPlace);
+  if (inPlace && !out.some(n => n.role === 'file') && !/\bxargs\b|\bparallel\b/.test(ctx.src.slice(0, out[0].start))) report('error', `${code('-i')} changes files, but no file is given.`, inPlace);
+  const rest = ctx.src.slice(out[out.length - 1].end).split('\n', 1)[0], target = /^\s*>\s*([^\s;|&<>]+)/.exec(rest)?.[1];
+  if (target && out.some(n => n.role === 'file' && n.raw === target)) report('error', `The shell empties ${code(target)} before sed reads it. Use ${code('-i')} to change the file.`, out[out.length - 1]);
+  if (!all || !list.length || scripts.some((_, k) => list[k].n.children.length === 0)) return;
+  const errors = ctx.diagnostics.some(d => d.severity === 'error' && list.some(x => d.start !== undefined && d.start >= x.w.start && d.start < x.w.end));
+  if (errors) return;
+  if (quiet && !has('pPl=wWiacrRe') && !has('qF')) report('warning', inPlace ? `With ${code('-n')} and without ${code('p')}, nothing is printed. Together with ${code('-i')}, this empties the file.` : `With ${code('-n')}, only ${code('p')} prints lines. The script has no ${code('p')}, so there is no output.`, inPlace ?? list[0].w);
+  if (!quiet && scripts.length === 1 && scripts[0].print && !has('dDGNxhHqQ')) report('info', `Without ${code('-n')}, sed prints every line anyway, so the lines of ${code('p')} appear twice.`, list[0].w);
+  const breaks = scripts[0]?.breaks;
+  if (scripts.length === 1 && breaks && !used.has('-z') && !has('NGxgH')) report('warning', `sed reads one line at a time, without its line break, so ${code('\\n')} finds nothing here. Use ${code('-z')}, or ${code('N')} to add the next line.`, list[0].w);
 }
 
 /** `cmd /c "dir /s & cls"`: the rest of the line is a command line of its own. */
@@ -863,6 +900,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
     risks.add('unknown');
     if (/^[ef]?grep(\.exe)?$/i.test(name) && (ctx.env === 'powershell' || ctx.env === 'cmd')) ctx.diagnostics.push({ severity: 'info', message: `Windows has no ${code('grep')} of its own. ${ctx.env === 'cmd' ? '`findstr`' : '`Select-String`'} does a similar job. Git for Windows brings a real grep along.`, start: first.start, end: first.end });
     for (const w of words.slice(1)) out.push(unknownWord(ctx, w, name, parent));
+    if (/^sed(\.exe)?$/i.test(name) && (ctx.env === 'powershell' || ctx.env === 'cmd')) ctx.diagnostics.push({ severity: 'info', message: `Windows has no ${code('sed')} of its own. In PowerShell, ${code("(Get-Content a.txt) -replace 'old', 'new'")} does a similar job. Git for Windows brings a real sed along.`, start: first.start, end: first.end });
     finishRisks(ctx, summary, risks);
     return out;
   }
@@ -1079,6 +1117,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
     }
   }
   explainPatterns(ctx, name, spec.name, out);
+  if (ctx.sedRisks) { ctx.sedRisks.forEach(r => risks.add(r)); risks.delete('read-only'); ctx.sedRisks = undefined; }
   if (spec.name === 'gh') explainGh(ctx, spec, out);
   else if (GREPS.test(spec.name)) explainGrep(ctx, spec.name, out, words, dashes);
   else if (spec.name === 'findstr') explainFindstr(ctx, out, words);
@@ -1204,6 +1243,14 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
     return 1;
   }
   const o = ctx.env === 'powershell' && !raw.startsWith('/') ? findPsParam(levels, raw) : findOption(levels, raw, ci);
+  const apart = o?.attached === 'only' && /^g?sed$/.test(program) && /^--?i/.test(raw) ? words[i + 1] : undefined;
+  if (o && apart && /^(?:''|""|(['"]?)\.[\w~]+\1)$/.test(apart.raw)) {
+    const n = node(ctx, 'option', w.start, w.end, raw, o.description, 'verified', { parent, command: program, role: o.flags.join(', ') });
+    out.push(n, node(ctx, 'argument', apart.start, apart.end, apart.raw, apart.value ? 'Ending for a copy of the old file.' : 'Empty ending: no copy of the old file.', 'verified', { parent: n.id, command: program }));
+    ctx.diagnostics.push({ severity: 'warning', message: `Only macOS and BSD take the ending as a word of its own. On Linux, GNU sed reads ${code(apart.raw)} as the script or a file: write ${code(apart.value ? `-i${apart.value}` : '-i')} there.`, start: w.start, end: apart.end });
+    addRisk(o);
+    return 2;
+  }
   if (o?.attached === 'only' || (!o && att)) {
     const [ao, flag] = o ? [o, raw] : att!;
     const n = node(ctx, 'option', w.start, w.end, raw, ao.description, 'verified', { parent, command: program, role: ao.flags.join(', ') });

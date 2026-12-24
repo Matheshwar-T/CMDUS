@@ -25,6 +25,231 @@
  {"title":"Windows CMD","env":"cmd","blocks":[{"type":"code","code":"findstr /i /n \"error\" app.log\nfindstr /s /n /c:\"not found\" *.log\nfindstr /r \"^[0-9]\" data.txt"}]},
  {"title":"Colors","blocks":[{"type":"code","code":"grep --color=auto \"error\" app.log\nGREP_COLORS='mt=01;32' grep --color=always \"error\" app.log\nalias grep='grep --color=auto'"}]}
 ]},
+ {
+  "id": "sed",
+  "title": "Sed",
+  "category": "Text",
+  "env": "bash",
+  "intro": "Change text in files and pipes, line by line. The **Sed commands** tool in the Developer Toolbox writes a command for GNU sed, macOS, Perl and PowerShell.",
+  "sections": [
+   {
+    "title": "Replace text",
+    "blocks": [
+     {
+      "type": "code",
+      "code": "sed 's/old/new/' a.txt\nsed 's/old/new/g' a.txt\nsed 's/old/new/2' a.txt\nsed 's/old/new/gI' a.txt\nsed 's|/usr/bin|/opt/bin|g' a.txt\nsed 's/ *$//' a.txt\necho \"hello\" | sed 's/h/H/'"
+     },
+     {
+      "type": "text",
+      "text": "`s/old/new/` replaces the first match in each line, and `g` replaces all. After `s`, any sign can separate the parts: use `|` if the text has a `/`. sed prints the result and leaves the file as it is."
+     }
+    ]
+   },
+   {
+    "title": "Change the file itself",
+    "blocks": [
+     {
+      "type": "code",
+      "code": "sed -i 's/old/new/g' a.txt\nsed -i.bak 's/old/new/g' a.txt\nsed -i 's/old/new/g' src/*.txt\ngrep -rl \"old\" src | xargs sed -i 's/old/new/g'\nfind . -name '*.md' -exec sed -i 's/old/new/g' {} +"
+     },
+     {
+      "type": "warning",
+      "text": "`-i` cannot be undone. Run the command without `-i` first, or keep a copy with `-i.bak`. On macOS, `-i` needs an ending as a word of its own: `sed -i '' 's/old/new/' a.txt`."
+     },
+     {
+      "type": "warning",
+      "text": "Never write `sed … a.txt > a.txt`. The shell empties the file before sed reads it."
+     }
+    ]
+   },
+   {
+    "title": "Which lines",
+    "blocks": [
+     {
+      "type": "code",
+      "code": "sed -n '5p' a.txt\nsed -n '5,10p' a.txt\nsed -n '$p' a.txt\nsed -n '1~2p' a.txt\nsed -n '/error/p' a.txt\nsed -n '/error/,+2p' a.txt\nsed -n '/BEGIN/,/END/p' a.txt\nsed '3s/old/new/' a.txt\nsed '/^#/!s/old/new/' a.txt\nsed '10q' a.txt"
+     },
+     {
+      "type": "text",
+      "text": "The address stands before the command: a line number, `$` for the last line, `/pattern/`, or two of them with a comma. `!` means all other lines. `-n` stops the usual output, so that only `p` prints."
+     }
+    ]
+   },
+   {
+    "title": "Delete lines",
+    "blocks": [
+     {
+      "type": "code",
+      "code": "sed '5d' a.txt\nsed '5,10d' a.txt\nsed '$d' a.txt\nsed '/debug/d' a.txt\nsed '/^$/d' a.txt\nsed '/^[[:space:]]*$/d' a.txt\nsed -E '/^[[:space:]]*(#|$)/d' a.conf"
+     }
+    ]
+   },
+   {
+    "title": "Add and replace lines",
+    "blocks": [
+     {
+      "type": "code",
+      "code": "sed '3i New line before line 3' a.txt\nsed '3a New line after line 3' a.txt\nsed '$a Last line' a.txt\nsed '/^port=/c port=8080' a.conf\nsed '/END/r more.txt' a.txt\nsed '1i\\  With spaces in front' a.txt"
+     },
+     {
+      "type": "text",
+      "text": "The text of `a`, `i` and `c` goes up to the end of the line, also over a `;`. On macOS, a backslash and a line break must follow the letter."
+     }
+    ]
+   },
+   {
+    "title": "Groups and the match",
+    "blocks": [
+     {
+      "type": "code",
+      "code": "sed -E 's/([a-z]+) ([a-z]+)/\\2 \\1/' a.txt\nsed 's/[0-9][0-9]*/(&)/g' a.txt\nsed 's/^/> /' a.txt\nsed -E 's/\\b(.)/\\u\\1/g' a.txt\nsed 's/.*/\\U&/' a.txt\nsed -E 's/\"([^\"]*)\"/\\1/g' a.txt"
+     },
+     {
+      "type": "text",
+      "text": "`&` is the whole match, and `\\1` is the first group. `\\U`, `\\L` and `\\u` change capital and small letters. They work only in GNU sed."
+     }
+    ]
+   },
+   {
+    "title": "Signs in patterns",
+    "blocks": [
+     {
+      "type": "table",
+      "head": [
+       "With -E",
+       "Without -E",
+       "Meaning"
+      ],
+      "rows": [
+       [
+        "sed -E 's/a+/X/' f",
+        "`s/a\\+/X/`",
+        "One or more"
+       ],
+       [
+        "sed -E 's/a?/X/' f",
+        "`s/a\\?/X/`",
+        "None or one"
+       ],
+       [
+        "sed -E 's/a{3}/X/' f",
+        "`s/a\\{3\\}/X/`",
+        "Exactly 3"
+       ],
+       [
+        "sed -E 's/(a)/X/' f",
+        "`s/\\(a\\)/X/`",
+        "Group"
+       ],
+       [
+        "sed -E 's/a|b/X/' f",
+        "`s/a\\|b/X/`",
+        "One or the other"
+       ]
+      ],
+      "env": "bash"
+     },
+     {
+      "type": "text",
+      "text": "sed knows no `\\d` and no `*?`. Write `[0-9]`, and `[^\"]*` for \"up to the next quote\"."
+     }
+    ]
+   },
+   {
+    "title": "Several commands",
+    "blocks": [
+     {
+      "type": "code",
+      "code": "sed -e 's/a/b/' -e 's/c/d/' a.txt\nsed 's/a/b/; s/c/d/' a.txt\nsed '/start/,/end/{s/a/b/; s/c/d/}' a.txt\nsed -f script.sed a.txt\nsed -n '/error/{=;p}' a.txt"
+     }
+    ]
+   },
+   {
+    "title": "More than one line",
+    "blocks": [
+     {
+      "type": "code",
+      "code": "sed -z 's/\\n/,/g' a.txt\nsed 'N;s/\\n/ /' a.txt\nsed ':a;N;$!ba;s/\\n/,/g' a.txt\nsed '$!N;/^\\(.*\\)\\n\\1$/!P;D' a.txt\nsed -n '1!G;h;$p' a.txt\nsed G a.txt"
+     },
+     {
+      "type": "text",
+      "text": "sed reads one line at a time, without its line break. `N` adds the next line, and `-z` reads the whole file at once. The lines in order: join all with commas, join pairs, join all without `-z`, remove repeated lines, turn the order round, add empty lines."
+     }
+    ]
+   },
+   {
+    "title": "Values of the shell",
+    "blocks": [
+     {
+      "type": "code",
+      "code": "sed \"s/@NAME@/$NAME/\" a.txt\nsed \"s|@DIR@|$PWD|\" a.txt"
+     },
+     {
+      "type": "warning",
+      "text": "The value becomes part of the script: a `/`, `&` or `\\` in it changes the command. Do not do this with text from others. GNU sed can even run programs with `e`; `--sandbox` forbids that."
+     }
+    ]
+   },
+   {
+    "title": "Everyday jobs",
+    "blocks": [
+     {
+      "type": "code",
+      "code": "sed 's/\\r$//' windows.txt\nsed 's/$/\\r/' unix.txt\nsed 's/<[^>]*>//g' page.html\nsed -i '/^#Port/s/^#//' sshd_config\nsed -n '/^\\[db\\]/,/^\\[/p' a.ini\nsed '1d' data.csv\nsed = a.txt | sed 'N;s/\\n/\\t/'"
+     },
+     {
+      "type": "text",
+      "text": "In this order: line ends from Windows to Linux and back, remove tags roughly, take the `#` away from a setting, show one part of an INI file, leave out the first line, number the lines."
+     }
+    ]
+   },
+   {
+    "title": "macOS and Linux",
+    "blocks": [
+     {
+      "type": "table",
+      "head": [
+       "Command",
+       "Difference"
+      ],
+      "rows": [
+       [
+        "sed -i.bak 's/a/b/' f",
+        "Works on both, and keeps a copy."
+       ],
+       [
+        "sed -E 's/a+/b/' f",
+        "Works on both. `-r` is only for GNU sed."
+       ],
+       [
+        "gsed -i 's/a/b/' f",
+        "GNU sed on macOS, after `brew install gnu-sed`."
+       ],
+       [
+        "sed 's/a/\\n/' f",
+        "GNU sed: a line break. Older versions of macOS write an `n`."
+       ]
+      ],
+      "env": "bash"
+     }
+    ]
+   },
+   {
+    "title": "PowerShell",
+    "env": "powershell",
+    "blocks": [
+     {
+      "type": "code",
+      "code": "(Get-Content a.txt) -replace 'old', 'new'\n(Get-Content a.txt) -replace 'old', 'new' | Set-Content a.txt\n(Get-Content a.txt)[4..9]\n(Get-Content a.txt) -notmatch 'debug'"
+     },
+     {
+      "type": "text",
+      "text": "Windows has no `sed`. The brackets matter: they read the whole file first, so that `Set-Content` can write to it. `-replace` ignores capital and small letters; `-creplace` does not."
+     }
+    ]
+   }
+  ]
+ },
 {"id":"git","title":"Git","category":"Development tools","env":"bash","intro":"From the first commit to lost commits, conflicts and settings. Press Explain to see each command, revision and pattern.","sections":[
  {"title":"Set up","blocks":[{"type":"code","code":"git config set --global user.name \"Ann Example\"\ngit config set --global user.email ann@example.org\ngit config set --global init.defaultBranch main\ngit config set --global pull.rebase true\ngit config list --show-origin"},{"type":"text","text":"Before Git 2.46, leave out `set`: `git config --global user.name \"Ann Example\"`."}]},
  {"title":"Start","blocks":[{"type":"code","code":"git init --initial-branch=main\ngit clone https://github.com/user/repo.git\ngit clone --depth 1 --branch v2.0 https://github.com/user/repo.git\ngit status --short --branch"}]},

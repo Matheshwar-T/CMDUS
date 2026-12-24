@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.45.0 — 2026-12-24
+
+- Sed everywhere: every command of GNU sed scripts is explained, now also `e`, `v` and `#n`.
+- A script with an error no longer stays unexplained. CMDUS says what is wrong and where, for example in `s/usr/local/bin/`, with a missing `}` or label, or with lists of different length in `y`.
+- Hints about mistakes: `-ie`, `-ni` (which empties the file), `-n` without `p`, `p` without `-n`, `\n` without `-z` or `N`, `sed … f > f`, `+` without `-E`, and variables in single quotes.
+- `sed -i '' …` of macOS is read correctly, with a note about Linux.
+- Scripts that run programs or write files change the risk of the command.
+- Toolbox: writes commands for common edits for GNU sed, macOS, Perl and PowerShell, with all special signs escaped.
+- Sed cheat sheet, and a tip about `-i`. `Set-Content` has a spec of its own.
+
 ## 0.44.0 — 2026-12-24
 
 - Netcat everywhere: `nc` (OpenBSD version of Debian), `nc.traditional`, `ncat` and `socat` with all their options.

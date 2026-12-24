@@ -4419,7 +4419,7 @@
   ],
   "args": [
    {
-    "name": "pattern",
+    "name": "script",
     "type": "sed",
     "description": "Script, e.g. `s/old/new/g`."
    },
@@ -4442,9 +4442,12 @@
   "docs": "https://www.gnu.org/software/sed/manual/sed.html",
   "verification": {
    "status": "curated",
-   "source": "GNU sed (--help)",
+   "source": "GNU sed 4.9 (--help)",
    "lastVerified": "2026-12-24"
-  }
+  },
+  "aliases": [
+   "gsed"
+  ]
  },
  {
   "name": "awk",

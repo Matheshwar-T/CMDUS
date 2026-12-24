@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.48.0 — 2026-12-24
+
+- Tmux everywhere: all 92 commands of tmux 3.8 with their options and short names, also several in one line with `\;`.
+- `.tmux.conf` has an explainer of its own and is recognised automatically: settings, keys, targets, formats such as `#{?client_prefix,yes,no}`, styles, hooks, `%if`, blocks in braces, and the shell commands inside.
+- Hints about mistakes: `tmux attach work` without `-t`, a bare `;`, unknown commands and settings with a suggestion, wrong values and colors, a missing `-g`, keys such as `Ctrl-x`, unquoted braces, and names that newer versions removed, such as `mode-mouse`, `pane-border-fg` and `bind -t vi-copy`.
+- Toolbox: finds keys of tmux by name or action, also with the keys of your own file, checks `~/.tmux.conf`, and writes a script that opens a session with windows and panes.
+- Tmux cheat sheet rewritten with 22 sections, and a tip about programs that must go on after you log out.
+
 ## 0.47.0 — 2026-12-24
 
 - SSH everywhere: `ssh`, `scp`, `sftp`, `sshd`, `ssh-keygen`, `ssh-copy-id`, `ssh-add`, `ssh-agent` and `ssh-keyscan`, plus `sshfs`, `mosh`, `autossh`, `sshpass` and `eval`.

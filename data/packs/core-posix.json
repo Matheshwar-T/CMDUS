@@ -164178,7 +164178,10 @@
  {
   "name": "tmux",
   "title": "Terminal multiplexer",
-  "description": "Runs several terminal sessions, windows and panes that keep running after you disconnect.",
+  "description": "Keeps terminal sessions with windows and panes running, also after you close the terminal or lose the connection.",
+  "synopsis": [
+   "tmux [options] [command [flags]]"
+  ],
   "envs": [
    "bash"
   ],
@@ -164187,384 +164190,1745 @@
    "macos",
    "bsd"
   ],
+  "implementation": "tmux 3.8",
   "category": "tmux",
   "options": [
    {
     "flags": [
+     "-2"
+    ],
+    "description": "Assumes that the terminal has 256 colors."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "description": "Runs a shell command, as `sh -c` does. Only for tmux as login shell.",
+    "arg": "shell-command",
+    "argType": "command"
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "description": "Control mode, for programs that drive tmux. Twice: without echo."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Does not run the server in the background."
+   },
+   {
+    "flags": [
      "-f"
     ],
-    "description": "Use this configuration file.",
+    "description": "Reads this configuration file instead of `~/.tmux.conf`. Only when the server starts.",
     "arg": "file",
     "argType": "file"
    },
    {
     "flags": [
+     "-h"
+    ],
+    "description": "Shows how to call tmux."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Has no effect. Only for use as login shell."
+   },
+   {
+    "flags": [
      "-L"
     ],
-    "description": "Server socket name.",
+    "description": "Uses a server of its own with this name, apart from the normal one.",
     "arg": "socket-name",
     "argType": "name"
    },
    {
     "flags": [
+     "-N"
+    ],
+    "description": "Does not start a server if none is running."
+   },
+   {
+    "flags": [
      "-S"
     ],
-    "description": "Server socket path.",
+    "description": "Full path of the socket of the server.",
     "arg": "socket-path",
     "argType": "path"
    },
    {
     "flags": [
-     "-2"
+     "-T"
     ],
-    "description": "Assume 256 colors."
+    "description": "Features of the terminal, with commas, for example `256,RGB`.",
+    "arg": "features",
+    "argType": "text"
    },
    {
     "flags": [
      "-u"
     ],
-    "description": "Assume UTF-8 support."
+    "description": "Assumes that the terminal can show UTF-8."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Writes log files into the current folder. Twice: with everything that goes to the terminal."
    },
    {
     "flags": [
      "-V"
     ],
-    "description": "Print the version."
+    "description": "Shows the version."
    }
   ],
   "args": [],
   "risks": [
-   "read-only"
+   "system-modification"
   ],
   "subcommands": {
-   "new": {
-    "description": "Creates a session and attaches to it.",
-    "options": [
-     {
-      "flags": [
-       "-s"
-      ],
-      "description": "Name of the session.",
-      "arg": "name",
-      "argType": "name"
-     },
-     {
-      "flags": [
-       "-n"
-      ],
-      "description": "Name of the first window.",
-      "arg": "window-name",
-      "argType": "name"
-     },
-     {
-      "flags": [
-       "-d"
-      ],
-      "description": "Do not attach."
-     },
-     {
-      "flags": [
-       "-A"
-      ],
-      "description": "Attach if the session already exists."
-     },
-     {
-      "flags": [
-       "-c"
-      ],
-      "description": "Start directory.",
-      "arg": "directory",
-      "argType": "directory"
-     },
-     {
-      "flags": [
-       "-t"
-      ],
-      "description": "Group the new session with this one.",
-      "arg": "group",
-      "argType": "name"
-     }
-    ],
-    "args": [
-     {
-      "name": "command",
-      "type": "command",
-      "description": "Command to run in the first window.",
-      "optional": true,
-      "variadic": true
-     }
-    ]
-   },
-   "new-session": {
-    "description": "Creates a session and attaches to it.",
-    "options": [
-     {
-      "flags": [
-       "-s"
-      ],
-      "description": "Name of the session.",
-      "arg": "name",
-      "argType": "name"
-     },
-     {
-      "flags": [
-       "-n"
-      ],
-      "description": "Name of the first window.",
-      "arg": "window-name",
-      "argType": "name"
-     },
-     {
-      "flags": [
-       "-d"
-      ],
-      "description": "Do not attach."
-     },
-     {
-      "flags": [
-       "-A"
-      ],
-      "description": "Attach if the session already exists."
-     },
-     {
-      "flags": [
-       "-c"
-      ],
-      "description": "Start directory.",
-      "arg": "directory",
-      "argType": "directory"
-     },
-     {
-      "flags": [
-       "-t"
-      ],
-      "description": "Group the new session with this one.",
-      "arg": "group",
-      "argType": "name"
-     }
-    ],
-    "args": [
-     {
-      "name": "command",
-      "type": "command",
-      "description": "Command to run in the first window.",
-      "optional": true,
-      "variadic": true
-     }
-    ]
-   },
-   "ls": {
-    "description": "Lists sessions.",
-    "options": [
-     {
-      "flags": [
-       "-F"
-      ],
-      "description": "Output format.",
-      "arg": "format",
-      "argType": "text"
-     },
-     {
-      "flags": [
-       "-f"
-      ],
-      "description": "Show only sessions that match this filter.",
-      "arg": "filter",
-      "argType": "text"
-     }
-    ]
-   },
-   "list-sessions": {
-    "description": "Lists sessions.",
-    "options": [
-     {
-      "flags": [
-       "-F"
-      ],
-      "description": "Output format.",
-      "arg": "format",
-      "argType": "text"
-     },
-     {
-      "flags": [
-       "-f"
-      ],
-      "description": "Show only sessions that match this filter.",
-      "arg": "filter",
-      "argType": "text"
-     }
-    ]
-   },
-   "a": {
-    "description": "Attaches to an existing session.",
-    "options": [
-     {
-      "flags": [
-       "-t"
-      ],
-      "description": "Target session, window or pane, e.g. `work`, `work:1` or `work:1.0`.",
-      "arg": "target",
-      "argType": "name"
-     },
-     {
-      "flags": [
-       "-d"
-      ],
-      "description": "Detach other clients."
-     },
-     {
-      "flags": [
-       "-r"
-      ],
-      "description": "Read-only."
-     }
-    ]
-   },
-   "attach": {
-    "description": "Attaches to an existing session.",
-    "options": [
-     {
-      "flags": [
-       "-t"
-      ],
-      "description": "Target session, window or pane, e.g. `work`, `work:1` or `work:1.0`.",
-      "arg": "target",
-      "argType": "name"
-     },
-     {
-      "flags": [
-       "-d"
-      ],
-      "description": "Detach other clients."
-     },
-     {
-      "flags": [
-       "-r"
-      ],
-      "description": "Read-only."
-     }
-    ]
-   },
    "attach-session": {
-    "description": "Attaches to an existing session.",
+    "description": "Shows an existing session in this terminal.",
+    "aliases": [
+     "attach"
+    ],
     "options": [
      {
       "flags": [
-       "-t"
+       "-c"
       ],
-      "description": "Target session, window or pane, e.g. `work`, `work:1` or `work:1.0`.",
-      "arg": "target",
-      "argType": "name"
+      "description": "Sets the folder of the session for new windows.",
+      "arg": "directory",
+      "argType": "directory"
      },
      {
       "flags": [
        "-d"
       ],
-      "description": "Detach other clients."
+      "description": "Detaches all other terminals from the session."
+     },
+     {
+      "flags": [
+       "-E"
+      ],
+      "description": "Does not update the environment of the session."
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Flags of the client, with commas, for example `read-only` or `ignore-size`. Since tmux 3.2a.",
+      "arg": "flags",
+      "argType": "text"
      },
      {
       "flags": [
        "-r"
       ],
-      "description": "Read-only."
-     }
-    ]
-   },
-   "kill-session": {
-    "description": "Ends a session and the programs in it.",
-    "options": [
+      "description": "Only watching: keys are not sent to the session."
+     },
      {
       "flags": [
        "-t"
       ],
-      "description": "Target session, window or pane, e.g. `work`, `work:1` or `work:1.0`.",
-      "arg": "target",
+      "description": "The session.",
+      "arg": "target-session",
       "argType": "name"
      },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Like `-d`, and also ends the shell in which the other clients were started."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "bind-key": {
+    "description": "Connects a key with a command.",
+    "aliases": [
+     "bind"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-N"
+      ],
+      "description": "Note that `list-keys -N` shows. Since tmux 3.1c.",
+      "arg": "note",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "The key works without the prefix. Same as `-T root`."
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "The key may repeat: for a short time, it works without a new prefix."
+     },
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "Key table: `prefix` (default), `root`, `copy-mode`, `copy-mode-vi` or one of your own.",
+      "arg": "key-table",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "key",
+      "type": "text",
+      "description": "Key."
+     },
+     {
+      "name": "command",
+      "type": "text",
+      "description": "Command of tmux.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "break-pane": {
+    "description": "Moves a pane out into a window of its own.",
+    "aliases": [
+     "breakp"
+    ],
+    "options": [
      {
       "flags": [
        "-a"
       ],
-      "description": "End all sessions except the target."
-     }
-    ],
-    "risks": [
-     "system-modification"
-    ]
-   },
-   "kill-server": {
-    "description": "Ends the tmux server and all sessions.",
-    "risks": [
-     "system-modification"
-    ]
-   },
-   "detach": {
-    "description": "Detaches a client from its session.",
-    "options": [
-     {
-      "flags": [
-       "-s"
-      ],
-      "description": "Detach all clients of this session.",
-      "arg": "session",
-      "argType": "name"
-     }
-    ]
-   },
-   "new-window": {
-    "description": "Creates a window.",
-    "options": [
-     {
-      "flags": [
-       "-t"
-      ],
-      "description": "Target session, window or pane, e.g. `work`, `work:1` or `work:1.0`.",
-      "arg": "target",
-      "argType": "name"
+      "description": "Puts the window after the target. Since tmux 3.2a."
      },
      {
       "flags": [
-       "-n"
+       "-b"
       ],
-      "description": "Window name.",
-      "arg": "name",
-      "argType": "name"
-     },
-     {
-      "flags": [
-       "-c"
-      ],
-      "description": "Start directory.",
-      "arg": "directory",
-      "argType": "directory"
+      "description": "Puts the window before the target. Since tmux 3.2a."
      },
      {
       "flags": [
        "-d"
       ],
-      "description": "Do not switch to it."
+      "description": "Does not switch to the new window."
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format for what `-P` prints.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Name of the new window.",
+      "arg": "window-name",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-P"
+      ],
+      "description": "Prints which window was created."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Pane to move.",
+      "arg": "src-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Where the new window goes.",
+      "arg": "dst-window",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-W"
+      ],
+      "description": "Makes the pane floating instead. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-X"
+      ],
+      "description": "Column of a floating pane. Since tmux 3.8a.",
+      "arg": "x-position",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Width in columns, or with `%`. Since tmux 3.8a.",
+      "arg": "width",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-Y"
+      ],
+      "description": "Line of a floating pane. Since tmux 3.8a.",
+      "arg": "y-position",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-y"
+      ],
+      "description": "Height in lines, or with `%`. Since tmux 3.8a.",
+      "arg": "height",
+      "argType": "number"
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "capture-pane": {
+    "description": "Copies the text of a pane.",
+    "aliases": [
+     "capturep"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Takes the alternate screen, as used by full-screen programs."
+     },
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Buffer for the text.",
+      "arg": "buffer-name",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-C"
+      ],
+      "description": "Writes characters that cannot be printed as octal numbers."
+     },
+     {
+      "flags": [
+       "-E"
+      ],
+      "description": "Last line. 0 is the first visible line, negative numbers are history, `-` is the end.",
+      "arg": "end-line",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-e"
+      ],
+      "description": "Keeps colors and styles as escape sequences."
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Shows the flags of each line. Since tmux 3.7c."
+     },
+     {
+      "flags": [
+       "-H"
+      ],
+      "description": "Takes only hyperlinks. Since tmux 3.7c."
+     },
+     {
+      "flags": [
+       "-I"
+      ],
+      "description": "Shows when each line went into the history. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-J"
+      ],
+      "description": "Joins wrapped lines and keeps spaces at the end."
+     },
+     {
+      "flags": [
+       "-L"
+      ],
+      "description": "Shows line numbers. Since tmux 3.7c."
+     },
+     {
+      "flags": [
+       "-M"
+      ],
+      "description": "Takes the screen of the mode, such as copy mode. Since tmux 3.6a."
+     },
+     {
+      "flags": [
+       "-N"
+      ],
+      "description": "Keeps spaces at the end of lines. Since tmux 3.1c."
+     },
+     {
+      "flags": [
+       "-P"
+      ],
+      "description": "Takes only the start of an unfinished escape sequence."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Prints the text instead of storing it in a buffer."
+     },
+     {
+      "flags": [
+       "-q"
+      ],
+      "description": "No error if there is no alternate screen."
+     },
+     {
+      "flags": [
+       "-R"
+      ],
+      "description": "Prints internal data, for finding faults in tmux. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-S"
+      ],
+      "description": "First line. 0 is the first visible line, negative numbers are history, `-` is the start.",
+      "arg": "start-line",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "Leaves out unused places at the end of lines. Since tmux 3.4."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "choose-buffer": {
+    "description": "Shows the paste buffers as a list. Enter pastes.",
+    "options": [
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format of each entry.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Starts with only entries for which this format is true.",
+      "arg": "filter",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-K"
+      ],
+      "description": "Format for the key next to each entry. Since tmux 3.2a.",
+      "arg": "key-format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Closes the pane when the list closes. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-N"
+      ],
+      "description": "Starts without the preview. Twice: with a larger preview."
+     },
+     {
+      "flags": [
+       "-O"
+      ],
+      "description": "Order: `creation`, `name` or `size`.",
+      "arg": "sort-order",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Reverse order. Since tmux 3.1c."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-y"
+      ],
+      "description": "Does not ask before an action. Since tmux 3.6a."
+     },
+     {
+      "flags": [
+       "-Z"
+      ],
+      "description": "Zooms the pane while the list is open."
      }
     ],
     "args": [
      {
-      "name": "command",
-      "type": "command",
-      "description": "Command to run in the window.",
-      "optional": true,
-      "variadic": true
+      "name": "template",
+      "type": "text",
+      "description": "Command to run. `%%` stands for the chosen buffer.",
+      "optional": true
      }
+    ],
+    "risks": [
+     "read-only"
     ]
    },
-   "split-window": {
-    "description": "Splits a pane.",
+   "choose-client": {
+    "description": "Shows the clients as a list to choose from.",
+    "options": [
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format of each entry.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Starts with only entries for which this format is true.",
+      "arg": "filter",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-h"
+      ],
+      "description": "Hides the pane that shows the list. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-i"
+      ],
+      "description": "Starts with information instead of the preview. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-K"
+      ],
+      "description": "Format for the key next to each entry. Since tmux 3.2a.",
+      "arg": "key-format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Closes the pane when the list closes. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-N"
+      ],
+      "description": "Starts without the preview. Twice: with a larger preview."
+     },
+     {
+      "flags": [
+       "-O"
+      ],
+      "description": "Order: `name`, `size`, `creation` or `activity`.",
+      "arg": "sort-order",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Reverse order. Since tmux 3.1c."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-y"
+      ],
+      "description": "Does not ask before an action. Since tmux 3.6a."
+     },
+     {
+      "flags": [
+       "-Z"
+      ],
+      "description": "Zooms the pane while the list is open."
+     }
+    ],
+    "args": [
+     {
+      "name": "template",
+      "type": "text",
+      "description": "Command to run. `%%` stands for the chosen client.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "choose-tree": {
+    "description": "Shows sessions, windows and panes as a tree to choose from.",
+    "options": [
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format of each entry.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Starts with only entries for which this format is true.",
+      "arg": "filter",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-G"
+      ],
+      "description": "Shows all sessions of a group."
+     },
+     {
+      "flags": [
+       "-h"
+      ],
+      "description": "Hides the pane that shows the list. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-K"
+      ],
+      "description": "Format for the key next to each entry. Since tmux 3.2a.",
+      "arg": "key-format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Closes the pane when the list closes. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-N"
+      ],
+      "description": "Starts without the preview. Twice: with a larger preview."
+     },
+     {
+      "flags": [
+       "-O"
+      ],
+      "description": "Order: `index`, `name`, `activity` or `z`.",
+      "arg": "sort-order",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Reverse order. Since tmux 3.1c."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Starts with only the sessions."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-w"
+      ],
+      "description": "Starts with sessions and windows."
+     },
+     {
+      "flags": [
+       "-y"
+      ],
+      "description": "Does not ask before an action. Since tmux 3.6a."
+     },
+     {
+      "flags": [
+       "-Z"
+      ],
+      "description": "Zooms the pane while the list is open."
+     }
+    ],
+    "args": [
+     {
+      "name": "template",
+      "type": "text",
+      "description": "Command to run. `%%` stands for the chosen target.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "clear-history": {
+    "description": "Empties the history of a pane.",
+    "aliases": [
+     "clearhist"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-H"
+      ],
+      "description": "Also removes hyperlinks. Since tmux 3.4."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "data-loss"
+    ]
+   },
+   "clear-prompt-history": {
+    "description": "Deletes what was typed at prompts. Since tmux 3.3a.",
+    "aliases": [
+     "clearphist"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "Kind of prompt: `command` or `search`.",
+      "arg": "prompt-type",
+      "argType": "text"
+     }
+    ],
+    "risks": [
+     "data-loss"
+    ]
+   },
+   "clock-mode": {
+    "description": "Shows a large clock in the pane.",
     "options": [
      {
       "flags": [
        "-t"
       ],
-      "description": "Target session, window or pane, e.g. `work`, `work:1` or `work:1.0`.",
-      "arg": "target",
+      "description": "The pane.",
+      "arg": "target-pane",
       "argType": "name"
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "command-prompt": {
+    "description": "Asks for input and then runs a command.",
+    "options": [
+     {
+      "flags": [
+       "-1"
+      ],
+      "description": "Takes only one key press."
+     },
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Does not wait for the answer. Since tmux 3.3a."
+     },
+     {
+      "flags": [
+       "-C"
+      ],
+      "description": "Panes go on while the prompt is open. Since tmux 3.7c."
+     },
+     {
+      "flags": [
+       "-e"
+      ],
+      "description": "Backspace closes an empty prompt. Since tmux 3.7c."
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Replaces formats in the command. Since tmux 3.3a."
+     },
+     {
+      "flags": [
+       "-I"
+      ],
+      "description": "Text already filled in, with commas between several prompts.",
+      "arg": "inputs",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-i"
+      ],
+      "description": "Runs the command at each change of the input."
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Takes one key and gives its name. Since tmux 3.1c."
+     },
+     {
+      "flags": [
+       "-l"
+      ],
+      "description": "Commas do not separate prompts or inputs. Since tmux 3.6a."
+     },
+     {
+      "flags": [
+       "-N"
+      ],
+      "description": "Takes only digits."
+     },
+     {
+      "flags": [
+       "-P"
+      ],
+      "description": "Opens the prompt in the pane. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Text of the prompts, with commas between them.",
+      "arg": "prompts",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "Kind of prompt for completion: `command` or `search`. Since tmux 3.2a.",
+      "arg": "prompt-type",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The client, which is a terminal that shows a session.",
+      "arg": "target-client",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "template",
+      "type": "text",
+      "description": "Command to run. `%%` or `%1` stands for the first answer, `%2` for the second.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "confirm-before": {
+    "description": "Asks before it runs a command.",
+    "aliases": [
+     "confirm"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Does not wait for the answer. Since tmux 3.3a."
+     },
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Key that confirms. Normally `y`. Since tmux 3.4.",
+      "arg": "confirm-key",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Question to show.",
+      "arg": "prompt",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The client, which is a terminal that shows a session.",
+      "arg": "target-client",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-y"
+      ],
+      "description": "Enter alone also confirms. Since tmux 3.4."
+     }
+    ],
+    "args": [
+     {
+      "name": "command",
+      "type": "text",
+      "description": "Command of tmux."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "copy-mode": {
+    "description": "Opens copy mode: scroll, search and copy with the keyboard.",
+    "options": [
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Also scrolls one page down. Since tmux 3.5a."
+     },
+     {
+      "flags": [
+       "-e"
+      ],
+      "description": "Leaves copy mode when you scroll to the end."
+     },
+     {
+      "flags": [
+       "-H"
+      ],
+      "description": "Hides the position in the corner. Since tmux 3.1c."
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Closes the pane when copy mode ends. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-M"
+      ],
+      "description": "Starts a drag with the mouse. Only for mouse keys."
+     },
+     {
+      "flags": [
+       "-q"
+      ],
+      "description": "Leaves copy mode and all other modes. Since tmux 3.1c."
+     },
+     {
+      "flags": [
+       "-S"
+      ],
+      "description": "Scrolls with the scrollbar. Only for mouse keys. Since tmux 3.6a."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Shows the text of this pane. Since tmux 3.2a.",
+      "arg": "src-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-u"
+      ],
+      "description": "Also scrolls one page up."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "customize-mode": {
+    "description": "Shows all settings and keys in a list, to change them. Since tmux 3.2a.",
+    "options": [
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format of each entry.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Starts with only entries for which this format is true.",
+      "arg": "filter",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Closes the pane when the list closes. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-N"
+      ],
+      "description": "Starts without the description."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-y"
+      ],
+      "description": "Does not ask before an action. Since tmux 3.6a."
+     },
+     {
+      "flags": [
+       "-Z"
+      ],
+      "description": "Zooms the pane while the list is open."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "delete-buffer": {
+    "description": "Deletes a paste buffer.",
+    "aliases": [
+     "deleteb"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Buffer to delete. Without it, the newest one.",
+      "arg": "buffer-name",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "data-loss"
+    ]
+   },
+   "detach-client": {
+    "description": "Detaches a terminal. The session goes on.",
+    "aliases": [
+     "detach"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Detaches all other clients."
+     },
+     {
+      "flags": [
+       "-E"
+      ],
+      "description": "Program that then runs in the terminal of the client.",
+      "arg": "shell-command",
+      "argType": "command"
+     },
+     {
+      "flags": [
+       "-P"
+      ],
+      "description": "Also ends the shell in which the client was started."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Detaches all clients of this session.",
+      "arg": "target-session",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The client, which is a terminal that shows a session.",
+      "arg": "target-client",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "display-menu": {
+    "description": "Shows a menu.",
+    "aliases": [
+     "menu"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Kind of border: `single`, `rounded`, `double`, `heavy`, `simple`, `padded` or `none`. Since tmux 3.4.",
+      "arg": "border-lines",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-C"
+      ],
+      "description": "Entry that is selected at the start. Since tmux 3.4.",
+      "arg": "starting-choice",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Client that shows it.",
+      "arg": "target-client",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-H"
+      ],
+      "description": "Style of the selected entry. Since tmux 3.4.",
+      "arg": "selected-style",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-M"
+      ],
+      "description": "The menu takes the mouse. Since tmux 3.5a."
+     },
+     {
+      "flags": [
+       "-O"
+      ],
+      "description": "The menu stays open when the mouse button is released. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-S"
+      ],
+      "description": "Style of the border. Since tmux 3.4.",
+      "arg": "border-style",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Style. Since tmux 3.4.",
+      "arg": "style",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "Title.",
+      "arg": "title",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Column, or `C` centre, `R` right, `P` pane, `M` mouse, `W` window in the status line.",
+      "arg": "position",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-y"
+      ],
+      "description": "Row, or `C` centre, `P` pane, `M` mouse, `W` window in the status line, `S` next to the status line.",
+      "arg": "position",
+      "argType": "text"
+     }
+    ],
+    "args": [
+     {
+      "name": "name",
+      "type": "text",
+      "description": "Name of an entry."
+     },
+     {
+      "name": "item",
+      "type": "text",
+      "description": "Key and command of an entry, then the next entry.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "display-message": {
+    "description": "Shows a message in the status line, or prints it.",
+    "aliases": [
+     "display"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Lists all variables of formats with their values."
+     },
+     {
+      "flags": [
+       "-C"
+      ],
+      "description": "The pane goes on while the message is shown. Since tmux 3.6a."
+     },
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Client that shows it.",
+      "arg": "target-client",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Time in milliseconds. 0 waits for a key. Since tmux 3.2a.",
+      "arg": "delay",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format of the message.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-I"
+      ],
+      "description": "Writes the standard input into an empty pane."
+     },
+     {
+      "flags": [
+       "-j"
+      ],
+      "description": "Reads the message as JSON and prints it. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-l"
+      ],
+      "description": "Prints the text unchanged, without formats. Since tmux 3.4."
+     },
+     {
+      "flags": [
+       "-N"
+      ],
+      "description": "Keys do not close the message. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Prints to the standard output."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Pane from which the values come.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Shows how the format is read."
+     }
+    ],
+    "args": [
+     {
+      "name": "message",
+      "type": "text",
+      "description": "Text or format.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "display-panes": {
+    "description": "Shows the number of each pane. Pressing a number goes there.",
+    "aliases": [
+     "displayp"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Time in milliseconds. 0 waits for a key.",
+      "arg": "duration",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Closes the pane when the list closes. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-N"
+      ],
+      "description": "Keys do not close the numbers. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Shows the panes of this window. Since tmux 3.8a.",
+      "arg": "source-window",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-Z"
+      ],
+      "description": "Does not zoom. Since tmux 3.8a."
+     }
+    ],
+    "args": [
+     {
+      "name": "template",
+      "type": "text",
+      "description": "Command to run. `%%` stands for the chosen pane.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "display-popup": {
+    "description": "Runs a program in a box above the panes. Since tmux 3.2a.",
+    "aliases": [
+     "popup"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-B"
+      ],
+      "description": "No border. Since tmux 3.3a."
+     },
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Kind of border: `single`, `rounded`, `double`, `heavy`, `simple`, `padded` or `none`. Since tmux 3.3a.",
+      "arg": "border-lines",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-C"
+      ],
+      "description": "Closes the popup that is open."
+     },
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Client that shows it.",
+      "arg": "target-client",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Folder in which it starts.",
+      "arg": "directory",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "-E"
+      ],
+      "description": "Closes the box when the program ends. Twice: only if it succeeded."
+     },
+     {
+      "flags": [
+       "-e"
+      ],
+      "description": "Sets an environment variable. Can be repeated. Since tmux 3.3a.",
+      "arg": "NAME=value",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-h"
+      ],
+      "description": "Height, or with `%`.",
+      "arg": "height",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Any key closes the box. Since tmux 3.6a."
+     },
+     {
+      "flags": [
+       "-N"
+      ],
+      "description": "Turns off `-E` and `-k` that were set before. Since tmux 3.6a."
+     },
+     {
+      "flags": [
+       "-S"
+      ],
+      "description": "Style of the border. Since tmux 3.3a.",
+      "arg": "border-style",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Style. Since tmux 3.3a.",
+      "arg": "style",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "Title. Since tmux 3.3a.",
+      "arg": "title",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-w"
+      ],
+      "description": "Width, or with `%`.",
+      "arg": "width",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Column, or `C` centre, `R` right, `P` pane, `M` mouse, `W` window in the status line.",
+      "arg": "position",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-y"
+      ],
+      "description": "Row, or `C` centre, `P` pane, `M` mouse, `W` window in the status line, `S` next to the status line.",
+      "arg": "position",
+      "argType": "text"
+     }
+    ],
+    "args": [
+     {
+      "name": "shell-command",
+      "type": "command",
+      "description": "Program to run. It closes with the program. Without it, a shell starts.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "find-window": {
+    "description": "Searches names, titles and visible text of all windows.",
+    "aliases": [
+     "findw"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-C"
+      ],
+      "description": "Searches only the visible text."
+     },
+     {
+      "flags": [
+       "-i"
+      ],
+      "description": "Ignores upper and lower case. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-N"
+      ],
+      "description": "Searches only the names."
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "The pattern is a regular expression."
+     },
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "Searches only the titles."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-Z"
+      ],
+      "description": "Zooms the pane while the list is open."
+     }
+    ],
+    "args": [
+     {
+      "name": "match-string",
+      "type": "text",
+      "description": "Text or pattern to find."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "has-session": {
+    "description": "Checks if a session exists. The answer is the exit status.",
+    "aliases": [
+     "has"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The session.",
+      "arg": "target-session",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "if-shell": {
+    "description": "Runs a command only if a test succeeds.",
+    "aliases": [
+     "if"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Runs the test in the background."
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "The test is a format, not a program. True if it is not empty and not 0."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "shell-command",
+      "type": "text",
+      "description": "Test."
+     },
+     {
+      "name": "command",
+      "type": "text",
+      "description": "Command if the test succeeds."
+     },
+     {
+      "name": "else-command",
+      "type": "text",
+      "description": "Command if the test fails.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "join-pane": {
+    "description": "Moves a pane into another window.",
+    "aliases": [
+     "joinp"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Puts it to the left or above."
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Does not switch to the pane."
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Uses the full width or height of the window. Since tmux 3.1c."
      },
      {
       "flags": [
@@ -164574,96 +165938,3848 @@
      },
      {
       "flags": [
-       "-v"
-      ],
-      "description": "One above the other (default)."
-     },
-     {
-      "flags": [
-       "-c"
-      ],
-      "description": "Start directory.",
-      "arg": "directory",
-      "argType": "directory"
-     },
-     {
-      "flags": [
        "-l"
       ],
-      "description": "Size in lines or columns, or a percentage.",
+      "description": "Size in lines or columns, or with `%`.",
       "arg": "size",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Size in percent.",
+      "arg": "percentage",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Pane to move. Without it, the marked pane.",
+      "arg": "src-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Pane that is split for it.",
+      "arg": "dst-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "One above the other."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "kill-pane": {
+    "description": "Closes a pane and ends the program in it.",
+    "aliases": [
+     "killp"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Closes all panes of the window except this one."
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "With `-a`: only those for which this format is true. Since tmux 3.8a.",
+      "arg": "filter",
       "argType": "text"
      },
      {
       "flags": [
-       "-d"
+       "-t"
       ],
-      "description": "Keep the current pane active."
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "data-loss"
+    ]
+   },
+   "kill-server": {
+    "description": "Ends tmux with all sessions and all programs in them.",
+    "options": [],
+    "risks": [
+     "data-loss"
+    ]
+   },
+   "kill-session": {
+    "description": "Closes a session with its windows and the programs in them.",
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Closes all sessions except this one."
      },
      {
       "flags": [
-       "-b"
+       "-C"
       ],
-      "description": "Put the new pane left of or above the target."
+      "description": "Only clears the alerts of the session."
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "With `-a`: only those for which this format is true. Since tmux 3.8a.",
+      "arg": "filter",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-g"
+      ],
+      "description": "Closes all sessions of the group. Since tmux 3.7c."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The session.",
+      "arg": "target-session",
+      "argType": "name"
      }
     ],
-    "args": [
-     {
-      "name": "command",
-      "type": "command",
-      "description": "Command to run in the pane.",
-      "optional": true,
-      "variadic": true
-     }
+    "risks": [
+     "data-loss"
     ]
    },
-   "source-file": {
-    "description": "Runs tmux commands from a file, such as ~/.tmux.conf.",
-    "args": [
+   "kill-window": {
+    "description": "Closes a window with all its panes and programs.",
+    "aliases": [
+     "killw"
+    ],
+    "options": [
      {
-      "name": "file",
-      "type": "file",
-      "description": "File with tmux commands.",
-      "variadic": true
+      "flags": [
+       "-a"
+      ],
+      "description": "Closes all windows of the session except this one."
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "With `-a`: only those for which this format is true. Since tmux 3.8a.",
+      "arg": "filter",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The window.",
+      "arg": "target-window",
+      "argType": "name"
      }
+    ],
+    "risks": [
+     "data-loss"
     ]
    },
-   "send-keys": {
-    "description": "Sends keys or text to a pane.",
+   "last-pane": {
+    "description": "Goes back to the last pane.",
+    "aliases": [
+     "lastp"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Turns off typing in the pane."
+     },
+     {
+      "flags": [
+       "-e"
+      ],
+      "description": "Turns typing in the pane on again."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The window.",
+      "arg": "target-window",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-Z"
+      ],
+      "description": "Keeps the window zoomed if it was zoomed. Since tmux 3.1c."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "last-window": {
+    "description": "Goes back to the last window.",
+    "aliases": [
+     "last"
+    ],
     "options": [
      {
       "flags": [
        "-t"
       ],
-      "description": "Target session, window or pane, e.g. `work`, `work:1` or `work:1.0`.",
+      "description": "The session.",
+      "arg": "target-session",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "link-window": {
+    "description": "Shows a window in a second session too.",
+    "aliases": [
+     "linkw"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Puts it after the target. Other windows move up."
+     },
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Puts it before the target. Other windows move up. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Does not switch to the window."
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Closes a window that is already at the target."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Window to link.",
+      "arg": "src-window",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Place in the other session.",
+      "arg": "dst-window",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "list-buffers": {
+    "description": "Lists the paste buffers.",
+    "aliases": [
+     "lsb"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format of each line, for example `#{session_name}`.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Shows only entries for which this format is true. Since tmux 3.2a.",
+      "arg": "filter",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-O"
+      ],
+      "description": "Order: `name`, `size` or `creation`. Since tmux 3.7c.",
+      "arg": "order",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Reverse order. Since tmux 3.7c."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "list-clients": {
+    "description": "Lists the terminals that are attached.",
+    "aliases": [
+     "lsc"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format of each line, for example `#{session_name}`.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Shows only entries for which this format is true. Since tmux 3.4.",
+      "arg": "filter",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-O"
+      ],
+      "description": "Order: `name`, `size`, `creation` or `activity`. Since tmux 3.7c.",
+      "arg": "order",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Reverse order. Since tmux 3.7c."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The session.",
+      "arg": "target-session",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "list-commands": {
+    "description": "Lists the commands of tmux with their options.",
+    "aliases": [
+     "lscm"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format of each line, for example `#{session_name}`.",
+      "arg": "format",
+      "argType": "text"
+     }
+    ],
+    "args": [
+     {
+      "name": "command",
+      "type": "text",
+      "description": "Only this command.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "list-keys": {
+    "description": "Lists the keys and their commands.",
+    "aliases": [
+     "lsk"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-1"
+      ],
+      "description": "Only the first match. Since tmux 3.1c."
+     },
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "With `-N`: also keys without a note. Since tmux 3.1c."
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format of each line, for example `#{session_name}`. Since tmux 3.7c.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-N"
+      ],
+      "description": "Shows keys with their notes instead of commands. Since tmux 3.1c."
+     },
+     {
+      "flags": [
+       "-O"
+      ],
+      "description": "Order: `key`, `modifier` or `name`. Since tmux 3.7c.",
+      "arg": "order",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-P"
+      ],
+      "description": "Text in front of each key. Since tmux 3.1c.",
+      "arg": "prefix-string",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Reverse order. Since tmux 3.7c."
+     },
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "Only this key table.",
+      "arg": "key-table",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "key",
+      "type": "text",
+      "description": "Only this key.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "list-panes": {
+    "description": "Lists panes.",
+    "aliases": [
+     "lsp"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "All panes of all sessions."
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format of each line, for example `#{session_name}`.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Shows only entries for which this format is true. Since tmux 3.2a.",
+      "arg": "filter",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-O"
+      ],
+      "description": "Order: `name`, `index`, `size`, `creation` or `activity`. Since tmux 3.7c.",
+      "arg": "order",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Reverse order. Since tmux 3.7c."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "All panes of the session."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Window, or with `-s` the session.",
       "arg": "target",
       "argType": "name"
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "list-sessions": {
+    "description": "Lists the sessions.",
+    "aliases": [
+     "ls"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format of each line, for example `#{session_name}`.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Shows only entries for which this format is true. Since tmux 3.2a.",
+      "arg": "filter",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-O"
+      ],
+      "description": "Order: `index`, `name`, `creation` or `activity`. Since tmux 3.7c.",
+      "arg": "order",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Reverse order. Since tmux 3.7c."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "list-windows": {
+    "description": "Lists the windows.",
+    "aliases": [
+     "lsw"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "All windows of all sessions."
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format of each line, for example `#{session_name}`.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Shows only entries for which this format is true. Since tmux 3.2a.",
+      "arg": "filter",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-O"
+      ],
+      "description": "Order: `index`, `name`, `size`, `creation` or `activity`. Since tmux 3.7c.",
+      "arg": "order",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Reverse order. Since tmux 3.7c."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The session.",
+      "arg": "target-session",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "load-buffer": {
+    "description": "Reads a file into a paste buffer.",
+    "aliases": [
+     "loadb"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Name of the buffer.",
+      "arg": "buffer-name",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The client, which is a terminal that shows a session. Since tmux 3.2a.",
+      "arg": "target-client",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-w"
+      ],
+      "description": "Also puts the text into the clipboard of the terminal, if it can. Since tmux 3.2a."
+     }
+    ],
+    "args": [
+     {
+      "name": "path",
+      "type": "file",
+      "description": "File. `-` is the standard input."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "lock-client": {
+    "description": "Locks one client.",
+    "aliases": [
+     "lockc"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The client, which is a terminal that shows a session.",
+      "arg": "target-client",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "lock-server": {
+    "description": "Locks all clients with the program of `lock-command`.",
+    "aliases": [
+     "lock"
+    ],
+    "options": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "lock-session": {
+    "description": "Locks all clients of a session.",
+    "aliases": [
+     "locks"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The session.",
+      "arg": "target-session",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "move-pane": {
+    "description": "Moves a pane into another window, or moves a floating pane.",
+    "aliases": [
+     "movep"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Puts it to the left or above."
+     },
+     {
+      "flags": [
+       "-D"
+      ],
+      "description": "Moves a floating pane down. Since tmux 3.8a.",
+      "arg": "lines",
+      "argType": "number",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Does not switch to the pane."
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Uses the full width or height of the window. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-h"
+      ],
+      "description": "Side by side."
+     },
+     {
+      "flags": [
+       "-L"
+      ],
+      "description": "Moves a floating pane left. Since tmux 3.8a.",
+      "arg": "columns",
+      "argType": "number",
+      "optionalValue": true
      },
      {
       "flags": [
        "-l"
       ],
-      "description": "Send the text literally."
+      "description": "Size in lines or columns, or with `%`.",
+      "arg": "size",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-M"
+      ],
+      "description": "Starts a drag with the mouse. Only for mouse keys. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-P"
+      ],
+      "description": "Place of a floating pane, such as `top-left` or `centre`. Since tmux 3.8a.",
+      "arg": "position",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-R"
+      ],
+      "description": "Moves a floating pane right. Since tmux 3.8a.",
+      "arg": "columns",
+      "argType": "number",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Pane to move. Without it, the marked pane.",
+      "arg": "src-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Pane that is split for it.",
+      "arg": "dst-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-U"
+      ],
+      "description": "Moves a floating pane up. Since tmux 3.8a.",
+      "arg": "lines",
+      "argType": "number",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "One above the other."
+     },
+     {
+      "flags": [
+       "-X"
+      ],
+      "description": "Column of a floating pane. Since tmux 3.8a.",
+      "arg": "x-position",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-Y"
+      ],
+      "description": "Line of a floating pane. Since tmux 3.8a.",
+      "arg": "y-position",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-z"
+      ],
+      "description": "Layer of a floating pane. 0 is the front. Since tmux 3.8a.",
+      "arg": "z-index",
+      "argType": "number"
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "move-window": {
+    "description": "Moves a window to another place or session.",
+    "aliases": [
+     "movew"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Puts it after the target. Other windows move up."
+     },
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Puts it before the target. Other windows move up. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Does not switch to the window."
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Closes a window that is already at the target."
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Numbers all windows anew, without gaps."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Window to move.",
+      "arg": "src-window",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "New place.",
+      "arg": "dst-window",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "new-pane": {
+    "description": "Creates a floating pane. Since tmux 3.7c.",
+    "aliases": [
+     "newp"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-A"
+      ],
+      "description": "Stays visible above a zoomed pane. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-B"
+      ],
+      "description": "Lines of the border of a floating pane. Since tmux 3.8a.",
+      "arg": "border-lines",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Same meaning as for `split-window`."
+     },
+     {
+      "flags": [
+       "-C"
+      ],
+      "description": "Closes the pane when you click outside. With `-O`. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Folder in which it starts.",
+      "arg": "directory",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "-D"
+      ],
+      "description": "Escape or Ctrl+C closes the pane. With `-O`. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Does not switch to the new pane."
+     },
+     {
+      "flags": [
+       "-E"
+      ],
+      "description": "Creates an empty pane without a program."
+     },
+     {
+      "flags": [
+       "-e"
+      ],
+      "description": "Sets an environment variable. Can be repeated.",
+      "arg": "NAME=value",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format for what `-P` prints.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Uses the full width or height of the window, not only that of the pane."
+     },
+     {
+      "flags": [
+       "-h"
+      ],
+      "description": "Splits left and right."
+     },
+     {
+      "flags": [
+       "-I"
+      ],
+      "description": "Creates an empty pane that shows the standard input."
+     },
+     {
+      "flags": [
+       "-K"
+      ],
+      "description": "All keys go to the pane, also the prefix. With `-O`. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Keeps the pane open after the program ends, until a key is pressed."
+     },
+     {
+      "flags": [
+       "-L"
+      ],
+      "description": "Works like `split-window`."
+     },
+     {
+      "flags": [
+       "-l"
+      ],
+      "description": "Size in lines or columns, or with `%` as a share.",
+      "arg": "size",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-M"
+      ],
+      "description": "Follows the mouse. Only for mouse keys. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-m"
+      ],
+      "description": "Like `-k`, with this message.",
+      "arg": "message",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-O"
+      ],
+      "description": "Modal: other panes cannot be used while it is open. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-P"
+      ],
+      "description": "Prints which pane was created."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Size in percent.",
+      "arg": "percentage",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-R"
+      ],
+      "description": "Style of the border while the pane is not active.",
+      "arg": "inactive-border-style",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-S"
+      ],
+      "description": "Style of the border while the pane is active.",
+      "arg": "active-border-style",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Style of the content.",
+      "arg": "style",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "Title of the pane. Since tmux 3.8a.",
+      "arg": "title",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Pane to split.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Splits top and bottom. This is the default."
+     },
+     {
+      "flags": [
+       "-W"
+      ],
+      "description": "Waits until the program ends and returns its exit status. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-X"
+      ],
+      "description": "Column.",
+      "arg": "x-position",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Width in columns, or with `%`.",
+      "arg": "width",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-Y"
+      ],
+      "description": "Line.",
+      "arg": "y-position",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-y"
+      ],
+      "description": "Height in lines, or with `%`.",
+      "arg": "height",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-Z"
+      ],
+      "description": "Zooms the new pane."
      }
     ],
     "args": [
      {
-      "name": "keys",
-      "type": "text",
-      "description": "Key names or text, e.g. `Enter` or `C-c`.",
+      "name": "shell-command",
+      "type": "command",
+      "description": "Program to run. It closes with the program. Without it, a shell starts.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "new-session": {
+    "description": "Creates a session and shows it.",
+    "aliases": [
+     "new"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-A"
+      ],
+      "description": "Attaches to the session if it already exists."
+     },
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Folder in which it starts.",
+      "arg": "directory",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "-D"
+      ],
+      "description": "With `-A`: detaches other terminals."
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Creates the session in the background, without showing it."
+     },
+     {
+      "flags": [
+       "-E"
+      ],
+      "description": "Does not update the environment of the session."
+     },
+     {
+      "flags": [
+       "-e"
+      ],
+      "description": "Sets an environment variable. Can be repeated. Since tmux 3.2a.",
+      "arg": "NAME=value",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format for what `-P` prints.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Flags of the client, with commas. Since tmux 3.2a.",
+      "arg": "flags",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Name of the first window.",
+      "arg": "window-name",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-P"
+      ],
+      "description": "Prints which session was created."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Name of the session.",
+      "arg": "session-name",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Shares the windows with this session or group.",
+      "arg": "group-name",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-X"
+      ],
+      "description": "With `-A`: also ends the shell of the other clients."
+     },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Width, for a session in the background.",
+      "arg": "width",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-y"
+      ],
+      "description": "Height, for a session in the background.",
+      "arg": "height",
+      "argType": "number"
+     }
+    ],
+    "args": [
+     {
+      "name": "shell-command",
+      "type": "command",
+      "description": "Program to run. It closes with the program. Without it, a shell starts.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "new-window": {
+    "description": "Creates a window.",
+    "aliases": [
+     "neww"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Puts it after the target."
+     },
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Puts it before the target. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Folder in which it starts.",
+      "arg": "directory",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Does not switch to the window."
+     },
+     {
+      "flags": [
+       "-E"
+      ],
+      "description": "Creates an empty window without a program. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-e"
+      ],
+      "description": "Sets an environment variable. Can be repeated.",
+      "arg": "NAME=value",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format for what `-P` prints.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Closes a window that is already at the target."
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Name of the window.",
+      "arg": "window-name",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-P"
+      ],
+      "description": "Prints which window was created."
+     },
+     {
+      "flags": [
+       "-S"
+      ],
+      "description": "Goes to the window with this name if it exists. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Place of the new window, or `session:` for the next free number.",
+      "arg": "target-window",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "shell-command",
+      "type": "command",
+      "description": "Program to run. It closes with the program. Without it, a shell starts.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "next-layout": {
+    "description": "Arranges the panes with the next layout.",
+    "aliases": [
+     "nextl"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The window.",
+      "arg": "target-window",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "next-window": {
+    "description": "Goes to the next window.",
+    "aliases": [
+     "next"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Next window with an alert."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The session.",
+      "arg": "target-session",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "paste-buffer": {
+    "description": "Writes a paste buffer into a pane.",
+    "aliases": [
+     "pasteb"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Buffer to paste. Without it, the newest one.",
+      "arg": "buffer-name",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Deletes the buffer afterwards."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Tells the program that this is pasted text, if it wants to know."
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Keeps line feeds instead of sending Enter."
+     },
+     {
+      "flags": [
+       "-S"
+      ],
+      "description": "Also sends control characters unchanged. Since tmux 3.7c."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Text instead of line feeds.",
+      "arg": "separator",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "pipe-pane": {
+    "description": "Sends the output of a pane to a program, for example a log file.",
+    "aliases": [
+     "pipep"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-I"
+      ],
+      "description": "The output of the program is typed into the pane."
+     },
+     {
+      "flags": [
+       "-O"
+      ],
+      "description": "The output of the pane goes to the program. This is the default."
+     },
+     {
+      "flags": [
+       "-o"
+      ],
+      "description": "Only if no pipe is open, so one key can turn it on and off."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "shell-command",
+      "type": "command",
+      "description": "Program. Without it, the pipe is closed.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "previous-layout": {
+    "description": "Arranges the panes with the previous layout.",
+    "aliases": [
+     "prevl"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The window.",
+      "arg": "target-window",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "previous-window": {
+    "description": "Goes to the previous window.",
+    "aliases": [
+     "prev"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Previous window with an alert."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The session.",
+      "arg": "target-session",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "refresh-client": {
+    "description": "Draws a client again, or moves the visible part of a large window.",
+    "aliases": [
+     "refresh"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-A"
+      ],
+      "description": "Control mode: turns the output of a pane `on`, `off`, `pause` or `continue`. Since tmux 3.2a.",
+      "arg": "pane:state",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-B"
+      ],
+      "description": "Control mode: reports changes of a format. Since tmux 3.2a.",
+      "arg": "name:what:format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-C"
+      ],
+      "description": "Control mode: size of the client.",
+      "arg": "size",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "The visible part follows the cursor again."
+     },
+     {
+      "flags": [
+       "-D"
+      ],
+      "description": "Moves down."
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Older form of `-f`.",
+      "arg": "flags",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Flags of the client, with commas. Since tmux 3.2a.",
+      "arg": "flags",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-L"
+      ],
+      "description": "Moves left."
+     },
+     {
+      "flags": [
+       "-l"
+      ],
+      "description": "Asks the terminal for its clipboard."
+     },
+     {
+      "flags": [
+       "-R"
+      ],
+      "description": "Moves right."
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Control mode: report about a pane. Since tmux 3.5a.",
+      "arg": "pane:report",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-S"
+      ],
+      "description": "Draws only the status line."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The client, which is a terminal that shows a session.",
+      "arg": "target-client",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-U"
+      ],
+      "description": "Moves up."
+     }
+    ],
+    "args": [
+     {
+      "name": "adjustment",
+      "type": "number",
+      "description": "Number of lines or columns.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "rename-session": {
+    "description": "Gives the session a new name.",
+    "aliases": [
+     "rename"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The session.",
+      "arg": "target-session",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "new-name",
+      "type": "name",
+      "description": "New name."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "rename-window": {
+    "description": "Gives the window a new name.",
+    "aliases": [
+     "renamew"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The window.",
+      "arg": "target-window",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "new-name",
+      "type": "name",
+      "description": "New name."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "resize-pane": {
+    "description": "Changes the size of a pane.",
+    "aliases": [
+     "resizep"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-D"
+      ],
+      "description": "Moves the border down.",
+      "arg": "lines",
+      "argType": "number",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "-L"
+      ],
+      "description": "Moves the border left.",
+      "arg": "columns",
+      "argType": "number",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "-M"
+      ],
+      "description": "Starts a drag with the mouse. Only for mouse keys."
+     },
+     {
+      "flags": [
+       "-R"
+      ],
+      "description": "Moves the border right.",
+      "arg": "columns",
+      "argType": "number",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "Removes the lines below the cursor. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-U"
+      ],
+      "description": "Moves the border up.",
+      "arg": "lines",
+      "argType": "number",
+      "optionalValue": true
+     },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Width in columns, or with `%`.",
+      "arg": "width",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-y"
+      ],
+      "description": "Height in lines, or with `%`.",
+      "arg": "height",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-Z"
+      ],
+      "description": "Zooms: the pane fills the window. Again: back to normal."
+     }
+    ],
+    "args": [
+     {
+      "name": "adjustment",
+      "type": "number",
+      "description": "Number of lines or columns. Normally 1.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "resize-window": {
+    "description": "Changes the size of a window.",
+    "aliases": [
+     "resizew"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-A"
+      ],
+      "description": "Size of the largest session with this window."
+     },
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Size of the smallest session with this window."
+     },
+     {
+      "flags": [
+       "-D"
+      ],
+      "description": "Taller."
+     },
+     {
+      "flags": [
+       "-L"
+      ],
+      "description": "Narrower."
+     },
+     {
+      "flags": [
+       "-R"
+      ],
+      "description": "Wider."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The window.",
+      "arg": "target-window",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-U"
+      ],
+      "description": "Less tall."
+     },
+     {
+      "flags": [
+       "-x"
+      ],
+      "description": "Width in columns.",
+      "arg": "width",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-y"
+      ],
+      "description": "Height in lines.",
+      "arg": "height",
+      "argType": "number"
+     }
+    ],
+    "args": [
+     {
+      "name": "adjustment",
+      "type": "number",
+      "description": "Number of lines or columns.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "respawn-pane": {
+    "description": "Starts the program of a pane again.",
+    "aliases": [
+     "respawnp"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Folder in which it starts.",
+      "arg": "directory",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "-E"
+      ],
+      "description": "Leaves the pane empty. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-e"
+      ],
+      "description": "Sets an environment variable. Can be repeated.",
+      "arg": "NAME=value",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Ends the program that still runs there."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "shell-command",
+      "type": "command",
+      "description": "Another program. Without it, the same one again.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "respawn-window": {
+    "description": "Starts the program of a window again.",
+    "aliases": [
+     "respawnw"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Folder in which it starts.",
+      "arg": "directory",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "-E"
+      ],
+      "description": "Leaves the window empty. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-e"
+      ],
+      "description": "Sets an environment variable. Can be repeated.",
+      "arg": "NAME=value",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Ends the program that still runs there."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The window.",
+      "arg": "target-window",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "shell-command",
+      "type": "command",
+      "description": "Another program. Without it, the same one again.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "rotate-window": {
+    "description": "Moves each pane to the place of the next one.",
+    "aliases": [
+     "rotatew"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-D"
+      ],
+      "description": "Turns downward."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The window.",
+      "arg": "target-window",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-U"
+      ],
+      "description": "Turns upward."
+     },
+     {
+      "flags": [
+       "-Z"
+      ],
+      "description": "Keeps the window zoomed if it was zoomed. Since tmux 3.1c."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "run-shell": {
+    "description": "Runs a program without a window and shows its output.",
+    "aliases": [
+     "run"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Runs in the background."
+     },
+     {
+      "flags": [
+       "-C"
+      ],
+      "description": "Runs a command of tmux instead of a program. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Folder in which it starts. Since tmux 3.4.",
+      "arg": "directory",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Seconds to wait before the start. Since tmux 3.2a.",
+      "arg": "delay",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-E"
+      ],
+      "description": "Also shows the error output. Since tmux 3.6a."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Accepted, without a description in the manual. Since tmux 3.6a.",
+      "arg": "value",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "shell-command",
+      "type": "command",
+      "description": "Program to run.",
+      "optional": true,
       "variadic": true
      }
     ],
     "risks": [
      "unknown"
     ]
+   },
+   "save-buffer": {
+    "description": "Writes a paste buffer to a file.",
+    "aliases": [
+     "saveb"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Adds to the file instead of replacing it."
+     },
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Buffer to save. Without it, the newest one.",
+      "arg": "buffer-name",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "path",
+      "type": "file",
+      "description": "File. `-` is the standard output."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "select-layout": {
+    "description": "Arranges the panes of a window.",
+    "aliases": [
+     "selectl"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-E"
+      ],
+      "description": "Spreads the pane and its neighbors evenly."
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Next layout."
+     },
+     {
+      "flags": [
+       "-o"
+      ],
+      "description": "Goes back to the last layout."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Previous layout."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "layout-name",
+      "type": "text",
+      "description": "Layout, or a layout text from `list-windows`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "select-pane": {
+    "description": "Goes to a pane, or marks it.",
+    "aliases": [
+     "selectp"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-D"
+      ],
+      "description": "Goes to the pane below."
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Turns off typing in the pane."
+     },
+     {
+      "flags": [
+       "-e"
+      ],
+      "description": "Turns typing in the pane on again."
+     },
+     {
+      "flags": [
+       "-g"
+      ],
+      "description": "Shows the style. Old form, use `show-options`."
+     },
+     {
+      "flags": [
+       "-L"
+      ],
+      "description": "Goes to the pane on the left."
+     },
+     {
+      "flags": [
+       "-l"
+      ],
+      "description": "Goes back to the last pane."
+     },
+     {
+      "flags": [
+       "-M"
+      ],
+      "description": "Removes the mark."
+     },
+     {
+      "flags": [
+       "-m"
+      ],
+      "description": "Marks the pane for `join-pane` or `swap-pane`."
+     },
+     {
+      "flags": [
+       "-P"
+      ],
+      "description": "Sets the style. Old form, use `set-option -p window-style`.",
+      "arg": "style",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-R"
+      ],
+      "description": "Goes to the pane on the right."
+     },
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "Sets the title of the pane.",
+      "arg": "title",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-U"
+      ],
+      "description": "Goes to the pane above."
+     },
+     {
+      "flags": [
+       "-Z"
+      ],
+      "description": "Keeps the window zoomed if it was zoomed. Since tmux 3.1c."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "select-window": {
+    "description": "Goes to a window.",
+    "aliases": [
+     "selectw"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-l"
+      ],
+      "description": "The last window."
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "The next window."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "The previous window."
+     },
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "If it is already the current window, goes to the last one."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The window.",
+      "arg": "target-window",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "send-keys": {
+    "description": "Types keys or text into a pane.",
+    "aliases": [
+     "send"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Client for `-K`. Since tmux 3.4.",
+      "arg": "target-client",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Replaces formats in the arguments. Since tmux 3.1c."
+     },
+     {
+      "flags": [
+       "-H"
+      ],
+      "description": "Each key is a hexadecimal number."
+     },
+     {
+      "flags": [
+       "-K"
+      ],
+      "description": "The keys go to the client, so key bindings run. Since tmux 3.4."
+     },
+     {
+      "flags": [
+       "-l"
+      ],
+      "description": "Types the text as it is. Names such as `Enter` are not keys."
+     },
+     {
+      "flags": [
+       "-M"
+      ],
+      "description": "Passes on a mouse event. Only for mouse keys."
+     },
+     {
+      "flags": [
+       "-N"
+      ],
+      "description": "Number of times.",
+      "arg": "repeat-count",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-R"
+      ],
+      "description": "Resets the terminal of the pane."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-X"
+      ],
+      "description": "Runs a command of copy mode."
+     }
+    ],
+    "args": [
+     {
+      "name": "key",
+      "type": "text",
+      "description": "Name of a key, or text to type.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "send-prefix": {
+    "description": "Sends the prefix key to the program in the pane.",
+    "options": [
+     {
+      "flags": [
+       "-2"
+      ],
+      "description": "Sends the second prefix."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "server-access": {
+    "description": "Allows or forbids other users to connect. Since tmux 3.3a.",
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Allows the user."
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Forbids the user."
+     },
+     {
+      "flags": [
+       "-g"
+      ],
+      "description": "The name is a group. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-l"
+      ],
+      "description": "Lists the rights."
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "The user may only watch."
+     },
+     {
+      "flags": [
+       "-w"
+      ],
+      "description": "The user may type too."
+     }
+    ],
+    "args": [
+     {
+      "name": "user",
+      "type": "text",
+      "description": "Name of a user, or with `-g` of a group.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "set-buffer": {
+    "description": "Sets the text of a paste buffer.",
+    "aliases": [
+     "setb"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Adds to the buffer."
+     },
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Name of the buffer.",
+      "arg": "buffer-name",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Renames the buffer.",
+      "arg": "new-buffer-name",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The client, which is a terminal that shows a session. Since tmux 3.2a.",
+      "arg": "target-client",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-w"
+      ],
+      "description": "Also puts the text into the clipboard of the terminal, if it can. Since tmux 3.2a."
+     }
+    ],
+    "args": [
+     {
+      "name": "data",
+      "type": "text",
+      "description": "Text.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "set-environment": {
+    "description": "Sets an environment variable for new windows.",
+    "aliases": [
+     "setenv"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Replaces formats in the value. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-g"
+      ],
+      "description": "In the global environment, for all sessions."
+     },
+     {
+      "flags": [
+       "-h"
+      ],
+      "description": "Hides the variable from programs. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Removes the variable before a program starts."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The session.",
+      "arg": "target-session",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-u"
+      ],
+      "description": "Deletes the setting of the variable."
+     }
+    ],
+    "args": [
+     {
+      "name": "variable",
+      "type": "text",
+      "description": "Name of the variable."
+     },
+     {
+      "name": "value",
+      "type": "text",
+      "description": "Value.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "set-hook": {
+    "description": "Runs a command each time something happens.",
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Adds the command to those that are already there."
+     },
+     {
+      "flags": [
+       "-B"
+      ],
+      "description": "Watches a format and runs the hook when it changes. Since tmux 3.8a.",
+      "arg": "name:what:format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-E"
+      ],
+      "description": "Fires an event of your own, with a name that starts with `@`. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-g"
+      ],
+      "description": "The global setting, for all that have no own value."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Setting of a pane. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-R"
+      ],
+      "description": "Runs the hook now."
+     },
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "Runs the hook only while the format is true. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Session, window or pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-u"
+      ],
+      "description": "Removes the hook."
+     },
+     {
+      "flags": [
+       "-w"
+      ],
+      "description": "Setting of a window. Since tmux 3.2a."
+     }
+    ],
+    "args": [
+     {
+      "name": "hook",
+      "type": "text",
+      "description": "Hook.",
+      "optional": true
+     },
+     {
+      "name": "command",
+      "type": "text",
+      "description": "Command of tmux.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "set-option": {
+    "description": "Changes a setting.",
+    "aliases": [
+     "set"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Adds to the present value (text and styles)."
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Replaces formats such as `#{host}` in the value first."
+     },
+     {
+      "flags": [
+       "-g"
+      ],
+      "description": "The global setting, for all that have no own value."
+     },
+     {
+      "flags": [
+       "-o"
+      ],
+      "description": "Does nothing if the setting already has a value."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Setting of a pane."
+     },
+     {
+      "flags": [
+       "-q"
+      ],
+      "description": "No error for unknown settings."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Setting of the server."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Session, window or pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-U"
+      ],
+      "description": "Like `-u`, also for all panes of the window. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-u"
+      ],
+      "description": "Removes the setting, so the global or default value counts again."
+     },
+     {
+      "flags": [
+       "-w"
+      ],
+      "description": "Setting of a window."
+     }
+    ],
+    "args": [
+     {
+      "name": "option",
+      "type": "text",
+      "description": "Setting."
+     },
+     {
+      "name": "value",
+      "type": "text",
+      "description": "Value. Without it, an on/off setting changes over.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "set-window-option": {
+    "description": "Changes a setting of a window. Same as `set-option -w`.",
+    "aliases": [
+     "setw"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Adds to the present value (text and styles)."
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Replaces formats such as `#{host}` in the value first."
+     },
+     {
+      "flags": [
+       "-g"
+      ],
+      "description": "The global setting, for all windows without an own value."
+     },
+     {
+      "flags": [
+       "-o"
+      ],
+      "description": "Does nothing if the setting already has a value."
+     },
+     {
+      "flags": [
+       "-q"
+      ],
+      "description": "No error for unknown settings."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The window.",
+      "arg": "target-window",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-u"
+      ],
+      "description": "Removes the setting, so the global or default value counts again."
+     }
+    ],
+    "args": [
+     {
+      "name": "option",
+      "type": "text",
+      "description": "Setting."
+     },
+     {
+      "name": "value",
+      "type": "text",
+      "description": "Value. Without it, an on/off setting changes over.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "show-buffer": {
+    "description": "Prints a paste buffer.",
+    "aliases": [
+     "showb"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Buffer to show. Without it, the newest one.",
+      "arg": "buffer-name",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "show-environment": {
+    "description": "Shows the environment variables of a session.",
+    "aliases": [
+     "showenv"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-g"
+      ],
+      "description": "The global environment."
+     },
+     {
+      "flags": [
+       "-h"
+      ],
+      "description": "Shows hidden variables. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Prints them as shell commands."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The session.",
+      "arg": "target-session",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "variable",
+      "type": "text",
+      "description": "Only this variable.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "show-hooks": {
+    "description": "Shows the hooks.",
+    "options": [
+     {
+      "flags": [
+       "-B"
+      ],
+      "description": "Shows the formats that `set-hook -B` watches. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format of each line. Since tmux 3.8a.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-g"
+      ],
+      "description": "The global setting, for all that have no own value."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Setting of a pane. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Session, window or pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-w"
+      ],
+      "description": "Setting of a window. Since tmux 3.2a."
+     }
+    ],
+    "args": [
+     {
+      "name": "hook",
+      "type": "text",
+      "description": "Only this hook.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "show-messages": {
+    "description": "Shows the log of messages.",
+    "aliases": [
+     "showmsgs"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-J"
+      ],
+      "description": "Shows programs in the background."
+     },
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "Shows information about the terminals."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The client, which is a terminal that shows a session.",
+      "arg": "target-client",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "show-options": {
+    "description": "Shows settings.",
+    "aliases": [
+     "show"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-A"
+      ],
+      "description": "Also shows inherited settings, with a star."
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format of each line. Since tmux 3.8a.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-g"
+      ],
+      "description": "The global setting, for all that have no own value."
+     },
+     {
+      "flags": [
+       "-H"
+      ],
+      "description": "Also shows hooks."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Setting of a pane."
+     },
+     {
+      "flags": [
+       "-q"
+      ],
+      "description": "No error for unknown settings."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Settings of the server."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Session, window or pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Shows only the value."
+     },
+     {
+      "flags": [
+       "-w"
+      ],
+      "description": "Setting of a window."
+     }
+    ],
+    "args": [
+     {
+      "name": "option",
+      "type": "text",
+      "description": "Only this setting.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "show-prompt-history": {
+    "description": "Shows what was typed at prompts. Since tmux 3.3a.",
+    "aliases": [
+     "showphist"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "Kind of prompt: `command` or `search`.",
+      "arg": "prompt-type",
+      "argType": "text"
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "show-window-options": {
+    "description": "Shows settings of a window. Same as `show-options -w`.",
+    "aliases": [
+     "showw"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format of each line. Since tmux 3.8a.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-g"
+      ],
+      "description": "The global settings."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The window.",
+      "arg": "target-window",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Shows only the value."
+     }
+    ],
+    "args": [
+     {
+      "name": "option",
+      "type": "text",
+      "description": "Only this setting.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "source-file": {
+    "description": "Runs the commands of a file, for example after a change of `~/.tmux.conf`.",
+    "aliases": [
+     "source"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Replaces formats in the path. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "Only checks the file and runs nothing."
+     },
+     {
+      "flags": [
+       "-q"
+      ],
+      "description": "No error if the file does not exist."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane. Since tmux 3.4.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Shows the commands."
+     }
+    ],
+    "args": [
+     {
+      "name": "path",
+      "type": "file",
+      "description": "File, also with `*`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "unknown"
+    ]
+   },
+   "split-window": {
+    "description": "Splits a pane and starts a shell or program in the new one.",
+    "aliases": [
+     "splitw"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-B"
+      ],
+      "description": "Lines of the border of a floating pane. Since tmux 3.8a.",
+      "arg": "border-lines",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-b"
+      ],
+      "description": "Puts the new pane to the left or above."
+     },
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "Folder in which it starts.",
+      "arg": "directory",
+      "argType": "directory"
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Does not switch to the new pane."
+     },
+     {
+      "flags": [
+       "-E"
+      ],
+      "description": "Creates an empty pane without a program. Since tmux 3.7c."
+     },
+     {
+      "flags": [
+       "-e"
+      ],
+      "description": "Sets an environment variable. Can be repeated.",
+      "arg": "NAME=value",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format for what `-P` prints.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-f"
+      ],
+      "description": "Uses the full width or height of the window, not only that of the pane."
+     },
+     {
+      "flags": [
+       "-h"
+      ],
+      "description": "Splits left and right."
+     },
+     {
+      "flags": [
+       "-I"
+      ],
+      "description": "Creates an empty pane that shows the standard input."
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Keeps the pane open after the program ends, until a key is pressed. Since tmux 3.7c."
+     },
+     {
+      "flags": [
+       "-l"
+      ],
+      "description": "Size in lines or columns, or with `%` as a share.",
+      "arg": "size",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-m"
+      ],
+      "description": "Like `-k`, with this message. Since tmux 3.7c.",
+      "arg": "message",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-P"
+      ],
+      "description": "Prints which pane was created."
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "Size in percent.",
+      "arg": "percentage",
+      "argType": "number"
+     },
+     {
+      "flags": [
+       "-R"
+      ],
+      "description": "Style of the border while the pane is not active. Since tmux 3.7c.",
+      "arg": "inactive-border-style",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-S"
+      ],
+      "description": "Style of the border while the pane is active. Since tmux 3.7c.",
+      "arg": "active-border-style",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Style of the content. Since tmux 3.7c.",
+      "arg": "style",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "Title of the pane. Since tmux 3.8a.",
+      "arg": "title",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Pane to split.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Splits top and bottom. This is the default."
+     },
+     {
+      "flags": [
+       "-W"
+      ],
+      "description": "Waits until the program ends and returns its exit status. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-Z"
+      ],
+      "description": "Zooms the new pane. Since tmux 3.2a."
+     }
+    ],
+    "args": [
+     {
+      "name": "shell-command",
+      "type": "command",
+      "description": "Program to run. It closes with the program. Without it, a shell starts.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "start-server": {
+    "description": "Starts the tmux server without a session.",
+    "aliases": [
+     "start"
+    ],
+    "options": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "suspend-client": {
+    "description": "Stops the client, like Ctrl+Z. `fg` brings it back.",
+    "aliases": [
+     "suspendc"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The client, which is a terminal that shows a session.",
+      "arg": "target-client",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "swap-pane": {
+    "description": "Swaps two panes.",
+    "aliases": [
+     "swapp"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-D"
+      ],
+      "description": "With the next pane."
+     },
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Does not change the active pane."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "First pane. Without it, the marked pane.",
+      "arg": "src-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Second pane.",
+      "arg": "dst-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-U"
+      ],
+      "description": "With the previous pane."
+     },
+     {
+      "flags": [
+       "-Z"
+      ],
+      "description": "Keeps the window zoomed if it was zoomed. Since tmux 3.1c."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "swap-window": {
+    "description": "Swaps two windows.",
+    "aliases": [
+     "swapw"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-d"
+      ],
+      "description": "Does not switch the window."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "First window.",
+      "arg": "src-window",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Second window.",
+      "arg": "dst-window",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "switch-client": {
+    "description": "Shows another session in this terminal.",
+    "aliases": [
+     "switchc"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-c"
+      ],
+      "description": "The client.",
+      "arg": "target-client",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-E"
+      ],
+      "description": "Does not update the environment."
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Accepted, without a description in the manual. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-l"
+      ],
+      "description": "The last session."
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "The next session."
+     },
+     {
+      "flags": [
+       "-O"
+      ],
+      "description": "Order for `-n` and `-p`: `name`, `size`, `creation` or `activity`. Since tmux 3.7c.",
+      "arg": "order",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-p"
+      ],
+      "description": "The previous session."
+     },
+     {
+      "flags": [
+       "-r"
+      ],
+      "description": "Turns read-only on or off."
+     },
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "The next key is looked up in this key table.",
+      "arg": "key-table",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "Session, or a window or pane in it.",
+      "arg": "target-session",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-Z"
+      ],
+      "description": "Keeps the window zoomed if it was zoomed. Since tmux 3.1c."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "switch-mode": {
+    "description": "Finds a session or window while you type parts of its name. Since tmux 3.8a.",
+    "options": [
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "Format of each entry.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Closes the pane when the list closes."
+     },
+     {
+      "flags": [
+       "-s"
+      ],
+      "description": "Lists sessions. This is the default."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The pane.",
+      "arg": "target-pane",
+      "argType": "name"
+     },
+     {
+      "flags": [
+       "-w"
+      ],
+      "description": "Lists windows."
+     },
+     {
+      "flags": [
+       "-Z"
+      ],
+      "description": "Zooms the pane while the list is open."
+     }
+    ],
+    "args": [
+     {
+      "name": "command",
+      "type": "text",
+      "description": "Command to run. `%%` stands for the chosen target.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "unbind-key": {
+    "description": "Removes the command of a key.",
+    "aliases": [
+     "unbind"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-a"
+      ],
+      "description": "Removes all keys."
+     },
+     {
+      "flags": [
+       "-n"
+      ],
+      "description": "A key without prefix. Same as `-T root`."
+     },
+     {
+      "flags": [
+       "-q"
+      ],
+      "description": "No error for unknown keys or tables. Since tmux 3.2a."
+     },
+     {
+      "flags": [
+       "-T"
+      ],
+      "description": "Key table.",
+      "arg": "key-table",
+      "argType": "name"
+     }
+    ],
+    "args": [
+     {
+      "name": "key",
+      "type": "text",
+      "description": "Key.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "unlink-window": {
+    "description": "Removes a window from a session. It stays in other sessions.",
+    "aliases": [
+     "unlinkw"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-k"
+      ],
+      "description": "Closes the window if it is in no other session."
+     },
+     {
+      "flags": [
+       "-t"
+      ],
+      "description": "The window.",
+      "arg": "target-window",
+      "argType": "name"
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "wait-for": {
+    "description": "Waits for a signal from another tmux command.",
+    "aliases": [
+     "wait"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-E"
+      ],
+      "description": "Waits for an event, such as a hook. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-F"
+      ],
+      "description": "With `-E`: only if this format is true. Since tmux 3.8a.",
+      "arg": "format",
+      "argType": "text"
+     },
+     {
+      "flags": [
+       "-L"
+      ],
+      "description": "Locks the channel."
+     },
+     {
+      "flags": [
+       "-l"
+      ],
+      "description": "Lists who waits. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-S"
+      ],
+      "description": "Sends the signal."
+     },
+     {
+      "flags": [
+       "-U"
+      ],
+      "description": "Unlocks the channel."
+     },
+     {
+      "flags": [
+       "-v"
+      ],
+      "description": "Shows the data of the event. Since tmux 3.8a."
+     },
+     {
+      "flags": [
+       "-w"
+      ],
+      "description": "Wakes only this one. Since tmux 3.8a.",
+      "arg": "waiter",
+      "argType": "text"
+     }
+    ],
+    "args": [
+     {
+      "name": "channel",
+      "type": "name",
+      "description": "Name of the channel, free to choose."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
    }
   },
+  "examples": [
+   {
+    "command": "tmux new -A -s work",
+    "description": "Opens the session `work`, or creates it."
+   },
+   {
+    "command": "tmux ls",
+    "description": "Lists the sessions."
+   }
+  ],
+  "mistakes": [
+   "`tmux attach work` is wrong. The name needs `-t`: `tmux attach -t work`.",
+   "A change of `~/.tmux.conf` has no effect until you run `tmux source-file ~/.tmux.conf`. Closing one terminal is not enough.",
+   "In a shell, `;` between commands of tmux needs a backslash: `tmux new-window \\; split-window`."
+  ],
+  "related": [
+   "screen",
+   "tmuxinator",
+   "tmuxp",
+   "ssh"
+  ],
   "docs": "https://man.openbsd.org/tmux.1",
   "verification": {
    "status": "curated",
-   "source": "tmux(1) manual",
-   "lastVerified": "2026-12-23"
+   "source": "tmux(1) manual and source of tmux 3.8a",
+   "lastVerified": "2026-12-24"
   }
  },
  {

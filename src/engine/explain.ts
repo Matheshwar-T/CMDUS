@@ -5,6 +5,7 @@
  */
 import { explainDockerfile } from './dockerfile';
 import { explainLang, isKeySequence, isLang } from './langs';
+import { findCommand, tmuxWords, COMMANDS as TMUX } from './tmux';
 import { lookup } from '../knowledge/core';
 import type { ArgSpec, ArgType, CommandSpec, OptionSpec, SubSpec } from '../knowledge/schema';
 import { parseBash } from './bash';
@@ -177,7 +178,7 @@ export function explain(source: string, envOverride?: Environment): Explanation 
     ctx.diagnostics.push({ severity: 'info', message: `Ambiguous environment: could be ${candidates[0].env} or ${candidates[1].env}. Pick one manually if the interpretation looks wrong.`, start: 0, end: source.length });
   }
   if (env === 'dockerfile') return { ...base, ...explainDockerfile(source, s => explain(s, 'bash')), risks: [], flow: [] };
-  if (isLang(env)) return { ...base, ...explainLang(source, env, (s, shell) => explain(s, shell)), commands: [], risks: [], flow: [] };
+  if (isLang(env)) { const r = explainLang(source, env, (s, shell) => explain(s, shell)); return { ...base, nodes: r.nodes, diagnostics: r.diagnostics, commands: r.programs ?? [], risks: [], flow: [] }; }
   if (env === 'sql') {
     const r = explainSql(source);
     return { ...base, nodes: r.nodes, commands: [], diagnostics: [...ctx.diagnostics, ...r.diagnostics], risks: r.risks, flow: r.flow };
@@ -228,6 +229,7 @@ function walkScript(ctx: Ctx, script: Script, parent: string | undefined): Synta
     if (it.kind === 'arith') { out.push(node(ctx, 'substitution', it.start, it.end, it.raw, arithText(it.raw), 'verified', { parent })); continue; }
     if (it.raw === '[[') inTest = true;
     if (it.kind === 'keyword') { out.push(node(ctx, 'keyword', it.start, it.end, it.raw, KEYWORD_TEXT[it.raw] ?? `Loop variable '${it.raw}': takes each value of the list in turn.`, KEYWORD_TEXT[it.raw] ? 'verified' : 'structural', { parent })); continue; }
+    if (it.raw === ';' && ctx.env === 'bash') forgottenBackslash(ctx, script.items, k);
     if (it.kind === 'word') { out.push(node(ctx, 'argument', it.start, it.end, it.raw, 'An item of the loop list.', 'structural', { parent })); continue; }
     if (it.raw === '\n') continue;
     const text = inTest ? TEST_JOIN[it.raw] : table[it.raw];
@@ -243,6 +245,14 @@ function walkScript(ctx: Ctx, script: Script, parent: string | undefined): Synta
     }
   }
   return out;
+}
+
+/** `tmux new-window ; split-window`: the shell ends the line at the `;`, so the second command does not reach tmux. */
+function forgottenBackslash(ctx: Ctx, items: Script['items'], k: number) {
+  const before = items[k - 1], after = items[k + 1], at = items[k] as Token;
+  if (!before || !after || !isCommand(before) || !isCommand(after) || before.words[0]?.value !== 'tmux') return;
+  const name = after.words[0]?.value ?? '', full = findCommand(name).name;
+  if (full && (full === name || TMUX[full].aliases?.includes(name) && !lookup(name, 'bash'))) ctx.diagnostics.push({ severity: 'warning', message: `The shell takes this ${code(';')} for itself, so it looks for a program ${code(name)}. For a second command of tmux, write ${code('\\;')}.`, start: at.start, end: at.end });
 }
 
 /** Spec at the current level: program, subcommand or module. */
@@ -1150,6 +1160,18 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
       }
       risks.delete('unknown');
       out.push(...explainStart(ctx, words.slice(i), parent));
+      break;
+    }
+    // `tmux new-window \; split-window -h`: the language of tmux begins here.
+    if (spec.name === 'tmux' && !/^-./.test(raw)) {
+      const r = tmuxWords(ctx.src, words.slice(i), (s, env) => explain(s, env)), holder = node(ctx, 'argument', w.start, w.end, raw, '', 'verified', { parent });
+      embed(ctx, r, 0, holder);
+      ctx.commands.push(...r.programs);
+      for (const n of holder.children) { n.parent = parent; out.push(n); }
+      const full = findCommand(w.value).name;
+      if (full) { summary.title = `${spec.title}: ${full}`; summary.description = TMUX[full].description; }
+      risks.clear();
+      (r.risks.length ? r.risks : ['unknown'] as RiskTag[]).forEach(x => risks.add(x));
       break;
     }
     // A positional of type "command" swallows the rest: it is a nested command line.

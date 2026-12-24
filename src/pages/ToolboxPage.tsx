@@ -23,6 +23,7 @@ import { translate } from '../toolbox/grep';
 import { TASKS, netcat, type Task } from '../toolbox/netcat';
 import { type Side } from '../engine/ssh';
 import { TUNNELS, fingerprint as keyPrint, readConfig, readKeys, tunnel, type Tunnel } from '../toolbox/ssh';
+import { LAYOUT_NAMES, checkConfig, keyName, keysOf, sessionScript } from '../toolbox/tmux';
 import { REACH, portName, readNetstat, type Socket } from '../toolbox/netstat';
 import { FIELDS, TASKS as SED_TASKS, sedCommands, type Edit } from '../toolbox/sed';
 import { fingerprint, readPem, type PemItem } from '../toolbox/pem';
@@ -45,7 +46,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'RegEx tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Permission calculator'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['netstat', 'Netstat reader'], ['ssh', 'SSH tunnels, config, keys'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['netstat', 'Netstat reader'], ['ssh', 'SSH tunnels, config, keys'], ['tmux', 'Tmux keys, config, sessions'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -773,6 +774,82 @@ function SshKeys() {
   );
 }
 
+const TMUX_CONF = `# Example. Paste your own ~/.tmux.conf here.
+set -g prefix C-a
+unbind C-b
+bind C-a send-prefix
+set mouse on
+set -g pane-border-fg blue
+bind | split-window -h -c "#{pane_current_path}"
+bind r source-file ~/.tmux.conf \\; display "Reloaded"
+`;
+function Tmux() {
+  const [part, setPart] = useState('keys');
+  return (
+    <div className="stack">
+      <label className="field">What do you need?<select value={part} onChange={e => setPart(e.target.value)}><option value="keys">Find a key</option><option value="config">Check ~/.tmux.conf</option><option value="session">Write a script for a session</option></select></label>
+      {part === 'keys' ? <TmuxKeys /> : part === 'config' ? <TmuxConfig /> : <TmuxSession />}
+      <p className="muted">Everything stays in this browser. CMDUS does not start tmux. Keys and settings are those of tmux 3.8. <Link to="/cheatsheets/tmux">Tmux cheat sheet</Link></p>
+    </div>
+  );
+}
+const TMUX_TABLES = { prefix: 'After the prefix', root: 'Without the prefix', 'copy-mode-vi': 'Copy mode, vi keys', 'copy-mode': 'Copy mode, Emacs keys' };
+function TmuxKeys() {
+  const [q, setQ] = useState(''), [table, setTable] = useState('prefix'), [conf, setConf] = useState('');
+  const { keys, prefix } = useMemo(() => keysOf(conf), [conf]);
+  const own = [...new Set(keys.map(k => k.table))].filter(t => !Object.hasOwn(TMUX_TABLES, t) && t !== 'move');
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const found = keys.filter(k => k.table === table && words.every(w => `${k.key} ${k.name} ${k.command} ${k.text}`.toLowerCase().includes(w)));
+  return (
+    <>
+      <label className="field">Where<select value={table} onChange={e => setTable(e.target.value)}>{Object.entries(TMUX_TABLES).map(([k, t]) => <option key={k} value={k}>{t}</option>)}{own.map(t => <option key={t} value={t}>Table {t}</option>)}</select></label>
+      <label className="field">Search a key or an action<input type="search" value={q} placeholder="split" spellCheck={false} onChange={e => setQ(e.target.value)} /></label>
+      <details><summary>Use the keys of my ~/.tmux.conf</summary><label className="field">Text of <code>~/.tmux.conf</code><textarea rows={6} value={conf} spellCheck={false} onChange={e => setConf(e.target.value)} /></label></details>
+      <p role="status">{found.length} {found.length === 1 ? 'key' : 'keys'}. {table === 'prefix' && <>Press {keyName(prefix) ?? prefix}, let go, then press the key.</>}</p>
+      {found.length > 0 && <div className="table-wrap"><table><thead><tr><th>Key</th><th>Action</th><th>Command</th></tr></thead><tbody>
+        {found.map((k, i) => <tr key={i}><td><kbd>{k.name}</kbd>{k.own && <div className="muted">from your file</div>}{k.repeat && <div className="muted">repeats</div>}</td><td><InlineMarkdown source={k.text || 'No explanation.'} /></td><td><code style={{ overflowWrap: 'anywhere' }}>{k.command}</code></td></tr>)}
+      </tbody></table></div>}
+    </>
+  );
+}
+function TmuxConfig() {
+  const [t, setT] = useState(TMUX_CONF);
+  const [r, bad] = useMemo(() => attempt(() => checkConfig(t, (s, env) => explain(s, env))), [t]);
+  const wrong = r?.filter(p => p.severity === 'error').length ?? 0;
+  return (
+    <>
+      <label className="field">Text of <code>~/.tmux.conf</code><textarea rows={12} value={t} spellCheck={false} onChange={e => setT(e.target.value)} /></label>
+      <Err msg={bad} />
+      {r && t.trim() && <>
+        <p role="status">{wrong ? `${wrong} ${wrong === 1 ? 'error' : 'errors'} found.` : 'No errors found.'}</p>
+        {r.length > 0 && <div className="table-wrap"><table><thead><tr><th>Line</th><th>Text</th><th>Hint</th></tr></thead><tbody>
+          {r.slice(0, 200).map((p, i) => <tr key={i}><td>{p.line}</td><td><code style={{ overflowWrap: 'anywhere' }}>{p.text}</code></td><td><b>{SSH_MARK[p.severity]}:</b> <InlineMarkdown source={p.message} /></td></tr>)}
+        </tbody></table></div>}
+        {r.length > 200 && <p className="muted">Only the first 200 hints are shown.</p>}
+        {t.length <= 20000 && <div className="row"><Link className="btn" to={`/explain?c=${encodeURIComponent(t)}&env=tmux`}>Explain each line</Link></div>}
+      </>}
+    </>
+  );
+}
+function TmuxSession() {
+  const [v, setV] = useState({ name: 'work', folder: '~/project', layout: 'main-vertical', plan: 'editor\n  vim .\nserver\n  npm run dev\n  npm test -- --watch\n  -' });
+  const [r, bad] = attempt(() => sessionScript(v.name, v.folder, v.layout, v.plan));
+  return (
+    <>
+      <label className="field">Name of the session<input value={v.name} spellCheck={false} onChange={e => setV({ ...v, name: e.target.value })} /></label>
+      <label className="field">Folder (can stay empty)<input value={v.folder} spellCheck={false} onChange={e => setV({ ...v, folder: e.target.value })} /></label>
+      <label className="field">Layout of the panes<select value={v.layout} onChange={e => setV({ ...v, layout: e.target.value })}>{LAYOUT_NAMES.map(l => <option key={l}>{l}</option>)}</select></label>
+      <label className="field">Windows and panes<textarea rows={8} value={v.plan} spellCheck={false} onChange={e => setV({ ...v, plan: e.target.value })} /></label>
+      <p className="muted">A line without a space before it is the name of a window. Each line below it with a space before it is one pane with its command. <code>-</code> is a pane with only a shell.</p>
+      <Err msg={bad} />
+      {r && <>
+        <div className="ex-line"><pre className="code">{r}</pre><Link className="btn small" to={`/explain?c=${encodeURIComponent(r)}&env=bash`}>Explain</Link><button onClick={() => navigator.clipboard?.writeText(r)}>Copy</button></div>
+        <p className="muted">Save it as a file, for example <code>work.sh</code>, and start it with <code>sh work.sh</code>. If the session exists already, the script only shows it.</p>
+      </>}
+    </>
+  );
+}
+
 function Netcat() {
   const [v, setV] = useState({ task: 'check' as Task, host: 'example.org', port: '443', file: 'photo.jpg', udp: false });
   const [r, bad] = attempt(() => netcat(v));
@@ -933,7 +1010,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, netcat: Netcat, sed: Sed, netstat: Netstat, ssh: Ssh, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, netcat: Netcat, sed: Sed, netstat: Netstat, ssh: Ssh, tmux: Tmux, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.53.0 — 2026-12-25
+
+- Nginx everywhere: paste a configuration, and CMDUS explains each directive, value and variable. It knows 843 directives and 166 variables.
+- Hints about mistakes: a missing `;` or brace, misspelled directives and variables, directives in the wrong block, wrong values, two websites with the same name, and certificates that are missing.
+- Hints about surprises: the `/` at the end of `proxy_pass` and `alias`, `add_header` lines that replace those of the outer block, the order of `allow` and `deny`, old TLS versions, and WebSocket without its header fields.
+- Commands `nginx`, `htpasswd` and `certbot` with all their options, apart from options of additional Certbot plugins.
+- Toolbox: writes a website (files, app with one page, reverse proxy, several servers, PHP, redirect), checks a configuration, and shows which `location` answers an address and why.
+- Nginx cheat sheet, a tip about the slash of `proxy_pass`, and a category for web servers.
+
 ## 0.52.0 — 2026-12-25
 
 - Nmap everywhere: `nmap` with all its options, `nping` and `ndiff`.

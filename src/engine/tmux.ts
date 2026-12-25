@@ -5,6 +5,7 @@
 import { CORE } from '../knowledge/core';
 import type { OptionSpec, SubSpec } from '../knowledge/schema';
 import { Builder, code, type Out } from './builder';
+import { near } from './near';
 import { MAX_DEPTH } from './script';
 import { AFTER, COPY, HOOKS, KEYS, OPTIONS, VARIABLES, X11, X11_NUMBERED } from './tmuxdata';
 import type { CommandSummary, Confidence, Explanation, RiskTag, SyntaxKind, SyntaxNode } from './types';
@@ -42,22 +43,6 @@ export function findCommand(name: string): { name?: string; ambiguous?: string[]
   if (Object.hasOwn(COMMANDS, name)) return { name };
   const fits = name ? NAMES.filter(n => n.startsWith(name)) : [];
   return fits.length === 1 ? { name: fits[0] } : fits.length ? { ambiguous: fits } : {};
-}
-
-function distance(a: string, b: string): number {
-  if (Math.abs(a.length - b.length) > 2) return 3;
-  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
-  for (let i = 1; i <= a.length; i++) {
-    const next = [i];
-    for (let k = 1; k <= b.length; k++) next.push(Math.min(row[k] + 1, next[k - 1] + 1, row[k - 1] + (a[i - 1] === b[k - 1] ? 0 : 1)));
-    row = next;
-  }
-  return row[b.length];
-}
-export function near(name: string, list: Iterable<string>): string {
-  let best = '', d = name.length < 5 ? 2 : 3;
-  if (name.length < 40) for (const x of list) { const n = distance(name, x); if (n < d) { d = n; best = x; } }
-  return best ? ` Did you mean ${code(best)}?` : '';
 }
 
 /* ---- Reading ---- */

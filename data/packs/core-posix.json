@@ -247370,6 +247370,1530 @@
   }
  },
  {
+  "name": "nginx",
+  "title": "Web server and reverse proxy",
+  "description": "Starts the web server nginx, checks its configuration, or sends a signal to the running nginx. Without options, it starts. nginx delivers files, passes requests on to other programs and spreads them over several servers.",
+  "synopsis": [
+   "nginx [options]",
+   "nginx -t",
+   "nginx -s signal"
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "nginx",
+  "category": "network",
+  "options": [
+   {
+    "flags": [
+     "-?",
+     "-h"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Shows the version."
+   },
+   {
+    "flags": [
+     "-V"
+    ],
+    "description": "Shows the version, the compiler, and the options with which nginx was built, such as its modules."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "Checks the configuration and tries to open its files. Changes nothing."
+   },
+   {
+    "flags": [
+     "-T"
+    ],
+    "description": "Checks the configuration and shows all of it, with the included files."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "description": "Shows only errors when it checks the configuration."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "signal",
+    "argType": "name",
+    "description": "Sends a signal to the running nginx: `reload` reads the configuration again, `quit` ends after the open requests, `stop` ends at once, `reopen` opens the log files again.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder for relative paths (prefix)."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Writes errors to this file until the configuration is read. `stderr` means the screen."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Uses this configuration file."
+   },
+   {
+    "flags": [
+     "-g"
+    ],
+    "arg": "directives",
+    "argType": "text",
+    "description": "Adds directives of the main level, for example `\"daemon off;\"`."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Opens the REST API for control at this socket (`unix:…`) or port. Since nginx 1.31.5."
+   }
+  ],
+  "args": [],
+  "examples": [
+   {
+    "command": "sudo nginx -t",
+    "description": "Check the configuration."
+   },
+   {
+    "command": "sudo nginx -s reload",
+    "description": "Read the configuration again without a break."
+   },
+   {
+    "command": "sudo nginx -T",
+    "description": "Show the whole configuration."
+   }
+  ],
+  "mistakes": [
+   "Run `nginx -t` before a reload. With an error, nginx keeps the old configuration.",
+   "If systemd manages nginx, start it with `systemctl start nginx`, not with `nginx`."
+  ],
+  "risks": [],
+  "related": [
+   "systemctl",
+   "htpasswd",
+   "certbot",
+   "curl"
+  ],
+  "docs": "https://nginx.org/en/docs/switches.html",
+  "verification": {
+   "status": "curated",
+   "source": "nginx 1.31.11 documentation",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "htpasswd",
+  "title": "Manage a password file for websites",
+  "description": "Adds users with hashed passwords to a file, changes them or deletes them. nginx (`auth_basic_user_file`) and Apache read this file. It is in the package `apache2-utils` or `httpd-tools`.",
+  "synopsis": [
+   "htpasswd [options] file user",
+   "htpasswd -b [options] file user password",
+   "htpasswd -n [options] user"
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "Apache HTTP Server",
+  "category": "system-control",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-c"
+    ],
+    "description": "Creates the file. An old file with this name is overwritten, with all its users!",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "description": "Takes the password from the command line. Others can see it there, and it stays in the history.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Reads the password from the input, without asking twice. For scripts."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Shows the line on the screen instead of writing a file."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Uses MD5 hashes of Apache. This is the default."
+   },
+   {
+    "flags": [
+     "-B"
+    ],
+    "description": "Uses bcrypt. This is very safe, but nginx can check it only if the system supports it."
+   },
+   {
+    "flags": [
+     "-2"
+    ],
+    "description": "Uses SHA-256 hashes."
+   },
+   {
+    "flags": [
+     "-5"
+    ],
+    "description": "Uses SHA-512 hashes."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "description": "Uses the old `crypt` hashes. Unsafe, and only 8 characters count."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "description": "Uses SHA-1 hashes. Unsafe."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "Saves the password as plain text. Unsafe.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "arg": "rounds",
+    "argType": "number",
+    "description": "How many rounds `-2` and `-5` use. The default is 5,000."
+   },
+   {
+    "flags": [
+     "-C"
+    ],
+    "arg": "cost",
+    "argType": "number",
+    "description": "How much work `-B` does, from 4 to 17. The default is 5."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "description": "Deletes the user from the file."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "description": "Checks if the password is right. Changes nothing."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "Password file. With `-n`, it is left out and the user comes first."
+   },
+   {
+    "name": "user",
+    "type": "text",
+    "description": "Name of the user. With `-n -b`, this is the password.",
+    "optional": true
+   },
+   {
+    "name": "password",
+    "type": "text",
+    "description": "Password, only with `-b`.",
+    "optional": true
+   }
+  ],
+  "examples": [
+   {
+    "command": "sudo htpasswd -c /etc/nginx/.htpasswd alice",
+    "description": "Create the file with the first user."
+   },
+   {
+    "command": "sudo htpasswd /etc/nginx/.htpasswd bob",
+    "description": "Add another user."
+   }
+  ],
+  "mistakes": [
+   "Use `-c` only for the first user. It deletes all others."
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "nginx",
+   "openssl"
+  ],
+  "docs": "https://httpd.apache.org/docs/2.4/programs/htpasswd.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of Apache HTTP Server 2.4",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "certbot",
+  "title": "Free certificates for HTTPS",
+  "description": "Gets certificates from Let's Encrypt, installs them in nginx or Apache and renews them. The certificates are in `/etc/letsencrypt/live/`.",
+  "synopsis": [
+   "certbot [command] [options] [-d domain]..."
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "Certbot",
+  "category": "system-control",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "arg": "topic",
+    "argType": "name",
+    "description": "Shows the help, or that of a topic such as `nginx` or `all`.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   },
+   {
+    "flags": [
+     "-c",
+     "--config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads this configuration file."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Shows more. Can be repeated, such as `-vvv`."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Shows only errors. For automatic runs."
+   },
+   {
+    "flags": [
+     "-n",
+     "--non-interactive",
+     "--noninteractive"
+    ],
+    "description": "Asks nothing. For automatic runs."
+   },
+   {
+    "flags": [
+     "--force-interactive"
+    ],
+    "description": "Asks questions even without a terminal."
+   },
+   {
+    "flags": [
+     "--max-log-backups"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many old log files are kept. `0` turns the rotation off."
+   },
+   {
+    "flags": [
+     "-d",
+     "--domains",
+     "--domain"
+    ],
+    "arg": "domains",
+    "argType": "text",
+    "description": "Domains for the certificate, separated by commas. Can be repeated. `*.example.com` needs a check by DNS."
+   },
+   {
+    "flags": [
+     "--ip-address"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "IP address for the certificate. Can be repeated."
+   },
+   {
+    "flags": [
+     "--cert-name"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Name of the certificate in Certbot. `certbot certificates` shows the names."
+   },
+   {
+    "flags": [
+     "--dry-run"
+    ],
+    "description": "Tests the whole process with the test server and saves no certificate. Only for `certonly` and `renew`."
+   },
+   {
+    "flags": [
+     "--test-cert",
+     "--staging"
+    ],
+    "description": "Gets a test certificate, which browsers do not trust. Its limits are much higher."
+   },
+   {
+    "flags": [
+     "--nginx"
+    ],
+    "description": "Uses nginx for the check, and changes its configuration when it installs the certificate."
+   },
+   {
+    "flags": [
+     "--apache"
+    ],
+    "description": "Uses Apache for the check, and changes its configuration when it installs the certificate."
+   },
+   {
+    "flags": [
+     "--standalone"
+    ],
+    "description": "Starts an own small web server for the check. Port 80 must be free."
+   },
+   {
+    "flags": [
+     "--webroot"
+    ],
+    "description": "Puts files into the folder of the website for the check. The web server keeps running."
+   },
+   {
+    "flags": [
+     "--manual"
+    ],
+    "description": "Shows you what to do for the check."
+   },
+   {
+    "flags": [
+     "-w",
+     "--webroot-path"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder of the website for `--webroot`. It applies to the domains after it."
+   },
+   {
+    "flags": [
+     "--webroot-map"
+    ],
+    "arg": "json",
+    "argType": "text",
+    "description": "Domains and their folders as JSON."
+   },
+   {
+    "flags": [
+     "-a",
+     "--authenticator"
+    ],
+    "arg": "plugin",
+    "argType": "name",
+    "description": "Plugin that proves that the domain is yours."
+   },
+   {
+    "flags": [
+     "-i",
+     "--installer"
+    ],
+    "arg": "plugin",
+    "argType": "name",
+    "description": "Plugin that installs the certificate."
+   },
+   {
+    "flags": [
+     "--configurator"
+    ],
+    "arg": "plugin",
+    "argType": "name",
+    "description": "Plugin for both."
+   },
+   {
+    "flags": [
+     "--preferred-challenges"
+    ],
+    "arg": "kinds",
+    "argType": "text",
+    "description": "Kinds of check that you prefer, such as `dns` or `http`, separated by commas."
+   },
+   {
+    "flags": [
+     "--debug-challenges"
+    ],
+    "description": "Waits before the check, so that you can look at it."
+   },
+   {
+    "flags": [
+     "-m",
+     "--email"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Mail address of your account."
+   },
+   {
+    "flags": [
+     "--agree-tos"
+    ],
+    "description": "Accepts the terms of the certificate authority."
+   },
+   {
+    "flags": [
+     "--eff-email"
+    ],
+    "description": "Gives your mail address also to the EFF.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--no-eff-email"
+    ],
+    "description": "Does not give your mail address to the EFF."
+   },
+   {
+    "flags": [
+     "--account"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Uses this account."
+   },
+   {
+    "flags": [
+     "--server"
+    ],
+    "arg": "url",
+    "argType": "text",
+    "description": "Address of another certificate authority with ACME."
+   },
+   {
+    "flags": [
+     "--eab-kid"
+    ],
+    "arg": "id",
+    "argType": "text",
+    "description": "Name of the key for an existing account at the certificate authority."
+   },
+   {
+    "flags": [
+     "--eab-hmac-key"
+    ],
+    "arg": "key",
+    "argType": "text",
+    "description": "Key for an existing account at the certificate authority.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--eab-hmac-alg"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Method for this key."
+   },
+   {
+    "flags": [
+     "--keep-until-expiring",
+     "--keep",
+     "--reinstall"
+    ],
+    "description": "Keeps an existing certificate until it is time to renew it."
+   },
+   {
+    "flags": [
+     "--expand"
+    ],
+    "description": "Adds new domains to an existing certificate."
+   },
+   {
+    "flags": [
+     "--force-renewal",
+     "--renew-by-default"
+    ],
+    "description": "Renews also certificates that are still valid for long. The certificate authority limits how often you can do this."
+   },
+   {
+    "flags": [
+     "--renew-with-new-domains"
+    ],
+    "description": "Renews a certificate if its domains changed."
+   },
+   {
+    "flags": [
+     "--duplicate"
+    ],
+    "description": "Allows a second certificate for the same domains."
+   },
+   {
+    "flags": [
+     "--allow-subset-of-names"
+    ],
+    "description": "Goes on even if the check fails for some of the domains."
+   },
+   {
+    "flags": [
+     "--reuse-key"
+    ],
+    "description": "Keeps the secret key when it renews."
+   },
+   {
+    "flags": [
+     "--no-reuse-key"
+    ],
+    "description": "Makes a new secret key each time. This is the default."
+   },
+   {
+    "flags": [
+     "--new-key"
+    ],
+    "description": "Makes a new secret key now."
+   },
+   {
+    "flags": [
+     "--key-type"
+    ],
+    "arg": "type",
+    "argType": "name",
+    "description": "Kind of the secret key: `ecdsa` (default) or `rsa`."
+   },
+   {
+    "flags": [
+     "--rsa-key-size"
+    ],
+    "arg": "bits",
+    "argType": "number",
+    "description": "Size of an RSA key. The default is 2048."
+   },
+   {
+    "flags": [
+     "--elliptic-curve"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Curve for an ECDSA key. The default is `secp384r1`."
+   },
+   {
+    "flags": [
+     "--csr"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Uses this request for a certificate. Only for `certonly`."
+   },
+   {
+    "flags": [
+     "--required-profile"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Asks for this kind of certificate, and fails if there is none."
+   },
+   {
+    "flags": [
+     "--preferred-profile"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Asks for this kind of certificate if there is one."
+   },
+   {
+    "flags": [
+     "--preferred-chain"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Prefers the chain that this authority signed."
+   },
+   {
+    "flags": [
+     "--issuance-timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait for the certificate. The default is 90."
+   },
+   {
+    "flags": [
+     "--must-staple"
+    ],
+    "description": "Asks for a certificate that needs OCSP stapling."
+   },
+   {
+    "flags": [
+     "--redirect"
+    ],
+    "description": "Sends visitors from HTTP to HTTPS. This is the default when it installs a certificate."
+   },
+   {
+    "flags": [
+     "--no-redirect"
+    ],
+    "description": "Does not send visitors from HTTP to HTTPS."
+   },
+   {
+    "flags": [
+     "--hsts"
+    ],
+    "description": "Adds a header field that makes browsers use only HTTPS (HSTS)."
+   },
+   {
+    "flags": [
+     "--auto-hsts"
+    ],
+    "description": "Makes the time of HSTS longer step by step."
+   },
+   {
+    "flags": [
+     "--uir"
+    ],
+    "description": "Adds a header field that makes browsers load everything by HTTPS."
+   },
+   {
+    "flags": [
+     "--staple-ocsp"
+    ],
+    "description": "Turns on OCSP stapling."
+   },
+   {
+    "flags": [
+     "--pre-hook"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Runs this command before certificates are fetched, for example to stop a web server."
+   },
+   {
+    "flags": [
+     "--post-hook"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Runs this command after a try to fetch certificates."
+   },
+   {
+    "flags": [
+     "--deploy-hook"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Runs this command for each new certificate, for example `\"systemctl reload nginx\"`."
+   },
+   {
+    "flags": [
+     "--run-deploy-hooks"
+    ],
+    "description": "Runs these commands also with `--dry-run` or `reconfigure`."
+   },
+   {
+    "flags": [
+     "--disable-hook-validation"
+    ],
+    "description": "Does not check first if the commands exist."
+   },
+   {
+    "flags": [
+     "--no-directory-hooks"
+    ],
+    "description": "Does not run the scripts in the folders for hooks."
+   },
+   {
+    "flags": [
+     "--manual-auth-hook"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Script that prepares the check with `--manual`."
+   },
+   {
+    "flags": [
+     "--manual-cleanup-hook"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Script that cleans up after the check with `--manual`."
+   },
+   {
+    "flags": [
+     "--disable-renew-updates"
+    ],
+    "description": "Does not change the configuration of the server when it renews."
+   },
+   {
+    "flags": [
+     "--no-autorenew"
+    ],
+    "description": "Does not renew this certificate by itself."
+   },
+   {
+    "flags": [
+     "--reason"
+    ],
+    "arg": "reason",
+    "argType": "name",
+    "description": "Why a certificate is revoked, for example `keycompromise`."
+   },
+   {
+    "flags": [
+     "--delete-after-revoke"
+    ],
+    "description": "Deletes the files after a certificate was revoked.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "--no-delete-after-revoke"
+    ],
+    "description": "Keeps the files after a certificate was revoked."
+   },
+   {
+    "flags": [
+     "--cert-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File of the certificate."
+   },
+   {
+    "flags": [
+     "--key-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File of the secret key."
+   },
+   {
+    "flags": [
+     "--fullchain-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the certificate and its chain."
+   },
+   {
+    "flags": [
+     "--chain-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the chain."
+   },
+   {
+    "flags": [
+     "--config-dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder for the configuration. The default is `/etc/letsencrypt`."
+   },
+   {
+    "flags": [
+     "--work-dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Working folder."
+   },
+   {
+    "flags": [
+     "--logs-dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder for the logs."
+   },
+   {
+    "flags": [
+     "--http-01-port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port on which Certbot listens for the check. The certificate authority still asks port 80."
+   },
+   {
+    "flags": [
+     "--http-01-address"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Address on which Certbot listens for the check."
+   },
+   {
+    "flags": [
+     "--https-port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port for HTTPS in nginx. The default is 443."
+   },
+   {
+    "flags": [
+     "--nginx-server-root"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the configuration of nginx."
+   },
+   {
+    "flags": [
+     "--nginx-ctl"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Path of the program `nginx`."
+   },
+   {
+    "flags": [
+     "--nginx-sleep-seconds"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait after a reload of nginx."
+   },
+   {
+    "flags": [
+     "--checkpoints"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many steps `rollback` goes back."
+   },
+   {
+    "flags": [
+     "--init"
+    ],
+    "description": "Starts the plugins when it lists them."
+   },
+   {
+    "flags": [
+     "--prepare"
+    ],
+    "description": "Starts and prepares the plugins when it lists them."
+   },
+   {
+    "flags": [
+     "--authenticators"
+    ],
+    "description": "Lists only plugins that prove that a domain is yours."
+   },
+   {
+    "flags": [
+     "--installers"
+    ],
+    "description": "Lists only plugins that install certificates."
+   },
+   {
+    "flags": [
+     "--strict-permissions"
+    ],
+    "description": "All files of the configuration must belong to you."
+   },
+   {
+    "flags": [
+     "--user-agent"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Name that Certbot sends to the certificate authority."
+   },
+   {
+    "flags": [
+     "--user-agent-comment"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Adds a text to this name."
+   },
+   {
+    "flags": [
+     "--no-verify-ssl"
+    ],
+    "description": "Does not check the certificate of the certificate authority. Unsafe."
+   },
+   {
+    "flags": [
+     "--break-my-certs"
+    ],
+    "description": "Allows test certificates to replace real ones."
+   },
+   {
+    "flags": [
+     "--debug"
+    ],
+    "description": "Shows details of errors."
+   },
+   {
+    "flags": [
+     "--dns-cloudflare"
+    ],
+    "description": "Proves by a DNS entry that the domain is yours, with Cloudflare. Needs the plugin for it."
+   },
+   {
+    "flags": [
+     "--dns-digitalocean"
+    ],
+    "description": "Proves by a DNS entry that the domain is yours, with DigitalOcean. Needs the plugin for it."
+   },
+   {
+    "flags": [
+     "--dns-dnsimple"
+    ],
+    "description": "Proves by a DNS entry that the domain is yours, with DNSimple. Needs the plugin for it."
+   },
+   {
+    "flags": [
+     "--dns-dnsmadeeasy"
+    ],
+    "description": "Proves by a DNS entry that the domain is yours, with DNS Made Easy. Needs the plugin for it."
+   },
+   {
+    "flags": [
+     "--dns-gehirn"
+    ],
+    "description": "Proves by a DNS entry that the domain is yours, with Gehirn. Needs the plugin for it."
+   },
+   {
+    "flags": [
+     "--dns-google"
+    ],
+    "description": "Proves by a DNS entry that the domain is yours, with Google Cloud DNS. Needs the plugin for it."
+   },
+   {
+    "flags": [
+     "--dns-linode"
+    ],
+    "description": "Proves by a DNS entry that the domain is yours, with Linode. Needs the plugin for it."
+   },
+   {
+    "flags": [
+     "--dns-luadns"
+    ],
+    "description": "Proves by a DNS entry that the domain is yours, with LuaDNS. Needs the plugin for it."
+   },
+   {
+    "flags": [
+     "--dns-nsone"
+    ],
+    "description": "Proves by a DNS entry that the domain is yours, with NS1. Needs the plugin for it."
+   },
+   {
+    "flags": [
+     "--dns-ovh"
+    ],
+    "description": "Proves by a DNS entry that the domain is yours, with OVH. Needs the plugin for it."
+   },
+   {
+    "flags": [
+     "--dns-rfc2136"
+    ],
+    "description": "Proves by a DNS entry that the domain is yours, with BIND and other servers with RFC 2136. Needs the plugin for it."
+   },
+   {
+    "flags": [
+     "--dns-route53"
+    ],
+    "description": "Proves by a DNS entry that the domain is yours, with Amazon Route 53. Needs the plugin for it."
+   },
+   {
+    "flags": [
+     "--dns-sakuracloud"
+    ],
+    "description": "Proves by a DNS entry that the domain is yours, with Sakura Cloud. Needs the plugin for it."
+   },
+   {
+    "flags": [
+     "--dns-cloudflare-credentials"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the login for Cloudflare. Only root should be able to read it."
+   },
+   {
+    "flags": [
+     "--dns-digitalocean-credentials"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the login for DigitalOcean. Only root should be able to read it."
+   },
+   {
+    "flags": [
+     "--dns-dnsimple-credentials"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the login for DNSimple. Only root should be able to read it."
+   },
+   {
+    "flags": [
+     "--dns-dnsmadeeasy-credentials"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the login for DNS Made Easy. Only root should be able to read it."
+   },
+   {
+    "flags": [
+     "--dns-gehirn-credentials"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the login for Gehirn. Only root should be able to read it."
+   },
+   {
+    "flags": [
+     "--dns-google-credentials"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the login for Google Cloud DNS. Only root should be able to read it."
+   },
+   {
+    "flags": [
+     "--dns-linode-credentials"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the login for Linode. Only root should be able to read it."
+   },
+   {
+    "flags": [
+     "--dns-luadns-credentials"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the login for LuaDNS. Only root should be able to read it."
+   },
+   {
+    "flags": [
+     "--dns-nsone-credentials"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the login for NS1. Only root should be able to read it."
+   },
+   {
+    "flags": [
+     "--dns-ovh-credentials"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the login for OVH. Only root should be able to read it."
+   },
+   {
+    "flags": [
+     "--dns-rfc2136-credentials"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the login for BIND and other servers with RFC 2136. Only root should be able to read it."
+   },
+   {
+    "flags": [
+     "--dns-sakuracloud-credentials"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the login for Sakura Cloud. Only root should be able to read it."
+   },
+   {
+    "flags": [
+     "--dns-cloudflare-propagation-seconds"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait until the DNS entry is visible everywhere."
+   },
+   {
+    "flags": [
+     "--dns-digitalocean-propagation-seconds"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait until the DNS entry is visible everywhere."
+   },
+   {
+    "flags": [
+     "--dns-dnsimple-propagation-seconds"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait until the DNS entry is visible everywhere."
+   },
+   {
+    "flags": [
+     "--dns-dnsmadeeasy-propagation-seconds"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait until the DNS entry is visible everywhere."
+   },
+   {
+    "flags": [
+     "--dns-gehirn-propagation-seconds"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait until the DNS entry is visible everywhere."
+   },
+   {
+    "flags": [
+     "--dns-google-propagation-seconds"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait until the DNS entry is visible everywhere."
+   },
+   {
+    "flags": [
+     "--dns-linode-propagation-seconds"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait until the DNS entry is visible everywhere."
+   },
+   {
+    "flags": [
+     "--dns-luadns-propagation-seconds"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait until the DNS entry is visible everywhere."
+   },
+   {
+    "flags": [
+     "--dns-nsone-propagation-seconds"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait until the DNS entry is visible everywhere."
+   },
+   {
+    "flags": [
+     "--dns-ovh-propagation-seconds"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait until the DNS entry is visible everywhere."
+   },
+   {
+    "flags": [
+     "--dns-rfc2136-propagation-seconds"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait until the DNS entry is visible everywhere."
+   },
+   {
+    "flags": [
+     "--dns-sakuracloud-propagation-seconds"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait until the DNS entry is visible everywhere."
+   },
+   {
+    "flags": [
+     "--dns-google-project"
+    ],
+    "arg": "project",
+    "argType": "name",
+    "description": "Project in Google Cloud with the DNS zone."
+   },
+   {
+    "flags": [
+     "--apache-bin"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Path of the program `apache2` or `httpd`."
+   },
+   {
+    "flags": [
+     "--apache-challenge-location"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder for the configuration of the check."
+   },
+   {
+    "flags": [
+     "--apache-ctl"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Path of the control program of Apache."
+   },
+   {
+    "flags": [
+     "--apache-dismod"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Path of `a2dismod`."
+   },
+   {
+    "flags": [
+     "--apache-enmod"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Path of `a2enmod`."
+   },
+   {
+    "flags": [
+     "--apache-handle-modules"
+    ],
+    "arg": "yes",
+    "argType": "name",
+    "description": "If Certbot turns on the modules that Apache needs."
+   },
+   {
+    "flags": [
+     "--apache-handle-sites"
+    ],
+    "arg": "yes",
+    "argType": "name",
+    "description": "If Certbot turns on the websites that Apache needs."
+   },
+   {
+    "flags": [
+     "--apache-le-vhost-ext"
+    ],
+    "arg": "ending",
+    "argType": "text",
+    "description": "Ending of the new files for HTTPS."
+   },
+   {
+    "flags": [
+     "--apache-logs-root"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder for the logs of Apache."
+   },
+   {
+    "flags": [
+     "--apache-server-root"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the configuration of Apache."
+   },
+   {
+    "flags": [
+     "--apache-vhost-root"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the websites of Apache."
+   }
+  ],
+  "subcommands": {
+   "run": {
+    "description": "Gets a certificate and installs it in the web server. This is the default.",
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "certonly": {
+    "description": "Gets a certificate, but does not change the web server.",
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "renew": {
+    "description": "Renews all certificates that end soon.",
+    "risks": [
+     "network",
+     "file-modification"
+    ]
+   },
+   "certificates": {
+    "description": "Shows the certificates, their domains and end dates.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "install": {
+    "description": "Installs an existing certificate in the web server.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "enhance": {
+    "description": "Adds security settings to the web server, such as a redirect to HTTPS.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "revoke": {
+    "description": "Declares a certificate invalid, for example after its key was stolen.",
+    "risks": [
+     "network",
+     "data-loss"
+    ]
+   },
+   "delete": {
+    "description": "Deletes the files of a certificate. The web server must not use them any more.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   "reconfigure": {
+    "description": "Changes how a certificate is renewed.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "register": {
+    "description": "Creates an account at the certificate authority.",
+    "risks": [
+     "network"
+    ]
+   },
+   "unregister": {
+    "description": "Closes the account at the certificate authority.",
+    "risks": [
+     "network",
+     "data-loss"
+    ]
+   },
+   "update_account": {
+    "description": "Changes the account, for example the mail address.",
+    "risks": [
+     "network"
+    ]
+   },
+   "show_account": {
+    "description": "Shows the account.",
+    "risks": [
+     "network"
+    ]
+   },
+   "rollback": {
+    "description": "Undoes changes of the configuration of the web server.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "plugins": {
+    "description": "Lists the plugins.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  },
+  "examples": [
+   {
+    "command": "sudo certbot --nginx -d example.com -d www.example.com",
+    "description": "Get a certificate and set up nginx."
+   },
+   {
+    "command": "sudo certbot renew --dry-run",
+    "description": "Test the renewal."
+   },
+   {
+    "command": "sudo certbot certificates",
+    "description": "Show all certificates."
+   }
+  ],
+  "mistakes": [
+   "Test with `--dry-run` or `--staging` first. Let's Encrypt limits how often you can try.",
+   "The domain must already lead to this server, and port 80 must be open for the usual check."
+  ],
+  "related": [
+   "nginx",
+   "openssl",
+   "systemctl"
+  ],
+  "docs": "https://eff-certbot.readthedocs.io/en/stable/using.html",
+  "verification": {
+   "status": "curated",
+   "source": "Certbot 5.12 help",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
   "name": "systemctl",
   "title": "Control systemd and its services",
   "description": "Starts, stops and checks services and other units of systemd, and shuts down the computer. Without a command, it lists the loaded units.",

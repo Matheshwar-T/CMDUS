@@ -2,7 +2,7 @@
 import { Builder, code, type Out } from './builder';
 import type { CommandSummary, Explanation, SyntaxNode } from './types';
 import { readMode } from './mode';
-import { near } from './tmux';
+import { near } from './near';
 import { calendarText, calendarWords, readCalendar, readSpan, spanText } from './systemdtime';
 import { KNOWN_UNITS, OLD, SECTIONS, SPECIFIERS, UNIT_TYPES, VALUES, type Setting } from './systemddata';
 

@@ -132,6 +132,7 @@ table { border-collapse: collapse; width: 100%; font-size: 14px; }
 th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
 th { color: var(--muted); font-weight: 600; }
 td code { white-space: nowrap; }
+@media (max-width: 600px) { .options td code { white-space: normal; overflow-wrap: anywhere; } .options td:first-child { width: 42%; } }
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 16px 0; flex-wrap: wrap; }
 .tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--muted); }
 .tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }

@@ -5,7 +5,7 @@ import { InlineMarkdown } from './Markdown';
 function Options({ options }: { options?: OptionSpec[] }) {
   if (!options?.length) return null;
   return (
-    <table>
+    <table className="options">
       <thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead>
       <tbody>{options.map(o => <tr key={o.flags.join()}><td><code>{o.flags.join(', ')}{o.arg ? (o.attached === 'only' ? `<${o.arg}>` : ` <${o.arg}>`) : ''}</code></td><td><InlineMarkdown source={o.description} />{o.risks?.includes('data-loss') && <span className="chip danger" style={{ marginLeft: 6 }}>data loss</span>}</td></tr>)}</tbody>
     </table>

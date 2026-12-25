@@ -26,6 +26,7 @@ import { TUNNELS, fingerprint as keyPrint, readConfig, readKeys, tunnel, type Tu
 import { anyMode, describe, letters, modeCommands, modeNotes, octal, readList, simulate, umaskResult } from '../toolbox/chmod';
 import { TARGETS, build as buildCurl, convert as convertCurl, findExit, type Shell as CurlShell, type Target, type Wish } from '../toolbox/curl';
 import { LAYOUT_NAMES, checkConfig, keyName, keysOf, sessionScript } from '../toolbox/tmux';
+import { SITE_KINDS, checkNginx, writeSite, type Found as NginxFound, type Site, type SiteKind } from '../toolbox/nginx';
 import { checkUnit, clockText, cronToTimer, localClock, runs, writeUnits, type Plan, type Problem } from '../toolbox/systemd';
 import { buildNmap, careText, compareScans, readNmap, serviceName, TASKS as NMAP_TASKS, type Shell as NmapShell, type Wish as NmapWish } from '../toolbox/nmap';
 import { REACH, portName, readNetstat, type Socket } from '../toolbox/netstat';
@@ -50,7 +51,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'RegEx tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Chmod & permissions'], ['subnet', 'Subnet calculator'], ['curl', 'Curl: translate, build, errors'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['netstat', 'Netstat reader'], ['nmap', 'Nmap: commands, results'], ['ssh', 'SSH tunnels, config, keys'], ['tmux', 'Tmux keys, config, sessions'], ['systemd', 'Systemd services, timers'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['netstat', 'Netstat reader'], ['nginx', 'Nginx: write, check, locations'], ['nmap', 'Nmap: commands, results'], ['ssh', 'SSH tunnels, config, keys'], ['tmux', 'Tmux keys, config, sessions'], ['systemd', 'Systemd services, timers'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -1107,6 +1108,112 @@ function UnitProblems({ list }: { list: Problem[] }) {
     {list.slice(0, 200).map((p, i) => <tr key={i}><td>{p.line}</td><td><code style={{ overflowWrap: 'anywhere' }}>{p.text}</code></td><td><b>{SSH_MARK[p.severity]}:</b> <InlineMarkdown source={p.message} /></td></tr>)}
   </tbody></table></div>;
 }
+const NGINX_FILE = `server {
+    listen 80;
+    server_name example.com;
+    root /var/www/example.com;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+    location /images/ {
+        expires 30d;
+    }
+    location ^~ /download/ {
+        root /srv/files;
+    }
+    location ~* \\.(png|jpg)$ {
+        expires 7d
+    }
+    location /api {
+        proxy_pass http://127.0.0.1:3000/;
+    }
+}`;
+function Nginx() {
+  const [part, setPart] = useState('write');
+  return (
+    <div className="stack">
+      <label className="field">What do you need?<select value={part} onChange={e => setPart(e.target.value)}><option value="write">Write a configuration</option><option value="check">Check a configuration</option><option value="find">Which location answers?</option></select></label>
+      {part === 'write' ? <NginxWriter /> : part === 'check' ? <NginxCheck /> : <NginxFind />}
+      <p className="muted">Everything stays in this browser. CMDUS does not start or change nginx. The directives are those of nginx 1.31. <Link to="/cheatsheets/nginx">Nginx cheat sheet</Link></p>
+    </div>
+  );
+}
+function NginxWriter() {
+  const [v, setV] = useState<Site>({ kind: 'proxy', names: 'example.com www.example.com', folder: '/var/www/example.com', target: '127.0.0.1:3000', to: 'https://example.org', https: true, websocket: false, compress: true, cache: true, password: false, upload: '' });
+  const [r, bad] = useMemo(() => attempt(() => { const f = writeSite(v); return { ...f, problems: checkNginx(f.text).filter(p => p.severity !== 'info') }; }), [v]);
+  const box = (k: 'https' | 'websocket' | 'compress' | 'cache' | 'password', label: string) => <label><input type="checkbox" checked={v[k]} onChange={e => setV({ ...v, [k]: e.target.checked })} /> {label}</label>;
+  const files = v.kind === 'static' || v.kind === 'spa' || v.kind === 'php', proxied = v.kind === 'proxy' || v.kind === 'balance';
+  return (
+    <>
+      <label className="field">Kind of website<select value={v.kind} onChange={e => { const kind = e.target.value as SiteKind; setV({ ...v, kind, target: kind === 'balance' ? '10.0.0.11:3000\n10.0.0.12:3000' : v.target.split('\n')[0] }); }}>{Object.entries(SITE_KINDS).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label>
+      <label className="field">Names of the website, separated by spaces<input className="mono" value={v.names} spellCheck={false} onChange={e => setV({ ...v, names: e.target.value })} /></label>
+      {files && <label className="field">Folder with the files<input className="mono" value={v.folder} spellCheck={false} onChange={e => setV({ ...v, folder: e.target.value })} /></label>}
+      {v.kind === 'proxy' && <label className="field">Address of the program<input className="mono" value={v.target} spellCheck={false} onChange={e => setV({ ...v, target: e.target.value })} /></label>}
+      {v.kind === 'balance' && <label className="field">Servers, one in each line<textarea rows={3} value={v.target} spellCheck={false} onChange={e => setV({ ...v, target: e.target.value })} /></label>}
+      {v.kind === 'redirect' ? <label className="field">New address<input className="mono" value={v.to} spellCheck={false} onChange={e => setV({ ...v, to: e.target.value })} /></label>
+        : <label className="field">Largest upload (can stay empty: 1m)<input className="mono" value={v.upload} placeholder="20m" spellCheck={false} onChange={e => setV({ ...v, upload: e.target.value })} /></label>}
+      <div className="row">
+        {box('https', 'HTTPS with a certificate from Let\u2019s Encrypt')}
+        {v.kind !== 'redirect' && box('compress', 'Compress')}
+        {files && box('cache', 'Browsers keep pictures and scripts')}
+        {proxied && box('websocket', 'WebSocket')}
+        {v.kind !== 'redirect' && box('password', 'Ask for a password')}
+      </div>
+      <Err msg={bad} />
+      {r && <>
+        <div className="card stack"><b style={{ overflowWrap: 'anywhere' }}>{r.path}</b>{COPY_UNIT(r.text, 'nginx')}{r.problems.length > 0 && <UnitProblems list={r.problems} />}</div>
+        <div className="card stack"><b>Set it up</b>{COPY_UNIT(r.commands.join('\n'), 'bash')}</div>
+        {v.kind === 'php' && <p className="muted">The name of the socket differs. Look in <code>/run/php/</code>.</p>}
+        {v.https && <p className="muted">Get the certificate before you save the file: without it, <code>nginx -t</code> reports an error. The name must already lead to this server. <code>http2 on;</code> needs nginx 1.25.1. In an older version, delete this line and write <code>listen 443 ssl http2;</code>.</p>}
+      </>}
+    </>
+  );
+}
+function NginxCheck() {
+  const [t, setT] = useState(NGINX_FILE);
+  const [r, bad] = useMemo(() => attempt(() => checkNginx(t)), [t]);
+  const wrong = r?.filter(p => p.severity === 'error').length ?? 0;
+  return (
+    <>
+      <label className="field">Text of the configuration<textarea rows={14} value={t} spellCheck={false} onChange={e => setT(e.target.value)} /></label>
+      <Err msg={bad} />
+      {r && t.trim() && <>
+        <p role="status">{wrong ? `${wrong} ${wrong === 1 ? 'error' : 'errors'} found.` : 'No errors found.'}</p>
+        {r.length > 0 && <UnitProblems list={r} />}
+        {r.length > 200 && <p className="muted">Only the first 200 hints are shown.</p>}
+        <p className="muted">CMDUS cannot see other files, modules, certificates and folders. On the server itself, <code>sudo nginx -t</code> checks more.</p>
+        {t.length <= 20000 && <div className="row"><Link className="btn" to={`/explain?c=${encodeURIComponent(t)}&env=nginx`}>Explain each line</Link></div>}
+      </>}
+    </>
+  );
+}
+function NginxFind() {
+  const [t, setT] = useState(NGINX_FILE.replace('expires 7d', 'expires 7d;'));
+  const [url, setUrl] = useState('http://example.com/images/logo.png');
+  const [r, setR] = useState<{ ok: boolean; error?: string; found?: NginxFound } | null>(null);
+  useEffect(() => {
+    const w = new Worker(new URL('../toolbox/nginx.worker.ts', import.meta.url), { type: 'module' });
+    const timer = setTimeout(() => { w.terminate(); setR({ ok: false, error: 'Stopped: a regular expression is too slow for this address.' }); }, 2000);
+    w.onmessage = e => { clearTimeout(timer); setR(e.data); w.terminate(); };
+    w.postMessage({ config: t, address: url });
+    return () => { clearTimeout(timer); w.terminate(); };
+  }, [t, url]);
+  const f = r?.found;
+  return (
+    <>
+      <label className="field">Text of the configuration<textarea rows={14} value={t} spellCheck={false} onChange={e => setT(e.target.value)} /></label>
+      <label className="field">Address<input className="mono" value={url} spellCheck={false} onChange={e => setUrl(e.target.value)} /></label>
+      {r && !r.ok && <Err msg={r.error ?? ''} />}
+      {f && <div className="card stack" role="status">
+        <b style={{ overflowWrap: 'anywhere' }}>{f.location ? <>Line {f.line}: <code>{f.location}</code></> : 'No location'}</b>
+        <p style={{ overflowWrap: 'anywhere' }}><code>{f.result}</code></p>
+        <ol>{f.steps.map((s, i) => <li key={i} style={{ overflowWrap: 'anywhere' }}><InlineMarkdown source={s} /></li>)}</ol>
+      </div>}
+      <p className="muted">CMDUS does not follow <code>rewrite</code>, <code>try_files</code> and <code>include</code>. The browser reads regular expressions a little differently than nginx (PCRE).</p>
+    </>
+  );
+}
 function UnitWriter() {
   const [v, setV] = useState<Plan>({ name: 'my-app', description: 'My web app', command: '/usr/bin/node server.js', user: 'app', folder: '/srv/app', env: 'NODE_ENV=production', when: 'boot', calendar: 'Mon..Fri 09:00', every: '15min', restart: true, online: true, own: false, safe: false, memory: '' });
   const [r, bad] = useMemo(() => attempt(() => { const w = writeUnits(v); return { ...w, problems: w.files.map(f => checkUnit(f.text, (s, env) => explain(s, env)).filter(p => p.severity !== 'info')) }; }), [v]);
@@ -1340,7 +1447,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, curl: Curl, subnet: Subnet, netcat: Netcat, sed: Sed, netstat: Netstat, nmap: Nmap, ssh: Ssh, tmux: Tmux, systemd: Systemd, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, curl: Curl, subnet: Subnet, netcat: Netcat, sed: Sed, netstat: Netstat, nginx: Nginx, nmap: Nmap, ssh: Ssh, tmux: Tmux, systemd: Systemd, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

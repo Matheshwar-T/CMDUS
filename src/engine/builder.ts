@@ -1,7 +1,7 @@
 /** Node builder shared by the language explainers. */
-import type { CommandSummary, Confidence, Diagnostic, SyntaxKind, SyntaxNode } from './types';
+import type { CommandSummary, Confidence, Diagnostic, RiskTag, SyntaxKind, SyntaxNode } from './types';
 
-export interface Out { nodes: SyntaxNode[]; diagnostics: Diagnostic[]; /** Shell commands inside of the text. */ programs?: CommandSummary[] }
+export interface Out { nodes: SyntaxNode[]; diagnostics: Diagnostic[]; /** Shell commands inside of the text. */ programs?: CommandSummary[]; risks?: RiskTag[]; flow?: string[] }
 
 export class Builder {
   nodes: SyntaxNode[] = [];

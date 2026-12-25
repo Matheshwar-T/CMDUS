@@ -27,8 +27,8 @@ export function jsonToCsv(src: string, sep = ','): string {
   return [keys, ...rows.map(r => keys.map(k => (Object.hasOwn(r as object, k) ? (r as Record<string, unknown>)[k] : null)))].map(r => r.map(cell).join(sep)).join('\n');
 }
 
-/** Every cell stays text: 007 and long ids are not changed. */
-export function csvToJson(src: string, sep = ','): string {
+/** The rows with their cells as text. */
+export function parseCsv(src: string, sep = ','): string[][] {
   check(src);
   const rows: string[][] = [];
   let row: string[] = [], cell = '', quoted = false, line = 1;
@@ -51,7 +51,12 @@ export function csvToJson(src: string, sep = ','): string {
     else if (c !== '\r') cell += c;
   }
   endRow();
-  const [head, ...body] = rows;
+  return rows;
+}
+
+/** Every cell stays text: 007 and long ids are not changed. */
+export function csvToJson(src: string, sep = ','): string {
+  const [head, ...body] = parseCsv(src, sep);
   if (!head) throw new Error('Enter CSV with a header line.');
   const twice = head.find((h, i) => head.indexOf(h) !== i);
   if (twice !== undefined) throw new Error(`The column "${twice}" is there twice.`);

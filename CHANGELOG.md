@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.54.0 — 2026-12-25
+
+- MySQL everywhere: paste statements, and CMDUS explains each clause, function, type, table and column. It knows 369 functions, and also reads stored procedures, triggers, events, `DELIMITER` and the commands of the client such as `\G`.
+- Hints about mistakes: misspelled words, reserved words as names, clauses in the wrong order, `= NULL`, `COUNT()` in `WHERE`, a wrong number of values, tables that were not named, dates that do not exist, and syntax of other databases.
+- Hints about surprises: `UPDATE` and `DELETE` without `WHERE`, `||`, `utf8`, `FLOAT` for money, statements that `ROLLBACK` cannot undo, and statements that MySQL 8.4 and 9 removed.
+- Option files (`my.cnf`, `my.ini`) are recognized and checked: misspelled, removed and repeated settings, wrong sizes, and servers that are open to every computer.
+- Commands `mysql`, `mysqldump`, `mysqladmin`, `mysqlcheck`, `mysqlimport`, `mysqlshow`, `mysqlslap`, `mysqlbinlog`, `mysql_config_editor` and `mysql_secure_installation` with their options. The statement after `-e` is explained too, and a password in the command gets a warning.
+- Toolbox: writes tables, accounts with rights, and backups, checks statements and option files, turns CSV into `INSERT`, and explains 73 error numbers.
+- MySQL cheat sheet, a tip about `NULL`, and a category for MySQL and MariaDB.
+
 ## 0.53.0 — 2026-12-25
 
 - Nginx everywhere: paste a configuration, and CMDUS explains each directive, value and variable. It knows 843 directives and 166 variables.

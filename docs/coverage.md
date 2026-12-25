@@ -7,14 +7,14 @@ All numbers are computed from the data files. Source: `public/packs/tldr/manifes
 | Imported command pages (tldr-pages @ 7e296730aa64) | 7,729 |
 | Unique command names | 7,553 |
 | Examples | 33,731 |
-| Pages assigned to a category | 2,380 |
+| Pages assigned to a category | 2,383 |
 | Ingest failures | 0 |
-| Categories | 79 (30 Linux Command Library + 49 more) |
-| Curated command specs | 471 |
-| Curated options | 27,449 |
-| Curated subcommands | 3,099 |
-| Cheat sheets | 58 |
-| Tips | 66 |
+| Categories | 80 (30 Linux Command Library + 50 more) |
+| Curated command specs | 481 |
+| Curated options | 28,178 |
+| Curated subcommands | 3,127 |
+| Cheat sheets | 59 |
+| Tips | 67 |
 
 By platform: common 4,809 · linux 2,141 · macos 376 · windows 306 · dos 26 · android 23 · bsd 20 · cisco-ios 17 · sunos 11.
 

@@ -5,6 +5,7 @@
  */
 import { explainDockerfile } from './dockerfile';
 import { explainLang, isKeySequence, isLang } from './langs';
+import { mysql } from './mysql';
 import { findCommand, tmuxWords, COMMANDS as TMUX } from './tmux';
 import { unitText, valueText as unitValue } from './systemd';
 import { SECTIONS } from './systemddata';
@@ -185,7 +186,7 @@ export function explain(source: string, envOverride?: Environment): Explanation 
     ctx.diagnostics.push({ severity: 'info', message: `Ambiguous environment: could be ${candidates[0].env} or ${candidates[1].env}. Pick one manually if the interpretation looks wrong.`, start: 0, end: source.length });
   }
   if (env === 'dockerfile') return { ...base, ...explainDockerfile(source, s => explain(s, 'bash')), risks: [], flow: [] };
-  if (isLang(env)) { const r = explainLang(source, env, (s, shell) => explain(s, shell)); return { ...base, nodes: r.nodes, diagnostics: r.diagnostics, commands: r.programs ?? [], risks: [], flow: [] }; }
+  if (isLang(env)) { const r = explainLang(source, env, (s, shell) => explain(s, shell)); return { ...base, nodes: r.nodes, diagnostics: r.diagnostics, commands: r.programs ?? [], risks: r.risks ?? [], flow: r.flow ?? [] }; }
   if (env === 'sql') {
     const r = explainSql(source);
     return { ...base, nodes: r.nodes, commands: [], diagnostics: [...ctx.diagnostics, ...r.diagnostics], risks: r.risks, flow: r.flow };
@@ -364,6 +365,22 @@ function explainText(ctx: Ctx, n: SyntaxNode, read: (text: string) => Out) {
   if (!text || n.children.length || n.kind === 'placeholder' || text.includes('{{')) return;
   if (quote === "'" ? text.includes("'") : quote ? /["`]/.test(text) || ctx.env !== 'cmd' && /\$[\w({]/.test(text) || ctx.env === 'bash' && /\\[\\$\n]/.test(text) : /['"\\`$]/.test(text)) return;
   embed(ctx, read(text), n.start + quote.length, n);
+}
+
+const MYSQL = /^mysql(dump|admin|check|import|show|slap|binlog)?$/;
+/** Programs of MySQL: statements inside of options, and mistakes with passwords and locks. */
+function explainMysql(ctx: Ctx, name: string, out: SyntaxNode[], words: Word[], risks: Set<RiskTag>) {
+  const used = usedFlags(out), report = (severity: Diagnostic['severity'], message: string, n: { start: number; end: number }) => ctx.diagnostics.push({ severity, message, start: n.start, end: n.end });
+  for (const o of out) {
+    if (o.kind !== 'option' || !o.role) continue;
+    const flags = o.role.split(', '), v = o.children.find(c => c.kind !== 'option') ?? out.find(n => n.parent === o.id);
+    if (v && flags.some(f => /^--(execute|init-command|query|create|pre-query|post-query)$/.test(f))) {
+      let r: Out | undefined; explainText(ctx, v, t => (r = /\s/.test(t.trim()) ? mysql(t) : { nodes: [], diagnostics: [] }));
+      r?.risks?.forEach(x => { if (x !== 'read-only') risks.add(x); });
+    }
+    if (v && flags.includes('--password')) { risks.add('privacy'); report('warning', `Others can see the password in the list of processes, and it stays in the history. Write only ${code('-p')}, or save the login with ${code('mysql_config_editor')}.`, o); }
+  }
+  if (name === 'mysqldump' && !['--single-transaction', '--skip-lock-tables', '--lock-all-tables', '--no-data', '--help', '--version', '--skip-opt'].some(f => used.has(f)) && words.length > 1) report('info', `Without ${code('--single-transaction')}, nobody can write to the tables of a database while it is read.`, words[0]);
 }
 
 /** GitHub CLI: the values of options and arguments, and mistakes that `gh` would report. */
@@ -1519,6 +1536,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   else if (/^(chmod|chown|chgrp|setfacl|chattr|find|umask)$/.test(spec.name)) explainModes(ctx, spec.name, out, words, risks);
   else if (spec.name === 'curl') explainCurl(ctx, out, words, risks);
   else if (/^(systemctl|journalctl|systemd-run|systemd-analyze|run0)$/.test(spec.name)) explainSystemd(ctx, spec, out, words);
+  else if (MYSQL.test(spec.name)) explainMysql(ctx, spec.name, out, words, risks);
   else if (spec.name === 'socat') explainSocat(ctx, out, risks);
   else if (Object.hasOwn(SSH_TAKES, spec.name)) explainSsh(ctx, spec.name, out, words);
   else if (spec.name === 'git') explainGit(ctx, out, words, risks, dashes);

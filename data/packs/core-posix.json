@@ -255966,5 +255966,6594 @@
    "source": "Manual of systemd 263",
    "lastVerified": "2026-12-25"
   }
+ },
+ {
+  "name": "mysql",
+  "title": "MySQL client",
+  "description": "Connects to a MySQL server and runs SQL statements, one by one or from a file.",
+  "synopsis": [
+   "mysql [options] [database]",
+   "mysql [options] database < file.sql"
+  ],
+  "envs": [
+   "bash",
+   "powershell",
+   "cmd"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows",
+   "bsd"
+  ],
+  "implementation": "MySQL",
+  "category": "databases",
+  "combinable": true,
+  "args": [
+   {
+    "name": "database",
+    "type": "name",
+    "description": "Database to use.",
+    "optional": true
+   }
+  ],
+  "examples": [
+   {
+    "command": "mysql -u root -p",
+    "description": "Log in and ask for the password."
+   },
+   {
+    "command": "mysql -u anna -p shop < backup.sql",
+    "description": "Run the statements of a file in the database `shop`."
+   },
+   {
+    "command": "mysql -u anna -p shop -e \"SELECT COUNT(*) FROM users\"",
+    "description": "Run one statement."
+   }
+  ],
+  "mistakes": [
+   "Between `-p` and the password must be no space. A word after `-p ` is the database.",
+   "`localhost` uses the socket file. For the network, write `127.0.0.1`."
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "mysqldump",
+   "mysqladmin",
+   "mysql_config_editor"
+  ],
+  "options": [
+   {
+    "flags": [
+     "-?",
+     "-I",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Shows the version."
+   },
+   {
+    "flags": [
+     "-e",
+     "--execute"
+    ],
+    "arg": "statement",
+    "argType": "text",
+    "description": "Runs this statement and ends.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-D",
+     "--database"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Chooses this database.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-t",
+     "--table"
+    ],
+    "description": "Shows results as a table, also in scripts."
+   },
+   {
+    "flags": [
+     "-B",
+     "--batch"
+    ],
+    "description": "Separates columns with tabs, and writes no history. For scripts."
+   },
+   {
+    "flags": [
+     "-s",
+     "--silent"
+    ],
+    "description": "Shows less. For scripts."
+   },
+   {
+    "flags": [
+     "-N",
+     "--skip-column-names"
+    ],
+    "description": "Leaves out the names of the columns."
+   },
+   {
+    "flags": [
+     "--column-names"
+    ],
+    "description": "Shows the names of the columns. This is the default."
+   },
+   {
+    "flags": [
+     "-r",
+     "--raw"
+    ],
+    "description": "Changes no special characters with `--batch`."
+   },
+   {
+    "flags": [
+     "-E",
+     "--vertical"
+    ],
+    "description": "Shows each row vertically, like `\\G`."
+   },
+   {
+    "flags": [
+     "--auto-vertical-output"
+    ],
+    "description": "Shows rows vertically if they are too wide for the window."
+   },
+   {
+    "flags": [
+     "-H",
+     "--html"
+    ],
+    "description": "Writes the results as HTML."
+   },
+   {
+    "flags": [
+     "-X",
+     "--xml"
+    ],
+    "description": "Writes the results as XML."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Shows more. Can be repeated."
+   },
+   {
+    "flags": [
+     "-f",
+     "--force"
+    ],
+    "description": "Goes on after an error."
+   },
+   {
+    "flags": [
+     "-U",
+     "--safe-updates",
+     "--i-am-a-dummy"
+    ],
+    "description": "Refuses `UPDATE` and `DELETE` without a key or `LIMIT`. Good protection against mistakes."
+   },
+   {
+    "flags": [
+     "--select-limit",
+     "--select_limit"
+    ],
+    "arg": "rows",
+    "argType": "number",
+    "description": "Most rows of a `SELECT` with `--safe-updates`."
+   },
+   {
+    "flags": [
+     "--max-join-size",
+     "--max_join_size"
+    ],
+    "arg": "rows",
+    "argType": "number",
+    "description": "Most rows of a join with `--safe-updates`."
+   },
+   {
+    "flags": [
+     "--init-command"
+    ],
+    "arg": "statement",
+    "argType": "text",
+    "description": "Runs this statement after each connection."
+   },
+   {
+    "flags": [
+     "--init-command-add"
+    ],
+    "arg": "statement",
+    "argType": "text",
+    "description": "Another statement after each connection."
+   },
+   {
+    "flags": [
+     "--delimiter"
+    ],
+    "arg": "sign",
+    "argType": "text",
+    "description": "Sign that ends a statement."
+   },
+   {
+    "flags": [
+     "-A",
+     "--no-auto-rehash"
+    ],
+    "description": "Reads no names for the Tab key. Starts faster."
+   },
+   {
+    "flags": [
+     "--auto-rehash"
+    ],
+    "description": "Completes names with the Tab key. This is the default."
+   },
+   {
+    "flags": [
+     "--skip-auto-rehash",
+     "--disable-auto-rehash"
+    ],
+    "description": "Reads no names for the Tab key. Starts faster."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quick"
+    ],
+    "description": "Shows rows at once instead of collecting them. For large results."
+   },
+   {
+    "flags": [
+     "-n",
+     "--unbuffered"
+    ],
+    "description": "Writes after each statement at once."
+   },
+   {
+    "flags": [
+     "--pager"
+    ],
+    "arg": "program",
+    "argType": "text",
+    "description": "Shows the results in this program, for example `less`.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--skip-pager",
+     "--no-pager"
+    ],
+    "description": "Uses no pager."
+   },
+   {
+    "flags": [
+     "--tee"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Also writes everything into this file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--no-tee",
+     "--disable-tee"
+    ],
+    "description": "Writes nothing into a file."
+   },
+   {
+    "flags": [
+     "--prompt"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text before the input, for example `\\u@\\h [\\d]> `."
+   },
+   {
+    "flags": [
+     "-G",
+     "--named-commands"
+    ],
+    "description": "Allows long names of commands, such as `use`, in every line."
+   },
+   {
+    "flags": [
+     "--commands"
+    ],
+    "description": "Allows commands of the client in scripts."
+   },
+   {
+    "flags": [
+     "--system-command"
+    ],
+    "description": "Allows the command `system` (`\\!`). Off by default."
+   },
+   {
+    "flags": [
+     "-c",
+     "--comments"
+    ],
+    "description": "Sends comments to the server. This is the default."
+   },
+   {
+    "flags": [
+     "--skip-comments"
+    ],
+    "description": "Sends no comments to the server."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore-spaces"
+    ],
+    "description": "Allows spaces between a function and `(`."
+   },
+   {
+    "flags": [
+     "--local-infile"
+    ],
+    "description": "Allows `LOAD DATA LOCAL`. The server must allow it too."
+   },
+   {
+    "flags": [
+     "--load-data-local-dir",
+     "--load_data_local_dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Allows `LOAD DATA LOCAL` only from this folder."
+   },
+   {
+    "flags": [
+     "--binary-mode"
+    ],
+    "description": "Changes no bytes of the input. For output of `mysqlbinlog` with binary data."
+   },
+   {
+    "flags": [
+     "--binary-as-hex"
+    ],
+    "description": "Shows binary data as hexadecimal digits."
+   },
+   {
+    "flags": [
+     "--column-type-info"
+    ],
+    "description": "Shows the types of the columns."
+   },
+   {
+    "flags": [
+     "--show-warnings"
+    ],
+    "description": "Shows warnings after each statement."
+   },
+   {
+    "flags": [
+     "-L",
+     "--skip-line-numbers"
+    ],
+    "description": "Shows no line numbers in errors."
+   },
+   {
+    "flags": [
+     "--line-numbers"
+    ],
+    "description": "Shows line numbers in errors. This is the default."
+   },
+   {
+    "flags": [
+     "-b",
+     "--no-beep"
+    ],
+    "description": "Makes no sound after an error."
+   },
+   {
+    "flags": [
+     "--sigint-ignore"
+    ],
+    "description": "Ignores Ctrl+C."
+   },
+   {
+    "flags": [
+     "-o",
+     "--one-database"
+    ],
+    "description": "Runs only statements for the database of the command line. It only looks at `USE`, so it is not safe for all dumps."
+   },
+   {
+    "flags": [
+     "-w",
+     "--wait"
+    ],
+    "description": "Tries again until the server answers."
+   },
+   {
+    "flags": [
+     "--reconnect"
+    ],
+    "description": "Connects again if the connection breaks. This is the default."
+   },
+   {
+    "flags": [
+     "--skip-reconnect",
+     "--disable-reconnect"
+    ],
+    "description": "Does not connect again."
+   },
+   {
+    "flags": [
+     "--connect-timeout",
+     "--connect_timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait for the connection."
+   },
+   {
+    "flags": [
+     "--max-allowed-packet",
+     "--max_allowed_packet"
+    ],
+    "arg": "bytes",
+    "argType": "text",
+    "description": "Largest statement or row, for example `1G`."
+   },
+   {
+    "flags": [
+     "--net-buffer-length",
+     "--net_buffer_length"
+    ],
+    "arg": "bytes",
+    "argType": "text",
+    "description": "First size of the memory for the connection."
+   },
+   {
+    "flags": [
+     "--connect-expired-password"
+    ],
+    "description": "Can log in with an expired password, to set a new one."
+   },
+   {
+    "flags": [
+     "--dns-srv-name"
+    ],
+    "arg": "name",
+    "argType": "host",
+    "description": "Finds the server by this DNS SRV entry."
+   },
+   {
+    "flags": [
+     "--network-namespace"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Network namespace of Linux for the connection."
+   },
+   {
+    "flags": [
+     "--histignore"
+    ],
+    "arg": "patterns",
+    "argType": "text",
+    "description": "Statements that do not go into the history, separated by `:`."
+   },
+   {
+    "flags": [
+     "-j",
+     "--syslog"
+    ],
+    "description": "Writes the statements also to the system log."
+   },
+   {
+    "flags": [
+     "--build-completion-hash"
+    ],
+    "description": "Builds the list of names for the Tab key also in scripts. Only in debug builds."
+   },
+   {
+    "flags": [
+     "--authentication-oci-client-config-profile"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Profile in the configuration file of Oracle Cloud."
+   },
+   {
+    "flags": [
+     "--oci-config-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Configuration file of Oracle Cloud."
+   },
+   {
+    "flags": [
+     "--authentication-openid-connect-client-id-token-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the token for a login with OpenID Connect."
+   },
+   {
+    "flags": [
+     "--telemetry-client"
+    ],
+    "description": "Loads the plugin for measurements (telemetry)."
+   },
+   {
+    "flags": [
+     "--register-factor"
+    ],
+    "arg": "factor",
+    "argType": "text",
+    "description": "Sets up another step of the login, such as a security key."
+   },
+   {
+    "flags": [
+     "-h",
+     "--host"
+    ],
+    "arg": "host",
+    "argType": "host",
+    "description": "Computer on which the server runs. The default is `localhost`.",
+    "attached": "also",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-u",
+     "--user"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "User name. Without it, your system name is used.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-p",
+     "--password"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Password. The value must follow directly, without a space: `-psecret`. A password here is visible to others and stays in the history. With only `-p`, the program asks for it.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-P",
+     "--port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the server. The default is 3306.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-S",
+     "--socket"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Socket file for a connection on the same computer.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--protocol"
+    ],
+    "arg": "kind",
+    "argType": "name",
+    "description": "Kind of connection: `TCP`, `SOCKET`, `PIPE` or `MEMORY`."
+   },
+   {
+    "flags": [
+     "-W",
+     "--pipe"
+    ],
+    "description": "Connects through a named pipe. Only for Windows."
+   },
+   {
+    "flags": [
+     "--shared-memory-base-name"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Name of the shared memory for the connection. Only for Windows."
+   },
+   {
+    "flags": [
+     "--bind-address"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Own address from which it connects."
+   },
+   {
+    "flags": [
+     "-C",
+     "--compress"
+    ],
+    "description": "Compresses the connection. Deprecated: use `--compression-algorithms`."
+   },
+   {
+    "flags": [
+     "--compression-algorithms"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Ways to compress the connection: `zstd`, `zlib` or `uncompressed`, separated by commas."
+   },
+   {
+    "flags": [
+     "--zstd-compression-level"
+    ],
+    "arg": "level",
+    "argType": "number",
+    "description": "How strongly `zstd` compresses, from 1 to 22."
+   },
+   {
+    "flags": [
+     "--default-character-set"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Character set, for example `utf8mb4`."
+   },
+   {
+    "flags": [
+     "--character-sets-dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the character sets."
+   },
+   {
+    "flags": [
+     "--default-auth",
+     "--default_auth"
+    ],
+    "arg": "plugin",
+    "argType": "name",
+    "description": "Plugin for the login."
+   },
+   {
+    "flags": [
+     "--plugin-dir",
+     "--plugin_dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the plugins of the client."
+   },
+   {
+    "flags": [
+     "--enable-cleartext-plugin",
+     "--enable_cleartext_plugin"
+    ],
+    "description": "Allows to send the password as plain text to the server. Safe only over an encrypted connection.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--password1"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "First password, if the account needs several.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password2"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Second password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password3"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Third password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--server-public-key-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the public key of the server, to send the password safely without TLS."
+   },
+   {
+    "flags": [
+     "--get-server-public-key"
+    ],
+    "description": "Asks the server for its public key. Helps if `caching_sha2_password` refuses a login without TLS."
+   },
+   {
+    "flags": [
+     "--ssl-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "How the connection is encrypted: `DISABLED`, `PREFERRED` (default), `REQUIRED`, `VERIFY_CA` or `VERIFY_IDENTITY`. Only the last two check who the server is."
+   },
+   {
+    "flags": [
+     "--ssl-ca"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the certificate authority."
+   },
+   {
+    "flags": [
+     "--ssl-capath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with certificate authorities."
+   },
+   {
+    "flags": [
+     "--ssl-cert"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-key"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Secret key for the own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-cipher"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers up to TLS 1.2."
+   },
+   {
+    "flags": [
+     "--tls-ciphersuites"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers of TLS 1.3."
+   },
+   {
+    "flags": [
+     "--tls-version"
+    ],
+    "arg": "versions",
+    "argType": "text",
+    "description": "Allowed versions of TLS, for example `TLSv1.3`."
+   },
+   {
+    "flags": [
+     "--ssl-crl"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-crlpath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with files of revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-fips-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Rules of FIPS: `OFF`, `ON` or `STRICT`. Deprecated."
+   },
+   {
+    "flags": [
+     "--ssl-session-data"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with a saved TLS session, for a faster start."
+   },
+   {
+    "flags": [
+     "--ssl-session-data-continue-on-failed-reuse"
+    ],
+    "description": "Connects also if this session cannot be used again."
+   },
+   {
+    "flags": [
+     "--tls-sni-servername"
+    ],
+    "arg": "name",
+    "argType": "host",
+    "description": "Name of the server for TLS (SNI)."
+   },
+   {
+    "flags": [
+     "--plugin-authentication-kerberos-client-mode",
+     "--plugin_authentication_kerberos_client_mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Way of Kerberos on Windows: `SSPI` or `GSSAPI`."
+   },
+   {
+    "flags": [
+     "--debug-info"
+    ],
+    "description": "Shows memory and time at the end. Only in debug builds."
+   },
+   {
+    "flags": [
+     "-#",
+     "--debug"
+    ],
+    "arg": "options",
+    "argType": "text",
+    "description": "Writes a debug log. Only in debug builds.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--debug-check"
+    ],
+    "description": "Checks memory and open files at the end. Only in debug builds."
+   },
+   {
+    "flags": [
+     "--print-defaults"
+    ],
+    "description": "Shows the options that come from option files, and ends. Must be the first option."
+   },
+   {
+    "flags": [
+     "--no-defaults"
+    ],
+    "description": "Reads no option files. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads only this option file. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-extra-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads this option file too. Must be the first option. A password in it stays out of the history."
+   },
+   {
+    "flags": [
+     "--defaults-group-suffix"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Also reads sections with this ending, such as `[client_test]`."
+   },
+   {
+    "flags": [
+     "--login-path"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Reads the login that `mysql_config_editor` saved under this name."
+   },
+   {
+    "flags": [
+     "--no-login-paths"
+    ],
+    "description": "Reads no saved logins."
+   }
+  ],
+  "docs": "https://dev.mysql.com/doc/refman/9.7/en/mysql.html",
+  "verification": {
+   "status": "curated",
+   "source": "MySQL 9.7.4 source code",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "mysqldump",
+  "title": "Save MySQL databases",
+  "description": "Writes databases as SQL statements. `mysql` can run them to restore everything.",
+  "synopsis": [
+   "mysqldump [options] database [table]...",
+   "mysqldump [options] --databases database...",
+   "mysqldump [options] --all-databases"
+  ],
+  "envs": [
+   "bash",
+   "powershell",
+   "cmd"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows",
+   "bsd"
+  ],
+  "implementation": "MySQL",
+  "category": "databases",
+  "combinable": true,
+  "args": [
+   {
+    "name": "name",
+    "type": "name",
+    "description": "Database, and then tables. With `--databases`, only databases.",
+    "optional": true,
+    "variadic": true
+   }
+  ],
+  "examples": [
+   {
+    "command": "mysqldump -u root -p --single-transaction --routines --events shop > shop.sql",
+    "description": "Save a whole database while others use it."
+   },
+   {
+    "command": "mysqldump -u root -p --no-data shop > structure.sql",
+    "description": "Save only the structure."
+   }
+  ],
+  "mistakes": [
+   "Procedures and events are only in the file with `--routines` and `--events`.",
+   "In Windows PowerShell, `>` writes UTF-16. Use `--result-file`.",
+   "The file has all data in plain text. Keep it safe."
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "mysql",
+   "mysqlbinlog",
+   "mysqlimport"
+  ],
+  "options": [
+   {
+    "flags": [
+     "-?",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Shows the version."
+   },
+   {
+    "flags": [
+     "-A",
+     "--all-databases"
+    ],
+    "description": "Saves all databases."
+   },
+   {
+    "flags": [
+     "-B",
+     "--databases"
+    ],
+    "description": "Saves several databases: all names are databases, not tables. The file then also has `CREATE DATABASE` and `USE`."
+   },
+   {
+    "flags": [
+     "--tables"
+    ],
+    "description": "All names after it are tables. Cancels `--databases`."
+   },
+   {
+    "flags": [
+     "--single-transaction"
+    ],
+    "description": "Reads all InnoDB tables as they were at one moment, and locks nothing. The right choice for a running server."
+   },
+   {
+    "flags": [
+     "-r",
+     "--result-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Writes into this file. Use this instead of `>` in Windows PowerShell, which changes the text.",
+    "attached": "also",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-d",
+     "--no-data"
+    ],
+    "description": "Saves only the structure, without rows."
+   },
+   {
+    "flags": [
+     "-t",
+     "--no-create-info"
+    ],
+    "description": "Saves only the rows, without `CREATE TABLE`."
+   },
+   {
+    "flags": [
+     "-n",
+     "--no-create-db"
+    ],
+    "description": "Writes no `CREATE DATABASE`."
+   },
+   {
+    "flags": [
+     "-w",
+     "--where"
+    ],
+    "arg": "condition",
+    "argType": "text",
+    "description": "Saves only rows that fit, for example `\"id > 100\"`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--ignore-table"
+    ],
+    "arg": "database.table",
+    "argType": "name",
+    "description": "Leaves out this table. Can be repeated."
+   },
+   {
+    "flags": [
+     "--ignore-views"
+    ],
+    "description": "Leaves out views."
+   },
+   {
+    "flags": [
+     "--ignore-error"
+    ],
+    "arg": "numbers",
+    "argType": "text",
+    "description": "Goes on after these errors. Numbers separated by commas."
+   },
+   {
+    "flags": [
+     "-R",
+     "--routines"
+    ],
+    "description": "Also saves procedures and functions. They are not included otherwise!"
+   },
+   {
+    "flags": [
+     "-E",
+     "--events"
+    ],
+    "description": "Also saves events. They are not included otherwise!"
+   },
+   {
+    "flags": [
+     "--triggers"
+    ],
+    "description": "Saves triggers. This is the default."
+   },
+   {
+    "flags": [
+     "--skip-triggers"
+    ],
+    "description": "Saves no triggers."
+   },
+   {
+    "flags": [
+     "--users"
+    ],
+    "description": "Also saves accounts as `CREATE USER` and `GRANT`.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--include-user"
+    ],
+    "arg": "account",
+    "argType": "text",
+    "description": "Saves only this account. Can be repeated."
+   },
+   {
+    "flags": [
+     "--exclude-user"
+    ],
+    "arg": "account",
+    "argType": "text",
+    "description": "Leaves out this account. Can be repeated."
+   },
+   {
+    "flags": [
+     "--add-drop-user"
+    ],
+    "description": "Writes `DROP USER` before each `CREATE USER`."
+   },
+   {
+    "flags": [
+     "--masking-policies",
+     "--masking_policies"
+    ],
+    "description": "Also saves rules that hide parts of values."
+   },
+   {
+    "flags": [
+     "--add-drop-masking-policy"
+    ],
+    "description": "Writes `DROP MASKING POLICY` before each rule."
+   },
+   {
+    "flags": [
+     "--add-drop-database"
+    ],
+    "description": "Writes `DROP DATABASE` before each `CREATE DATABASE`. Restoring then deletes the old database."
+   },
+   {
+    "flags": [
+     "--add-drop-table"
+    ],
+    "description": "Writes `DROP TABLE` before each `CREATE TABLE`. This is the default. Restoring then deletes the old tables."
+   },
+   {
+    "flags": [
+     "--skip-add-drop-table"
+    ],
+    "description": "Writes no `DROP TABLE`."
+   },
+   {
+    "flags": [
+     "--add-drop-trigger"
+    ],
+    "description": "Writes `DROP TRIGGER` before each `CREATE TRIGGER`."
+   },
+   {
+    "flags": [
+     "--opt"
+    ],
+    "description": "Turns on a group of settings for a fast dump. This is the default."
+   },
+   {
+    "flags": [
+     "--skip-opt"
+    ],
+    "description": "Turns off this group, also `--add-drop-table` and `--quick`."
+   },
+   {
+    "flags": [
+     "--compact"
+    ],
+    "description": "Writes a short file without comments and extra settings."
+   },
+   {
+    "flags": [
+     "-c",
+     "--complete-insert"
+    ],
+    "description": "Writes the names of the columns into each `INSERT`."
+   },
+   {
+    "flags": [
+     "-e",
+     "--extended-insert"
+    ],
+    "description": "Writes many rows into one `INSERT`. This is the default."
+   },
+   {
+    "flags": [
+     "--skip-extended-insert"
+    ],
+    "description": "Writes one `INSERT` for each row. Easier to compare, but slower to restore."
+   },
+   {
+    "flags": [
+     "--insert-ignore"
+    ],
+    "description": "Writes `INSERT IGNORE`: restoring skips rows that exist."
+   },
+   {
+    "flags": [
+     "--replace"
+    ],
+    "description": "Writes `REPLACE`: restoring replaces rows that exist."
+   },
+   {
+    "flags": [
+     "--hex-blob"
+    ],
+    "description": "Writes binary data as hexadecimal digits. Safer for `BLOB` columns."
+   },
+   {
+    "flags": [
+     "--no-autocommit"
+    ],
+    "description": "Writes one transaction for each table. Restores InnoDB tables faster."
+   },
+   {
+    "flags": [
+     "--order-by-primary"
+    ],
+    "description": "Sorts the rows by the main key."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quick"
+    ],
+    "description": "Reads the rows one after another instead of all at once. This is the default."
+   },
+   {
+    "flags": [
+     "--skip-quick"
+    ],
+    "description": "Keeps whole tables in memory."
+   },
+   {
+    "flags": [
+     "-l",
+     "--lock-tables"
+    ],
+    "description": "Locks the tables of each database while it reads. This is the default without `--single-transaction`."
+   },
+   {
+    "flags": [
+     "--skip-lock-tables"
+    ],
+    "description": "Locks no tables."
+   },
+   {
+    "flags": [
+     "-x",
+     "--lock-all-tables"
+    ],
+    "description": "Locks all tables of the server during the whole dump. Nobody can write meanwhile."
+   },
+   {
+    "flags": [
+     "--add-locks"
+    ],
+    "description": "Writes `LOCK TABLES` around the rows. This is the default."
+   },
+   {
+    "flags": [
+     "--skip-add-locks"
+    ],
+    "description": "Writes no `LOCK TABLES`."
+   },
+   {
+    "flags": [
+     "-K",
+     "--disable-keys"
+    ],
+    "description": "Stops indexes while rows are added. Only for MyISAM. This is the default."
+   },
+   {
+    "flags": [
+     "--skip-disable-keys"
+    ],
+    "description": "Does not stop indexes."
+   },
+   {
+    "flags": [
+     "-a",
+     "--create-options"
+    ],
+    "description": "Writes all special settings of MySQL into `CREATE TABLE`. This is the default."
+   },
+   {
+    "flags": [
+     "--skip-create-options"
+    ],
+    "description": "Leaves out special settings of MySQL."
+   },
+   {
+    "flags": [
+     "-Q",
+     "--quote-names"
+    ],
+    "description": "Puts names into backquotes. This is the default."
+   },
+   {
+    "flags": [
+     "--skip-quote-names"
+    ],
+    "description": "Writes names without backquotes."
+   },
+   {
+    "flags": [
+     "--allow-keywords"
+    ],
+    "description": "Writes the table before each column name, so that reserved words work."
+   },
+   {
+    "flags": [
+     "--set-charset"
+    ],
+    "description": "Writes `SET NAMES`. This is the default."
+   },
+   {
+    "flags": [
+     "-N",
+     "--no-set-names",
+     "--skip-set-charset"
+    ],
+    "description": "Writes no `SET NAMES`."
+   },
+   {
+    "flags": [
+     "-i",
+     "--comments"
+    ],
+    "description": "Writes comments with version and host. This is the default."
+   },
+   {
+    "flags": [
+     "--skip-comments"
+    ],
+    "description": "Writes no comments."
+   },
+   {
+    "flags": [
+     "--dump-date"
+    ],
+    "description": "Writes the date at the end. This is the default."
+   },
+   {
+    "flags": [
+     "--skip-dump-date"
+    ],
+    "description": "Writes no date. Equal data then give equal files."
+   },
+   {
+    "flags": [
+     "--tz-utc"
+    ],
+    "description": "Saves times in UTC, so that another time zone changes nothing. This is the default."
+   },
+   {
+    "flags": [
+     "--skip-tz-utc"
+    ],
+    "description": "Does not change the time zone."
+   },
+   {
+    "flags": [
+     "--column-statistics"
+    ],
+    "description": "Writes statements that rebuild the statistics."
+   },
+   {
+    "flags": [
+     "--set-gtid-purged"
+    ],
+    "arg": "value",
+    "argType": "name",
+    "description": "If the GTIDs of the server go into the file: `ON`, `OFF`, `COMMENTED` or `AUTO`. For a copy of a single database, use `OFF`.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--source-data"
+    ],
+    "arg": "value",
+    "argType": "number",
+    "description": "Writes the position of the binary log, to set up a replica. With `2`, only as a comment.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--master-data"
+    ],
+    "arg": "value",
+    "argType": "number",
+    "description": "Old name of `--source-data`.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--dump-replica"
+    ],
+    "arg": "value",
+    "argType": "number",
+    "description": "Writes the position of the source, if this server is a replica.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--dump-slave"
+    ],
+    "arg": "value",
+    "argType": "number",
+    "description": "Old name of `--dump-replica`.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--apply-replica-statements"
+    ],
+    "description": "Writes `STOP REPLICA` and `START REPLICA` around."
+   },
+   {
+    "flags": [
+     "--apply-slave-statements"
+    ],
+    "description": "Old name of `--apply-replica-statements`."
+   },
+   {
+    "flags": [
+     "--include-source-host-port"
+    ],
+    "description": "Also writes address and port of the source."
+   },
+   {
+    "flags": [
+     "--include-master-host-port"
+    ],
+    "description": "Old name of `--include-source-host-port`."
+   },
+   {
+    "flags": [
+     "--output-as-version"
+    ],
+    "arg": "version",
+    "argType": "name",
+    "description": "Writes words that older servers understand, for example `BEFORE_8_0_23`.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-F",
+     "--flush-logs"
+    ],
+    "description": "Starts new log files before the dump.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--delete-source-logs"
+    ],
+    "description": "Deletes old binary logs of the server afterwards.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "--delete-master-logs"
+    ],
+    "description": "Old name of `--delete-source-logs`.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "--flush-privileges"
+    ],
+    "description": "Writes `FLUSH PRIVILEGES` after the database `mysql`."
+   },
+   {
+    "flags": [
+     "-Y",
+     "--all-tablespaces"
+    ],
+    "description": "Also saves tablespaces. For NDB Cluster."
+   },
+   {
+    "flags": [
+     "-y",
+     "--no-tablespaces"
+    ],
+    "description": "Saves no tablespaces. Then the account does not need the right `PROCESS`."
+   },
+   {
+    "flags": [
+     "-T",
+     "--tab"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Writes two files for each table into this folder: `.sql` with the structure and `.txt` with the rows. Works only on the computer of the server.",
+    "attached": "also",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--fields-terminated-by"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between the values. Only with `--tab`."
+   },
+   {
+    "flags": [
+     "--fields-enclosed-by"
+    ],
+    "arg": "sign",
+    "argType": "text",
+    "description": "Sign around the values. Only with `--tab`."
+   },
+   {
+    "flags": [
+     "--fields-optionally-enclosed-by"
+    ],
+    "arg": "sign",
+    "argType": "text",
+    "description": "Sign around texts. Only with `--tab`."
+   },
+   {
+    "flags": [
+     "--fields-escaped-by"
+    ],
+    "arg": "sign",
+    "argType": "text",
+    "description": "Sign before special characters. Only with `--tab`."
+   },
+   {
+    "flags": [
+     "--lines-terminated-by"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "End of a line. Only with `--tab`."
+   },
+   {
+    "flags": [
+     "-X",
+     "--xml"
+    ],
+    "description": "Writes XML."
+   },
+   {
+    "flags": [
+     "--compatible"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Writes for other databases. Only `ansi` is possible."
+   },
+   {
+    "flags": [
+     "-f",
+     "--force"
+    ],
+    "description": "Goes on after an error, for example with a broken view."
+   },
+   {
+    "flags": [
+     "--log-error"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Adds warnings and errors to this file."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Shows what it does."
+   },
+   {
+    "flags": [
+     "--init-command"
+    ],
+    "arg": "statement",
+    "argType": "text",
+    "description": "Runs this statement after the connection."
+   },
+   {
+    "flags": [
+     "--init-command-add"
+    ],
+    "arg": "statement",
+    "argType": "text",
+    "description": "Another statement after the connection."
+   },
+   {
+    "flags": [
+     "--max-allowed-packet",
+     "--max_allowed_packet"
+    ],
+    "arg": "bytes",
+    "argType": "text",
+    "description": "Largest row, for example `1G`."
+   },
+   {
+    "flags": [
+     "--net-buffer-length",
+     "--net_buffer_length"
+    ],
+    "arg": "bytes",
+    "argType": "text",
+    "description": "About how long an `INSERT` gets."
+   },
+   {
+    "flags": [
+     "-M",
+     "--network-timeout",
+     "--network_timeout"
+    ],
+    "description": "Allows very large tables with long waiting times. This is the default."
+   },
+   {
+    "flags": [
+     "--mysqld-long-query-time"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Counts the queries of this dump as slow only after this time."
+   },
+   {
+    "flags": [
+     "--show-create-table-skip-secondary-engine",
+     "--show_create_table_skip_secondary_engine"
+    ],
+    "description": "Leaves out `SECONDARY_ENGINE`."
+   },
+   {
+    "flags": [
+     "--skip-generated-invisible-primary-key"
+    ],
+    "description": "Leaves out main keys that the server made by itself."
+   },
+   {
+    "flags": [
+     "-h",
+     "--host"
+    ],
+    "arg": "host",
+    "argType": "host",
+    "description": "Computer on which the server runs. The default is `localhost`.",
+    "attached": "also",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-u",
+     "--user"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "User name. Without it, your system name is used.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-p",
+     "--password"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Password. The value must follow directly, without a space: `-psecret`. A password here is visible to others and stays in the history. With only `-p`, the program asks for it.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-P",
+     "--port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the server. The default is 3306.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-S",
+     "--socket"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Socket file for a connection on the same computer.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--protocol"
+    ],
+    "arg": "kind",
+    "argType": "name",
+    "description": "Kind of connection: `TCP`, `SOCKET`, `PIPE` or `MEMORY`."
+   },
+   {
+    "flags": [
+     "-W",
+     "--pipe"
+    ],
+    "description": "Connects through a named pipe. Only for Windows."
+   },
+   {
+    "flags": [
+     "--shared-memory-base-name"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Name of the shared memory for the connection. Only for Windows."
+   },
+   {
+    "flags": [
+     "--bind-address"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Own address from which it connects."
+   },
+   {
+    "flags": [
+     "-C",
+     "--compress"
+    ],
+    "description": "Compresses the connection. Deprecated: use `--compression-algorithms`."
+   },
+   {
+    "flags": [
+     "--compression-algorithms"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Ways to compress the connection: `zstd`, `zlib` or `uncompressed`, separated by commas."
+   },
+   {
+    "flags": [
+     "--zstd-compression-level"
+    ],
+    "arg": "level",
+    "argType": "number",
+    "description": "How strongly `zstd` compresses, from 1 to 22."
+   },
+   {
+    "flags": [
+     "--default-character-set"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Character set, for example `utf8mb4`."
+   },
+   {
+    "flags": [
+     "--character-sets-dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the character sets."
+   },
+   {
+    "flags": [
+     "--default-auth",
+     "--default_auth"
+    ],
+    "arg": "plugin",
+    "argType": "name",
+    "description": "Plugin for the login."
+   },
+   {
+    "flags": [
+     "--plugin-dir",
+     "--plugin_dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the plugins of the client."
+   },
+   {
+    "flags": [
+     "--enable-cleartext-plugin",
+     "--enable_cleartext_plugin"
+    ],
+    "description": "Allows to send the password as plain text to the server. Safe only over an encrypted connection.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--password1"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "First password, if the account needs several.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password2"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Second password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password3"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Third password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--server-public-key-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the public key of the server, to send the password safely without TLS."
+   },
+   {
+    "flags": [
+     "--get-server-public-key"
+    ],
+    "description": "Asks the server for its public key. Helps if `caching_sha2_password` refuses a login without TLS."
+   },
+   {
+    "flags": [
+     "--ssl-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "How the connection is encrypted: `DISABLED`, `PREFERRED` (default), `REQUIRED`, `VERIFY_CA` or `VERIFY_IDENTITY`. Only the last two check who the server is."
+   },
+   {
+    "flags": [
+     "--ssl-ca"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the certificate authority."
+   },
+   {
+    "flags": [
+     "--ssl-capath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with certificate authorities."
+   },
+   {
+    "flags": [
+     "--ssl-cert"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-key"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Secret key for the own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-cipher"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers up to TLS 1.2."
+   },
+   {
+    "flags": [
+     "--tls-ciphersuites"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers of TLS 1.3."
+   },
+   {
+    "flags": [
+     "--tls-version"
+    ],
+    "arg": "versions",
+    "argType": "text",
+    "description": "Allowed versions of TLS, for example `TLSv1.3`."
+   },
+   {
+    "flags": [
+     "--ssl-crl"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-crlpath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with files of revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-fips-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Rules of FIPS: `OFF`, `ON` or `STRICT`. Deprecated."
+   },
+   {
+    "flags": [
+     "--ssl-session-data"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with a saved TLS session, for a faster start."
+   },
+   {
+    "flags": [
+     "--ssl-session-data-continue-on-failed-reuse"
+    ],
+    "description": "Connects also if this session cannot be used again."
+   },
+   {
+    "flags": [
+     "--tls-sni-servername"
+    ],
+    "arg": "name",
+    "argType": "host",
+    "description": "Name of the server for TLS (SNI)."
+   },
+   {
+    "flags": [
+     "--plugin-authentication-kerberos-client-mode",
+     "--plugin_authentication_kerberos_client_mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Way of Kerberos on Windows: `SSPI` or `GSSAPI`."
+   },
+   {
+    "flags": [
+     "--debug-info"
+    ],
+    "description": "Shows memory and time at the end. Only in debug builds."
+   },
+   {
+    "flags": [
+     "-#",
+     "--debug"
+    ],
+    "arg": "options",
+    "argType": "text",
+    "description": "Writes a debug log. Only in debug builds.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--debug-check"
+    ],
+    "description": "Checks memory and open files at the end. Only in debug builds."
+   },
+   {
+    "flags": [
+     "--print-defaults"
+    ],
+    "description": "Shows the options that come from option files, and ends. Must be the first option."
+   },
+   {
+    "flags": [
+     "--no-defaults"
+    ],
+    "description": "Reads no option files. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads only this option file. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-extra-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads this option file too. Must be the first option. A password in it stays out of the history."
+   },
+   {
+    "flags": [
+     "--defaults-group-suffix"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Also reads sections with this ending, such as `[client_test]`."
+   },
+   {
+    "flags": [
+     "--login-path"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Reads the login that `mysql_config_editor` saved under this name."
+   },
+   {
+    "flags": [
+     "--no-login-paths"
+    ],
+    "description": "Reads no saved logins."
+   }
+  ],
+  "docs": "https://dev.mysql.com/doc/refman/9.7/en/mysqldump.html",
+  "verification": {
+   "status": "curated",
+   "source": "MySQL 9.7.4 source code",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "mysqladmin",
+  "title": "Manage a MySQL server",
+  "description": "Creates and deletes databases, shows the state of a server, or stops it.",
+  "synopsis": [
+   "mysqladmin [options] command [value]..."
+  ],
+  "envs": [
+   "bash",
+   "powershell",
+   "cmd"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows",
+   "bsd"
+  ],
+  "implementation": "MySQL",
+  "category": "databases",
+  "combinable": true,
+  "args": [],
+  "examples": [
+   {
+    "command": "mysqladmin -u root -p status",
+    "description": "Show a short state of the server."
+   },
+   {
+    "command": "mysqladmin -u root -p create shop",
+    "description": "Create a database."
+   },
+   {
+    "command": "mysqladmin -u root -p processlist",
+    "description": "Show the connections."
+   }
+  ],
+  "mistakes": [
+   "`password` shows the new password in the history. Better use `ALTER USER` in `mysql`."
+  ],
+  "risks": [],
+  "related": [
+   "mysql",
+   "systemctl"
+  ],
+  "options": [
+   {
+    "flags": [
+     "-?",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Shows the version of the program."
+   },
+   {
+    "flags": [
+     "-i",
+     "--sleep"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Repeats the command after this time, until you press Ctrl+C.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How often it repeats. Only with `-i`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-r",
+     "--relative"
+    ],
+    "description": "Shows only the differences with `-i`."
+   },
+   {
+    "flags": [
+     "-f",
+     "--force"
+    ],
+    "description": "Asks nothing before `drop`, and goes on after an error."
+   },
+   {
+    "flags": [
+     "-E",
+     "--vertical"
+    ],
+    "description": "Shows the output vertically."
+   },
+   {
+    "flags": [
+     "-s",
+     "--silent"
+    ],
+    "description": "Stays quiet if there is no connection."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Shows more."
+   },
+   {
+    "flags": [
+     "-w",
+     "--wait"
+    ],
+    "arg": "times",
+    "argType": "number",
+    "description": "Tries again until the server answers.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-b",
+     "--no-beep"
+    ],
+    "description": "Makes no sound after an error."
+   },
+   {
+    "flags": [
+     "--connect-timeout",
+     "--connect_timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait for the connection."
+   },
+   {
+    "flags": [
+     "--shutdown-timeout",
+     "--shutdown_timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long to wait for the end of the server."
+   },
+   {
+    "flags": [
+     "--show-warnings",
+     "--show_warnings"
+    ],
+    "description": "Shows warnings."
+   },
+   {
+    "flags": [
+     "-h",
+     "--host"
+    ],
+    "arg": "host",
+    "argType": "host",
+    "description": "Computer on which the server runs. The default is `localhost`.",
+    "attached": "also",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-u",
+     "--user"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "User name. Without it, your system name is used.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-p",
+     "--password"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Password. The value must follow directly, without a space: `-psecret`. A password here is visible to others and stays in the history. With only `-p`, the program asks for it.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-P",
+     "--port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the server. The default is 3306.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-S",
+     "--socket"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Socket file for a connection on the same computer.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--protocol"
+    ],
+    "arg": "kind",
+    "argType": "name",
+    "description": "Kind of connection: `TCP`, `SOCKET`, `PIPE` or `MEMORY`."
+   },
+   {
+    "flags": [
+     "-W",
+     "--pipe"
+    ],
+    "description": "Connects through a named pipe. Only for Windows."
+   },
+   {
+    "flags": [
+     "--shared-memory-base-name"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Name of the shared memory for the connection. Only for Windows."
+   },
+   {
+    "flags": [
+     "--bind-address"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Own address from which it connects."
+   },
+   {
+    "flags": [
+     "-C",
+     "--compress"
+    ],
+    "description": "Compresses the connection. Deprecated: use `--compression-algorithms`."
+   },
+   {
+    "flags": [
+     "--compression-algorithms"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Ways to compress the connection: `zstd`, `zlib` or `uncompressed`, separated by commas."
+   },
+   {
+    "flags": [
+     "--zstd-compression-level"
+    ],
+    "arg": "level",
+    "argType": "number",
+    "description": "How strongly `zstd` compresses, from 1 to 22."
+   },
+   {
+    "flags": [
+     "--default-character-set"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Character set, for example `utf8mb4`."
+   },
+   {
+    "flags": [
+     "--character-sets-dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the character sets."
+   },
+   {
+    "flags": [
+     "--default-auth",
+     "--default_auth"
+    ],
+    "arg": "plugin",
+    "argType": "name",
+    "description": "Plugin for the login."
+   },
+   {
+    "flags": [
+     "--plugin-dir",
+     "--plugin_dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the plugins of the client."
+   },
+   {
+    "flags": [
+     "--enable-cleartext-plugin",
+     "--enable_cleartext_plugin"
+    ],
+    "description": "Allows to send the password as plain text to the server. Safe only over an encrypted connection.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--password1"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "First password, if the account needs several.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password2"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Second password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password3"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Third password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--server-public-key-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the public key of the server, to send the password safely without TLS."
+   },
+   {
+    "flags": [
+     "--get-server-public-key"
+    ],
+    "description": "Asks the server for its public key. Helps if `caching_sha2_password` refuses a login without TLS."
+   },
+   {
+    "flags": [
+     "--ssl-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "How the connection is encrypted: `DISABLED`, `PREFERRED` (default), `REQUIRED`, `VERIFY_CA` or `VERIFY_IDENTITY`. Only the last two check who the server is."
+   },
+   {
+    "flags": [
+     "--ssl-ca"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the certificate authority."
+   },
+   {
+    "flags": [
+     "--ssl-capath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with certificate authorities."
+   },
+   {
+    "flags": [
+     "--ssl-cert"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-key"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Secret key for the own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-cipher"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers up to TLS 1.2."
+   },
+   {
+    "flags": [
+     "--tls-ciphersuites"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers of TLS 1.3."
+   },
+   {
+    "flags": [
+     "--tls-version"
+    ],
+    "arg": "versions",
+    "argType": "text",
+    "description": "Allowed versions of TLS, for example `TLSv1.3`."
+   },
+   {
+    "flags": [
+     "--ssl-crl"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-crlpath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with files of revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-fips-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Rules of FIPS: `OFF`, `ON` or `STRICT`. Deprecated."
+   },
+   {
+    "flags": [
+     "--ssl-session-data"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with a saved TLS session, for a faster start."
+   },
+   {
+    "flags": [
+     "--ssl-session-data-continue-on-failed-reuse"
+    ],
+    "description": "Connects also if this session cannot be used again."
+   },
+   {
+    "flags": [
+     "--tls-sni-servername"
+    ],
+    "arg": "name",
+    "argType": "host",
+    "description": "Name of the server for TLS (SNI)."
+   },
+   {
+    "flags": [
+     "--plugin-authentication-kerberos-client-mode",
+     "--plugin_authentication_kerberos_client_mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Way of Kerberos on Windows: `SSPI` or `GSSAPI`."
+   },
+   {
+    "flags": [
+     "--debug-info"
+    ],
+    "description": "Shows memory and time at the end. Only in debug builds."
+   },
+   {
+    "flags": [
+     "-#",
+     "--debug"
+    ],
+    "arg": "options",
+    "argType": "text",
+    "description": "Writes a debug log. Only in debug builds.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--debug-check"
+    ],
+    "description": "Checks memory and open files at the end. Only in debug builds."
+   },
+   {
+    "flags": [
+     "--print-defaults"
+    ],
+    "description": "Shows the options that come from option files, and ends. Must be the first option."
+   },
+   {
+    "flags": [
+     "--no-defaults"
+    ],
+    "description": "Reads no option files. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads only this option file. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-extra-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads this option file too. Must be the first option. A password in it stays out of the history."
+   },
+   {
+    "flags": [
+     "--defaults-group-suffix"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Also reads sections with this ending, such as `[client_test]`."
+   },
+   {
+    "flags": [
+     "--login-path"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Reads the login that `mysql_config_editor` saved under this name."
+   },
+   {
+    "flags": [
+     "--no-login-paths"
+    ],
+    "description": "Reads no saved logins."
+   }
+  ],
+  "docs": "https://dev.mysql.com/doc/refman/9.7/en/mysqladmin.html",
+  "verification": {
+   "status": "curated",
+   "source": "MySQL 9.7.4 source code",
+   "lastVerified": "2026-12-25"
+  },
+  "subcommands": {
+   "create": {
+    "description": "Creates a database.",
+    "args": [
+     {
+      "name": "database",
+      "type": "name",
+      "description": "Name of the new database."
+     }
+    ],
+    "risks": [
+     "file-modification"
+    ]
+   },
+   "drop": {
+    "description": "Deletes a database with all its tables.",
+    "args": [
+     {
+      "name": "database",
+      "type": "name",
+      "description": "Database to delete."
+     }
+    ],
+    "risks": [
+     "data-loss"
+    ]
+   },
+   "shutdown": {
+    "description": "Stops the server.",
+    "args": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "status": {
+    "description": "Shows a short state: running time, threads, queries.",
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "extended-status": {
+    "description": "Shows all counters of the server.",
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "variables": {
+    "description": "Shows all settings of the server.",
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "version": {
+    "description": "Shows version and state of the server.",
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "ping": {
+    "description": "Checks if the server runs. The exit code is 0 even if it refuses the login.",
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "processlist": {
+    "description": "Shows the connections and what they do.",
+    "args": [],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "kill": {
+    "description": "Ends connections.",
+    "args": [
+     {
+      "name": "ids",
+      "type": "text",
+      "description": "Numbers of the connections, separated by commas."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "password": {
+    "description": "Sets a new password. Then use TLS, and better `ALTER USER`.",
+    "args": [
+     {
+      "name": "password",
+      "type": "text",
+      "description": "New password. Without it, the program asks.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification",
+     "privacy"
+    ]
+   },
+   "flush-hosts": {
+    "description": "Forgets blocked computers.",
+    "args": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "flush-privileges": {
+    "description": "Reads the tables with rights again.",
+    "args": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "reload": {
+    "description": "Reads the tables with rights again.",
+    "args": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "refresh": {
+    "description": "Closes all tables and starts new log files.",
+    "args": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "flush-tables": {
+    "description": "Closes all tables.",
+    "args": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "flush-logs": {
+    "description": "Starts new log files.",
+    "args": [
+     {
+      "name": "log",
+      "type": "name",
+      "description": "Kind of log, such as `binary`, `error`, `general` or `slow`.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "flush-status": {
+    "description": "Sets counters to zero.",
+    "args": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "debug": {
+    "description": "Lets the server write details for debugging into its error log.",
+    "args": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "start-replica": {
+    "description": "Starts the replication.",
+    "args": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "stop-replica": {
+    "description": "Stops the replication.",
+    "args": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "start-slave": {
+    "description": "Old name of `start-replica`.",
+    "args": [],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "stop-slave": {
+    "description": "Old name of `stop-replica`.",
+    "args": [],
+    "risks": [
+     "system-modification"
+    ]
+   }
+  }
+ },
+ {
+  "name": "mysqlcheck",
+  "title": "Check MySQL tables",
+  "description": "Checks, analyzes, rebuilds or repairs tables while the server runs.",
+  "synopsis": [
+   "mysqlcheck [options] database [table]...",
+   "mysqlcheck [options] --all-databases"
+  ],
+  "envs": [
+   "bash",
+   "powershell",
+   "cmd"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows",
+   "bsd"
+  ],
+  "implementation": "MySQL",
+  "category": "databases",
+  "combinable": true,
+  "args": [
+   {
+    "name": "name",
+    "type": "name",
+    "description": "Database, and then tables. With `--databases`, only databases.",
+    "optional": true,
+    "variadic": true
+   }
+  ],
+  "examples": [
+   {
+    "command": "mysqlcheck -u root -p --all-databases",
+    "description": "Check all tables."
+   },
+   {
+    "command": "mysqlcheck -u root -p --optimize shop",
+    "description": "Rebuild the tables of a database."
+   }
+  ],
+  "mistakes": [
+   "InnoDB repairs itself. `--repair` is only for engines such as MyISAM."
+  ],
+  "risks": [],
+  "related": [
+   "mysql",
+   "mysqldump"
+  ],
+  "options": [
+   {
+    "flags": [
+     "-?",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Shows the version."
+   },
+   {
+    "flags": [
+     "-A",
+     "--all-databases"
+    ],
+    "description": "All databases."
+   },
+   {
+    "flags": [
+     "-B",
+     "--databases"
+    ],
+    "description": "All names are databases, not tables."
+   },
+   {
+    "flags": [
+     "--tables"
+    ],
+    "description": "All names after it are tables."
+   },
+   {
+    "flags": [
+     "--skip-database",
+     "--skip_database"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Leaves out this database."
+   },
+   {
+    "flags": [
+     "-c",
+     "--check"
+    ],
+    "description": "Looks for errors. This is the default."
+   },
+   {
+    "flags": [
+     "-a",
+     "--analyze"
+    ],
+    "description": "Counts how the values are spread, for better queries."
+   },
+   {
+    "flags": [
+     "-o",
+     "--optimize"
+    ],
+    "description": "Rebuilds the tables to free space.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-r",
+     "--repair"
+    ],
+    "description": "Repairs tables. Not for InnoDB.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--auto-repair"
+    ],
+    "description": "Repairs damaged tables after the check.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-g",
+     "--check-upgrade"
+    ],
+    "description": "Looks for tables that do not fit the new version."
+   },
+   {
+    "flags": [
+     "-C",
+     "--check-only-changed"
+    ],
+    "description": "Checks only tables that changed."
+   },
+   {
+    "flags": [
+     "-F",
+     "--fast"
+    ],
+    "description": "Checks only tables that were not closed well."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quick"
+    ],
+    "description": "The fastest check or repair."
+   },
+   {
+    "flags": [
+     "-m",
+     "--medium-check"
+    ],
+    "description": "A check between fast and thorough."
+   },
+   {
+    "flags": [
+     "-e",
+     "--extended"
+    ],
+    "description": "The most thorough check. Takes long."
+   },
+   {
+    "flags": [
+     "--use-frm"
+    ],
+    "description": "Repairs also if the index file is damaged. Only for MyISAM."
+   },
+   {
+    "flags": [
+     "-1",
+     "--all-in-1"
+    ],
+    "description": "One statement for all tables of a database."
+   },
+   {
+    "flags": [
+     "--write-binlog"
+    ],
+    "description": "Writes the statements into the binary log. This is the default."
+   },
+   {
+    "flags": [
+     "--skip-write-binlog"
+    ],
+    "description": "Writes them not into the binary log, so that replicas do not repeat them."
+   },
+   {
+    "flags": [
+     "-f",
+     "--force"
+    ],
+    "description": "Goes on after an error."
+   },
+   {
+    "flags": [
+     "-s",
+     "--silent"
+    ],
+    "description": "Shows only errors."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Shows more."
+   },
+   {
+    "flags": [
+     "-h",
+     "--host"
+    ],
+    "arg": "host",
+    "argType": "host",
+    "description": "Computer on which the server runs. The default is `localhost`.",
+    "attached": "also",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-u",
+     "--user"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "User name. Without it, your system name is used.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-p",
+     "--password"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Password. The value must follow directly, without a space: `-psecret`. A password here is visible to others and stays in the history. With only `-p`, the program asks for it.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-P",
+     "--port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the server. The default is 3306.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-S",
+     "--socket"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Socket file for a connection on the same computer.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--protocol"
+    ],
+    "arg": "kind",
+    "argType": "name",
+    "description": "Kind of connection: `TCP`, `SOCKET`, `PIPE` or `MEMORY`."
+   },
+   {
+    "flags": [
+     "-W",
+     "--pipe"
+    ],
+    "description": "Connects through a named pipe. Only for Windows."
+   },
+   {
+    "flags": [
+     "--shared-memory-base-name"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Name of the shared memory for the connection. Only for Windows."
+   },
+   {
+    "flags": [
+     "--bind-address"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Own address from which it connects."
+   },
+   {
+    "flags": [
+     "--compress"
+    ],
+    "description": "Compresses the connection. Deprecated: use `--compression-algorithms`."
+   },
+   {
+    "flags": [
+     "--compression-algorithms"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Ways to compress the connection: `zstd`, `zlib` or `uncompressed`, separated by commas."
+   },
+   {
+    "flags": [
+     "--zstd-compression-level"
+    ],
+    "arg": "level",
+    "argType": "number",
+    "description": "How strongly `zstd` compresses, from 1 to 22."
+   },
+   {
+    "flags": [
+     "--default-character-set"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Character set, for example `utf8mb4`."
+   },
+   {
+    "flags": [
+     "--character-sets-dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the character sets."
+   },
+   {
+    "flags": [
+     "--default-auth",
+     "--default_auth"
+    ],
+    "arg": "plugin",
+    "argType": "name",
+    "description": "Plugin for the login."
+   },
+   {
+    "flags": [
+     "--plugin-dir",
+     "--plugin_dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the plugins of the client."
+   },
+   {
+    "flags": [
+     "--enable-cleartext-plugin",
+     "--enable_cleartext_plugin"
+    ],
+    "description": "Allows to send the password as plain text to the server. Safe only over an encrypted connection.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--password1"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "First password, if the account needs several.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password2"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Second password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password3"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Third password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--server-public-key-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the public key of the server, to send the password safely without TLS."
+   },
+   {
+    "flags": [
+     "--get-server-public-key"
+    ],
+    "description": "Asks the server for its public key. Helps if `caching_sha2_password` refuses a login without TLS."
+   },
+   {
+    "flags": [
+     "--ssl-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "How the connection is encrypted: `DISABLED`, `PREFERRED` (default), `REQUIRED`, `VERIFY_CA` or `VERIFY_IDENTITY`. Only the last two check who the server is."
+   },
+   {
+    "flags": [
+     "--ssl-ca"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the certificate authority."
+   },
+   {
+    "flags": [
+     "--ssl-capath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with certificate authorities."
+   },
+   {
+    "flags": [
+     "--ssl-cert"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-key"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Secret key for the own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-cipher"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers up to TLS 1.2."
+   },
+   {
+    "flags": [
+     "--tls-ciphersuites"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers of TLS 1.3."
+   },
+   {
+    "flags": [
+     "--tls-version"
+    ],
+    "arg": "versions",
+    "argType": "text",
+    "description": "Allowed versions of TLS, for example `TLSv1.3`."
+   },
+   {
+    "flags": [
+     "--ssl-crl"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-crlpath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with files of revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-fips-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Rules of FIPS: `OFF`, `ON` or `STRICT`. Deprecated."
+   },
+   {
+    "flags": [
+     "--ssl-session-data"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with a saved TLS session, for a faster start."
+   },
+   {
+    "flags": [
+     "--ssl-session-data-continue-on-failed-reuse"
+    ],
+    "description": "Connects also if this session cannot be used again."
+   },
+   {
+    "flags": [
+     "--tls-sni-servername"
+    ],
+    "arg": "name",
+    "argType": "host",
+    "description": "Name of the server for TLS (SNI)."
+   },
+   {
+    "flags": [
+     "--plugin-authentication-kerberos-client-mode",
+     "--plugin_authentication_kerberos_client_mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Way of Kerberos on Windows: `SSPI` or `GSSAPI`."
+   },
+   {
+    "flags": [
+     "--debug-info"
+    ],
+    "description": "Shows memory and time at the end. Only in debug builds."
+   },
+   {
+    "flags": [
+     "-#",
+     "--debug"
+    ],
+    "arg": "options",
+    "argType": "text",
+    "description": "Writes a debug log. Only in debug builds.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--debug-check"
+    ],
+    "description": "Checks memory and open files at the end. Only in debug builds."
+   },
+   {
+    "flags": [
+     "--print-defaults"
+    ],
+    "description": "Shows the options that come from option files, and ends. Must be the first option."
+   },
+   {
+    "flags": [
+     "--no-defaults"
+    ],
+    "description": "Reads no option files. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads only this option file. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-extra-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads this option file too. Must be the first option. A password in it stays out of the history."
+   },
+   {
+    "flags": [
+     "--defaults-group-suffix"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Also reads sections with this ending, such as `[client_test]`."
+   },
+   {
+    "flags": [
+     "--login-path"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Reads the login that `mysql_config_editor` saved under this name."
+   },
+   {
+    "flags": [
+     "--no-login-paths"
+    ],
+    "description": "Reads no saved logins."
+   }
+  ],
+  "docs": "https://dev.mysql.com/doc/refman/9.7/en/mysqlcheck.html",
+  "verification": {
+   "status": "curated",
+   "source": "MySQL 9.7.4 source code",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "mysqlimport",
+  "title": "Import text files into MySQL",
+  "description": "Reads text or CSV files into tables. The name of each file, without its ending, is the name of the table.",
+  "synopsis": [
+   "mysqlimport [options] database file..."
+  ],
+  "envs": [
+   "bash",
+   "powershell",
+   "cmd"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows",
+   "bsd"
+  ],
+  "implementation": "MySQL",
+  "category": "databases",
+  "combinable": true,
+  "args": [
+   {
+    "name": "database",
+    "type": "name",
+    "description": "Database."
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "description": "Text file. `users.csv` goes into the table `users`.",
+    "variadic": true
+   }
+  ],
+  "examples": [
+   {
+    "command": "mysqlimport --local --ignore-lines=1 --fields-terminated-by=, --fields-optionally-enclosed-by='\"' -u anna -p shop users.csv",
+    "description": "Import a CSV file with a heading into the table `users`."
+   }
+  ],
+  "mistakes": [
+   "The table must exist already.",
+   "Without `--local`, the file must be on the server."
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "mysql",
+   "mysqldump"
+  ],
+  "options": [
+   {
+    "flags": [
+     "-?",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Shows the version."
+   },
+   {
+    "flags": [
+     "-L",
+     "--local"
+    ],
+    "description": "Reads the files from your computer, not from the server. The server must allow `local_infile`."
+   },
+   {
+    "flags": [
+     "-d",
+     "--delete"
+    ],
+    "description": "Empties the table first.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "-r",
+     "--replace"
+    ],
+    "description": "Replaces rows with the same key."
+   },
+   {
+    "flags": [
+     "-i",
+     "--ignore"
+    ],
+    "description": "Skips rows with the same key."
+   },
+   {
+    "flags": [
+     "-c",
+     "--columns"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Columns in the order of the file, separated by commas.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--ignore-lines"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Skips the first lines, for example the names of the columns."
+   },
+   {
+    "flags": [
+     "--fields-terminated-by"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between the values. The default is a tab."
+   },
+   {
+    "flags": [
+     "--fields-enclosed-by"
+    ],
+    "arg": "sign",
+    "argType": "text",
+    "description": "Sign around the values."
+   },
+   {
+    "flags": [
+     "--fields-optionally-enclosed-by"
+    ],
+    "arg": "sign",
+    "argType": "text",
+    "description": "Sign around texts."
+   },
+   {
+    "flags": [
+     "--fields-escaped-by"
+    ],
+    "arg": "sign",
+    "argType": "text",
+    "description": "Sign before special characters. The default is a backslash."
+   },
+   {
+    "flags": [
+     "--lines-terminated-by"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "End of a line. The default is `\\n`, in files of Windows it is `\\r\\n`."
+   },
+   {
+    "flags": [
+     "--use-threads"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Loads several files at once."
+   },
+   {
+    "flags": [
+     "-l",
+     "--lock-tables"
+    ],
+    "description": "Locks all tables first."
+   },
+   {
+    "flags": [
+     "--low-priority"
+    ],
+    "description": "Waits until nobody reads the table."
+   },
+   {
+    "flags": [
+     "-f",
+     "--force"
+    ],
+    "description": "Goes on after an error."
+   },
+   {
+    "flags": [
+     "-s",
+     "--silent"
+    ],
+    "description": "Shows less."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Shows more."
+   },
+   {
+    "flags": [
+     "-h",
+     "--host"
+    ],
+    "arg": "host",
+    "argType": "host",
+    "description": "Computer on which the server runs. The default is `localhost`.",
+    "attached": "also",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-u",
+     "--user"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "User name. Without it, your system name is used.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-p",
+     "--password"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Password. The value must follow directly, without a space: `-psecret`. A password here is visible to others and stays in the history. With only `-p`, the program asks for it.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-P",
+     "--port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the server. The default is 3306.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-S",
+     "--socket"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Socket file for a connection on the same computer.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--protocol"
+    ],
+    "arg": "kind",
+    "argType": "name",
+    "description": "Kind of connection: `TCP`, `SOCKET`, `PIPE` or `MEMORY`."
+   },
+   {
+    "flags": [
+     "-W",
+     "--pipe"
+    ],
+    "description": "Connects through a named pipe. Only for Windows."
+   },
+   {
+    "flags": [
+     "--shared-memory-base-name"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Name of the shared memory for the connection. Only for Windows."
+   },
+   {
+    "flags": [
+     "--bind-address"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Own address from which it connects."
+   },
+   {
+    "flags": [
+     "-C",
+     "--compress"
+    ],
+    "description": "Compresses the connection. Deprecated: use `--compression-algorithms`."
+   },
+   {
+    "flags": [
+     "--compression-algorithms"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Ways to compress the connection: `zstd`, `zlib` or `uncompressed`, separated by commas."
+   },
+   {
+    "flags": [
+     "--zstd-compression-level"
+    ],
+    "arg": "level",
+    "argType": "number",
+    "description": "How strongly `zstd` compresses, from 1 to 22."
+   },
+   {
+    "flags": [
+     "--default-character-set"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Character set, for example `utf8mb4`."
+   },
+   {
+    "flags": [
+     "--character-sets-dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the character sets."
+   },
+   {
+    "flags": [
+     "--default-auth",
+     "--default_auth"
+    ],
+    "arg": "plugin",
+    "argType": "name",
+    "description": "Plugin for the login."
+   },
+   {
+    "flags": [
+     "--plugin-dir",
+     "--plugin_dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the plugins of the client."
+   },
+   {
+    "flags": [
+     "--enable-cleartext-plugin",
+     "--enable_cleartext_plugin"
+    ],
+    "description": "Allows to send the password as plain text to the server. Safe only over an encrypted connection.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--password1"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "First password, if the account needs several.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password2"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Second password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password3"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Third password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--server-public-key-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the public key of the server, to send the password safely without TLS."
+   },
+   {
+    "flags": [
+     "--get-server-public-key"
+    ],
+    "description": "Asks the server for its public key. Helps if `caching_sha2_password` refuses a login without TLS."
+   },
+   {
+    "flags": [
+     "--ssl-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "How the connection is encrypted: `DISABLED`, `PREFERRED` (default), `REQUIRED`, `VERIFY_CA` or `VERIFY_IDENTITY`. Only the last two check who the server is."
+   },
+   {
+    "flags": [
+     "--ssl-ca"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the certificate authority."
+   },
+   {
+    "flags": [
+     "--ssl-capath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with certificate authorities."
+   },
+   {
+    "flags": [
+     "--ssl-cert"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-key"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Secret key for the own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-cipher"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers up to TLS 1.2."
+   },
+   {
+    "flags": [
+     "--tls-ciphersuites"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers of TLS 1.3."
+   },
+   {
+    "flags": [
+     "--tls-version"
+    ],
+    "arg": "versions",
+    "argType": "text",
+    "description": "Allowed versions of TLS, for example `TLSv1.3`."
+   },
+   {
+    "flags": [
+     "--ssl-crl"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-crlpath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with files of revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-fips-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Rules of FIPS: `OFF`, `ON` or `STRICT`. Deprecated."
+   },
+   {
+    "flags": [
+     "--ssl-session-data"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with a saved TLS session, for a faster start."
+   },
+   {
+    "flags": [
+     "--ssl-session-data-continue-on-failed-reuse"
+    ],
+    "description": "Connects also if this session cannot be used again."
+   },
+   {
+    "flags": [
+     "--tls-sni-servername"
+    ],
+    "arg": "name",
+    "argType": "host",
+    "description": "Name of the server for TLS (SNI)."
+   },
+   {
+    "flags": [
+     "--plugin-authentication-kerberos-client-mode",
+     "--plugin_authentication_kerberos_client_mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Way of Kerberos on Windows: `SSPI` or `GSSAPI`."
+   },
+   {
+    "flags": [
+     "--debug-info"
+    ],
+    "description": "Shows memory and time at the end. Only in debug builds."
+   },
+   {
+    "flags": [
+     "-#",
+     "--debug"
+    ],
+    "arg": "options",
+    "argType": "text",
+    "description": "Writes a debug log. Only in debug builds.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--debug-check"
+    ],
+    "description": "Checks memory and open files at the end. Only in debug builds."
+   },
+   {
+    "flags": [
+     "--print-defaults"
+    ],
+    "description": "Shows the options that come from option files, and ends. Must be the first option."
+   },
+   {
+    "flags": [
+     "--no-defaults"
+    ],
+    "description": "Reads no option files. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads only this option file. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-extra-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads this option file too. Must be the first option. A password in it stays out of the history."
+   },
+   {
+    "flags": [
+     "--defaults-group-suffix"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Also reads sections with this ending, such as `[client_test]`."
+   },
+   {
+    "flags": [
+     "--login-path"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Reads the login that `mysql_config_editor` saved under this name."
+   },
+   {
+    "flags": [
+     "--no-login-paths"
+    ],
+    "description": "Reads no saved logins."
+   }
+  ],
+  "docs": "https://dev.mysql.com/doc/refman/9.7/en/mysqlimport.html",
+  "verification": {
+   "status": "curated",
+   "source": "MySQL 9.7.4 source code",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "mysqlshow",
+  "title": "Show databases, tables and columns",
+  "description": "Lists the databases, the tables of a database, or the columns of a table.",
+  "synopsis": [
+   "mysqlshow [options] [database [table [column]]]"
+  ],
+  "envs": [
+   "bash",
+   "powershell",
+   "cmd"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows",
+   "bsd"
+  ],
+  "implementation": "MySQL",
+  "category": "databases",
+  "combinable": true,
+  "args": [
+   {
+    "name": "database",
+    "type": "name",
+    "description": "Shows its tables. `%` stands for any text.",
+    "optional": true
+   },
+   {
+    "name": "table",
+    "type": "name",
+    "description": "Shows its columns.",
+    "optional": true
+   },
+   {
+    "name": "column",
+    "type": "name",
+    "description": "Shows only this column.",
+    "optional": true
+   }
+  ],
+  "examples": [
+   {
+    "command": "mysqlshow -u root -p",
+    "description": "List all databases."
+   },
+   {
+    "command": "mysqlshow -u root -p --count shop",
+    "description": "List the tables with their number of rows."
+   }
+  ],
+  "mistakes": [
+   "`_` in the last name stands for any character. Add `%` at the end as another name, or write `\\_`."
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "mysql"
+  ],
+  "options": [
+   {
+    "flags": [
+     "-?",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Shows the version."
+   },
+   {
+    "flags": [
+     "--count"
+    ],
+    "description": "Counts the rows of each table. Can be slow."
+   },
+   {
+    "flags": [
+     "-i",
+     "--status"
+    ],
+    "description": "Shows size, engine and other details of the tables."
+   },
+   {
+    "flags": [
+     "-k",
+     "--keys"
+    ],
+    "description": "Shows the indexes."
+   },
+   {
+    "flags": [
+     "-t",
+     "--show-table-type"
+    ],
+    "description": "Shows if it is a table or a view."
+   },
+   {
+    "flags": [
+     "-c",
+     "--character-sets-dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the character sets.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Shows more: with one, the number of columns, with two, also the number of rows."
+   },
+   {
+    "flags": [
+     "-h",
+     "--host"
+    ],
+    "arg": "host",
+    "argType": "host",
+    "description": "Computer on which the server runs. The default is `localhost`.",
+    "attached": "also",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-u",
+     "--user"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "User name. Without it, your system name is used.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-p",
+     "--password"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Password. The value must follow directly, without a space: `-psecret`. A password here is visible to others and stays in the history. With only `-p`, the program asks for it.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-P",
+     "--port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the server. The default is 3306.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-S",
+     "--socket"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Socket file for a connection on the same computer.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--protocol"
+    ],
+    "arg": "kind",
+    "argType": "name",
+    "description": "Kind of connection: `TCP`, `SOCKET`, `PIPE` or `MEMORY`."
+   },
+   {
+    "flags": [
+     "-W",
+     "--pipe"
+    ],
+    "description": "Connects through a named pipe. Only for Windows."
+   },
+   {
+    "flags": [
+     "--shared-memory-base-name"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Name of the shared memory for the connection. Only for Windows."
+   },
+   {
+    "flags": [
+     "--bind-address"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Own address from which it connects."
+   },
+   {
+    "flags": [
+     "-C",
+     "--compress"
+    ],
+    "description": "Compresses the connection. Deprecated: use `--compression-algorithms`."
+   },
+   {
+    "flags": [
+     "--compression-algorithms"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Ways to compress the connection: `zstd`, `zlib` or `uncompressed`, separated by commas."
+   },
+   {
+    "flags": [
+     "--zstd-compression-level"
+    ],
+    "arg": "level",
+    "argType": "number",
+    "description": "How strongly `zstd` compresses, from 1 to 22."
+   },
+   {
+    "flags": [
+     "--default-character-set"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Character set, for example `utf8mb4`."
+   },
+   {
+    "flags": [
+     "--default-auth",
+     "--default_auth"
+    ],
+    "arg": "plugin",
+    "argType": "name",
+    "description": "Plugin for the login."
+   },
+   {
+    "flags": [
+     "--plugin-dir",
+     "--plugin_dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the plugins of the client."
+   },
+   {
+    "flags": [
+     "--enable-cleartext-plugin",
+     "--enable_cleartext_plugin"
+    ],
+    "description": "Allows to send the password as plain text to the server. Safe only over an encrypted connection.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--password1"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "First password, if the account needs several.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password2"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Second password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password3"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Third password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--server-public-key-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the public key of the server, to send the password safely without TLS."
+   },
+   {
+    "flags": [
+     "--get-server-public-key"
+    ],
+    "description": "Asks the server for its public key. Helps if `caching_sha2_password` refuses a login without TLS."
+   },
+   {
+    "flags": [
+     "--ssl-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "How the connection is encrypted: `DISABLED`, `PREFERRED` (default), `REQUIRED`, `VERIFY_CA` or `VERIFY_IDENTITY`. Only the last two check who the server is."
+   },
+   {
+    "flags": [
+     "--ssl-ca"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the certificate authority."
+   },
+   {
+    "flags": [
+     "--ssl-capath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with certificate authorities."
+   },
+   {
+    "flags": [
+     "--ssl-cert"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-key"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Secret key for the own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-cipher"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers up to TLS 1.2."
+   },
+   {
+    "flags": [
+     "--tls-ciphersuites"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers of TLS 1.3."
+   },
+   {
+    "flags": [
+     "--tls-version"
+    ],
+    "arg": "versions",
+    "argType": "text",
+    "description": "Allowed versions of TLS, for example `TLSv1.3`."
+   },
+   {
+    "flags": [
+     "--ssl-crl"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-crlpath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with files of revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-fips-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Rules of FIPS: `OFF`, `ON` or `STRICT`. Deprecated."
+   },
+   {
+    "flags": [
+     "--ssl-session-data"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with a saved TLS session, for a faster start."
+   },
+   {
+    "flags": [
+     "--ssl-session-data-continue-on-failed-reuse"
+    ],
+    "description": "Connects also if this session cannot be used again."
+   },
+   {
+    "flags": [
+     "--tls-sni-servername"
+    ],
+    "arg": "name",
+    "argType": "host",
+    "description": "Name of the server for TLS (SNI)."
+   },
+   {
+    "flags": [
+     "--plugin-authentication-kerberos-client-mode",
+     "--plugin_authentication_kerberos_client_mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Way of Kerberos on Windows: `SSPI` or `GSSAPI`."
+   },
+   {
+    "flags": [
+     "--debug-info"
+    ],
+    "description": "Shows memory and time at the end. Only in debug builds."
+   },
+   {
+    "flags": [
+     "-#",
+     "--debug"
+    ],
+    "arg": "options",
+    "argType": "text",
+    "description": "Writes a debug log. Only in debug builds.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--debug-check"
+    ],
+    "description": "Checks memory and open files at the end. Only in debug builds."
+   },
+   {
+    "flags": [
+     "--print-defaults"
+    ],
+    "description": "Shows the options that come from option files, and ends. Must be the first option."
+   },
+   {
+    "flags": [
+     "--no-defaults"
+    ],
+    "description": "Reads no option files. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads only this option file. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-extra-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads this option file too. Must be the first option. A password in it stays out of the history."
+   },
+   {
+    "flags": [
+     "--defaults-group-suffix"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Also reads sections with this ending, such as `[client_test]`."
+   },
+   {
+    "flags": [
+     "--login-path"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Reads the login that `mysql_config_editor` saved under this name."
+   },
+   {
+    "flags": [
+     "--no-login-paths"
+    ],
+    "description": "Reads no saved logins."
+   }
+  ],
+  "docs": "https://dev.mysql.com/doc/refman/9.7/en/mysqlshow.html",
+  "verification": {
+   "status": "curated",
+   "source": "MySQL 9.7.4 source code",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "mysqlslap",
+  "title": "Test the speed of MySQL",
+  "description": "Lets many clients send queries at once, and measures the time.",
+  "synopsis": [
+   "mysqlslap [options]"
+  ],
+  "envs": [
+   "bash",
+   "powershell",
+   "cmd"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows",
+   "bsd"
+  ],
+  "implementation": "MySQL",
+  "category": "databases",
+  "combinable": true,
+  "args": [],
+  "examples": [
+   {
+    "command": "mysqlslap -u root -p --auto-generate-sql --concurrency=50 --iterations=3",
+    "description": "Test with 50 clients and own queries."
+   }
+  ],
+  "mistakes": [
+   "It deletes its test database at the end. Never give `--create-schema` the name of a real one without `--no-drop`."
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "mysql",
+   "mysqladmin"
+  ],
+  "options": [
+   {
+    "flags": [
+     "-?",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Shows the version."
+   },
+   {
+    "flags": [
+     "-a",
+     "--auto-generate-sql"
+    ],
+    "description": "Makes tables and queries by itself."
+   },
+   {
+    "flags": [
+     "-q",
+     "--query"
+    ],
+    "arg": "query",
+    "argType": "text",
+    "description": "Query for the test, or a file with queries.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--create"
+    ],
+    "arg": "statement",
+    "argType": "text",
+    "description": "Statement that creates the table, or a file with it."
+   },
+   {
+    "flags": [
+     "--create-schema"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Database for the test. It is deleted at the end, unless you add `--no-drop`!",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "--no-drop"
+    ],
+    "description": "Keeps the database after the test."
+   },
+   {
+    "flags": [
+     "-c",
+     "--concurrency"
+    ],
+    "arg": "number",
+    "argType": "text",
+    "description": "How many clients at once. Several numbers with commas make several tests.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-i",
+     "--iterations"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How often the test runs.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--number-of-queries"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "About how many queries all clients send together."
+   },
+   {
+    "flags": [
+     "-e",
+     "--engine"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Storage engine for the table.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-F",
+     "--delimiter"
+    ],
+    "arg": "sign",
+    "argType": "text",
+    "description": "Sign between statements.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--commit"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Saves after this many statements."
+   },
+   {
+    "flags": [
+     "--detach"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Connects again after this many statements."
+   },
+   {
+    "flags": [
+     "-x",
+     "--number-char-cols"
+    ],
+    "arg": "number",
+    "argType": "text",
+    "description": "How many text columns the table gets.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-y",
+     "--number-int-cols"
+    ],
+    "arg": "number",
+    "argType": "text",
+    "description": "How many number columns the table gets.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--auto-generate-sql-load-type"
+    ],
+    "arg": "kind",
+    "argType": "name",
+    "description": "Kind of test: `mixed`, `update`, `write`, `key` or `read`."
+   },
+   {
+    "flags": [
+     "--auto-generate-sql-add-autoincrement"
+    ],
+    "description": "Adds a column with `AUTO_INCREMENT`."
+   },
+   {
+    "flags": [
+     "--auto-generate-sql-guid-primary"
+    ],
+    "description": "Uses UUIDs as main key."
+   },
+   {
+    "flags": [
+     "--auto-generate-sql-secondary-indexes"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many more indexes the table gets."
+   },
+   {
+    "flags": [
+     "--auto-generate-sql-execute-number"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many queries it runs."
+   },
+   {
+    "flags": [
+     "--auto-generate-sql-unique-query-number"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many different queries it makes."
+   },
+   {
+    "flags": [
+     "--auto-generate-sql-unique-write-number"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many different `INSERT` statements it makes."
+   },
+   {
+    "flags": [
+     "--auto-generate-sql-write-number"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many rows each client adds first. The default is 100."
+   },
+   {
+    "flags": [
+     "--pre-query"
+    ],
+    "arg": "query",
+    "argType": "text",
+    "description": "Query before the test, or a file with it."
+   },
+   {
+    "flags": [
+     "--post-query"
+    ],
+    "arg": "query",
+    "argType": "text",
+    "description": "Query after the test, or a file with it."
+   },
+   {
+    "flags": [
+     "--pre-system"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Command of the system before the test."
+   },
+   {
+    "flags": [
+     "--post-system"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Command of the system after the test."
+   },
+   {
+    "flags": [
+     "--csv"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Writes the result as CSV.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--only-print"
+    ],
+    "description": "Shows what it would do, without a connection."
+   },
+   {
+    "flags": [
+     "--sql-mode",
+     "--sql_mode"
+    ],
+    "arg": "rules",
+    "argType": "text",
+    "description": "Rules of the server for the test."
+   },
+   {
+    "flags": [
+     "-s",
+     "--silent"
+    ],
+    "description": "Shows nothing."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Shows more. Can be repeated."
+   },
+   {
+    "flags": [
+     "-h",
+     "--host"
+    ],
+    "arg": "host",
+    "argType": "host",
+    "description": "Computer on which the server runs. The default is `localhost`.",
+    "attached": "also",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-u",
+     "--user"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "User name. Without it, your system name is used.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-p",
+     "--password"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Password. The value must follow directly, without a space: `-psecret`. A password here is visible to others and stays in the history. With only `-p`, the program asks for it.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-P",
+     "--port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the server. The default is 3306.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-S",
+     "--socket"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Socket file for a connection on the same computer.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--protocol"
+    ],
+    "arg": "kind",
+    "argType": "name",
+    "description": "Kind of connection: `TCP`, `SOCKET`, `PIPE` or `MEMORY`."
+   },
+   {
+    "flags": [
+     "-W",
+     "--pipe"
+    ],
+    "description": "Connects through a named pipe. Only for Windows."
+   },
+   {
+    "flags": [
+     "--shared-memory-base-name"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Name of the shared memory for the connection. Only for Windows."
+   },
+   {
+    "flags": [
+     "-C",
+     "--compress"
+    ],
+    "description": "Compresses the connection. Deprecated: use `--compression-algorithms`."
+   },
+   {
+    "flags": [
+     "--compression-algorithms"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Ways to compress the connection: `zstd`, `zlib` or `uncompressed`, separated by commas."
+   },
+   {
+    "flags": [
+     "--zstd-compression-level"
+    ],
+    "arg": "level",
+    "argType": "number",
+    "description": "How strongly `zstd` compresses, from 1 to 22."
+   },
+   {
+    "flags": [
+     "--default-auth",
+     "--default_auth"
+    ],
+    "arg": "plugin",
+    "argType": "name",
+    "description": "Plugin for the login."
+   },
+   {
+    "flags": [
+     "--plugin-dir",
+     "--plugin_dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the plugins of the client."
+   },
+   {
+    "flags": [
+     "--enable-cleartext-plugin",
+     "--enable_cleartext_plugin"
+    ],
+    "description": "Allows to send the password as plain text to the server. Safe only over an encrypted connection.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--password1"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "First password, if the account needs several.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password2"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Second password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password3"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Third password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--server-public-key-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the public key of the server, to send the password safely without TLS."
+   },
+   {
+    "flags": [
+     "--get-server-public-key"
+    ],
+    "description": "Asks the server for its public key. Helps if `caching_sha2_password` refuses a login without TLS."
+   },
+   {
+    "flags": [
+     "--ssl-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "How the connection is encrypted: `DISABLED`, `PREFERRED` (default), `REQUIRED`, `VERIFY_CA` or `VERIFY_IDENTITY`. Only the last two check who the server is."
+   },
+   {
+    "flags": [
+     "--ssl-ca"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the certificate authority."
+   },
+   {
+    "flags": [
+     "--ssl-capath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with certificate authorities."
+   },
+   {
+    "flags": [
+     "--ssl-cert"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-key"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Secret key for the own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-cipher"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers up to TLS 1.2."
+   },
+   {
+    "flags": [
+     "--tls-ciphersuites"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers of TLS 1.3."
+   },
+   {
+    "flags": [
+     "--tls-version"
+    ],
+    "arg": "versions",
+    "argType": "text",
+    "description": "Allowed versions of TLS, for example `TLSv1.3`."
+   },
+   {
+    "flags": [
+     "--ssl-crl"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-crlpath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with files of revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-fips-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Rules of FIPS: `OFF`, `ON` or `STRICT`. Deprecated."
+   },
+   {
+    "flags": [
+     "--ssl-session-data"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with a saved TLS session, for a faster start."
+   },
+   {
+    "flags": [
+     "--ssl-session-data-continue-on-failed-reuse"
+    ],
+    "description": "Connects also if this session cannot be used again."
+   },
+   {
+    "flags": [
+     "--tls-sni-servername"
+    ],
+    "arg": "name",
+    "argType": "host",
+    "description": "Name of the server for TLS (SNI)."
+   },
+   {
+    "flags": [
+     "--plugin-authentication-kerberos-client-mode",
+     "--plugin_authentication_kerberos_client_mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Way of Kerberos on Windows: `SSPI` or `GSSAPI`."
+   },
+   {
+    "flags": [
+     "--debug-info"
+    ],
+    "description": "Shows memory and time at the end. Only in debug builds."
+   },
+   {
+    "flags": [
+     "-#",
+     "--debug"
+    ],
+    "arg": "options",
+    "argType": "text",
+    "description": "Writes a debug log. Only in debug builds.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--debug-check"
+    ],
+    "description": "Checks memory and open files at the end. Only in debug builds."
+   },
+   {
+    "flags": [
+     "--print-defaults"
+    ],
+    "description": "Shows the options that come from option files, and ends. Must be the first option."
+   },
+   {
+    "flags": [
+     "--no-defaults"
+    ],
+    "description": "Reads no option files. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads only this option file. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-extra-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads this option file too. Must be the first option. A password in it stays out of the history."
+   },
+   {
+    "flags": [
+     "--defaults-group-suffix"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Also reads sections with this ending, such as `[client_test]`."
+   },
+   {
+    "flags": [
+     "--login-path"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Reads the login that `mysql_config_editor` saved under this name."
+   },
+   {
+    "flags": [
+     "--no-login-paths"
+    ],
+    "description": "Reads no saved logins."
+   }
+  ],
+  "docs": "https://dev.mysql.com/doc/refman/9.7/en/mysqlslap.html",
+  "verification": {
+   "status": "curated",
+   "source": "MySQL 9.7.4 source code",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "mysqlbinlog",
+  "title": "Read binary logs of MySQL",
+  "description": "Shows the changes in binary logs as statements. With them, you can restore a database up to a certain time.",
+  "synopsis": [
+   "mysqlbinlog [options] file..."
+  ],
+  "envs": [
+   "bash",
+   "powershell",
+   "cmd"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows",
+   "bsd"
+  ],
+  "implementation": "MySQL",
+  "category": "databases",
+  "combinable": true,
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "Binary log. With `-R`, its name on the server.",
+    "variadic": true
+   }
+  ],
+  "examples": [
+   {
+    "command": "mysqlbinlog --base64-output=DECODE-ROWS -v binlog.000042",
+    "description": "Show the changes readably."
+   },
+   {
+    "command": "mysqlbinlog --stop-datetime=\"2026-01-31 09:59:00\" binlog.000042 | mysql -u root -p",
+    "description": "Run all changes up to a mistake again."
+   }
+  ],
+  "mistakes": [
+   "Give all files in one call. With several calls, temporary tables get lost."
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "mysql",
+   "mysqldump"
+  ],
+  "options": [
+   {
+    "flags": [
+     "-?",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Shows the version."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Shows changed rows as readable statements. With `-vv`, also the types of the columns."
+   },
+   {
+    "flags": [
+     "--base64-output"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "How binary events are shown. `DECODE-ROWS` with `-v` shows only readable statements."
+   },
+   {
+    "flags": [
+     "-d",
+     "--database"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Only events of this database.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--start-datetime"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Starts at this time, for example `\"2026-01-31 08:00:00\"`."
+   },
+   {
+    "flags": [
+     "--stop-datetime"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Stops at this time. Good to restore up to a mistake."
+   },
+   {
+    "flags": [
+     "-j",
+     "--start-position"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Starts at this position.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--stop-position"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stops at this position."
+   },
+   {
+    "flags": [
+     "-o",
+     "--offset"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Skips this many events.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--include-gtids"
+    ],
+    "arg": "set",
+    "argType": "text",
+    "description": "Only these transactions."
+   },
+   {
+    "flags": [
+     "--exclude-gtids"
+    ],
+    "arg": "set",
+    "argType": "text",
+    "description": "All except these transactions."
+   },
+   {
+    "flags": [
+     "--skip-gtids"
+    ],
+    "description": "Leaves out the GTIDs, so that the server takes them for new transactions."
+   },
+   {
+    "flags": [
+     "-R",
+     "--read-from-remote-server"
+    ],
+    "description": "Reads the log from a server."
+   },
+   {
+    "flags": [
+     "--read-from-remote-source"
+    ],
+    "arg": "kind",
+    "argType": "name",
+    "description": "Reads the log like a replica: `BINLOG-DUMP-NON-GTIDS` or `BINLOG-DUMP-GTIDS`."
+   },
+   {
+    "flags": [
+     "--read-from-remote-master"
+    ],
+    "arg": "kind",
+    "argType": "name",
+    "description": "Old name of `--read-from-remote-source`."
+   },
+   {
+    "flags": [
+     "--raw"
+    ],
+    "description": "Saves the log as it is instead of showing statements. Only with `-R`.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--stop-never"
+    ],
+    "description": "Keeps waiting for new events. With `--raw`, a running backup."
+   },
+   {
+    "flags": [
+     "-t",
+     "--to-last-log"
+    ],
+    "description": "Goes on to the newest log. Only with `-R`."
+   },
+   {
+    "flags": [
+     "-r",
+     "--result-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Writes into this file. With `--raw`, the beginning of the file names.",
+    "attached": "also",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-D",
+     "--disable-log-bin"
+    ],
+    "description": "Writes a statement so that restoring does not go into the binary log again."
+   },
+   {
+    "flags": [
+     "-i",
+     "--idempotent"
+    ],
+    "description": "Restoring ignores missing or double rows."
+   },
+   {
+    "flags": [
+     "--rewrite-db"
+    ],
+    "arg": "\"old->new\"",
+    "argType": "text",
+    "description": "Changes the name of the database."
+   },
+   {
+    "flags": [
+     "-s",
+     "--short-form"
+    ],
+    "description": "Shows only the statements. Only for tests."
+   },
+   {
+    "flags": [
+     "-H",
+     "--hexdump"
+    ],
+    "description": "Also shows the bytes."
+   },
+   {
+    "flags": [
+     "-F",
+     "--force-if-open"
+    ],
+    "description": "Reads also a log that was not closed well. This is the default."
+   },
+   {
+    "flags": [
+     "-f",
+     "--force-read"
+    ],
+    "description": "Skips events that it does not know."
+   },
+   {
+    "flags": [
+     "-c",
+     "--verify-binlog-checksum"
+    ],
+    "description": "Checks the checksums."
+   },
+   {
+    "flags": [
+     "--print-table-metadata"
+    ],
+    "description": "Shows details of the tables."
+   },
+   {
+    "flags": [
+     "--require-row-format"
+    ],
+    "description": "Stops at events that are not in row format."
+   },
+   {
+    "flags": [
+     "--server-id"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Only events of this server."
+   },
+   {
+    "flags": [
+     "--server-id-bits"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many bits of the server number count."
+   },
+   {
+    "flags": [
+     "--connection-server-id"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Number under which it connects."
+   },
+   {
+    "flags": [
+     "--stop-never-slave-server-id"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Old option for `--connection-server-id`."
+   },
+   {
+    "flags": [
+     "-l",
+     "--local-load"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder for files of `LOAD DATA`.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--set-charset"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Writes `SET NAMES` with this character set."
+   },
+   {
+    "flags": [
+     "--binlog-row-event-max-size"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "Largest event with rows."
+   },
+   {
+    "flags": [
+     "--open-files-limit",
+     "--open_files_limit"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many files it can open."
+   },
+   {
+    "flags": [
+     "-h",
+     "--host"
+    ],
+    "arg": "host",
+    "argType": "host",
+    "description": "Computer on which the server runs. The default is `localhost`.",
+    "attached": "also",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-u",
+     "--user"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "User name. Without it, your system name is used.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-p",
+     "--password"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Password. The value must follow directly, without a space: `-psecret`. A password here is visible to others and stays in the history. With only `-p`, the program asks for it.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-P",
+     "--port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the server. The default is 3306.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-S",
+     "--socket"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Socket file for a connection on the same computer.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--protocol"
+    ],
+    "arg": "kind",
+    "argType": "name",
+    "description": "Kind of connection: `TCP`, `SOCKET`, `PIPE` or `MEMORY`."
+   },
+   {
+    "flags": [
+     "--shared-memory-base-name"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Name of the shared memory for the connection. Only for Windows."
+   },
+   {
+    "flags": [
+     "--bind-address"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Own address from which it connects."
+   },
+   {
+    "flags": [
+     "-C",
+     "--compress"
+    ],
+    "description": "Compresses the connection. Deprecated: use `--compression-algorithms`."
+   },
+   {
+    "flags": [
+     "--compression-algorithms"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Ways to compress the connection: `zstd`, `zlib` or `uncompressed`, separated by commas."
+   },
+   {
+    "flags": [
+     "--zstd-compression-level"
+    ],
+    "arg": "level",
+    "argType": "number",
+    "description": "How strongly `zstd` compresses, from 1 to 22."
+   },
+   {
+    "flags": [
+     "--character-sets-dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the character sets."
+   },
+   {
+    "flags": [
+     "--default-auth",
+     "--default_auth"
+    ],
+    "arg": "plugin",
+    "argType": "name",
+    "description": "Plugin for the login."
+   },
+   {
+    "flags": [
+     "--plugin-dir",
+     "--plugin_dir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the plugins of the client."
+   },
+   {
+    "flags": [
+     "--password1"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "First password, if the account needs several.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password2"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Second password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password3"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Third password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--server-public-key-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the public key of the server, to send the password safely without TLS."
+   },
+   {
+    "flags": [
+     "--get-server-public-key"
+    ],
+    "description": "Asks the server for its public key. Helps if `caching_sha2_password` refuses a login without TLS."
+   },
+   {
+    "flags": [
+     "--ssl-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "How the connection is encrypted: `DISABLED`, `PREFERRED` (default), `REQUIRED`, `VERIFY_CA` or `VERIFY_IDENTITY`. Only the last two check who the server is."
+   },
+   {
+    "flags": [
+     "--ssl-ca"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the certificate authority."
+   },
+   {
+    "flags": [
+     "--ssl-capath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with certificate authorities."
+   },
+   {
+    "flags": [
+     "--ssl-cert"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-key"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Secret key for the own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-cipher"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers up to TLS 1.2."
+   },
+   {
+    "flags": [
+     "--tls-ciphersuites"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers of TLS 1.3."
+   },
+   {
+    "flags": [
+     "--tls-version"
+    ],
+    "arg": "versions",
+    "argType": "text",
+    "description": "Allowed versions of TLS, for example `TLSv1.3`."
+   },
+   {
+    "flags": [
+     "--ssl-crl"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-crlpath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with files of revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-fips-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Rules of FIPS: `OFF`, `ON` or `STRICT`. Deprecated."
+   },
+   {
+    "flags": [
+     "--ssl-session-data"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with a saved TLS session, for a faster start."
+   },
+   {
+    "flags": [
+     "--ssl-session-data-continue-on-failed-reuse"
+    ],
+    "description": "Connects also if this session cannot be used again."
+   },
+   {
+    "flags": [
+     "--tls-sni-servername"
+    ],
+    "arg": "name",
+    "argType": "host",
+    "description": "Name of the server for TLS (SNI)."
+   },
+   {
+    "flags": [
+     "--plugin-authentication-kerberos-client-mode",
+     "--plugin_authentication_kerberos_client_mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Way of Kerberos on Windows: `SSPI` or `GSSAPI`."
+   },
+   {
+    "flags": [
+     "--debug-info"
+    ],
+    "description": "Shows memory and time at the end. Only in debug builds."
+   },
+   {
+    "flags": [
+     "-#",
+     "--debug"
+    ],
+    "arg": "options",
+    "argType": "text",
+    "description": "Writes a debug log. Only in debug builds.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--debug-check"
+    ],
+    "description": "Checks memory and open files at the end. Only in debug builds."
+   },
+   {
+    "flags": [
+     "--print-defaults"
+    ],
+    "description": "Shows the options that come from option files, and ends. Must be the first option."
+   },
+   {
+    "flags": [
+     "--no-defaults"
+    ],
+    "description": "Reads no option files. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads only this option file. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-extra-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads this option file too. Must be the first option. A password in it stays out of the history."
+   },
+   {
+    "flags": [
+     "--defaults-group-suffix"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Also reads sections with this ending, such as `[client_test]`."
+   },
+   {
+    "flags": [
+     "--login-path"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Reads the login that `mysql_config_editor` saved under this name."
+   },
+   {
+    "flags": [
+     "--no-login-paths"
+    ],
+    "description": "Reads no saved logins."
+   }
+  ],
+  "docs": "https://dev.mysql.com/doc/refman/9.7/en/mysqlbinlog.html",
+  "verification": {
+   "status": "curated",
+   "source": "MySQL 9.7.4 source code",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "mysql_config_editor",
+  "title": "Save logins for MySQL",
+  "description": "Saves user name and password in the hidden file `.mylogin.cnf`, so that they are not in commands. The file is only disguised, not safely encrypted.",
+  "synopsis": [
+   "mysql_config_editor [options] command [options]"
+  ],
+  "envs": [
+   "bash",
+   "powershell",
+   "cmd"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows",
+   "bsd"
+  ],
+  "implementation": "MySQL",
+  "category": "databases",
+  "combinable": true,
+  "args": [],
+  "examples": [
+   {
+    "command": "mysql_config_editor set --login-path=work --host=db.example.com --user=anna --password",
+    "description": "Save a login. It asks for the password."
+   },
+   {
+    "command": "mysql --login-path=work",
+    "description": "Use this login."
+   }
+  ],
+  "mistakes": [
+   "`--password` has no value here. The program asks for it."
+  ],
+  "risks": [],
+  "related": [
+   "mysql",
+   "mysqldump"
+  ],
+  "options": [
+   {
+    "flags": [
+     "-?",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Shows more."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Shows the version."
+   },
+   {
+    "flags": [
+     "-#",
+     "--debug"
+    ],
+    "arg": "options",
+    "argType": "text",
+    "description": "Writes a debug log. Only in debug builds.",
+    "attached": "only",
+    "optionalValue": true
+   }
+  ],
+  "docs": "https://dev.mysql.com/doc/refman/9.7/en/mysql-config-editor.html",
+  "verification": {
+   "status": "curated",
+   "source": "MySQL 9.7.4 source code",
+   "lastVerified": "2026-12-25"
+  },
+  "subcommands": {
+   "set": {
+    "description": "Saves a login.",
+    "risks": [
+     "file-modification",
+     "privacy"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-G",
+       "--login-path"
+      ],
+      "arg": "name",
+      "argType": "name",
+      "description": "Name of the login. The default is `client`.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-h",
+       "--host"
+      ],
+      "arg": "host",
+      "argType": "host",
+      "description": "Computer of the server.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-u",
+       "--user"
+      ],
+      "arg": "name",
+      "argType": "name",
+      "description": "User name.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-p",
+       "--password"
+      ],
+      "description": "Asks for the password. It has no value here."
+     },
+     {
+      "flags": [
+       "-S",
+       "--socket"
+      ],
+      "arg": "file",
+      "argType": "file",
+      "description": "Socket file.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-P",
+       "--port"
+      ],
+      "arg": "port",
+      "argType": "port",
+      "description": "Port.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-w",
+       "--warn"
+      ],
+      "description": "Asks before it replaces a login. This is the default."
+     },
+     {
+      "flags": [
+       "--skip-warn"
+      ],
+      "description": "Replaces a login without asking."
+     },
+     {
+      "flags": [
+       "-?",
+       "--help"
+      ],
+      "description": "Shows the help."
+     }
+    ]
+   },
+   "remove": {
+    "description": "Deletes a login, or only parts of it.",
+    "risks": [
+     "file-modification"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-G",
+       "--login-path"
+      ],
+      "arg": "name",
+      "argType": "name",
+      "description": "Name of the login. The default is `client`.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "-h",
+       "--host"
+      ],
+      "description": "Deletes only the computer."
+     },
+     {
+      "flags": [
+       "-u",
+       "--user"
+      ],
+      "description": "Deletes only the user name."
+     },
+     {
+      "flags": [
+       "-p",
+       "--password"
+      ],
+      "description": "Deletes only the password."
+     },
+     {
+      "flags": [
+       "-S",
+       "--socket"
+      ],
+      "description": "Deletes only the socket file."
+     },
+     {
+      "flags": [
+       "-P",
+       "--port"
+      ],
+      "description": "Deletes only the port."
+     },
+     {
+      "flags": [
+       "-w",
+       "--warn"
+      ],
+      "description": "Asks before it deletes the login `client`. This is the default."
+     },
+     {
+      "flags": [
+       "--skip-warn"
+      ],
+      "description": "Deletes it without asking."
+     },
+     {
+      "flags": [
+       "-?",
+       "--help"
+      ],
+      "description": "Shows the help."
+     }
+    ]
+   },
+   "print": {
+    "description": "Shows the saved logins. Passwords appear as `*****`.",
+    "risks": [
+     "read-only"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-G",
+       "--login-path"
+      ],
+      "arg": "name",
+      "argType": "name",
+      "description": "Name of the login. The default is `client`.",
+      "attached": "also"
+     },
+     {
+      "flags": [
+       "--all"
+      ],
+      "description": "Shows all logins."
+     },
+     {
+      "flags": [
+       "-?",
+       "--help"
+      ],
+      "description": "Shows the help."
+     }
+    ]
+   },
+   "reset": {
+    "description": "Deletes all saved logins.",
+    "risks": [
+     "data-loss"
+    ],
+    "options": [
+     {
+      "flags": [
+       "-?",
+       "--help"
+      ],
+      "description": "Shows the help."
+     }
+    ]
+   },
+   "help": {
+    "description": "Shows the help.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  }
+ },
+ {
+  "name": "mysql_secure_installation",
+  "title": "Make a new MySQL server safer",
+  "description": "Asks some questions: password for `root`, no anonymous users, no `root` from outside, no test database.",
+  "synopsis": [
+   "mysql_secure_installation [options]"
+  ],
+  "envs": [
+   "bash",
+   "powershell",
+   "cmd"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows",
+   "bsd"
+  ],
+  "implementation": "MySQL",
+  "category": "databases",
+  "args": [],
+  "examples": [
+   {
+    "command": "sudo mysql_secure_installation",
+    "description": "Start the questions."
+   }
+  ],
+  "mistakes": [
+   "On Debian and Ubuntu, `root` logs in through the system. Then the program needs `sudo`."
+  ],
+  "risks": [
+   "system-modification"
+  ],
+  "related": [
+   "mysql",
+   "mysqladmin"
+  ],
+  "options": [
+   {
+    "flags": [
+     "-?",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-D",
+     "--use-default"
+    ],
+    "description": "Asks nothing and uses good answers."
+   },
+   {
+    "flags": [
+     "-h",
+     "--host"
+    ],
+    "arg": "host",
+    "argType": "host",
+    "description": "Computer on which the server runs. The default is `localhost`.",
+    "attached": "also",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-u",
+     "--user"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "User name. Without it, your system name is used.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-p",
+     "--password"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Password. The value must follow directly, without a space: `-psecret`. A password here is visible to others and stays in the history. With only `-p`, the program asks for it.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-P",
+     "--port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the server. The default is 3306.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-S",
+     "--socket"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Socket file for a connection on the same computer.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--protocol"
+    ],
+    "arg": "kind",
+    "argType": "name",
+    "description": "Kind of connection: `TCP`, `SOCKET`, `PIPE` or `MEMORY`."
+   },
+   {
+    "flags": [
+     "-W",
+     "--pipe"
+    ],
+    "description": "Connects through a named pipe. Only for Windows."
+   },
+   {
+    "flags": [
+     "--shared-memory-base-name"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Name of the shared memory for the connection. Only for Windows."
+   },
+   {
+    "flags": [
+     "--password1"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "First password, if the account needs several.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password2"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Second password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--password3"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Third password.",
+    "attached": "only",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "--server-public-key-path"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the public key of the server, to send the password safely without TLS."
+   },
+   {
+    "flags": [
+     "--get-server-public-key"
+    ],
+    "description": "Asks the server for its public key. Helps if `caching_sha2_password` refuses a login without TLS."
+   },
+   {
+    "flags": [
+     "--ssl-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "How the connection is encrypted: `DISABLED`, `PREFERRED` (default), `REQUIRED`, `VERIFY_CA` or `VERIFY_IDENTITY`. Only the last two check who the server is."
+   },
+   {
+    "flags": [
+     "--ssl-ca"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the certificate authority."
+   },
+   {
+    "flags": [
+     "--ssl-capath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with certificate authorities."
+   },
+   {
+    "flags": [
+     "--ssl-cert"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-key"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Secret key for the own certificate."
+   },
+   {
+    "flags": [
+     "--ssl-cipher"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers up to TLS 1.2."
+   },
+   {
+    "flags": [
+     "--tls-ciphersuites"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers of TLS 1.3."
+   },
+   {
+    "flags": [
+     "--tls-version"
+    ],
+    "arg": "versions",
+    "argType": "text",
+    "description": "Allowed versions of TLS, for example `TLSv1.3`."
+   },
+   {
+    "flags": [
+     "--ssl-crl"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-crlpath"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with files of revoked certificates."
+   },
+   {
+    "flags": [
+     "--ssl-fips-mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Rules of FIPS: `OFF`, `ON` or `STRICT`. Deprecated."
+   },
+   {
+    "flags": [
+     "--ssl-session-data"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with a saved TLS session, for a faster start."
+   },
+   {
+    "flags": [
+     "--ssl-session-data-continue-on-failed-reuse"
+    ],
+    "description": "Connects also if this session cannot be used again."
+   },
+   {
+    "flags": [
+     "--tls-sni-servername"
+    ],
+    "arg": "name",
+    "argType": "host",
+    "description": "Name of the server for TLS (SNI)."
+   },
+   {
+    "flags": [
+     "--plugin-authentication-kerberos-client-mode",
+     "--plugin_authentication_kerberos_client_mode"
+    ],
+    "arg": "mode",
+    "argType": "name",
+    "description": "Way of Kerberos on Windows: `SSPI` or `GSSAPI`."
+   },
+   {
+    "flags": [
+     "--print-defaults"
+    ],
+    "description": "Shows the options that come from option files, and ends. Must be the first option."
+   },
+   {
+    "flags": [
+     "--no-defaults"
+    ],
+    "description": "Reads no option files. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads only this option file. Must be the first option."
+   },
+   {
+    "flags": [
+     "--defaults-extra-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads this option file too. Must be the first option. A password in it stays out of the history."
+   },
+   {
+    "flags": [
+     "--defaults-group-suffix"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Also reads sections with this ending, such as `[client_test]`."
+   }
+  ],
+  "docs": "https://dev.mysql.com/doc/refman/9.7/en/mysql-secure-installation.html",
+  "verification": {
+   "status": "curated",
+   "source": "MySQL 9.7.4 source code",
+   "lastVerified": "2026-12-25"
+  }
  }
 ]

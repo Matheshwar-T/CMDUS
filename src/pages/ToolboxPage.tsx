@@ -26,6 +26,7 @@ import { TUNNELS, fingerprint as keyPrint, readConfig, readKeys, tunnel, type Tu
 import { anyMode, describe, letters, modeCommands, modeNotes, octal, readList, simulate, umaskResult } from '../toolbox/chmod';
 import { TARGETS, build as buildCurl, convert as convertCurl, findExit, type Shell as CurlShell, type Target, type Wish } from '../toolbox/curl';
 import { LAYOUT_NAMES, checkConfig, keyName, keysOf, sessionScript } from '../toolbox/tmux';
+import { COLUMN_KINDS, RIGHTS, checkMysql, csvToInsert, findErrors, writeAccount, writeBackup, writeTable, type BackupWish } from '../toolbox/mysql';
 import { SITE_KINDS, checkNginx, writeSite, type Found as NginxFound, type Site, type SiteKind } from '../toolbox/nginx';
 import { checkUnit, clockText, cronToTimer, localClock, runs, writeUnits, type Plan, type Problem } from '../toolbox/systemd';
 import { buildNmap, careText, compareScans, readNmap, serviceName, TASKS as NMAP_TASKS, type Shell as NmapShell, type Wish as NmapWish } from '../toolbox/nmap';
@@ -51,7 +52,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'RegEx tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Chmod & permissions'], ['subnet', 'Subnet calculator'], ['curl', 'Curl: translate, build, errors'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['netstat', 'Netstat reader'], ['nginx', 'Nginx: write, check, locations'], ['nmap', 'Nmap: commands, results'], ['ssh', 'SSH tunnels, config, keys'], ['tmux', 'Tmux keys, config, sessions'], ['systemd', 'Systemd services, timers'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['netstat', 'Netstat reader'], ['nginx', 'Nginx: write, check, locations'], ['mysql', 'MySQL: tables, accounts, backups, errors'], ['nmap', 'Nmap: commands, results'], ['ssh', 'SSH tunnels, config, keys'], ['tmux', 'Tmux keys, config, sessions'], ['systemd', 'Systemd services, timers'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -1139,6 +1140,123 @@ function Nginx() {
     </div>
   );
 }
+const MYSQL_PARTS = { table: 'Write a table', account: 'Create an account with rights', backup: 'Save and restore a database', check: 'Check a statement or my.cnf', insert: 'Turn CSV into INSERT', error: 'What does this error mean?' };
+function Mysql() {
+  const [part, setPart] = useState<keyof typeof MYSQL_PARTS>('table');
+  const Part = { table: MysqlTable, account: MysqlAccount, backup: MysqlBackup, check: MysqlCheck, insert: MysqlInsert, error: MysqlErrors }[part];
+  return (
+    <div className="stack">
+      <label className="field">What do you need?<select value={part} onChange={e => setPart(e.target.value as keyof typeof MYSQL_PARTS)}>{Object.entries(MYSQL_PARTS).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label>
+      <Part />
+      <p className="muted">Everything stays in this browser. CMDUS does not connect to a database. The rules are those of MySQL 9.7. <Link to="/cheatsheets/mysql">MySQL cheat sheet</Link></p>
+    </div>
+  );
+}
+function MysqlTable() {
+  const [v, setV] = useState({ table: 'products', columns: 'name text(100) index\nprice money\nstatus (new, sold, gone) = new\ndescription long optional\nuser_id -> users', id: true, times: true });
+  const [r, bad] = useMemo(() => attempt(() => writeTable(v)), [v]);
+  return (
+    <>
+      <label className="field">Name of the table<input className="mono" value={v.table} spellCheck={false} onChange={e => setV({ ...v, table: e.target.value })} /></label>
+      <label className="field">Columns, one in each line<textarea rows={7} value={v.columns} spellCheck={false} onChange={e => setV({ ...v, columns: e.target.value })} /></label>
+      <div className="row">
+        <label><input type="checkbox" checked={v.id} onChange={e => setV({ ...v, id: e.target.checked })} /> Number as main key (<code>id</code>)</label>
+        <label><input type="checkbox" checked={v.times} onChange={e => setV({ ...v, times: e.target.checked })} /> Times of creation and change</label>
+      </div>
+      <Err msg={bad} />
+      {r && COPY_UNIT(r, 'mysql')}
+      <details className="card"><summary>How to write a column</summary>
+        <p>Write the name and the kind. After them can stand <code>optional</code>, <code>unique</code>, <code>index</code> or <code>= value</code>.</p>
+        <div className="table-wrap"><table><thead><tr><th>Kind</th><th>Meaning</th><th>In MySQL</th></tr></thead><tbody>
+          {Object.entries(COLUMN_KINDS).map(([k, [type, text]]) => <tr key={k}><td><code>{k}</code></td><td><InlineMarkdown source={text} /></td><td><code>{type}</code></td></tr>)}
+          <tr><td><code>text(50)</code></td><td>text up to a length</td><td><code>VARCHAR(50)</code></td></tr>
+          <tr><td><code>(a, b, c)</code></td><td>one of these texts</td><td><code>ENUM</code></td></tr>
+          <tr><td><code>{'user_id -> users'}</code></td><td>number of a row in another table</td><td><code>FOREIGN KEY</code></td></tr>
+        </tbody></table></div>
+      </details>
+    </>
+  );
+}
+function MysqlAccount() {
+  const [v, setV] = useState({ user: 'shop_app', host: 'localhost', database: 'shop', rights: 'write' });
+  const [r, bad] = useMemo(() => attempt(() => writeAccount(v)), [v]);
+  return (
+    <>
+      <label className="field">User name<input className="mono" value={v.user} spellCheck={false} onChange={e => setV({ ...v, user: e.target.value })} /></label>
+      <label className="field">From which computer (<code>%</code> means from everywhere)<input className="mono" value={v.host} spellCheck={false} onChange={e => setV({ ...v, host: e.target.value })} /></label>
+      <label className="field">Database<input className="mono" value={v.database} spellCheck={false} onChange={e => setV({ ...v, database: e.target.value })} /></label>
+      <label className="field">Rights<select value={v.rights} onChange={e => setV({ ...v, rights: e.target.value })}>{Object.entries(RIGHTS).map(([k, [, t]]) => <option key={k} value={k}>{t}</option>)}</select></label>
+      <Err msg={bad} />
+      {r && COPY_UNIT(r, 'mysql')}
+      {v.host.trim() === '%' && <p className="diag warning">Everyone who reaches the server can try to log in. A part of the network such as <code>192.168.1.%</code> is safer.</p>}
+      <p className="muted">MySQL makes a random password and shows it once. Save it then. CMDUS never asks for a password.</p>
+    </>
+  );
+}
+function MysqlBackup() {
+  const [v, setV] = useState<BackupWish>({ database: 'shop', user: 'root', host: '', content: 'all', compress: true });
+  const [r, bad] = useMemo(() => attempt(() => writeBackup(v)), [v]);
+  return (
+    <>
+      <label className="field">Database<input className="mono" value={v.database} spellCheck={false} onChange={e => setV({ ...v, database: e.target.value })} /></label>
+      <label className="field">User name<input className="mono" value={v.user} spellCheck={false} onChange={e => setV({ ...v, user: e.target.value })} /></label>
+      <label className="field">Server (can stay empty: this computer)<input className="mono" value={v.host} spellCheck={false} onChange={e => setV({ ...v, host: e.target.value })} /></label>
+      <label className="field">What to save<select value={v.content} onChange={e => setV({ ...v, content: e.target.value as BackupWish['content'] })}><option value="all">Everything</option><option value="structure">Only the structure</option><option value="rows">Only the rows</option></select></label>
+      <div className="row"><label><input type="checkbox" checked={v.compress} onChange={e => setV({ ...v, compress: e.target.checked })} /> Compress with gzip</label></div>
+      <Err msg={bad} />
+      {r && <>
+        <div className="card stack"><b>Save</b>{COPY_UNIT(r.save, 'bash')}</div>
+        <div className="card stack"><b>Restore</b>{COPY_UNIT(r.restore, 'bash')}{v.content !== 'rows' && <p className="diag warning">Restoring replaces tables with the same name in <code>{v.database}</code>.</p>}</div>
+        <p className="muted">The commands are for Bash. They ask for the password. Test a backup by restoring it into another database.</p>
+      </>}
+    </>
+  );
+}
+function MysqlCheck() {
+  const [t, setT] = useState("SELECT u.name, COUNT(*) AS orders\nFROM users u\nJOIN orders o ON o.user_id = u.id\nWHERE COUNT(*) > 3 AND u.city = NULL\nGROUP BY name\nLIMIT 10;");
+  const [r, bad] = useMemo(() => attempt(() => checkMysql(t)), [t]);
+  const wrong = r?.filter(p => p.severity === 'error').length ?? 0;
+  return (
+    <>
+      <label className="field">Statements or option file<textarea rows={10} value={t} spellCheck={false} onChange={e => setT(e.target.value)} /></label>
+      <Err msg={bad} />
+      {r && <>
+        <p role="status">{wrong ? `${wrong} ${wrong === 1 ? 'error' : 'errors'} found.` : 'No errors found.'}</p>
+        {r.length > 0 && <MysqlTableOf head={['Line', 'Hint']} rows={r.slice(0, 200).map(p => [String(p.line), `**${SSH_MARK[p.severity]}:** ${p.message}`])} />}
+        <p className="muted">CMDUS does not know your tables and columns. To test a statement safely, put <code>EXPLAIN</code> before it, or run it between <code>START TRANSACTION</code> and <code>ROLLBACK</code>.</p>
+        {t.length <= 20000 && <div className="row"><Link className="btn" to={`/explain?c=${encodeURIComponent(t)}&env=mysql`}>Explain each word</Link></div>}
+      </>}
+    </>
+  );
+}
+function MysqlTableOf({ head, rows }: { head: string[]; rows: string[][] }) {
+  return <div className="table-wrap"><table><thead><tr>{head.map(h => <th key={h}>{h}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, k) => <td key={k}><InlineMarkdown source={c} /></td>)}</tr>)}</tbody></table></div>;
+}
+function MysqlInsert() {
+  const [t, setT] = useState("name,price,code\nTea,3.50,007\nAnna's cake,12,\n"), [table, setTable] = useState('products'), [sep, setSep] = useState(',');
+  const [r, bad] = useMemo(() => attempt(() => csvToInsert(t, table, sep)), [t, table, sep]);
+  return (
+    <>
+      <label className="field">CSV with the names of the columns in the first line<textarea rows={6} value={t} spellCheck={false} onChange={e => setT(e.target.value)} /></label>
+      <label className="field">Table<input className="mono" value={table} spellCheck={false} onChange={e => setTable(e.target.value)} /></label>
+      <label className="field">Separator<select value={sep} onChange={e => setSep(e.target.value)}><option value=",">Comma</option><option value=";">Semicolon</option><option value={'\t'}>Tab</option></select></label>
+      <Err msg={bad} />
+      {r && COPY_UNIT(r, 'mysql')}
+      <p className="muted">Empty cells become <code>NULL</code>. Large files are faster with <code>mysqlimport</code> or <code>LOAD DATA</code>.</p>
+    </>
+  );
+}
+function MysqlErrors() {
+  const [q, setQ] = useState("ERROR 1045 (28000): Access denied for user 'anna'@'localhost' (using password: YES)");
+  const r = useMemo(() => findErrors(q), [q]);
+  return (
+    <>
+      <label className="field">Number, message or words<input className="mono" value={q} spellCheck={false} onChange={e => setQ(e.target.value)} /></label>
+      <p role="status">{r.length} {r.length === 1 ? 'error' : 'errors'}</p>
+      {r.length ? <MysqlTableOf head={['Number', 'Meaning', 'What helps']} rows={r.map(e => [`\`${e.number}\``, e.title, e.help])} /> : <p className="muted">CMDUS knows only the most common errors. The server explains others with <code>perror</code> and the number.</p>}
+    </>
+  );
+}
 function NginxWriter() {
   const [v, setV] = useState<Site>({ kind: 'proxy', names: 'example.com www.example.com', folder: '/var/www/example.com', target: '127.0.0.1:3000', to: 'https://example.org', https: true, websocket: false, compress: true, cache: true, password: false, upload: '' });
   const [r, bad] = useMemo(() => attempt(() => { const f = writeSite(v); return { ...f, problems: checkNginx(f.text).filter(p => p.severity !== 'info') }; }), [v]);
@@ -1447,7 +1565,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, curl: Curl, subnet: Subnet, netcat: Netcat, sed: Sed, netstat: Netstat, nginx: Nginx, nmap: Nmap, ssh: Ssh, tmux: Tmux, systemd: Systemd, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, curl: Curl, subnet: Subnet, netcat: Netcat, sed: Sed, netstat: Netstat, nginx: Nginx, mysql: Mysql, nmap: Nmap, ssh: Ssh, tmux: Tmux, systemd: Systemd, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

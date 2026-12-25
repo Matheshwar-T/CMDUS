@@ -262555,5 +262555,1523 @@
    "source": "MySQL 9.7.4 source code",
    "lastVerified": "2026-12-25"
   }
+ },
+ {
+  "name": "redis-cli",
+  "title": "Talk to a Redis server",
+  "description": "Sends commands to Redis, or opens a prompt for them. It also measures the server, copies its data and manages clusters.",
+  "synopsis": [
+   "redis-cli [options] [command [argument]...]"
+  ],
+  "envs": [
+   "bash",
+   "powershell",
+   "cmd"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows",
+   "bsd"
+  ],
+  "implementation": "Redis",
+  "category": "databases",
+  "combinable": false,
+  "programArgs": true,
+  "options": [
+   {
+    "flags": [
+     "-h"
+    ],
+    "arg": "host",
+    "argType": "host",
+    "description": "Computer on which the server runs. The default is `127.0.0.1`.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the server. The default is 6379."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Socket file for a connection on the same computer."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Address of the server: `redis://user:password@host:port/database`, or `rediss://` with TLS.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long it waits for the connection."
+   },
+   {
+    "flags": [
+     "-a",
+     "--pass"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Password. Others can see it in the list of processes. Better use `--askpass` or the variable `REDISCLI_AUTH`."
+   },
+   {
+    "flags": [
+     "--user"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "User name. Needs a password too."
+   },
+   {
+    "flags": [
+     "--askpass"
+    ],
+    "description": "Asks for the password."
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Repeats the command so many times. `-1` repeats it for ever."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Pause between the repetitions, for example `0.1`. Also for `--scan`, `--stat` and `--bigkeys`."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Number of the database. The default is 0."
+   },
+   {
+    "flags": [
+     "--name"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Name of this connection for `CLIENT LIST`."
+   },
+   {
+    "flags": [
+     "-2"
+    ],
+    "description": "Uses version 2 of the protocol."
+   },
+   {
+    "flags": [
+     "-3"
+    ],
+    "description": "Uses version 3 of the protocol."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Takes the last argument of the command from the standard input."
+   },
+   {
+    "flags": [
+     "-X"
+    ],
+    "arg": "word",
+    "argType": "text",
+    "description": "Puts the standard input in place of this word in the command."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between the parts of an answer with `--raw`. The default is a new line."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text between answers with `--raw`. The default is a new line."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "description": "For a cluster: goes to the right node by itself (`MOVED` and `ASK`)."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "description": "Ends with an error code if the command fails. For scripts."
+   },
+   {
+    "flags": [
+     "-4"
+    ],
+    "description": "Prefers IPv4."
+   },
+   {
+    "flags": [
+     "-6"
+    ],
+    "description": "Prefers IPv6."
+   },
+   {
+    "flags": [
+     "--tls"
+    ],
+    "description": "Encrypts the connection with TLS."
+   },
+   {
+    "flags": [
+     "--sni"
+    ],
+    "arg": "name",
+    "argType": "host",
+    "description": "Name of the server for TLS (SNI). The certificate must have this name."
+   },
+   {
+    "flags": [
+     "--cacert"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the certificate authority."
+   },
+   {
+    "flags": [
+     "--cacertdir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with certificate authorities."
+   },
+   {
+    "flags": [
+     "--insecure"
+    ],
+    "description": "Does not check the certificate. Anybody in between can read everything.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--no-verify-hostname"
+    ],
+    "description": "Checks the certificate, but not its name."
+   },
+   {
+    "flags": [
+     "--tls-expected-peer-name"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Names that the certificate must have."
+   },
+   {
+    "flags": [
+     "--cert"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Own certificate."
+   },
+   {
+    "flags": [
+     "--key"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Secret key for the own certificate."
+   },
+   {
+    "flags": [
+     "--tls-ciphers"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers up to TLS 1.2."
+   },
+   {
+    "flags": [
+     "--tls-ciphersuites"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers of TLS 1.3."
+   },
+   {
+    "flags": [
+     "--tls-groups"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed groups for the key exchange."
+   },
+   {
+    "flags": [
+     "--raw"
+    ],
+    "description": "Shows answers without quotes and types. This is the default if the output goes into a file or program."
+   },
+   {
+    "flags": [
+     "--no-raw"
+    ],
+    "description": "Shows quotes and types, also if the output goes into a file or program."
+   },
+   {
+    "flags": [
+     "--quoted-input"
+    ],
+    "description": "Reads escapes such as `\\x00` in the arguments."
+   },
+   {
+    "flags": [
+     "--csv"
+    ],
+    "description": "Shows answers as CSV."
+   },
+   {
+    "flags": [
+     "--json"
+    ],
+    "description": "Shows answers as JSON."
+   },
+   {
+    "flags": [
+     "--quoted-json"
+    ],
+    "description": "Shows answers as JSON with only ASCII signs."
+   },
+   {
+    "flags": [
+     "--show-pushes"
+    ],
+    "arg": "yes",
+    "argType": "text",
+    "description": "If messages of the server are shown: `yes` or `no`."
+   },
+   {
+    "flags": [
+     "--stat"
+    ],
+    "description": "Shows memory, clients and requests again and again.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--latency"
+    ],
+    "description": "Measures again and again how long the server needs to answer.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--latency-history"
+    ],
+    "description": "Measures the delay and shows a new line every 15 seconds.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--latency-percentiles"
+    ],
+    "arg": "numbers",
+    "argType": "text",
+    "description": "Also shows these percentiles, for example `50,99,99.9`."
+   },
+   {
+    "flags": [
+     "--latency-dist"
+    ],
+    "description": "Shows the delays as colors.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--mono"
+    ],
+    "description": "Uses gray instead of colors for `--latency-dist`."
+   },
+   {
+    "flags": [
+     "--vset-recall"
+    ],
+    "arg": "key",
+    "argType": "name",
+    "description": "Tests how exact the search in a vector set is."
+   },
+   {
+    "flags": [
+     "--vset-recall-count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many hits each search has."
+   },
+   {
+    "flags": [
+     "--vset-recall-ef"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Effort of the search. The default is 500."
+   },
+   {
+    "flags": [
+     "--vset-recall-ele"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "From how many elements each test vector is made."
+   },
+   {
+    "flags": [
+     "--lru-test"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Tests a cache with so many keys. It writes keys!",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--replica",
+     "--slave"
+    ],
+    "description": "Acts as a replica and shows all writes of the server.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--rdb"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Copies the data of the server into a local snapshot file. `-` writes to the standard output.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--functions-rdb"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Copies only the functions into a file."
+   },
+   {
+    "flags": [
+     "--pipe"
+    ],
+    "description": "Sends commands from the standard input, all at once. For large amounts.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--pipe-timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long `--pipe` waits for the last answer. `0` waits for ever."
+   },
+   {
+    "flags": [
+     "--bigkeys"
+    ],
+    "description": "Finds the keys with the most elements. Goes through all keys, without blocking the server.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--memkeys"
+    ],
+    "description": "Finds the keys that need the most memory.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--memkeys-samples"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Like `--memkeys`, and looks at so many elements of each key."
+   },
+   {
+    "flags": [
+     "--keystats"
+    ],
+    "description": "Shows sizes and lengths of the keys, like `--bigkeys` and `--memkeys` together.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--keystats-samples"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Like `--keystats`, and looks at so many elements of each key."
+   },
+   {
+    "flags": [
+     "--cursor"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Continues `--keystats` at this place."
+   },
+   {
+    "flags": [
+     "--top"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many keys `--keystats` shows. The default is 10."
+   },
+   {
+    "flags": [
+     "--hotkeys"
+    ],
+    "description": "Finds the keys that are used most. Needs a `maxmemory-policy` with `lfu`.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--scan"
+    ],
+    "description": "Lists all keys with `SCAN`, without blocking the server.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   {
+    "flags": [
+     "--pattern"
+    ],
+    "arg": "pattern",
+    "argType": "text",
+    "description": "Only keys that fit, for `--scan`, `--bigkeys`, `--memkeys`, `--keystats` and `--hotkeys`."
+   },
+   {
+    "flags": [
+     "--quoted-pattern"
+    ],
+    "arg": "pattern",
+    "argType": "text",
+    "description": "Like `--pattern`, with escapes."
+   },
+   {
+    "flags": [
+     "--count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "About how many keys each step checks. The default is 10."
+   },
+   {
+    "flags": [
+     "--intrinsic-latency"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Measures the delays of this computer itself. Run it on the server."
+   },
+   {
+    "flags": [
+     "--eval"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Runs the Lua script in this file. Then come the keys, a comma with spaces around it, and the values."
+   },
+   {
+    "flags": [
+     "--ldb"
+    ],
+    "description": "With `--eval`: starts the debugger. Changes are dropped."
+   },
+   {
+    "flags": [
+     "--ldb-sync-mode"
+    ],
+    "description": "With `--eval`: starts the debugger directly on the server. The server blocks, and changes stay."
+   },
+   {
+    "flags": [
+     "--cluster"
+    ],
+    "arg": "action",
+    "argType": "text",
+    "description": "Manages a cluster: `create`, `check`, `info`, `fix`, `reshard`, `rebalance`, `add-node`, `del-node`, `call`, `set-timeout`, `import`, `backup` or `help`."
+   },
+   {
+    "flags": [
+     "--cluster-replicas"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "With `create`: replicas for each master."
+   },
+   {
+    "flags": [
+     "--cluster-search-multiple-owners"
+    ],
+    "description": "With `check` and `fix`: finds hash slots that several nodes claim."
+   },
+   {
+    "flags": [
+     "--cluster-fix-with-unreachable-masters"
+    ],
+    "description": "With `fix`: also repairs if masters are down. Data can be lost.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "--cluster-from"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "With `reshard`: IDs of the nodes that give slots, or `all`. With `import`: address of the old server."
+   },
+   {
+    "flags": [
+     "--cluster-to"
+    ],
+    "arg": "node",
+    "argType": "name",
+    "description": "With `reshard`: ID of the node that gets the slots."
+   },
+   {
+    "flags": [
+     "--cluster-slots"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "With `reshard`: how many slots move."
+   },
+   {
+    "flags": [
+     "--cluster-yes"
+    ],
+    "description": "Answers all questions with yes."
+   },
+   {
+    "flags": [
+     "--cluster-timeout"
+    ],
+    "arg": "milliseconds",
+    "argType": "number",
+    "description": "Time limit for moving keys."
+   },
+   {
+    "flags": [
+     "--cluster-pipeline"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many keys move at a time. The default is 10."
+   },
+   {
+    "flags": [
+     "--cluster-replace"
+    ],
+    "description": "Replaces keys that exist in the target."
+   },
+   {
+    "flags": [
+     "--cluster-weight"
+    ],
+    "arg": "weights",
+    "argType": "text",
+    "description": "With `rebalance`: share of nodes, as `node=weight`."
+   },
+   {
+    "flags": [
+     "--cluster-use-empty-masters"
+    ],
+    "description": "With `rebalance`: also gives slots to masters without any."
+   },
+   {
+    "flags": [
+     "--cluster-simulate"
+    ],
+    "description": "With `rebalance`: only shows what would happen."
+   },
+   {
+    "flags": [
+     "--cluster-threshold"
+    ],
+    "arg": "percent",
+    "argType": "number",
+    "description": "With `rebalance`: acts only if the difference is larger. The default is 2 percent."
+   },
+   {
+    "flags": [
+     "--cluster-slave"
+    ],
+    "description": "With `add-node`: the new node becomes a replica."
+   },
+   {
+    "flags": [
+     "--cluster-master-id"
+    ],
+    "arg": "node",
+    "argType": "name",
+    "description": "With `add-node`: ID of the master for the new replica."
+   },
+   {
+    "flags": [
+     "--cluster-only-masters"
+    ],
+    "description": "With `call`: only on masters."
+   },
+   {
+    "flags": [
+     "--cluster-only-replicas"
+    ],
+    "description": "With `call`: only on replicas."
+   },
+   {
+    "flags": [
+     "--cluster-from-user"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "With `import`: user name on the old server."
+   },
+   {
+    "flags": [
+     "--cluster-from-pass"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "With `import`: password on the old server."
+   },
+   {
+    "flags": [
+     "--cluster-from-askpass"
+    ],
+    "description": "With `import`: asks for the password of the old server."
+   },
+   {
+    "flags": [
+     "--cluster-copy"
+    ],
+    "description": "With `import`: keeps the keys on the old server too."
+   },
+   {
+    "flags": [
+     "--verbose"
+    ],
+    "description": "Shows more."
+   },
+   {
+    "flags": [
+     "--no-auth-warning"
+    ],
+    "description": "Does not warn about a password in the command."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "command",
+    "type": "any",
+    "description": "Command for Redis.",
+    "optional": true,
+    "variadic": true
+   }
+  ],
+  "examples": [
+   {
+    "command": "redis-cli -h 10.0.0.5 --askpass",
+    "description": "Open a prompt on another server. It asks for the password."
+   },
+   {
+    "command": "redis-cli --scan --pattern \"session:*\"",
+    "description": "List keys without blocking the server."
+   },
+   {
+    "command": "redis-cli -n 2 GET user:1",
+    "description": "Read a key from database 2."
+   },
+   {
+    "command": "redis-cli --bigkeys -i 0.1",
+    "description": "Find large keys, with short pauses."
+   },
+   {
+    "command": "redis-cli --cluster check 10.0.0.1:6379",
+    "description": "Check a cluster."
+   }
+  ],
+  "mistakes": [
+   "`-a password` is visible in the list of processes and stays in the history. Use `--askpass` or `REDISCLI_AUTH`.",
+   "`redis-cli KEYS \"*\"` blocks a busy server. Use `--scan`.",
+   "Quote `*` and `?`. Otherwise the shell replaces them with file names."
+  ],
+  "risks": [],
+  "related": [
+   "redis-server",
+   "redis-benchmark",
+   "nc"
+  ],
+  "docs": "https://redis.io/docs/latest/develop/tools/cli/",
+  "verification": {
+   "status": "curated",
+   "source": "Redis 8.12.2 source code",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "redis-server",
+  "title": "Start a Redis server",
+  "description": "Starts Redis, a database in memory. Every setting of `redis.conf` can also stand in the command, with `--` before it.",
+  "synopsis": [
+   "redis-server [file] [--setting value]... [-]"
+  ],
+  "envs": [
+   "bash",
+   "powershell",
+   "cmd"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows",
+   "bsd"
+  ],
+  "implementation": "Redis",
+  "category": "databases",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "--sentinel"
+    ],
+    "description": "Runs as Redis Sentinel."
+   },
+   {
+    "flags": [
+     "--test-memory"
+    ],
+    "arg": "megabytes",
+    "argType": "number",
+    "description": "Tests the memory of the computer, and ends."
+   },
+   {
+    "flags": [
+     "--check-system"
+    ],
+    "description": "Checks if Linux is set up well for Redis, and ends."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File with settings (`redis.conf`). `-` reads them from the standard input.",
+    "optional": true,
+    "variadic": true
+   }
+  ],
+  "examples": [
+   {
+    "command": "redis-server",
+    "description": "Start with the default settings."
+   },
+   {
+    "command": "redis-server /etc/redis/redis.conf",
+    "description": "Start with a file of settings."
+   },
+   {
+    "command": "redis-server --port 6380 --maxmemory 256mb --maxmemory-policy allkeys-lru",
+    "description": "Start a small cache on another port."
+   },
+   {
+    "command": "redis-server --save \"\" --appendonly no",
+    "description": "Start without saving anything to disk."
+   }
+  ],
+  "mistakes": [
+   "The file must come first. Settings behind it count more than the file.",
+   "Without a password, do not make the server reachable from the network."
+  ],
+  "risks": [],
+  "related": [
+   "redis-cli",
+   "redis-sentinel",
+   "systemctl"
+  ],
+  "docs": "https://redis.io/docs/latest/operate/oss_and_stack/management/config/",
+  "verification": {
+   "status": "curated",
+   "source": "Redis 8.12.2 source code",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "redis-sentinel",
+  "title": "Start Redis Sentinel",
+  "description": "Starts a watcher that makes a replica the new master if the master is down. The same as `redis-server file --sentinel`.",
+  "synopsis": [
+   "redis-sentinel file [--setting value]..."
+  ],
+  "envs": [
+   "bash",
+   "powershell",
+   "cmd"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows",
+   "bsd"
+  ],
+  "implementation": "Redis",
+  "category": "databases",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "--test-memory"
+    ],
+    "arg": "megabytes",
+    "argType": "number",
+    "description": "Tests the memory of the computer, and ends."
+   },
+   {
+    "flags": [
+     "--check-system"
+    ],
+    "description": "Checks if Linux is set up well for Redis, and ends."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "File with settings (`sentinel.conf`). Sentinel must be able to write into it.",
+    "optional": true,
+    "variadic": true
+   }
+  ],
+  "examples": [
+   {
+    "command": "redis-sentinel /etc/redis/sentinel.conf",
+    "description": "Start Sentinel."
+   }
+  ],
+  "mistakes": [
+   "Sentinel needs a file, and the right to write into it.",
+   "Use at least three Sentinels on different computers."
+  ],
+  "risks": [],
+  "related": [
+   "redis-server",
+   "redis-cli"
+  ],
+  "docs": "https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/",
+  "verification": {
+   "status": "curated",
+   "source": "Redis 8.12.2 source code",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "redis-benchmark",
+  "title": "Measure the speed of Redis",
+  "description": "Sends very many requests to a Redis server and shows how many it handles. It writes test keys.",
+  "synopsis": [
+   "redis-benchmark [options] [command [argument]...]"
+  ],
+  "envs": [
+   "bash",
+   "powershell",
+   "cmd"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows",
+   "bsd"
+  ],
+  "implementation": "Redis",
+  "category": "databases",
+  "combinable": false,
+  "programArgs": true,
+  "options": [
+   {
+    "flags": [
+     "-h"
+    ],
+    "arg": "host",
+    "argType": "host",
+    "description": "Computer on which the server runs. The default is `127.0.0.1`.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the server. The default is 6379."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Socket file for a connection on the same computer."
+   },
+   {
+    "flags": [
+     "-u"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Address of the server: `redis://user:password@host:port/database`, or `rediss://` with TLS.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-a"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Password."
+   },
+   {
+    "flags": [
+     "--user"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "User name. Needs `-a`."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Number of connections. The default is 50."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Number of requests. The default is 100000."
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "Size of each value in bytes. The default is 3."
+   },
+   {
+    "flags": [
+     "--dbnum"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Number of the database."
+   },
+   {
+    "flags": [
+     "-3"
+    ],
+    "description": "Uses version 3 of the protocol."
+   },
+   {
+    "flags": [
+     "--threads"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Number of threads."
+   },
+   {
+    "flags": [
+     "--cluster"
+    ],
+    "description": "Tests a cluster."
+   },
+   {
+    "flags": [
+     "--enable-tracking"
+    ],
+    "description": "Turns on `CLIENT TRACKING` first."
+   },
+   {
+    "flags": [
+     "-k"
+    ],
+    "arg": "1",
+    "argType": "number",
+    "description": "`1` keeps connections open (default), `0` opens a new one for each request."
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Uses random keys out of so many. It replaces `__rand_int__` in a command."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Sends so many requests at a time. The default is 1."
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "description": "Shows only requests per second."
+   },
+   {
+    "flags": [
+     "--precision"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Decimal places of the delays."
+   },
+   {
+    "flags": [
+     "--csv"
+    ],
+    "description": "Shows the results as CSV."
+   },
+   {
+    "flags": [
+     "-l"
+    ],
+    "description": "Runs for ever."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "arg": "tests",
+    "argType": "text",
+    "description": "Only these tests, separated by commas, for example `set,get`."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Only opens connections that do nothing."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Takes the last argument of the command from the standard input."
+   },
+   {
+    "flags": [
+     "--seed"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Start for the random numbers, for equal runs."
+   },
+   {
+    "flags": [
+     "--tls"
+    ],
+    "description": "Encrypts the connection with TLS."
+   },
+   {
+    "flags": [
+     "--sni"
+    ],
+    "arg": "name",
+    "argType": "host",
+    "description": "Name of the server for TLS (SNI). The certificate must have this name."
+   },
+   {
+    "flags": [
+     "--cacert"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "File with the certificate authority."
+   },
+   {
+    "flags": [
+     "--cacertdir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with certificate authorities."
+   },
+   {
+    "flags": [
+     "--insecure"
+    ],
+    "description": "Does not check the certificate. Anybody in between can read everything.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--no-verify-hostname"
+    ],
+    "description": "Checks the certificate, but not its name."
+   },
+   {
+    "flags": [
+     "--tls-expected-peer-name"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Names that the certificate must have."
+   },
+   {
+    "flags": [
+     "--cert"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Own certificate."
+   },
+   {
+    "flags": [
+     "--key"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Secret key for the own certificate."
+   },
+   {
+    "flags": [
+     "--tls-ciphers"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers up to TLS 1.2."
+   },
+   {
+    "flags": [
+     "--tls-ciphersuites"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed ciphers of TLS 1.3."
+   },
+   {
+    "flags": [
+     "--tls-groups"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Allowed groups for the key exchange."
+   },
+   {
+    "flags": [
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "command",
+    "type": "any",
+    "description": "Command for Redis that is measured.",
+    "optional": true,
+    "variadic": true
+   }
+  ],
+  "examples": [
+   {
+    "command": "redis-benchmark -q -n 100000",
+    "description": "Run all tests and show only the speed."
+   },
+   {
+    "command": "redis-benchmark -t set,get -n 100000 -P 16 -q",
+    "description": "Test `SET` and `GET`, with 16 requests at a time."
+   },
+   {
+    "command": "redis-benchmark -n 10000 -r 1000 LPUSH mylist __rand_int__",
+    "description": "Measure a command of your own."
+   }
+  ],
+  "mistakes": [
+   "Do not test a server that people use: it gets slow, and test keys stay in it."
+  ],
+  "risks": [],
+  "related": [
+   "redis-cli",
+   "redis-server"
+  ],
+  "docs": "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/benchmarks/",
+  "verification": {
+   "status": "curated",
+   "source": "Redis 8.12.2 source code",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "redis-check-aof",
+  "title": "Check an append-only file",
+  "description": "Checks the append-only file of Redis and can repair its end.",
+  "synopsis": [
+   "redis-check-aof [--fix | --truncate-to-timestamp time] file"
+  ],
+  "envs": [
+   "bash",
+   "powershell",
+   "cmd"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows",
+   "bsd"
+  ],
+  "implementation": "Redis",
+  "category": "databases",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "--fix"
+    ],
+    "description": "Cuts off the damaged end. Everything after the damage is lost. Make a copy first.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "--truncate-to-timestamp"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Cuts off everything after this moment in Unix seconds. Make a copy first.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "Append-only file, or its list of files (`.manifest`).",
+    "optional": true
+   }
+  ],
+  "examples": [
+   {
+    "command": "redis-check-aof appendonlydir/appendonly.aof.manifest",
+    "description": "Only check."
+   },
+   {
+    "command": "redis-check-aof --fix appendonlydir/appendonly.aof.manifest",
+    "description": "Repair the end of the file."
+   }
+  ],
+  "mistakes": [
+   "Stop the server first, and copy the folder."
+  ],
+  "risks": [],
+  "related": [
+   "redis-server",
+   "redis-check-rdb"
+  ],
+  "docs": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/",
+  "verification": {
+   "status": "curated",
+   "source": "Redis 8.12.2 source code",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "redis-check-rdb",
+  "title": "Check a snapshot",
+  "description": "Checks a snapshot file of Redis. It repairs nothing.",
+  "synopsis": [
+   "redis-check-rdb file"
+  ],
+  "envs": [
+   "bash",
+   "powershell",
+   "cmd"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "windows",
+   "bsd"
+  ],
+  "implementation": "Redis",
+  "category": "databases",
+  "combinable": false,
+  "options": [
+   {
+    "flags": [
+     "-v",
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "Snapshot file, usually `dump.rdb`.",
+    "optional": true
+   }
+  ],
+  "examples": [
+   {
+    "command": "redis-check-rdb /var/lib/redis/dump.rdb",
+    "description": "Check a snapshot."
+   }
+  ],
+  "mistakes": [
+   "A file that is damaged cannot be repaired. Use an older snapshot."
+  ],
+  "risks": [],
+  "related": [
+   "redis-server",
+   "redis-check-aof"
+  ],
+  "docs": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/",
+  "verification": {
+   "status": "curated",
+   "source": "Redis 8.12.2 source code",
+   "lastVerified": "2026-12-25"
+  }
  }
 ]

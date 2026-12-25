@@ -26,6 +26,7 @@ import { TUNNELS, fingerprint as keyPrint, readConfig, readKeys, tunnel, type Tu
 import { anyMode, describe, letters, modeCommands, modeNotes, octal, readList, simulate, umaskResult } from '../toolbox/chmod';
 import { TARGETS, build as buildCurl, convert as convertCurl, findExit, type Shell as CurlShell, type Target, type Wish } from '../toolbox/curl';
 import { LAYOUT_NAMES, checkConfig, keyName, keysOf, sessionScript } from '../toolbox/tmux';
+import { PURPOSES, USER_RIGHTS, checkRedis, csvToRedis, findErrors as findRedisErrors, slotsOf, writeConf, writeUser, type ConfWish, type CsvWish } from '../toolbox/redis';
 import { COLUMN_KINDS, RIGHTS, checkMysql, csvToInsert, findErrors, writeAccount, writeBackup, writeTable, type BackupWish } from '../toolbox/mysql';
 import { SITE_KINDS, checkNginx, writeSite, type Found as NginxFound, type Site, type SiteKind } from '../toolbox/nginx';
 import { checkUnit, clockText, cronToTimer, localClock, runs, writeUnits, type Plan, type Problem } from '../toolbox/systemd';
@@ -52,7 +53,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'RegEx tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Chmod & permissions'], ['subnet', 'Subnet calculator'], ['curl', 'Curl: translate, build, errors'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['netstat', 'Netstat reader'], ['nginx', 'Nginx: write, check, locations'], ['mysql', 'MySQL: tables, accounts, backups, errors'], ['nmap', 'Nmap: commands, results'], ['ssh', 'SSH tunnels, config, keys'], ['tmux', 'Tmux keys, config, sessions'], ['systemd', 'Systemd services, timers'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['netstat', 'Netstat reader'], ['nginx', 'Nginx: write, check, locations'], ['mysql', 'MySQL: tables, accounts, backups, errors'], ['redis', 'Redis: settings, users, hash slots, errors'], ['nmap', 'Nmap: commands, results'], ['ssh', 'SSH tunnels, config, keys'], ['tmux', 'Tmux keys, config, sessions'], ['systemd', 'Systemd services, timers'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -1140,6 +1141,112 @@ function Nginx() {
     </div>
   );
 }
+const REDIS_PARTS = { conf: 'Write a redis.conf', user: 'Create a user with rights', check: 'Check commands or a redis.conf', slot: 'Find the hash slot of keys', csv: 'Turn CSV into commands', error: 'What does this error mean?' };
+function Redis() {
+  const [part, setPart] = useState<keyof typeof REDIS_PARTS>('conf');
+  const Part = { conf: RedisConf, user: RedisUser, check: RedisCheck, slot: RedisSlots, csv: RedisCsv, error: RedisErrors }[part];
+  return (
+    <div className="stack">
+      <label className="field">What do you need?<select value={part} onChange={e => setPart(e.target.value as keyof typeof REDIS_PARTS)}>{Object.entries(REDIS_PARTS).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label>
+      <Part />
+      <p className="muted">Everything stays in this browser. CMDUS does not connect to a server. The rules are those of Redis 8.12. <Link to="/cheatsheets/redis">Redis cheat sheet</Link></p>
+    </div>
+  );
+}
+function RedisConf() {
+  const [v, setV] = useState<ConfWish>({ purpose: 'cache', memory: '512mb', port: '6379', address: '' });
+  const [r, bad] = useMemo(() => attempt(() => writeConf(v)), [v]);
+  return (
+    <>
+      <label className="field">What is Redis for?<select value={v.purpose} onChange={e => setV({ ...v, purpose: e.target.value as ConfWish['purpose'] })}>{Object.entries(PURPOSES).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label>
+      <label className="field">Memory for the data<input className="mono" value={v.memory} spellCheck={false} onChange={e => setV({ ...v, memory: e.target.value })} /></label>
+      <label className="field">Port<input className="mono" value={v.port} inputMode="numeric" onChange={e => setV({ ...v, port: e.target.value })} /></label>
+      <label className="field">Address for other computers (empty: only this computer)<input className="mono" value={v.address} spellCheck={false} placeholder="10.0.0.5" onChange={e => setV({ ...v, address: e.target.value })} /></label>
+      <Err msg={bad} />
+      {r && COPY_UNIT(r, 'redis')}
+      {v.address.trim() && <p className="diag warning">Also close the port in the firewall for everybody else. Redis sends data and passwords without encryption if you do not set up TLS.</p>}
+      <p className="muted">Replace <code>{'<password>'}</code> with a long random password. Leave about a third of the computer’s memory free: saving and connections need memory too.</p>
+    </>
+  );
+}
+function RedisUser() {
+  const [v, setV] = useState({ name: 'shop', keys: 'shop:*', channels: '', rights: 'write' });
+  const [r, bad] = useMemo(() => attempt(() => writeUser(v)), [v]);
+  return (
+    <>
+      <label className="field">User name<input className="mono" value={v.name} spellCheck={false} onChange={e => setV({ ...v, name: e.target.value })} /></label>
+      <label className="field">Keys, as patterns with spaces between them<input className="mono" value={v.keys} spellCheck={false} onChange={e => setV({ ...v, keys: e.target.value })} /></label>
+      <label className="field">Channels (can stay empty)<input className="mono" value={v.channels} spellCheck={false} onChange={e => setV({ ...v, channels: e.target.value })} /></label>
+      <label className="field">Rights<select value={v.rights} onChange={e => setV({ ...v, rights: e.target.value })}>{Object.entries(USER_RIGHTS).map(([k, [, t]]) => <option key={k} value={k}>{t}</option>)}</select></label>
+      <Err msg={bad} />
+      {r && <>
+        {COPY_UNIT(`ACL GENPASS\n${r.command}\nACL SAVE`, 'redis')}
+        <p><InlineMarkdown source={r.text} /></p>
+        <p className="muted"><code>ACL GENPASS</code> shows a random password. Put it in place of <code>{'<password>'}</code>. <code>reset</code> removes all rights that a user with this name has. <code>ACL SAVE</code> needs an <code>aclfile</code> in <code>redis.conf</code>; without one, use <code>CONFIG REWRITE</code>.</p>
+      </>}
+    </>
+  );
+}
+function RedisCheck() {
+  const [t, setT] = useState('SETNX lock:report 1\nEXPIRE lock:report 30\nLPUSH jobs:mail a b\nSADD jobs:mail c\nZRANGE board 0 9 LIMIT 0 5\nKEYS session:*');
+  const [r, bad] = useMemo(() => attempt(() => checkRedis(t)), [t]);
+  const wrong = r?.filter(p => p.severity === 'error').length ?? 0;
+  return (
+    <>
+      <label className="field">Commands, redis.conf or sentinel.conf<textarea rows={10} value={t} spellCheck={false} onChange={e => setT(e.target.value)} /></label>
+      <Err msg={bad} />
+      {r && <>
+        <p role="status">{wrong ? `${wrong} ${wrong === 1 ? 'error' : 'errors'} found.` : 'No errors found.'}</p>
+        {r.length > 0 && <MysqlTableOf head={['Line', 'Hint']} rows={r.slice(0, 200).map(p => [String(p.line), `**${SSH_MARK[p.severity]}:** ${p.message}`])} />}
+        <p className="muted">CMDUS does not know your data. It only sees what stands in these lines.</p>
+        {t.length <= 20000 && <div className="row"><Link className="btn" to={`/explain?c=${encodeURIComponent(t)}&env=redis`}>Explain each word</Link></div>}
+      </>}
+    </>
+  );
+}
+function RedisSlots() {
+  const [t, setT] = useState('{user:1000}:profile\n{user:1000}:orders\nuser:1000:profile');
+  const [r, bad] = useMemo(() => attempt(() => slotsOf(t)), [t]);
+  return (
+    <>
+      <label className="field">Keys, one in each line<textarea rows={5} value={t} spellCheck={false} onChange={e => setT(e.target.value)} /></label>
+      <Err msg={bad} />
+      {r && <>
+        <p role="status">{r.rows.length < 2 ? `Hash slot ${r.rows[0].slot}.` : r.same ? 'All keys have the same hash slot. One command can use them together.' : 'The keys have different hash slots. In a cluster, one command with all of them fails with CROSSSLOT.'}</p>
+        <div className="table-wrap"><table><thead><tr><th>Key</th><th>Part that counts</th><th>Hash slot</th></tr></thead><tbody>{r.rows.map((x, i) => <tr key={i}><td><code>{x.key}</code></td><td><code>{x.part}</code></td><td>{x.slot}</td></tr>)}</tbody></table></div>
+        <p className="muted">A Redis Cluster spreads 16,384 hash slots over its nodes. If a key has braces, only the text inside counts. So keys that belong together stay together.</p>
+      </>}
+    </>
+  );
+}
+function RedisCsv() {
+  const [v, setV] = useState<CsvWish>({ text: 'id,name,city\n1,Ada Lovelace,London\n2,"Grace ""Amazing"" Hopper",New York\n', separator: ',', prefix: 'user:', id: 'id', kind: 'hash', seconds: '' });
+  const [r, bad] = useMemo(() => attempt(() => csvToRedis(v)), [v]);
+  return (
+    <>
+      <label className="field">CSV with the names of the fields in the first line<textarea rows={6} value={v.text} spellCheck={false} onChange={e => setV({ ...v, text: e.target.value })} /></label>
+      <label className="field">Separator<select value={v.separator} onChange={e => setV({ ...v, separator: e.target.value })}><option value=",">Comma</option><option value=";">Semicolon</option><option value={'\t'}>Tab</option></select></label>
+      <label className="field">Beginning of the keys<input className="mono" value={v.prefix} spellCheck={false} onChange={e => setV({ ...v, prefix: e.target.value })} /></label>
+      <label className="field">Field that makes the key unique<input className="mono" value={v.id} spellCheck={false} onChange={e => setV({ ...v, id: e.target.value })} /></label>
+      <label className="field">Save each row as<select value={v.kind} onChange={e => setV({ ...v, kind: e.target.value as CsvWish['kind'] })}><option value="hash">Hash (HSET)</option><option value="json">JSON (JSON.SET)</option></select></label>
+      <label className="field">Lifetime in seconds (can stay empty)<input className="mono" value={v.seconds} inputMode="numeric" onChange={e => setV({ ...v, seconds: e.target.value })} /></label>
+      <Err msg={bad} />
+      {r && COPY_UNIT(r, 'redis')}
+      <p className="muted">Save the commands as <code>data.txt</code> and run <code>redis-cli {'<'} data.txt</code>. If the server has a password, put it in the variable <code>REDISCLI_AUTH</code> first. Empty cells are left out.</p>
+    </>
+  );
+}
+function RedisErrors() {
+  const [q, setQ] = useState('(error) WRONGTYPE Operation against a key holding the wrong kind of value');
+  const r = useMemo(() => findRedisErrors(q), [q]);
+  return (
+    <>
+      <label className="field">Message or words<input className="mono" value={q} spellCheck={false} onChange={e => setQ(e.target.value)} /></label>
+      <p role="status">{r.length} {r.length === 1 ? 'error' : 'errors'}</p>
+      {r.length ? <MysqlTableOf head={['Error', 'Meaning', 'What helps']} rows={r.map(e => [`\`${e.key}\``, e.title, e.help])} /> : <p className="muted">CMDUS knows only the most common errors.</p>}
+    </>
+  );
+}
 const MYSQL_PARTS = { table: 'Write a table', account: 'Create an account with rights', backup: 'Save and restore a database', check: 'Check a statement or my.cnf', insert: 'Turn CSV into INSERT', error: 'What does this error mean?' };
 function Mysql() {
   const [part, setPart] = useState<keyof typeof MYSQL_PARTS>('table');
@@ -1565,7 +1672,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, curl: Curl, subnet: Subnet, netcat: Netcat, sed: Sed, netstat: Netstat, nginx: Nginx, mysql: Mysql, nmap: Nmap, ssh: Ssh, tmux: Tmux, systemd: Systemd, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, curl: Curl, subnet: Subnet, netcat: Netcat, sed: Sed, netstat: Netstat, nginx: Nginx, mysql: Mysql, redis: Redis, nmap: Nmap, ssh: Ssh, tmux: Tmux, systemd: Systemd, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

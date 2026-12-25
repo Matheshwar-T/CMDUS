@@ -14,6 +14,7 @@ import { looksLikeRegex } from './regex';
 import { looksLikeTmux } from './tmux';
 import { looksLikeMysql } from './mysql';
 import { looksLikeNginx } from './nginx';
+import { looksLikeRedis } from './redis';
 import { looksLikeUnit } from './systemd';
 import type { EnvironmentGuess } from './types';
 import { looksLikeVim } from './vim';
@@ -27,8 +28,8 @@ const WINDOWS = /^\s*(assoc|certutil|chcp|chkntfs|cipher|cmd|cmdkey|compact|dism
 const SQL = /^\s*(SELECT|INSERT\s+INTO|UPDATE\s+\w+\s+SET|DELETE\s+FROM|CREATE\s+(TABLE|(UNIQUE\s+)?INDEX|VIEW|DATABASE)|ALTER\s+TABLE|DROP\s+(TABLE|INDEX|VIEW|DATABASE)|WITH\s+(RECURSIVE\s+)?\w+\s*(\([\w, ]*\)\s*)?AS|TRUNCATE\s+TABLE)\b/i;
 
 export function detect(src: string): EnvironmentGuess[] {
-  const s: Record<'bash' | 'powershell' | 'cmd' | 'sql' | 'dockerfile' | 'html' | 'json' | 'javascript' | 'vue' | 'nix' | 'lua' | 'vim' | 'arduino' | 'yaml' | 'regex' | 'git' | 'tmux' | 'systemd' | 'nginx' | 'mysql', { score: number; why: string[] }> = {
-    bash: { score: 1, why: ['default POSIX shell'] }, powershell: { score: 0, why: [] }, cmd: { score: 0, why: [] }, sql: { score: 0, why: [] }, dockerfile: { score: 0, why: [] }, html: { score: 0, why: [] }, json: { score: 0, why: [] }, javascript: { score: 0, why: [] }, vue: { score: 0, why: [] }, nix: { score: 0, why: [] }, lua: { score: 0, why: [] }, vim: { score: 0, why: [] }, arduino: { score: 0, why: [] }, yaml: { score: 0, why: [] }, regex: { score: 0, why: [] }, git: { score: 0, why: [] }, tmux: { score: 0, why: [] }, systemd: { score: 0, why: [] }, nginx: { score: 0, why: [] }, mysql: { score: 0, why: [] },
+  const s: Record<'bash' | 'powershell' | 'cmd' | 'sql' | 'dockerfile' | 'html' | 'json' | 'javascript' | 'vue' | 'nix' | 'lua' | 'vim' | 'arduino' | 'yaml' | 'regex' | 'git' | 'tmux' | 'systemd' | 'nginx' | 'mysql' | 'redis', { score: number; why: string[] }> = {
+    bash: { score: 1, why: ['default POSIX shell'] }, powershell: { score: 0, why: [] }, cmd: { score: 0, why: [] }, sql: { score: 0, why: [] }, dockerfile: { score: 0, why: [] }, html: { score: 0, why: [] }, json: { score: 0, why: [] }, javascript: { score: 0, why: [] }, vue: { score: 0, why: [] }, nix: { score: 0, why: [] }, lua: { score: 0, why: [] }, vim: { score: 0, why: [] }, arduino: { score: 0, why: [] }, yaml: { score: 0, why: [] }, regex: { score: 0, why: [] }, git: { score: 0, why: [] }, tmux: { score: 0, why: [] }, systemd: { score: 0, why: [] }, nginx: { score: 0, why: [] }, mysql: { score: 0, why: [] }, redis: { score: 0, why: [] },
   };
   const add = (e: keyof typeof s, n: number, why: string) => { s[e].score += n; s[e].why.push(why); };
   if (looksLikeDockerfile(src)) add('dockerfile', 20, 'starts with a FROM instruction');
@@ -47,6 +48,7 @@ export function detect(src: string): EnvironmentGuess[] {
   if (looksLikeTmux(src)) add('tmux', 27, 'has settings, keys or commands of tmux');
   if (looksLikeNginx(src)) add('nginx', 38, 'has blocks or directives of nginx');
   if (looksLikeMysql(src)) add('mysql', 41, 'has words of MySQL');
+  if (looksLikeRedis(src)) add('redis', 42, 'has commands or settings of Redis');
   if (looksLikeUnit(src)) add('systemd', 40, 'has the sections of a unit file of systemd');
   if (looksLikeArduino(src)) add('arduino', 21, 'has Arduino functions or libraries');
   if (looksLikeManifest(src)) add('yaml', 20, 'has apiVersion and kind, like a Kubernetes manifest');

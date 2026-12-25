@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.55.0 — 2026-12-25
+
+- Redis everywhere: paste commands, and CMDUS explains each command, key, value and argument. It knows 618 commands and subcommands, including JSON, search, streams and vector sets, and also reads the prompt and the answers of `redis-cli`.
+- Hints about mistakes: misspelled commands, missing or wrong arguments, commands that do not fit the type of a key, and mistakes in transactions.
+- Hints about surprises: `KEYS`, `FLUSHALL`, a lifetime that gets lost, old commands, and passwords in plain text.
+- `redis.conf` and `sentinel.conf` are recognized and checked: 227 settings, their values, and servers that are open to every computer.
+- Commands `redis-cli`, `redis-server`, `redis-sentinel`, `redis-benchmark`, `redis-check-aof` and `redis-check-rdb` with their options. The Redis command after `redis-cli` and the settings after `redis-server` are explained too.
+- Toolbox: writes `redis.conf` and users with rights, checks commands and settings, finds the hash slot of keys, turns CSV into commands, and explains 42 errors.
+- Redis cheat sheet, a tip about lifetimes, and a category for Redis and other caches.
+
 ## 0.54.0 — 2026-12-25
 
 - MySQL everywhere: paste statements, and CMDUS explains each clause, function, type, table and column. It knows 369 functions, and also reads stored procedures, triggers, events, `DELIMITER` and the commands of the client such as `\G`.

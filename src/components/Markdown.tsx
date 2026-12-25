@@ -20,7 +20,7 @@ function renderInline(ns: Inline[]): ReactNode {
   });
 }
 
-const BLOCK_LANGS: Record<string, string> = { dockerfile: 'dockerfile', docker: 'dockerfile', json: 'json', yaml: 'yaml', yml: 'yaml', toml: 'toml', html: 'html', css: 'css', js: 'javascript', javascript: 'javascript', mjs: 'javascript', jsx: 'javascript', ts: 'javascript', typescript: 'javascript', tsx: 'javascript', mts: 'javascript', cts: 'javascript', vue: 'vue', nix: 'nix', lua: 'lua', vim: 'vim', viml: 'vim', vimscript: 'vim', arduino: 'arduino', ino: 'arduino', gitignore: 'git', gitconfig: 'git', gitattributes: 'git', tmux: 'tmux', systemd: 'systemd', nginx: 'nginx', nginxconf: 'nginx', mysql: 'mysql', service: 'systemd' };
+const BLOCK_LANGS: Record<string, string> = { dockerfile: 'dockerfile', docker: 'dockerfile', json: 'json', yaml: 'yaml', yml: 'yaml', toml: 'toml', html: 'html', css: 'css', js: 'javascript', javascript: 'javascript', mjs: 'javascript', jsx: 'javascript', ts: 'javascript', typescript: 'javascript', tsx: 'javascript', mts: 'javascript', cts: 'javascript', vue: 'vue', nix: 'nix', lua: 'lua', vim: 'vim', viml: 'vim', vimscript: 'vim', arduino: 'arduino', ino: 'arduino', gitignore: 'git', gitconfig: 'git', gitattributes: 'git', tmux: 'tmux', systemd: 'systemd', nginx: 'nginx', nginxconf: 'nginx', mysql: 'mysql', redis: 'redis', service: 'systemd' };
 
 function CodeFence({ lang, code }: { lang: string; code: string }) {
   const block = BLOCK_LANGS[lang.toLowerCase()];

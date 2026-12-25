@@ -1,4 +1,4 @@
-/** Explainers for non-shell languages used in cheat sheets: JSON, YAML, TOML, HTML, CSS, JavaScript, Vue, Nix, Lua, Vim, Arduino, Markdown, regex, key sequences, the files of Git, .tmux.conf, unit files of systemd and the configuration of nginx. */
+/** Explainers for non-shell languages used in cheat sheets: JSON, YAML, TOML, HTML, CSS, JavaScript, Vue, Nix, Lua, Vim, Arduino, Markdown, regex, key sequences, the files of Git, .tmux.conf, unit files of systemd the configuration of nginx, and Redis. */
 import { MAX_DEPTH } from './script';
 import { Builder, code, type Out } from './builder';
 import { arduino } from './arduino';
@@ -11,6 +11,7 @@ import { regex } from './regex';
 import { tmux } from './tmux';
 import { mysql } from './mysql';
 import { nginx } from './nginx';
+import { redis } from './redis';
 import { systemd } from './systemd';
 import { vim } from './vim';
 import { vue } from './vue';
@@ -19,8 +20,8 @@ import { looksLikeHelm, manifestKey, manifestOf, manifestValue, templateText, ty
 import { Outline, explainFlow, flowKind, type RunShell } from './actions';
 import type { Confidence, Environment, SyntaxKind, SyntaxNode } from './types';
 
-export type Lang = Extract<Environment, 'json' | 'yaml' | 'toml' | 'html' | 'css' | 'javascript' | 'vue' | 'nix' | 'lua' | 'vim' | 'arduino' | 'markdown' | 'regex' | 'keys' | 'git' | 'tmux' | 'systemd' | 'nginx' | 'mysql'>;
-export const LANGS: Lang[] = ['json', 'yaml', 'toml', 'html', 'css', 'javascript', 'vue', 'nix', 'lua', 'vim', 'arduino', 'markdown', 'regex', 'keys', 'git', 'tmux', 'systemd', 'nginx', 'mysql'];
+export type Lang = Extract<Environment, 'json' | 'yaml' | 'toml' | 'html' | 'css' | 'javascript' | 'vue' | 'nix' | 'lua' | 'vim' | 'arduino' | 'markdown' | 'regex' | 'keys' | 'git' | 'tmux' | 'systemd' | 'nginx' | 'mysql' | 'redis'>;
+export const LANGS: Lang[] = ['json', 'yaml', 'toml', 'html', 'css', 'javascript', 'vue', 'nix', 'lua', 'vim', 'arduino', 'markdown', 'regex', 'keys', 'git', 'tmux', 'systemd', 'nginx', 'mysql', 'redis'];
 export const isLang = (e: Environment): e is Lang => (LANGS as Environment[]).includes(e);
 
 /** End of a quoted string starting at i (index after the closing quote), or -1. */
@@ -551,6 +552,6 @@ function keys(src: string): Out {
   return b;
 }
 
-const IMPL: Record<Lang, (s: string, shell?: RunShell) => Out> = { git: gitFile, tmux: (s, shell) => tmux(s, shell), systemd: (s, shell) => systemd(s, shell), nginx: s => nginx(s), mysql: s => mysql(s), json: s => json(s), yaml, toml, html: s => html(s, css), css, javascript: s => javascript(s), vue: s => vue(s, css), nix, lua, vim, arduino, markdown, regex, keys };
+const IMPL: Record<Lang, (s: string, shell?: RunShell) => Out> = { git: gitFile, tmux: (s, shell) => tmux(s, shell), systemd: (s, shell) => systemd(s, shell), nginx: s => nginx(s), mysql: s => mysql(s), redis: s => redis(s), json: s => json(s), yaml, toml, html: s => html(s, css), css, javascript: s => javascript(s), vue: s => vue(s, css), nix, lua, vim, arduino, markdown, regex, keys };
 /** `shell` explains commands inside of a file, such as `run` in a workflow. */
 export function explainLang(src: string, lang: Lang, shell?: RunShell): Out { const { nodes, diagnostics, programs, risks, flow } = IMPL[lang](src, shell); return { nodes, diagnostics, programs, risks, flow }; }

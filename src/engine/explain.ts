@@ -6,6 +6,8 @@
 import { explainDockerfile } from './dockerfile';
 import { explainLang, isKeySequence, isLang } from './langs';
 import { mysql } from './mysql';
+import { near } from './near';
+import { redisSetting, redisWords, type RedisWord } from './redis';
 import { findCommand, tmuxWords, COMMANDS as TMUX } from './tmux';
 import { unitText, valueText as unitValue } from './systemd';
 import { SECTIONS } from './systemddata';
@@ -365,6 +367,82 @@ function explainText(ctx: Ctx, n: SyntaxNode, read: (text: string) => Out) {
   if (!text || n.children.length || n.kind === 'placeholder' || text.includes('{{')) return;
   if (quote === "'" ? text.includes("'") : quote ? /["`]/.test(text) || ctx.env !== 'cmd' && /\$[\w({]/.test(text) || ctx.env === 'bash' && /\\[\\$\n]/.test(text) : /['"\\`$]/.test(text)) return;
   embed(ctx, read(text), n.start + quote.length, n);
+}
+
+const CLUSTER: Record<string, [string, string[]]> = {
+  create: ['Makes a cluster out of empty servers.', ['Server of the new cluster.']], check: ['Checks a cluster.', ['Any node of the cluster.']], info: ['Shows nodes, slots and keys.', ['Any node of the cluster.']],
+  fix: ['Repairs open or missing hash slots.', ['Any node of the cluster.']], reshard: ['Moves hash slots to another node.', ['Any node of the cluster.']], rebalance: ['Spreads the hash slots evenly.', ['Any node of the cluster.']],
+  'add-node': ['Adds a node.', ['New node.', 'Any node of the cluster.']], 'del-node': ['Removes a node. It must not have any hash slots.', ['Any node of the cluster.', 'ID of the node that goes.']], call: ['Runs a command on all nodes.', ['Any node of the cluster.', 'Command for all nodes.']],
+  'set-timeout': ['Sets `cluster-node-timeout` on all nodes.', ['Any node of the cluster.', 'Time in milliseconds.']], import: ['Takes the keys of a server that is no cluster.', ['Any node of the cluster.']], backup: ['Copies the data of all masters into a folder.', ['Any node of the cluster.', 'Folder.']], help: ['Shows the help.', []],
+};
+/** Programs of Redis: commands and settings in their arguments, clusters, scripts and passwords. */
+function explainRedis(ctx: Ctx, name: string, out: SyntaxNode[], words: Word[], risks: Set<RiskTag>) {
+  const used = usedFlags(out), report = (severity: Diagnostic['severity'], message: string, n: { start: number; end: number }) => { ctx.diagnostics.push({ severity, message, start: n.start, end: n.end }); };
+  const word = (w: Word, cut = 0): RedisWord => ({ value: w.value.slice(cut), raw: w.raw, start: w.start, end: w.end, quoted: /^["']/.test(w.raw) });
+  const parent = out[0]?.parent, command = out[0]?.command;
+  const put = (r: Out, from: number, to = Infinity) => {
+    const box = node(ctx, 'argument', 0, 0, '', '', 'verified'), keep = out.filter(n => n.start < from || n.start >= to);
+    embed(ctx, r, 0, box);
+    out.length = 0; out.push(...keep, ...box.children.map(c => ({ ...c, parent, command }))); out.sort((a, b) => a.start - b.start);
+    r.risks?.forEach(x => risks.add(x));
+  };
+  if (name === 'redis-server' || name === 'redis-sentinel') {
+    // What looked like unknown options are settings.
+    risks.delete('unknown');
+    for (let i = 1; i < words.length; i++) {
+      const w = words[i];
+      if (/^--(sentinel|test-memory|check-system|help|version)$/.test(w.value)) { if (w.value === '--test-memory') i++; continue; }
+      if (!/^--[a-z]/i.test(w.value) || /^["']/.test(w.raw)) { if (/^[\w-]+$/.test(w.value) && w.value !== '-' && i > 1 && !/^--/.test(words[i - 1].value)) report('warning', `This is no setting. Settings begin with ${code('--')}.`, w); continue; }
+      let e = i + 1;
+      while (e < words.length && !/^--[a-z]/i.test(words[e].value) && !(words[e].value === '-' && e === words.length - 1)) e++;
+      const start = w.start, end = words[e - 1].end + 1;
+      for (let k = ctx.diagnostics.length - 1; k >= 0; k--) if (ctx.diagnostics[k].start >= start && ctx.diagnostics[k].end < end) ctx.diagnostics.splice(k, 1);
+      put(redisSetting(ctx.src, word(w, 2), words.slice(i + 1, e).map(x => word(x))), start, end);
+      i = e - 1;
+    }
+    const has = (s: string) => words.some(w => w.value.toLowerCase() === `--${s}`), at = words.findIndex(w => w.value === '--protected-mode');
+    if (at > 0 && words[at + 1]?.value === 'no' && !has('requirepass')) report('warning', 'Without a password, everybody who can reach this server can read and delete everything, and often take over the computer.', words[at]);
+    return;
+  }
+  for (const o of out) if (o.kind === 'option' && o.role?.split(', ').some(f => f === '-a' || f === '--cluster-from-pass')) { risks.add('privacy'); report('warning', `Others can see the password in the list of processes, and it stays in the history. Use ${code(o.role.includes('from') ? '--cluster-from-askpass' : '--askpass')}${name === 'redis-cli' && !o.role.includes('from') ? ` or the variable ${code('REDISCLI_AUTH')}` : ''}.`, o); }
+  if (name === 'redis-cli' && used.has('--askpass') && /^\s*<[^(]/.test(ctx.src.slice(words[words.length - 1].end))) report('warning', `${code('--askpass')} reads the password from the standard input, so it takes the first line of the file. Use the variable ${code('REDISCLI_AUTH')}.`, words.find(w => w.value === '--askpass') ?? words[0]);
+  const url = words.find(w => /^rediss?:\/\/[^/@\s]*:[^/@\s]+@/.test(w.value));
+  if (url) { risks.add('privacy'); report('warning', 'The address has a password. Others can see it in the list of processes, and it stays in the history.', url); }
+  if (used.has('--insecure')) report('warning', 'Without a check of the certificate, somebody in between can read and change everything.', words.find(w => w.value === '--insecure') ?? words[0]);
+  if (name === 'redis-cli' && used.has('--user') && !['-a', '--pass', '--askpass'].some(f => used.has(f))) report('info', `${code('--user')} only works together with a password: ${code('--askpass')} or ${code('REDISCLI_AUTH')}.`, words.find(w => w.value === '--user') ?? words[0]);
+  if (name === 'redis-cli' && used.has('--pattern') && !['--scan', '--bigkeys', '--memkeys', '--keystats', '--hotkeys', '--memkeys-samples', '--keystats-samples'].some(f => used.has(f))) report('warning', `${code('--pattern')} does nothing without ${code('--scan')}.`, words.find(w => w.value === '--pattern') ?? words[0]);
+  const rest = out.filter(n => n.role === 'command');
+  const mode = words.find((_, i) => words[i - 1]?.value === '--cluster');
+  if (name === 'redis-cli' && mode) {
+    const a = Object.hasOwn(CLUSTER, mode.value) ? CLUSTER[mode.value] : undefined, n = out.flatMap(o => [o, ...o.children]).find(x => x.start === mode.start && x.end === mode.end);
+    if (a && n) n.explanation = a[0];
+    else if (!a && !/[<>{}$]/.test(mode.raw)) report('error', `There is no action ${code(mode.value)} for clusters.${near(mode.value, Object.keys(CLUSTER))}`, mode);
+    if (a) rest.forEach((x, k) => { x.explanation = a[1][Math.min(k, a[1].length - 1)] ?? 'Argument.'; });
+    if (mode.value === 'create') {
+      const masters = rest.length, r = out.find(o => o.role === '--cluster-replicas'), v = Number(words[words.findIndex(w => w.start === r?.start) + 1]?.value ?? 0), plain = rest.every(x => /^[\w.-]+:\d+$/.test(x.raw));
+      if (plain && masters && Math.floor(masters / (1 + (v || 0))) < 3) report('error', `A cluster needs at least 3 masters. With ${v || 0} ${v === 1 ? 'replica' : 'replicas'} for each, these are ${3 * (1 + (v || 0))} servers.`, mode);
+      risks.add('system-modification');
+    }
+    if (/^(fix|reshard|rebalance|add-node|del-node|import|set-timeout)$/.test(mode.value) && !used.has('--cluster-simulate')) risks.add('system-modification');
+    return;
+  }
+  if (name === 'redis-cli' && used.has('--eval')) {
+    const comma = rest.findIndex(x => x.raw === ',' || x.raw === '","' || x.raw === "','");
+    rest.forEach((x, k) => { x.explanation = k === comma ? 'Separates the keys from the values.' : comma < 0 || k < comma ? `Key: ${code(`KEYS[${k + 1}]`)} in the script.` : `Value: ${code(`ARGV[${k - comma}]`)} in the script.`; });
+    const glued = comma < 0 ? rest.find(x => /^[^"']+,$|^,[^"']+/.test(x.raw)) : undefined;
+    if (glued) report('error', 'The comma needs a space on both sides. Otherwise, everything counts as keys.', glued);
+    risks.add('unknown');
+    return;
+  }
+  const first = rest[0];
+  if (!first) return;
+  const own = words.filter(w => w.start >= first.start).map(w => word(w));
+  if (!own.length) return;
+  if (!own[0].quoted && /[$<{`]/.test(own[0].raw)) return;
+  if (own.length === 1 && own[0].quoted && /\s/.test(own[0].value)) { report('error', `redis-cli takes this as the name of one command. Leave out the quotes around the whole command.`, first); return; }
+  // `__rand_int__` is a number that redis-benchmark fills in.
+  put(redisWords(ctx.src, own.map(w => name === 'redis-benchmark' ? { ...w, value: w.value.replace(/__rand_int__/g, '1') } : w), used.has('-x') || used.has('-X') || /\bxargs\b[^|;&\n]*$/.test(ctx.src.slice(Math.max(0, words[0].start - 200), words[0].start))), first.start);
+  for (const w of words) if (w.start > first.start && !/["'\\]/.test(w.raw) && /[*?]/.test(w.raw) && ctx.env === 'bash' && !/[{<$]/.test(w.raw)) { report('warning', `Without quotes, the shell can replace ${code(w.raw)} with names of files. Write ${code(`'${w.raw}'`)}.`, w); break; }
 }
 
 const MYSQL = /^mysql(dump|admin|check|import|show|slap|binlog)?$/;
@@ -1282,6 +1360,8 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   // Globally shared state while walking subcommands.
   let level = asLevel(spec, spec);
   const levels: Level[] = [level];
+  // The actions of a cluster have their options at the end.
+  if (spec.name === 'redis-cli' && words.some(w => w.value === '--cluster')) level.programArgs = false;
   const positionals: Word[] = [];
   let ended = false;
   /** Number of positionals before `--`. */
@@ -1537,6 +1617,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   else if (spec.name === 'curl') explainCurl(ctx, out, words, risks);
   else if (/^(systemctl|journalctl|systemd-run|systemd-analyze|run0)$/.test(spec.name)) explainSystemd(ctx, spec, out, words);
   else if (MYSQL.test(spec.name)) explainMysql(ctx, spec.name, out, words, risks);
+  else if (/^redis-/.test(spec.name)) explainRedis(ctx, spec.name, out, words, risks);
   else if (spec.name === 'socat') explainSocat(ctx, out, risks);
   else if (Object.hasOwn(SSH_TAKES, spec.name)) explainSsh(ctx, spec.name, out, words);
   else if (spec.name === 'git') explainGit(ctx, out, words, risks, dashes);

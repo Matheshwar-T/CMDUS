@@ -27,6 +27,7 @@ import { anyMode, describe, letters, modeCommands, modeNotes, octal, readList, s
 import { TARGETS, build as buildCurl, convert as convertCurl, findExit, type Shell as CurlShell, type Target, type Wish } from '../toolbox/curl';
 import { LAYOUT_NAMES, checkConfig, keyName, keysOf, sessionScript } from '../toolbox/tmux';
 import { checkUnit, clockText, cronToTimer, localClock, runs, writeUnits, type Plan, type Problem } from '../toolbox/systemd';
+import { buildNmap, careText, compareScans, readNmap, serviceName, TASKS as NMAP_TASKS, type Shell as NmapShell, type Wish as NmapWish } from '../toolbox/nmap';
 import { REACH, portName, readNetstat, type Socket } from '../toolbox/netstat';
 import { FIELDS, TASKS as SED_TASKS, sedCommands, type Edit } from '../toolbox/sed';
 import { fingerprint, readPem, type PemItem } from '../toolbox/pem';
@@ -49,7 +50,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'RegEx tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Chmod & permissions'], ['subnet', 'Subnet calculator'], ['curl', 'Curl: translate, build, errors'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['netstat', 'Netstat reader'], ['ssh', 'SSH tunnels, config, keys'], ['tmux', 'Tmux keys, config, sessions'], ['systemd', 'Systemd services, timers'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['netstat', 'Netstat reader'], ['nmap', 'Nmap: commands, results'], ['ssh', 'SSH tunnels, config, keys'], ['tmux', 'Tmux keys, config, sessions'], ['systemd', 'Systemd services, timers'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -788,6 +789,94 @@ function Netstat() {
   );
 }
 
+const NMAP_OLD = `Nmap scan report for nas.home (192.168.1.20)
+Host is up (0.0021s latency).
+Not shown: 997 closed tcp ports (conn-refused)
+PORT    STATE SERVICE
+22/tcp  open  ssh
+80/tcp  open  http
+443/tcp open  https
+Nmap done: 1 IP address (1 host up) scanned in 0.41 seconds`;
+const NMAP_NEW = `Nmap scan report for nas.home (192.168.1.20)
+Host is up (0.0019s latency).
+Not shown: 996 closed tcp ports (conn-refused)
+PORT     STATE    SERVICE VERSION
+22/tcp   open     ssh     OpenSSH 9.6 (protocol 2.0)
+443/tcp  open     ssl/http nginx 1.26.1
+3306/tcp open     mysql   MySQL 8.4.2
+8080/tcp filtered http-proxy
+Nmap done: 1 IP address (1 host up) scanned in 7.90 seconds`;
+function Nmap() {
+  const [part, setPart] = useState('build');
+  return (
+    <div className="stack">
+      <label className="field">What do you need?<select value={part} onChange={e => setPart(e.target.value)}><option value="build">Write a command</option><option value="read">Read a result</option><option value="compare">Compare two results</option></select></label>
+      {part === 'build' ? <NmapBuild /> : part === 'read' ? <NmapRead /> : <NmapCompare />}
+      <p className="muted">CMDUS scans nothing and sends nothing. You run the commands yourself. <Link to="/cheatsheets/nmap">Nmap cheat sheet</Link></p>
+    </div>
+  );
+}
+function NmapBuild() {
+  const [w, setW] = useState<NmapWish>({ task: 'find', targets: '192.168.1.0/24', ports: '', exclude: '', skip: false, noNames: false, open: false, fast: false, save: '' });
+  const [shell, setShell] = useState<NmapShell>('bash');
+  const [r, bad] = attempt(() => buildNmap(w, shell));
+  const set = (x: Partial<NmapWish>) => setW({ ...w, ...x }), scans = w.task !== 'find' && w.task !== 'list';
+  return (
+    <>
+      <label className="field">Task<select value={w.task} onChange={e => set({ task: e.target.value as NmapWish['task'], ports: e.target.value === 'ports' && !w.ports ? '22,80,443' : w.ports })}>{Object.entries(NMAP_TASKS).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label>
+      <label className="field">Targets, separated by spaces<input className="mono" value={w.targets} spellCheck={false} onChange={e => set({ targets: e.target.value })} /></label>
+      {scans && w.task !== 'all' && <label className="field">Ports{w.task === 'ports' ? '' : ' (can stay empty)'}<input className="mono" value={w.ports} placeholder="22,80,8000-8100" spellCheck={false} onChange={e => set({ ports: e.target.value })} /></label>}
+      <label className="field">Leave out (can stay empty)<input className="mono" value={w.exclude} placeholder="192.168.1.1" spellCheck={false} onChange={e => set({ exclude: e.target.value })} /></label>
+      <label className="field">Save as (can stay empty)<input value={w.save} spellCheck={false} onChange={e => set({ save: e.target.value })} /></label>
+      <div className="row">
+        {scans && <label><input type="checkbox" checked={w.skip} onChange={e => set({ skip: e.target.checked })} /> Do not check first if it is on</label>}
+        <label><input type="checkbox" checked={w.noNames} onChange={e => set({ noNames: e.target.checked })} /> Do not look up names</label>
+        {scans && <label><input type="checkbox" checked={w.open} onChange={e => set({ open: e.target.checked })} /> Show only open ports</label>}
+        {w.task !== 'list' && <label><input type="checkbox" checked={w.fast} onChange={e => set({ fast: e.target.checked })} /> Faster, for a good network</label>}
+      </div>
+      <label className="field">Shell<select value={shell} onChange={e => setShell(e.target.value as NmapShell)}><option value="bash">Bash, Zsh</option><option value="cmd">Command Prompt</option><option value="powershell">PowerShell</option></select></label>
+      <Err msg={bad} />
+      {r && <><pre className="code" role="status">{r.command}</pre><div className="row"><button onClick={() => navigator.clipboard?.writeText(r.command)}>Copy</button><Link className="btn" to={`/explain?c=${encodeURIComponent(r.command)}&env=${shell}`}>Explain</Link></div>{r.notes.map(n => <p key={n}><InlineMarkdown source={n} /></p>)}</>}
+    </>
+  );
+}
+function NmapRead() {
+  const [t, setT] = useState(NMAP_NEW);
+  const [r, bad] = useMemo(() => attempt(() => readNmap(t)), [t]);
+  return (
+    <>
+      <label className="field">Result of Nmap: text, <code>-oG</code> or <code>-oX</code><textarea className="mono" rows={8} value={t} spellCheck={false} onChange={e => setT(e.target.value)} /></label>
+      <Err msg={bad} />
+      {r && <>
+        {r.notes.map(n => <p key={n} className="muted"><InlineMarkdown source={n} /></p>)}
+        {r.hosts.filter(h => h.up).slice(0, 100).map((h, i) => <section key={i} className="stack">
+          <h3>{h.address}{h.name && ` (${h.name})`}</h3>
+          {(h.mac || h.os) && <p className="muted">{[h.mac && `MAC address: ${h.mac}`, h.os && `System: ${h.os}`].filter(Boolean).join('. ')}</p>}
+          {h.ports.length > 0 && <div className="table-wrap"><table><thead><tr><th>Port</th><th>State</th><th>Service</th><th>Program</th><th>Note</th></tr></thead><tbody>{h.ports.slice(0, 300).map((p, k) => <tr key={k}><td><code>{p.port}/{p.proto}</code></td><td>{p.state}</td><td>{serviceName(p) || '–'}</td><td>{p.version || '–'}</td><td>{careText(p) || '–'}</td></tr>)}</tbody></table></div>}
+          {h.ports.length > 300 && <p className="muted">Only the first 300 ports are shown.</p>}
+          {h.hidden.length > 0 && <p className="muted">Not shown by Nmap: {h.hidden.join(', ')}.</p>}
+        </section>)}
+        {r.hosts.filter(h => h.up).length > 100 && <p className="muted">Only the first 100 computers are shown.</p>}
+        {r.hosts.some(h => !h.up) && <p className="muted">Off or without an answer: {r.hosts.filter(h => !h.up).length}.</p>}
+        {r.states.length > 0 && <><h3>States</h3><div className="table-wrap"><table><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody>{r.states.map(s => <tr key={s.name}><td><code>{s.name}</code></td><td>{s.text}</td></tr>)}</tbody></table></div></>}
+      </>}
+    </>
+  );
+}
+function NmapCompare() {
+  const [a, setA] = useState(NMAP_OLD), [b, setB] = useState(NMAP_NEW);
+  const [r, bad] = useMemo(() => attempt(() => compareScans(readNmap(a), readNmap(b))), [a, b]);
+  return (
+    <>
+      <label className="field">Old result<textarea className="mono" rows={6} value={a} spellCheck={false} onChange={e => setA(e.target.value)} /></label>
+      <label className="field">New result<textarea className="mono" rows={6} value={b} spellCheck={false} onChange={e => setB(e.target.value)} /></label>
+      <Err msg={bad} />
+      {r && (r.length ? <div className="table-wrap"><table><thead><tr><th>Change</th><th>Computer</th><th>Port</th><th>Before</th><th>Now</th></tr></thead><tbody>{r.slice(0, 500).map((c, i) => <tr key={i}><td>{{ new: 'New', gone: 'Gone', changed: 'Changed' }[c.kind]}</td><td><code>{c.host}</code></td><td>{c.port ? <code>{c.port}</code> : 'Whole computer'}</td><td>{c.was}</td><td>{c.now}</td></tr>)}</tbody></table></div> : <p role="status">No computer and no open port has changed.</p>)}
+      <p className="muted">Compares computers that are on, and their open ports. Use the same options for both scans. A port can also be missing because the second scan did not test it.</p>
+    </>
+  );
+}
+
 const SED_LABELS = { find: 'Text to look for', text: 'New text', from: 'First line', to: 'Last line ($ is the end of the file)' } as const;
 function Sed() {
   const [v, setV] = useState<Edit>({ task: 'replace', find: 'old.example.com/a', text: 'new.example.com/b', from: '5', to: '10', file: 'config.txt', save: false });
@@ -1251,7 +1340,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, curl: Curl, subnet: Subnet, netcat: Netcat, sed: Sed, netstat: Netstat, ssh: Ssh, tmux: Tmux, systemd: Systemd, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, curl: Curl, subnet: Subnet, netcat: Netcat, sed: Sed, netstat: Netstat, nmap: Nmap, ssh: Ssh, tmux: Tmux, systemd: Systemd, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

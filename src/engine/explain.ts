@@ -14,6 +14,7 @@ import type { ArgSpec, ArgType, CommandSpec, OptionSpec, SubSpec } from '../know
 import { parseBash } from './bash';
 import { cmdVariable, parseCmd } from './cmd';
 import { detect } from './detect';
+import { CATEGORIES, LIMITS, many, NEEDS_ROOT, partText, readPorts, readScripts, readTarget as readNetwork, readTime, SCANS, speedText, TCP_SCANS, TIMES, timeText } from './nmap';
 import { hints as curlHints, readArgs, readValue } from './curl';
 import { json } from './json';
 import { READERS, hints as modeHints, parseMode, readAce, readStat, type Reading } from './mode';
@@ -413,6 +414,141 @@ function explainGh(ctx: Ctx, spec: CommandSpec, out: SyntaxNode[]) {
 
 const NETCATS = new Set(['nc', 'nc.traditional', 'ncat']);
 const OPEN_TO_ALL = 'Everyone who can reach this port gets control of the program, with your rights and without a password.';
+
+/** Nmap: what the ports, targets and scripts mean, and combinations that Nmap refuses. */
+function explainNmap(ctx: Ctx, out: SyntaxNode[], words: Word[]) {
+  const report = (severity: Diagnostic['severity'], message: string, n: { start: number; end: number }) => ctx.diagnostics.push({ severity, message, start: n.start, end: n.end });
+  const options = lookup('nmap', ctx.env)?.options ?? [], find = (f: string) => options.find(o => o.flags.includes(f));
+  const seen: { flag: string; n: SyntaxNode; v?: SyntaxNode }[] = [];
+  const fixed = (n?: SyntaxNode) => !!n && !/[$`%{<>!]/.test(n.raw);
+  const plain = (n: SyntaxNode) => n.raw.replace(/^(['"])(.*)\1$/s, '$2'), shift = (n: SyntaxNode) => (plain(n) === n.raw ? 0 : 1);
+  // '-PS22,80' in quotes, as PowerShell needs it.
+  for (const n of out) if (n.role === 'target' && n.raw !== plain(n) && /^-\w/.test(plain(n))) {
+    const t = plain(n), o = options.flatMap(x => x.flags.map(f => [x, f] as const)).filter(([x, f]) => (x.attached ? t.startsWith(f) : t === f)).sort((a, b) => b[1].length - a[1].length)[0];
+    if (!o) continue;
+    n.kind = 'option'; n.explanation = o[0].description; n.role = o[0].flags.join(', ');
+    if (t.length > o[1].length) n.children = [node(ctx, 'argument', n.start + 1 + o[1].length, n.end - 1, t.slice(o[1].length), 'The value.', 'verified', { parent: n.id, command: 'nmap' })];
+  }
+  for (const n of out) {
+    if (n.kind !== 'option' || n.confidence === 'unknown') continue;
+    const v = n.children.find(c => c.kind !== 'option') ?? out.find(x => x.parent === n.id);
+    if (/^-s[A-Za-z]+$/.test(n.raw) && (n.role === '-s' || n.role === 'combined flags')) {
+      n.explanation = find('-s')?.description ?? n.explanation;
+      n.children = [...n.raw.slice(2)].map((c, k) => {
+        const f = SCANS[c], o = f && find(f);
+        if (o) seen.push({ flag: o.flags[0], n });
+        else report('error', `${code(`-s${c}`)} is not a scan of Nmap.`, { start: n.start + 2 + k, end: n.start + 3 + k });
+        return node(ctx, 'option', n.start + 2 + k, n.start + 3 + k, c, o ? `${code(f)}: ${o.description}` : 'Not a scan of Nmap.', o ? 'verified' : 'unknown', { parent: n.id, command: 'nmap' });
+      });
+      continue;
+    }
+    const inner = n.children.filter(c => c.kind === 'option');
+    for (const c of inner.length ? inner : [n]) { const f = c.role?.split(', ')[0]; if (f) seen.push({ flag: f, n, v: inner.length && c !== inner[inner.length - 1] ? undefined : v }); }
+  }
+  const on = (...f: string[]) => seen.some(s => f.includes(s.flag)), of = (...f: string[]) => seen.find(s => f.includes(s.flag)), all = (f: string) => seen.filter(s => s.flag === f);
+  if (ctx.env === 'powershell') for (const s of seen) if (/^-[A-Za-z]\w*,/.test(s.n.raw)) { const v = s.n.raw.slice(s.flag.length); report('error', `PowerShell stops at the comma here. Write ${code(s.flag.startsWith('-P') ? `'${s.n.raw}'` : `${s.flag} ${v}`)}.`, s.n); }
+  if (on('-V', '-h')) return;
+
+  const parts = (n: SyntaxNode, protocols: boolean, simple = false) => {
+    const text = plain(n), r = readPorts(text, protocols);
+    if (r.error) { report('error', r.error, n); return r; }
+    if (simple && r.parts.some(p => p.proto && p.proto !== 'P')) report('error', `${code('T:')} and ${code('U:')} are not allowed here. Give only numbers.`, n);
+    if (r.parts.length === 1) n.explanation = partText(r.parts[0]);
+    else if (r.parts.length <= 60) { n.explanation = `${r.parts.length} ports or ranges.`; n.children = r.parts.map(p => node(ctx, 'number', n.start + shift(n) + p.start, n.start + shift(n) + p.end, text.slice(p.start, p.end), partText(p), 'verified', { parent: n.id, command: 'nmap' })); }
+    return r;
+  };
+  let ports: ReturnType<typeof readPorts> | undefined;
+  for (const s of seen) {
+    if (!s.v || !fixed(s.v)) continue;
+    const { flag, v } = s, t = plain(v);
+    if (flag === '-p' || flag === '--exclude-ports') { const r = parts(v, on('-sO')); if (flag === '-p') ports = r; }
+    else if (/^-P[SABUYO]$/.test(flag)) parts(v, flag === '-PO', true);
+    else if (/^--script(-help)?$/.test(flag)) {
+      const r = readScripts(t);
+      v.explanation = r.text || `The script or folder ${code(t)}. ${code(`nmap --script-help ${t}`)} shows what it does.`;
+      if (!r.text) v.confidence = 'inferred';
+      if (flag === '--script' && r.risky.length) report('warning', `${r.risky.map(code).join(', ')}: such scripts can disturb the target, crash a service or lock accounts. Run them only on systems for which you have permission.`, v);
+      if (v.raw === t && /[*?]/.test(t) && ctx.env === 'bash') report('info', `Put the name in quotes: ${code(`'${t}'`)}. Otherwise the shell looks for files with such a name first.`, v);
+    } else if (flag === '-T') {
+      const x = speedText(t);
+      if (x) v.explanation = x; else report('error', `The speed goes from 0 to 5, or is a name such as ${code('polite')}.`, v);
+      if (/^([01]|paranoid|sneaky)$/i.test(t)) report('info', 'This speed is extremely slow. For a careful scan, the normal speed is enough.', v);
+      else if (/^(5|insane)$/i.test(t)) report('info', `Speed 5 can miss open ports. ${code('-T4')} is more reliable.`, v);
+    } else if (TIMES.includes(flag)) {
+      const sec = readTime(t);
+      if (sec === undefined) report('error', `A time is a number with ${code('ms')}, ${code('s')}, ${code('m')} or ${code('h')}, such as ${code('30s')}.`, v);
+      else {
+        v.explanation = `Time: ${timeText(t)}.`;
+        if (flag.endsWith('rtt-timeout') && sec >= 50 && /^[\d.]+$/.test(t)) report('error', `A number alone means seconds. Use ${code(`${t}ms`)} for milliseconds.`, v);
+        else if (flag === '--max-rtt-timeout' && sec < 0.02) report('warning', 'This is very short. Nmap then misses answers.', v);
+      }
+    } else if (Object.hasOwn(LIMITS, flag) || flag === '-g') {
+      const [lo, hi] = LIMITS[flag] ?? LIMITS['--source-port'];
+      if (!/^\d+$/.test(t) || +t < lo || +t > hi) report('error', `${code(flag)} takes a number from ${lo} to ${hi}.`, v);
+    } else if (flag === '--port-ratio') { if (!/^(0?\.\d+|0)$/.test(t)) report('error', `${code(flag)} takes a number from 0 to less than 1, such as ${code('0.1')}.`, v); }
+    else if (flag === '--mtu') { if (!/^\d+$/.test(t) || +t < 1 || +t % 8) report('error', 'The size must be a multiple of 8.', v); }
+    else if (/^--(min|max)-rate$/.test(flag)) { if (!(+t > 0)) report('error', `${code(flag)} takes a number larger than 0.`, v); }
+    else if (flag === '-o' && s.n.raw.startsWith('-o') && /^[NXGSA]/.test(t) && s.v.parent === s.n.id && s.n.children.length) report('error', `Put a space after ${code(`-o${t[0]}`)}: ${code(`-o${t[0]} ${t.slice(1) || 'file'}`)}.`, s.n);
+    else if (/^-o[NXGSA]$/.test(flag) && /^-./.test(t)) report('error', `The file name after ${code(flag)} is missing: ${code(t)} would be the name.`, v);
+    else if (flag === '-oA' && t === '-') report('error', `${code('-oA')} needs a name. Three kinds of output cannot all go to the screen.`, v);
+    else if (/^(-iR)$/.test(flag)) report('warning', 'Random addresses belong to other people. Scanning them without permission can bring complaints, and in some countries it is illegal.', s.n);
+    else if (flag === '-v') v.explanation = /^\d/.test(t) ? `Level ${t}.` : `${t.length} more ${t.length === 1 ? 'level' : 'levels'}.`;
+    else if (flag === '-d') v.explanation = /^\d/.test(t) ? `Level ${t}.` : `${t.length} more ${t.length === 1 ? 'level' : 'levels'}.`;
+  }
+
+  // What nmap.cc stops at.
+  const tcp = [...new Set(seen.map(s => s.flag).filter(f => TCP_SCANS.includes(f)))], scans = [...tcp, ...['-sU', '-sY', '-sZ', '-sO'].filter(f => on(f))];
+  const last = (f: string) => seen.filter(s => s.flag === f).pop()!.n, only = on('-sL') ? '-sL' : on('-sn') ? '-sn' : '';
+  if (tcp.length > 1) report('error', `Only one kind of TCP scan at a time. Choose one of ${tcp.map(code).join(', ')}.`, last(tcp[1]));
+  if (on('-sO') && scans.length > 1) report('error', `${code('-sO')} does not work together with other kinds of scan.`, of('-sO')!.n);
+  if (only && scans.length) report('error', `${code(only)} scans no ports, so it does not work together with ${code(scans[0])}.`, last(scans[0]));
+  else if (only && on('-p', '-F')) report('error', `${code(only)} scans no ports. Leave out ${code(on('-p') ? '-p' : '-F')}, or leave out ${code(only)}.`, of('-p', '-F')!.n);
+  else if (only && on('-O')) report('error', `${code('-O')} needs a scan of ports. Leave out ${code(only)}.`, of('-O')!.n);
+  else if (only && on('-sV')) report('info', `${code('-sV')} has no effect with ${code(only)}: no ports are scanned.`, of('-sV')!.n);
+  if (on('-p') && on('-F')) report('error', `${code('-F')} and ${code('-p')} do not go together. Use ${code('--top-ports')} to scan the most common ones of a range.`, of('-F')!.n);
+  for (const f of ['-p', '--exclude-ports', '-iL']) if (all(f).length > 1) report('error', `${code(f)} can be used only once.${f === '-iL' ? '' : ' Separate the ports with commas.'}`, all(f)[1].n);
+  if (on('-6') && on('-4')) report('error', `${code('-4')} and ${code('-6')} do not go together.`, of('-6')!.n);
+  if (on('-6') && on('-iR', '-b', '-f', '-ff', '--mtu')) report('error', `${code(of('-iR', '-b', '-f', '-ff', '--mtu')!.flag)} does not work with IPv6.`, of('-iR', '-b', '-f', '-ff', '--mtu')!.n);
+  if (on('-oA') && on('-oN', '-oX', '-oG')) report('error', `${code('-oA')} already saves the files of ${code('-oN')}, ${code('-oX')} and ${code('-oG')}. Use only one way.`, of('-oN', '-oX', '-oG')!.n);
+  for (const f of ['-oN', '-oX', '-oG', '-oS', '-oA']) if (all(f).length > 1) report('error', `${code(f)} can be used only once.`, all(f)[1].n);
+  if (on('--resume')) { if (out.length > 3) report('error', `${code('--resume')} takes only the file and nothing else. Nmap reads the options from it.`, of('--resume')!.n); return; }
+  const number = (f: string) => { const v = of(f)?.v; return v && fixed(v) ? parseFloat(plain(v)) : NaN; };
+  for (const x of ['rate', 'parallelism', 'hostgroup']) if (number(`--min-${x}`) > number(`--max-${x}`)) report('error', `${code(`--min-${x}`)} is larger than ${code(`--max-${x}`)}.`, of(`--min-${x}`)!.n);
+  if (on('--defeat-icmp-ratelimit') && !on('-sU')) report('error', `${code('--defeat-icmp-ratelimit')} works only with ${code('-sU')}.`, of('--defeat-icmp-ratelimit')!.n);
+  if (on('--traceroute') && on('-sI')) report('error', `${code('--traceroute')} does not work with ${code('-sI')}.`, of('--traceroute')!.n);
+
+  // What it accepts, but what does not do what one expects.
+  if (ports && !ports.error && !only) for (const [k, f] of [['U', '-sU'], ['S', '-sY']] as const) if (ports.parts.some(p => p.proto === k) && !on(f, ...(k === 'S' ? ['-sZ'] : []))) report('warning', `${code(`${k}:`)} needs ${code(f)}. Without it, Nmap does not scan these ports.${k === 'U' ? ` For both kinds, use ${code('-sS -sU')}.` : ''}`, of('-p')!.v!);
+  if (ports && on('-sU', '-sY', '-sZ') && !tcp.length && ports.parts.some(p => p.proto === 'T')) report('warning', `${code('T:')} needs a TCP scan, such as ${code('-sS')}. ${code('-sU')} alone scans only UDP.`, of('-p')!.v!);
+  if (on('-sC') && on('--script')) report('info', `${code('-sC')} has no effect next to ${code('--script')}. For both, write ${code('--script default,…')}.`, of('-sC')!.n);
+  if (on('-sU') && ports && !ports.error && ports.parts.some(p => (!p.proto || p.proto === 'U') && p.from !== undefined && p.to! - p.from > 5000)) report('warning', `A UDP scan of so many ports can take many hours. Try ${code('--top-ports 100')} first.`, of('-sU')!.n);
+  if (on('--proxies')) report('info', `Only ${code('-sV')} and scripts use the proxy. The other packets go out directly and show your address.`, of('--proxies')!.n);
+  if (on('--scan-delay') && on('--min-parallelism', '--max-parallelism')) report('info', `${code(of('--min-parallelism', '--max-parallelism')!.flag)} is ignored next to ${code('--scan-delay')}.`, of('--min-parallelism', '--max-parallelism')!.n);
+  if (on('-g') && on('-sT')) report('warning', `${code('-g')} does not work with ${code('-sT')}. Use ${code('-sS')}.`, of('-g')!.n);
+  for (const s of all('-T')) if (s.n.start > seen[0].n.start && s !== all('-T')[0]) report('info', 'The speed is given twice. The last one counts.', s.n);
+
+  const targets = out.filter(n => n.role === 'target');
+  let count = 0;
+  for (const n of targets) {
+    if (/^\s*[\u2010-\u2015]/.test(plain(n))) { report('error', `This is a long dash, not the sign ${code('-')}. It often comes from copied text. Type it again.`, n); continue; }
+    if (!fixed(n) && !/^[\da-f:]+%[\w.-]+(\/\d+)?$/i.test(n.raw)) continue;
+    const t = readNetwork(plain(n)), before = words[words.findIndex(w => w.start === n.start) - 1];
+    if (t.error && /^\d+(-\d+)?$/.test(plain(n)) && before && /,$/.test(before.raw)) report('error', `The space after the comma makes ${code(n.raw)} a target. Write the ports without spaces.`, n);
+    else if (t.error) report('error', t.error, n);
+    else { n.explanation = t.text; count += t.count; }
+    if (t.kind === 'ipv6' && !on('-6')) report('error', `IPv6 addresses need ${code('-6')}.`, n);
+    else if (t.kind !== 'ipv6' && t.kind !== 'name' && !t.error && on('-6')) report('error', `With ${code('-6')}, Nmap takes no IPv4 addresses.`, n);
+    if (/^\d+$/.test(plain(n)) || !/^\w+$/.test(plain(n))) continue;
+    if (Object.hasOwn(CATEGORIES, plain(n)) && before && on('--script')) report('warning', `${code(n.raw)} is read as a computer. Separate scripts with commas and without spaces.`, n);
+  }
+  if (!targets.length && !on('-iL', '-iR', '--iflist', '--script-help', '--script-updatedb', '--route-dst')) report('warning', `The target is missing: a name, an address or a network such as ${code('192.168.1.0/24')}.`, out[0]);
+  if (count >= 2 ** 24) report('warning', `These are ${many(count)} addresses. Most of them belong to other people, and the scan takes very long.`, targets[0]);
+  else if (count >= 4096 && on('-Pn') && !only) report('info', `With ${code('-Pn')}, Nmap scans all ${many(count)} addresses, also the unused ones. That takes very long.`, of('-Pn')!.n);
+
+  const start = ctx.src.slice(0, out[0]?.start ?? 0).split(/[\n;|&(]/).pop()!, root = seen.find(s => NEEDS_ROOT.includes(s.flag) || s.flag === '-A');
+  if (ctx.env === 'bash' && root && !/\b(sudo|doas|run0|pkexec)\b/.test(start) && !on('--privileged')) report('info', root.flag === '-A' && !seen.some(s => NEEDS_ROOT.includes(s.flag)) ? `Without ${code('sudo')}, ${code('-A')} leaves out the operating system and the route.` : `${code(seen.find(s => NEEDS_ROOT.includes(s.flag))!.flag)} needs root rights: ${code('sudo nmap …')}.`, root.n);
+  else if (on('--unprivileged') && root && root.flag !== '-A') report('error', `${code(root.flag)} does not work with ${code('--unprivileged')}.`, root.n);
+}
 
 /** Mistakes with the versions of Netcat, as their manuals describe them. */
 function explainNetcat(ctx: Ctx, name: string, out: SyntaxNode[], words: Word[]) {
@@ -1378,6 +1514,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   else if (spec.name === 'findstr') explainFindstr(ctx, out, words);
   else if (spec.name === 'netstat' || spec.name === 'ss') explainNetstat(ctx, spec.name, out, words);
   else if (spec.name === 'openssl') explainOpenssl(ctx, spec, words);
+  else if (spec.name === 'nmap') explainNmap(ctx, out, words);
   else if (NETCATS.has(spec.name)) explainNetcat(ctx, spec.name, out, words);
   else if (/^(chmod|chown|chgrp|setfacl|chattr|find|umask)$/.test(spec.name)) explainModes(ctx, spec.name, out, words, risks);
   else if (spec.name === 'curl') explainCurl(ctx, out, words, risks);
@@ -1605,6 +1742,11 @@ function findOption(levels: Level[], flag: string, ci: boolean): OptionSpec | un
   }
   // OpenSSL reads --in like -in.
   if (levels[0].oneDash && flag.startsWith('--') && flag.length > 2) return findOption(levels, flag.slice(1), ci);
+  // Nmap reads -script like --script, and --oN like -oN.
+  if (levels[0].options.some(o => o.flags.includes('--version-intensity'))) {
+    const other = /^-[a-z][a-z-]{2,}$/.test(flag) ? `-${flag}` : /^--(o[NXGSA]|i[LR]|sI)$/.test(flag) ? flag.slice(1) : undefined;
+    if (other) return levels[0].options.find(o => o.flags.includes(other));
+  }
   // curl --expand-url 'https://example.com/{{name}}'
   if (flag.startsWith('--expand-') && levels[0].options.some(o => o.flags.includes('--variable'))) {
     const o = findOption(levels, `--${flag.slice(9)}`, false);

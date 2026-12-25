@@ -225468,6 +225468,1765 @@
   }
  },
  {
+  "name": "nmap",
+  "title": "Scan networks and ports",
+  "description": "Finds computers in a network, their open ports, and the programs behind them. Without options, it scans the 1,000 most common TCP ports. Scan only computers that are yours, or for which you have permission: a scan is visible, and in some countries it can be illegal.",
+  "synopsis": [
+   "nmap [scan type] [options] target..."
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "Nmap",
+  "category": "hacking-tools",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-iL"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads the targets from this file, separated by spaces or line breaks. `-` reads them from the input."
+   },
+   {
+    "flags": [
+     "-iR"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Scans this many random addresses on the internet. `0` never stops. These are computers of other people."
+   },
+   {
+    "flags": [
+     "--exclude"
+    ],
+    "arg": "targets",
+    "argType": "text",
+    "description": "Leaves these computers or networks out, separated by commas."
+   },
+   {
+    "flags": [
+     "--excludefile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Leaves out the computers and networks in this file."
+   },
+   {
+    "flags": [
+     "--resolve-all"
+    ],
+    "description": "Scans all addresses of a name, not only the first."
+   },
+   {
+    "flags": [
+     "--unique"
+    ],
+    "description": "Scans each address only once, even if it is in the list more than once."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "description": "Does not look up the names of addresses. This saves time."
+   },
+   {
+    "flags": [
+     "-R"
+    ],
+    "description": "Looks up the names of all addresses, also of computers that do not answer."
+   },
+   {
+    "flags": [
+     "--dns-servers"
+    ],
+    "arg": "servers",
+    "argType": "text",
+    "description": "Uses these DNS servers for names, separated by commas."
+   },
+   {
+    "flags": [
+     "--system-dns"
+    ],
+    "description": "Looks up names with the operating system. This is slower."
+   },
+   {
+    "flags": [
+     "-sL"
+    ],
+    "description": "Only lists the targets. Sends nothing to them, but asks DNS for their names."
+   },
+   {
+    "flags": [
+     "-sn",
+     "-sP"
+    ],
+    "description": "Only finds out which computers are on. Scans no ports. `-sP` is the old name."
+   },
+   {
+    "flags": [
+     "-Pn",
+     "-P0",
+     "-PN",
+     "-PD"
+    ],
+    "description": "Does not check first if a computer is on, and scans every address. Helps if a firewall blocks the check. `-P0` and `-PN` are old names."
+   },
+   {
+    "flags": [
+     "-PS"
+    ],
+    "arg": "ports",
+    "argType": "text",
+    "description": "Checks if a computer is on with a TCP SYN packet to these ports. Without ports: 80.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-PA",
+     "-PT"
+    ],
+    "arg": "ports",
+    "argType": "text",
+    "description": "Checks if a computer is on with a TCP ACK packet to these ports. Without ports: 80.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-PB"
+    ],
+    "arg": "ports",
+    "argType": "text",
+    "description": "Checks if a computer is on in several ways, with a TCP ACK packet to these ports. Old option.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-PU"
+    ],
+    "arg": "ports",
+    "argType": "text",
+    "description": "Checks if a computer is on with a UDP packet to these ports. Without ports: 40125. Needs root.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-PY"
+    ],
+    "arg": "ports",
+    "argType": "text",
+    "description": "Checks if a computer is on with an SCTP INIT packet to these ports. Without ports: 80. Needs root.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-PO"
+    ],
+    "arg": "protocols",
+    "argType": "text",
+    "description": "Checks if a computer is on with packets of these IP protocols, by number. Needs root.",
+    "attached": "only"
+   },
+   {
+    "flags": [
+     "-PE",
+     "-PI"
+    ],
+    "description": "Checks if a computer is on with an ICMP echo request, like `ping`."
+   },
+   {
+    "flags": [
+     "-PP"
+    ],
+    "description": "Checks if a computer is on with an ICMP timestamp request."
+   },
+   {
+    "flags": [
+     "-PM"
+    ],
+    "description": "Checks if a computer is on with an ICMP address mask request."
+   },
+   {
+    "flags": [
+     "-PR"
+    ],
+    "description": "Finds computers with ARP. Old option: in the local network, Nmap does this by itself."
+   },
+   {
+    "flags": [
+     "--disable-arp-ping"
+    ],
+    "description": "Does not use ARP or neighbor discovery to find computers in the local network."
+   },
+   {
+    "flags": [
+     "--discovery-ignore-rst"
+    ],
+    "description": "Does not take a RST packet as proof that a computer is on. Some firewalls send them for every address."
+   },
+   {
+    "flags": [
+     "--traceroute"
+    ],
+    "description": "Shows the way to each computer, router by router. Needs root."
+   },
+   {
+    "flags": [
+     "-sS"
+    ],
+    "description": "SYN scan: asks for a connection, but does not complete it. Fast, and the default with root rights. Needs root."
+   },
+   {
+    "flags": [
+     "-sT"
+    ],
+    "description": "Connect scan: opens a full TCP connection to each port. Works without root, and is the default there."
+   },
+   {
+    "flags": [
+     "-sU"
+    ],
+    "description": "Scans UDP ports, such as DNS and DHCP. Slow, because closed ports answer seldom. Needs root."
+   },
+   {
+    "flags": [
+     "-sY"
+    ],
+    "description": "Scans SCTP ports with INIT packets. Needs root."
+   },
+   {
+    "flags": [
+     "-sZ"
+    ],
+    "description": "Scans SCTP ports with COOKIE ECHO packets. Needs root."
+   },
+   {
+    "flags": [
+     "-sN"
+    ],
+    "description": "Null scan: sends TCP packets without any flag. Needs root."
+   },
+   {
+    "flags": [
+     "-sF"
+    ],
+    "description": "FIN scan: sends TCP packets with only the FIN flag. Needs root."
+   },
+   {
+    "flags": [
+     "-sX"
+    ],
+    "description": "Xmas scan: sends TCP packets with the flags FIN, PSH and URG. Needs root."
+   },
+   {
+    "flags": [
+     "-sA"
+    ],
+    "description": "ACK scan: shows which ports a firewall filters. It does not show if they are open. Needs root."
+   },
+   {
+    "flags": [
+     "-sW"
+    ],
+    "description": "Window scan: like the ACK scan, but guesses from the window size if a port is open. Needs root."
+   },
+   {
+    "flags": [
+     "-sM"
+    ],
+    "description": "Maimon scan: sends TCP packets with the flags FIN and ACK. Needs root."
+   },
+   {
+    "flags": [
+     "-sO"
+    ],
+    "description": "Finds out which IP protocols a computer supports, such as TCP, UDP and ICMP. Needs root."
+   },
+   {
+    "flags": [
+     "-sI"
+    ],
+    "arg": "zombie",
+    "argType": "text",
+    "description": "Idle scan: scans by way of another computer (the zombie), so the target sees that address. As `host` or `host:port`. Needs root."
+   },
+   {
+    "flags": [
+     "-b"
+    ],
+    "arg": "server",
+    "argType": "text",
+    "description": "Scans by way of an FTP server that allows it, as `user:password@server:port`. Almost no server allows this today."
+   },
+   {
+    "flags": [
+     "--scanflags"
+    ],
+    "arg": "flags",
+    "argType": "text",
+    "description": "Sets the TCP flags of the packets, as a number or as names in a row, such as `SYNFIN`."
+   },
+   {
+    "flags": [
+     "-p"
+    ],
+    "arg": "ports",
+    "argType": "text",
+    "description": "Scans only these ports. `-p-` means all from 1 to 65535.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--exclude-ports"
+    ],
+    "arg": "ports",
+    "argType": "text",
+    "description": "Leaves out these ports."
+   },
+   {
+    "flags": [
+     "-F"
+    ],
+    "description": "Fast: scans the 100 most common ports instead of 1,000."
+   },
+   {
+    "flags": [
+     "-r"
+    ],
+    "description": "Scans the ports in order, not mixed."
+   },
+   {
+    "flags": [
+     "--top-ports"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Scans this many of the most common ports."
+   },
+   {
+    "flags": [
+     "--port-ratio"
+    ],
+    "arg": "ratio",
+    "argType": "number",
+    "description": "Scans the ports that are more common than this, from 0 to 1."
+   },
+   {
+    "flags": [
+     "-sV",
+     "-sR"
+    ],
+    "description": "Finds out which program and version is behind each open port. `-sR` is an old name."
+   },
+   {
+    "flags": [
+     "--version-intensity"
+    ],
+    "arg": "level",
+    "argType": "number",
+    "description": "How many tests `-sV` tries, from 0 (few) to 9 (all). The default is 7."
+   },
+   {
+    "flags": [
+     "--version-light"
+    ],
+    "description": "Few tests for `-sV`. The same as `--version-intensity 2`."
+   },
+   {
+    "flags": [
+     "--version-all"
+    ],
+    "description": "All tests for `-sV`. The same as `--version-intensity 9`."
+   },
+   {
+    "flags": [
+     "--version-trace"
+    ],
+    "description": "Shows in detail what `-sV` does."
+   },
+   {
+    "flags": [
+     "--allports"
+    ],
+    "description": "Lets `-sV` test all ports. Nmap skips port 9100 otherwise, because some printers print what they receive."
+   },
+   {
+    "flags": [
+     "-sC"
+    ],
+    "description": "Runs the default scripts. The same as `--script=default`."
+   },
+   {
+    "flags": [
+     "--script"
+    ],
+    "arg": "scripts",
+    "argType": "text",
+    "description": "Runs these scripts: names, categories, folders or a rule, separated by commas."
+   },
+   {
+    "flags": [
+     "--script-args"
+    ],
+    "arg": "arguments",
+    "argType": "text",
+    "description": "Values for the scripts, as `name=value`, separated by commas."
+   },
+   {
+    "flags": [
+     "--script-args-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads the values for the scripts from this file."
+   },
+   {
+    "flags": [
+     "--script-help"
+    ],
+    "arg": "scripts",
+    "argType": "text",
+    "description": "Shows what these scripts do. Scans nothing."
+   },
+   {
+    "flags": [
+     "--script-trace"
+    ],
+    "description": "Shows all data that scripts send and receive."
+   },
+   {
+    "flags": [
+     "--script-updatedb"
+    ],
+    "description": "Updates the list of scripts, for example after you added one.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--script-timeout"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Stops a script after this time."
+   },
+   {
+    "flags": [
+     "-O"
+    ],
+    "arg": "2",
+    "argType": "text",
+    "description": "Guesses the operating system. Works best with one open and one closed port. Needs root.",
+    "attached": "only",
+    "valuePattern": "2"
+   },
+   {
+    "flags": [
+     "--osscan-limit"
+    ],
+    "description": "Guesses the operating system only if at least one open and one closed port were found."
+   },
+   {
+    "flags": [
+     "--osscan-guess",
+     "--fuzzy"
+    ],
+    "description": "Shows also less certain guesses of the operating system."
+   },
+   {
+    "flags": [
+     "--max-os-tries"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How often `-O` tries at most, from 1 to 50."
+   },
+   {
+    "flags": [
+     "-A"
+    ],
+    "description": "All together: operating system (`-O`), versions (`-sV`), default scripts (`-sC`) and `--traceroute`. Without root, only versions and scripts."
+   },
+   {
+    "flags": [
+     "-T",
+     "--timing"
+    ],
+    "arg": "0-5",
+    "argType": "text",
+    "description": "Speed, from `0` (very slow) to `5` (very fast). `3` is the default. `4` suits a good network.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "--min-hostgroup"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Scans at least this many computers at the same time."
+   },
+   {
+    "flags": [
+     "--max-hostgroup"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Scans at most this many computers at the same time."
+   },
+   {
+    "flags": [
+     "--min-parallelism"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Keeps at least this many packets on the way at the same time."
+   },
+   {
+    "flags": [
+     "--max-parallelism",
+     "-M"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Keeps at most this many packets on the way at the same time."
+   },
+   {
+    "flags": [
+     "--min-rtt-timeout"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Waits at least this long for an answer."
+   },
+   {
+    "flags": [
+     "--max-rtt-timeout"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Waits at most this long for an answer."
+   },
+   {
+    "flags": [
+     "--initial-rtt-timeout"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Waits this long for the first answers."
+   },
+   {
+    "flags": [
+     "--max-retries"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How often Nmap repeats a packet without an answer. The default is at most 10."
+   },
+   {
+    "flags": [
+     "--host-timeout"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Gives up on a computer after this time, and shows nothing for it."
+   },
+   {
+    "flags": [
+     "--scan-delay"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Waits at least this long between two packets to the same computer."
+   },
+   {
+    "flags": [
+     "--max-scan-delay"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Lets the wait between two packets grow at most to this time."
+   },
+   {
+    "flags": [
+     "--min-rate"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Sends at least this many packets each second."
+   },
+   {
+    "flags": [
+     "--max-rate"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Sends at most this many packets each second."
+   },
+   {
+    "flags": [
+     "--defeat-rst-ratelimit"
+    ],
+    "description": "Does not slow down for computers that limit their RST packets. Some closed ports then appear as filtered."
+   },
+   {
+    "flags": [
+     "--defeat-icmp-ratelimit"
+    ],
+    "description": "Does not slow down for computers that limit their ICMP messages, for `-sU`. The result is less exact."
+   },
+   {
+    "flags": [
+     "--nsock-engine"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "How Nmap waits for the network: `iocp`, `epoll`, `kqueue`, `poll` or `select`."
+   },
+   {
+    "flags": [
+     "-f"
+    ],
+    "description": "Splits the packets into pieces of 8 bytes. Given twice: 16 bytes. Needs root."
+   },
+   {
+    "flags": [
+     "-ff"
+    ],
+    "description": "Splits the packets into pieces of 16 bytes. Needs root."
+   },
+   {
+    "flags": [
+     "--mtu"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "Splits the packets into pieces of this size. It must be a multiple of 8. Needs root."
+   },
+   {
+    "flags": [
+     "-D"
+    ],
+    "arg": "addresses",
+    "argType": "text",
+    "description": "Sends the same packets also with these false sender addresses. `ME` is your place in the list, `RND:10` makes 10 random ones. Needs root."
+   },
+   {
+    "flags": [
+     "-S"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Uses this sender address. Answers go to that address."
+   },
+   {
+    "flags": [
+     "-e"
+    ],
+    "arg": "interface",
+    "argType": "name",
+    "description": "Uses this network interface. `--iflist` shows their names."
+   },
+   {
+    "flags": [
+     "-g",
+     "--source-port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Sends from this port where possible."
+   },
+   {
+    "flags": [
+     "--proxies",
+     "--proxy"
+    ],
+    "arg": "urls",
+    "argType": "text",
+    "description": "Connects through these HTTP or SOCKS4 proxies. Only `-sV` and scripts use them: the port scan itself goes out directly."
+   },
+   {
+    "flags": [
+     "--data"
+    ],
+    "arg": "hex",
+    "argType": "text",
+    "description": "Adds these bytes to the packets, as hexadecimal digits."
+   },
+   {
+    "flags": [
+     "--data-string"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Adds this text to the packets."
+   },
+   {
+    "flags": [
+     "--data-length"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Adds this many random bytes to the packets."
+   },
+   {
+    "flags": [
+     "--ip-options"
+    ],
+    "arg": "options",
+    "argType": "text",
+    "description": "Sets options in the header of the IP packets."
+   },
+   {
+    "flags": [
+     "--ttl"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many routers a packet can pass, from 0 to 255."
+   },
+   {
+    "flags": [
+     "--randomize-hosts"
+    ],
+    "description": "Scans the computers in mixed order."
+   },
+   {
+    "flags": [
+     "--spoof-mac"
+    ],
+    "arg": "mac",
+    "argType": "text",
+    "description": "Uses this MAC address. A number of digits, a maker name, or `0` for a random one."
+   },
+   {
+    "flags": [
+     "--badsum"
+    ],
+    "description": "Sends packets with a wrong checksum. Only some firewalls answer them."
+   },
+   {
+    "flags": [
+     "--adler32"
+    ],
+    "description": "Uses the old checksum of SCTP."
+   },
+   {
+    "flags": [
+     "-oN"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Saves the result as normal text. `-` means the screen.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-oX"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Saves the result as XML, for other programs. `-` means the screen.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-oG",
+     "-oM"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Saves one line for each computer, easy to search with `grep`. `-` means the screen.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-oS"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Saves the result in joke spelling.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-oA"
+    ],
+    "arg": "name",
+    "argType": "file",
+    "description": "Saves three files at once: `name.nmap`, `name.xml` and `name.gnmap`.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-o"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Old option. Use `-oN`.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Old option. Use `-oG`.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Old option. Use `-iL`."
+   },
+   {
+    "flags": [
+     "--append-output"
+    ],
+    "description": "Adds the result to the end of the files instead of replacing them."
+   },
+   {
+    "flags": [
+     "--resume"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Goes on with a stopped scan. Give the file from `-oN`, `-oG` or `-oX`, and no other option.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--stylesheet"
+    ],
+    "arg": "path",
+    "argType": "text",
+    "description": "Names this stylesheet in the XML file. A browser or converter uses it to show the file."
+   },
+   {
+    "flags": [
+     "--webxml"
+    ],
+    "description": "Names the stylesheet of nmap.org in the XML file."
+   },
+   {
+    "flags": [
+     "--no-stylesheet"
+    ],
+    "description": "Names no stylesheet in the XML file."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Shows more, and shows open ports as soon as they are found. `-vv` or `-v2` shows even more.",
+    "attached": "only",
+    "valuePattern": "\\d+|v+"
+   },
+   {
+    "flags": [
+     "-vv"
+    ],
+    "description": "Shows a lot more, such as the reason for each state."
+   },
+   {
+    "flags": [
+     "-d",
+     "--debug"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Shows details for finding errors. `-dd` or `-d2` shows more.",
+    "attached": "only",
+    "valuePattern": "\\d+|d+"
+   },
+   {
+    "flags": [
+     "--reason"
+    ],
+    "description": "Shows why Nmap gives a port its state, such as `syn-ack` or `reset`."
+   },
+   {
+    "flags": [
+     "--stats-every"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Shows the progress again and again after this time."
+   },
+   {
+    "flags": [
+     "--open"
+    ],
+    "description": "Shows only ports that are open or perhaps open."
+   },
+   {
+    "flags": [
+     "--packet-trace"
+    ],
+    "description": "Shows every packet that is sent or received."
+   },
+   {
+    "flags": [
+     "--iflist"
+    ],
+    "description": "Shows the network interfaces and routes, and ends."
+   },
+   {
+    "flags": [
+     "--noninteractive"
+    ],
+    "description": "Does not react to the keyboard during the scan."
+   },
+   {
+    "flags": [
+     "--log-errors"
+    ],
+    "description": "Has no effect any more. Errors are always saved."
+   },
+   {
+    "flags": [
+     "-6"
+    ],
+    "description": "Uses IPv6."
+   },
+   {
+    "flags": [
+     "-4"
+    ],
+    "description": "Uses IPv4. This is the default."
+   },
+   {
+    "flags": [
+     "--datadir"
+    ],
+    "arg": "folder",
+    "argType": "path",
+    "description": "Folder with the data files of Nmap."
+   },
+   {
+    "flags": [
+     "--servicedb"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Uses this file instead of `nmap-services`. Then only the ports in it are scanned, as with `-F`."
+   },
+   {
+    "flags": [
+     "--versiondb"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Uses this file instead of `nmap-service-probes` for `-sV`."
+   },
+   {
+    "flags": [
+     "--route-dst"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Shows which way packets to this address go. For finding errors."
+   },
+   {
+    "flags": [
+     "--send-eth"
+    ],
+    "description": "Sends packets as Ethernet frames."
+   },
+   {
+    "flags": [
+     "--send-ip"
+    ],
+    "description": "Sends packets as IP packets."
+   },
+   {
+    "flags": [
+     "--privileged"
+    ],
+    "description": "Assumes that you have root rights."
+   },
+   {
+    "flags": [
+     "--unprivileged"
+    ],
+    "description": "Assumes that you have no root rights."
+   },
+   {
+    "flags": [
+     "--release-memory"
+    ],
+    "description": "Frees the memory before the end. For finding errors in Nmap."
+   },
+   {
+    "flags": [
+     "--deprecated-xml-osclass"
+    ],
+    "description": "Writes the operating system in the old form in the XML file."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Shows the version, and ends."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help, and ends."
+   },
+   {
+    "flags": [
+     "-s"
+    ],
+    "arg": "scans",
+    "argType": "text",
+    "attached": "only",
+    "valuePattern": "[A-Z][A-Zn]+|n[A-Z]+",
+    "description": "Several kinds of scan in one word."
+   }
+  ],
+  "args": [
+   {
+    "name": "target",
+    "type": "any",
+    "description": "Computer or network to scan.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "ncat",
+   "nping",
+   "ndiff",
+   "masscan",
+   "ss"
+  ],
+  "docs": "https://nmap.org/book/man.html",
+  "verification": {
+   "status": "curated",
+   "source": "Nmap 7.99 manual and source",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "nping",
+  "title": "Send test packets",
+  "description": "Sends TCP, UDP, ICMP or ARP packets that you can shape, and shows the answers and their times. Good for testing firewalls and routes. It comes with Nmap.",
+  "synopsis": [
+   "nping [mode] [options] target..."
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "Nping",
+  "category": "network",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "--tcp-connect"
+    ],
+    "description": "Opens full TCP connections. This is the default without root."
+   },
+   {
+    "flags": [
+     "--tcp"
+    ],
+    "description": "Sends TCP packets that you can shape. Needs root."
+   },
+   {
+    "flags": [
+     "--udp"
+    ],
+    "description": "Sends UDP packets."
+   },
+   {
+    "flags": [
+     "--icmp"
+    ],
+    "description": "Sends ICMP packets, like `ping`. This is the default with root rights. Needs root."
+   },
+   {
+    "flags": [
+     "--arp"
+    ],
+    "description": "Sends ARP or RARP packets, to ask for MAC addresses in the local network. Needs root."
+   },
+   {
+    "flags": [
+     "--tr",
+     "--traceroute"
+    ],
+    "description": "Shows the way to the target, router by router. Works with TCP, UDP and ICMP."
+   },
+   {
+    "flags": [
+     "-p",
+     "--dest-port"
+    ],
+    "arg": "ports",
+    "argType": "text",
+    "description": "Ports of the target.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-g",
+     "--source-port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Sends from this port."
+   },
+   {
+    "flags": [
+     "--seq"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Sequence number of the TCP packet."
+   },
+   {
+    "flags": [
+     "--flags"
+    ],
+    "arg": "flags",
+    "argType": "text",
+    "description": "TCP flags, such as `syn` or `ack,psh`."
+   },
+   {
+    "flags": [
+     "--ack"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Acknowledgment number of the TCP packet."
+   },
+   {
+    "flags": [
+     "--win"
+    ],
+    "arg": "size",
+    "argType": "number",
+    "description": "Window size of the TCP packet."
+   },
+   {
+    "flags": [
+     "--badsum"
+    ],
+    "description": "Sends TCP or UDP packets with a wrong checksum."
+   },
+   {
+    "flags": [
+     "--icmp-type"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "Type of the ICMP message, such as `echo`."
+   },
+   {
+    "flags": [
+     "--icmp-code"
+    ],
+    "arg": "code",
+    "argType": "text",
+    "description": "Code of the ICMP message."
+   },
+   {
+    "flags": [
+     "--icmp-id"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Identifier of the ICMP message."
+   },
+   {
+    "flags": [
+     "--icmp-seq"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Sequence number of the ICMP message."
+   },
+   {
+    "flags": [
+     "--icmp-redirect-addr"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Address in an ICMP redirect message."
+   },
+   {
+    "flags": [
+     "--icmp-param-pointer"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Pointer in an ICMP message about a wrong parameter."
+   },
+   {
+    "flags": [
+     "--icmp-advert-lifetime"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Lifetime in an ICMP router advertisement."
+   },
+   {
+    "flags": [
+     "--icmp-advert-entry"
+    ],
+    "arg": "entry",
+    "argType": "text",
+    "description": "Adds an entry to an ICMP router advertisement, as `address,preference`."
+   },
+   {
+    "flags": [
+     "--icmp-orig-time"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Originate time of an ICMP timestamp message."
+   },
+   {
+    "flags": [
+     "--icmp-recv-time"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Receive time of an ICMP timestamp message."
+   },
+   {
+    "flags": [
+     "--icmp-trans-time"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Transmit time of an ICMP timestamp message."
+   },
+   {
+    "flags": [
+     "--arp-type"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "Kind of the ARP message: `ARP`, `ARP-reply`, `RARP` or `RARP-reply`."
+   },
+   {
+    "flags": [
+     "--arp-sender-mac"
+    ],
+    "arg": "mac",
+    "argType": "text",
+    "description": "MAC address of the sender in the ARP message."
+   },
+   {
+    "flags": [
+     "--arp-sender-ip"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "IP address of the sender in the ARP message."
+   },
+   {
+    "flags": [
+     "--arp-target-mac"
+    ],
+    "arg": "mac",
+    "argType": "text",
+    "description": "MAC address of the target in the ARP message."
+   },
+   {
+    "flags": [
+     "--arp-target-ip"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "IP address of the target in the ARP message."
+   },
+   {
+    "flags": [
+     "-S",
+     "--source-ip"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Uses this sender address."
+   },
+   {
+    "flags": [
+     "--dest-ip"
+    ],
+    "arg": "address",
+    "argType": "host",
+    "description": "Address of the target, as another way to name it."
+   },
+   {
+    "flags": [
+     "--tos"
+    ],
+    "arg": "number",
+    "argType": "text",
+    "description": "Type of service in the IPv4 header."
+   },
+   {
+    "flags": [
+     "--id"
+    ],
+    "arg": "number",
+    "argType": "text",
+    "description": "Identification in the IPv4 header."
+   },
+   {
+    "flags": [
+     "--df"
+    ],
+    "description": "Sets the flag “do not split” in the IPv4 header."
+   },
+   {
+    "flags": [
+     "--mf"
+    ],
+    "description": "Sets the flag “more pieces follow” in the IPv4 header."
+   },
+   {
+    "flags": [
+     "--evil"
+    ],
+    "description": "Sets the reserved flag in the IPv4 header."
+   },
+   {
+    "flags": [
+     "--ttl"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many routers a packet can pass, from 0 to 255."
+   },
+   {
+    "flags": [
+     "--badsum-ip"
+    ],
+    "description": "Sends packets with a wrong checksum of the IP header."
+   },
+   {
+    "flags": [
+     "--ip-options"
+    ],
+    "arg": "options",
+    "argType": "text",
+    "description": "Sets options in the IPv4 header."
+   },
+   {
+    "flags": [
+     "--mtu"
+    ],
+    "arg": "size",
+    "argType": "number",
+    "description": "Splits packets that are larger than this."
+   },
+   {
+    "flags": [
+     "-6",
+     "--IPv6"
+    ],
+    "description": "Uses IPv6."
+   },
+   {
+    "flags": [
+     "--hop-limit"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How many routers an IPv6 packet can pass."
+   },
+   {
+    "flags": [
+     "--traffic-class"
+    ],
+    "arg": "class",
+    "argType": "text",
+    "description": "Traffic class in the IPv6 header."
+   },
+   {
+    "flags": [
+     "--flow"
+    ],
+    "arg": "label",
+    "argType": "text",
+    "description": "Flow label in the IPv6 header."
+   },
+   {
+    "flags": [
+     "--dest-mac"
+    ],
+    "arg": "mac",
+    "argType": "text",
+    "description": "MAC address of the target."
+   },
+   {
+    "flags": [
+     "--source-mac"
+    ],
+    "arg": "mac",
+    "argType": "text",
+    "description": "MAC address of the sender."
+   },
+   {
+    "flags": [
+     "--ether-type"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "Type of the Ethernet frame."
+   },
+   {
+    "flags": [
+     "--data"
+    ],
+    "arg": "hex",
+    "argType": "text",
+    "description": "Adds these bytes to the packet, as hexadecimal digits."
+   },
+   {
+    "flags": [
+     "--data-string"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Adds this text to the packet."
+   },
+   {
+    "flags": [
+     "--data-length"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Adds this many random bytes to the packet."
+   },
+   {
+    "flags": [
+     "--echo-client"
+    ],
+    "arg": "passphrase",
+    "argType": "text",
+    "description": "Works as a client of an echo server, which reports how packets arrived."
+   },
+   {
+    "flags": [
+     "--echo-server"
+    ],
+    "arg": "passphrase",
+    "argType": "text",
+    "description": "Works as an echo server. It tells clients how their packets arrived."
+   },
+   {
+    "flags": [
+     "--echo-port"
+    ],
+    "arg": "port",
+    "argType": "port",
+    "description": "Port of the echo server."
+   },
+   {
+    "flags": [
+     "--no-crypto"
+    ],
+    "description": "Turns off encryption and passwords for the echo mode."
+   },
+   {
+    "flags": [
+     "--once"
+    ],
+    "description": "Ends the echo server after one connection."
+   },
+   {
+    "flags": [
+     "--safe-payloads"
+    ],
+    "description": "Removes the data of programs from the packets that the echo server reports."
+   },
+   {
+    "flags": [
+     "--delay"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Waits this long between two packets."
+   },
+   {
+    "flags": [
+     "--rate"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Sends this many packets each second."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Shows the version."
+   },
+   {
+    "flags": [
+     "-c",
+     "--count"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Stops after this many rounds. The default is 5, and `0` never stops.",
+    "attached": "also"
+   },
+   {
+    "flags": [
+     "-e",
+     "--interface"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Uses this network interface."
+   },
+   {
+    "flags": [
+     "-H",
+     "--hide-sent"
+    ],
+    "description": "Does not show the sent packets."
+   },
+   {
+    "flags": [
+     "-N",
+     "--no-capture"
+    ],
+    "description": "Does not look for answers."
+   },
+   {
+    "flags": [
+     "--privileged"
+    ],
+    "description": "Assumes that you have root rights."
+   },
+   {
+    "flags": [
+     "--unprivileged"
+    ],
+    "description": "Assumes that you have no root rights."
+   },
+   {
+    "flags": [
+     "--send-eth"
+    ],
+    "description": "Sends packets as Ethernet frames."
+   },
+   {
+    "flags": [
+     "--send-ip"
+    ],
+    "description": "Sends packets as IP packets."
+   },
+   {
+    "flags": [
+     "--bpf-filter"
+    ],
+    "arg": "filter",
+    "argType": "text",
+    "description": "Looks only at packets that match this filter, written as for `tcpdump`."
+   },
+   {
+    "flags": [
+     "-v"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Shows more. `-v4` sets a level.",
+    "attached": "only",
+    "valuePattern": "\\d+|v+"
+   },
+   {
+    "flags": [
+     "-d"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Shows details for finding errors. `-d3` sets a level.",
+    "attached": "only",
+    "valuePattern": "\\d+|d+"
+   },
+   {
+    "flags": [
+     "-q"
+    ],
+    "arg": "times",
+    "argType": "text",
+    "description": "Shows less.",
+    "attached": "only",
+    "valuePattern": "\\d+|q+"
+   },
+   {
+    "flags": [
+     "--quiet"
+    ],
+    "description": "Shows as little as possible."
+   },
+   {
+    "flags": [
+     "--debug"
+    ],
+    "description": "Shows as much as possible."
+   }
+  ],
+  "args": [
+   {
+    "name": "target",
+    "type": "any",
+    "description": "Computer or network that gets the packets.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "network"
+  ],
+  "related": [
+   "nmap",
+   "ping",
+   "hping3"
+  ],
+  "docs": "https://nmap.org/book/nping-man.html",
+  "verification": {
+   "status": "curated",
+   "source": "Nping manual",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "ndiff",
+  "title": "Compare two Nmap scans",
+  "description": "Compares two XML files of Nmap and shows computers and ports that are new, gone or different. Ends with 0 if nothing changed, 1 if something did, and 2 after an error.",
+  "synopsis": [
+   "ndiff [options] old.xml new.xml"
+  ],
+  "envs": [
+   "bash",
+   "cmd",
+   "powershell"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd",
+   "windows"
+  ],
+  "implementation": "Ndiff",
+  "category": "hacking-tools",
+  "options": [
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Shows all computers and ports, not only the changes."
+   },
+   {
+    "flags": [
+     "--text"
+    ],
+    "description": "Shows the result as text. This is the default."
+   },
+   {
+    "flags": [
+     "--xml"
+    ],
+    "description": "Shows the result as XML."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   }
+  ],
+  "args": [
+   {
+    "name": "old file",
+    "type": "file",
+    "description": "XML file of the first scan, from `nmap -oX`."
+   },
+   {
+    "name": "new file",
+    "type": "file",
+    "description": "XML file of the second scan."
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "nmap",
+   "diff"
+  ],
+  "docs": "https://nmap.org/book/ndiff-man.html",
+  "verification": {
+   "status": "curated",
+   "source": "Ndiff manual",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
   "name": "socat",
   "title": "Connect any two data streams",
   "description": "Passes data between two addresses, in both directions. An address can be a network connection, file, program, terminal or serial port, written as `TYPE:value,option=value`.",

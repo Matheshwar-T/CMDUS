@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.52.0 — 2026-12-25
+
+- Nmap everywhere: `nmap` with all its options, `nping` and `ndiff`.
+- Values are explained: ports and ranges, targets with the number of addresses, combined scans such as `-sSV`, scripts and their categories, speeds and times.
+- Hints about commands that Nmap refuses: two kinds of TCP scan, `-sn` with `-p`, `-F` with `-p`, wrong ports or addresses, a web address as target, IPv6 without `-6`, `-oA` with `-oN`, a missing file name and long dashes from copied text.
+- Hints about surprises: `U:` without `-sU`, a space after a comma, missing root rights, very large networks, scripts that can disturb the target, and `-p22,80` in PowerShell.
+- Toolbox: writes Nmap commands, reads results (text, `-oG`, `-oX`) and compares two scans.
+- Nmap cheat sheet, and a tip about the ports that Nmap scans by default.
+
 ## 0.51.0 — 2026-12-25
 
 - Systemd everywhere: 21 programs such as `systemctl`, `journalctl`, `systemd-analyze`, `systemd-run`, `loginctl` and `resolvectl`, with their options and subcommands.

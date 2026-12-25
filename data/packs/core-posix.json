@@ -2641,10 +2641,14 @@
  {
   "name": "curl",
   "title": "Transfer data with URLs",
-  "description": "Transfers data to or from a server using HTTP, HTTPS, FTP and many other protocols.",
+  "description": "Fetches or sends data with a URL. It knows HTTP, HTTPS, FTP, SFTP, mail and many other protocols. The answer goes to the screen unless `-o` or `-O` names a file.",
+  "synopsis": [
+   "curl [options] url..."
+  ],
   "envs": [
    "bash",
-   "cmd"
+   "cmd",
+   "powershell"
   ],
   "platforms": [
    "linux",
@@ -2654,27 +2658,150 @@
   ],
   "implementation": "curl",
   "category": "http-apis",
+  "combinable": true,
   "options": [
+   {
+    "flags": [
+     "-X",
+     "--request"
+    ],
+    "arg": "method",
+    "argType": "text",
+    "description": "Uses this method instead of `GET`. Rarely needed: `-d`, `-F`, `-I` and `-T` choose the right one."
+   },
+   {
+    "flags": [
+     "-H",
+     "--header"
+    ],
+    "arg": "header",
+    "argType": "text",
+    "description": "Sends this header, as `Name: value`. `Name:` removes a header of curl, `Name;` sends an empty one, `@file` reads headers from a file."
+   },
+   {
+    "flags": [
+     "-d",
+     "--data"
+    ],
+    "arg": "data",
+    "argType": "text",
+    "description": "Sends this data with `POST`, like a web form. `@file` reads a file, without its line breaks. Several are joined with `&`."
+   },
+   {
+    "flags": [
+     "--data-raw"
+    ],
+    "arg": "data",
+    "argType": "text",
+    "description": "Like `-d`, but `@` at the start has no special meaning."
+   },
+   {
+    "flags": [
+     "--data-binary"
+    ],
+    "arg": "data",
+    "argType": "text",
+    "description": "Like `-d`, but keeps line breaks of a file with `@file`."
+   },
+   {
+    "flags": [
+     "--data-ascii"
+    ],
+    "arg": "data",
+    "argType": "text",
+    "description": "The same as `-d`."
+   },
+   {
+    "flags": [
+     "--data-urlencode"
+    ],
+    "arg": "data",
+    "argType": "text",
+    "description": "Like `-d`, but encodes special characters, such as spaces and `&`."
+   },
+   {
+    "flags": [
+     "--json"
+    ],
+    "arg": "data",
+    "argType": "text",
+    "description": "Sends JSON with `POST` and sets `Content-Type` and `Accept` to `application/json`. `@file` reads a file."
+   },
+   {
+    "flags": [
+     "-F",
+     "--form"
+    ],
+    "arg": "name=content",
+    "argType": "text",
+    "description": "Sends a form with parts, as for uploads. `name=@file` attaches a file, `name=<file` takes the text from a file."
+   },
+   {
+    "flags": [
+     "--form-string"
+    ],
+    "arg": "name=string",
+    "argType": "text",
+    "description": "Like `-F`, but `@`, `<` and `;type=` have no special meaning."
+   },
+   {
+    "flags": [
+     "--form-escape"
+    ],
+    "description": "Escapes names in the form with backslashes instead of `%22`."
+   },
+   {
+    "flags": [
+     "-G",
+     "--get"
+    ],
+    "description": "Puts the data of `-d` into the URL and uses `GET`.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--url-query"
+    ],
+    "arg": "data",
+    "argType": "text",
+    "description": "Adds this to the query of the URL. It encodes like `--data-urlencode`. `+` at the start leaves the text as it is."
+   },
+   {
+    "flags": [
+     "--url"
+    ],
+    "arg": "url",
+    "argType": "text",
+    "description": "URL to use. `@file` reads a list of URLs from a file."
+   },
    {
     "flags": [
      "-I",
      "--head"
     ],
-    "description": "Fetch response headers only (HTTP HEAD request)."
+    "description": "Fetches only the headers, with `HEAD`.",
+    "negatable": true
    },
    {
     "flags": [
      "-i",
+     "--show-headers",
      "--include"
     ],
-    "description": "Include response headers in the output."
+    "description": "Shows the headers of the answer before the content.",
+    "negatable": true
    },
    {
     "flags": [
-     "-L",
-     "--location"
+     "-D",
+     "--dump-header"
     ],
-    "description": "Follow redirects."
+    "arg": "file",
+    "argType": "file",
+    "description": "Writes the received headers to this file. `-` shows them.",
+    "risks": [
+     "file-modification"
+    ]
    },
    {
     "flags": [
@@ -2683,7 +2810,7 @@
     ],
     "arg": "file",
     "argType": "file",
-    "description": "Write the body to this file.",
+    "description": "Writes the content to this file. `-` means the screen.",
     "risks": [
      "file-modification"
     ]
@@ -2693,75 +2820,306 @@
      "-O",
      "--remote-name"
     ],
-    "description": "Save using the remote file name.",
+    "description": "Saves under the file name in the URL.",
     "risks": [
      "file-modification"
     ]
    },
    {
     "flags": [
-     "-X",
-     "--request"
+     "--remote-name-all"
     ],
-    "arg": "method",
-    "argType": "text",
-    "description": "HTTP method to use, e.g. POST."
+    "description": "Saves every URL under the file name in the URL, as `-O` for each.",
+    "risks": [
+     "file-modification"
+    ],
+    "negatable": true
    },
    {
     "flags": [
-     "-H",
-     "--header"
+     "-J",
+     "--remote-header-name"
     ],
-    "arg": "header",
-    "argType": "text",
-    "description": "Add a request header."
+    "description": "With `-O`: takes the file name that the server suggests.",
+    "risks": [
+     "file-modification"
+    ],
+    "negatable": true
    },
    {
     "flags": [
-     "-d",
-     "--data"
+     "--output-dir"
     ],
-    "arg": "data",
+    "arg": "folder",
+    "argType": "file",
+    "description": "Folder for the files of `-o` and `-O`.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--create-dirs"
+    ],
+    "description": "Creates missing folders for the output.",
+    "risks": [
+     "file-modification"
+    ],
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--create-file-mode"
+    ],
+    "arg": "mode",
     "argType": "text",
-    "description": "Send data in a POST body."
+    "description": "Permissions of files that are created on the server, for example `0644`."
+   },
+   {
+    "flags": [
+     "--no-clobber"
+    ],
+    "description": "Does not overwrite files. It adds a number to the name instead."
+   },
+   {
+    "flags": [
+     "--skip-existing"
+    ],
+    "description": "Skips a download if the file is already there.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--remove-on-error"
+    ],
+    "description": "Deletes the unfinished file after an error.",
+    "risks": [
+     "file-modification"
+    ],
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--out-null"
+    ],
+    "description": "Throws the content away."
+   },
+   {
+    "flags": [
+     "-R",
+     "--remote-time"
+    ],
+    "description": "Gives the file the time that it has on the server.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--xattr"
+    ],
+    "description": "Saves the URL and similar details as extended attributes of the file.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "-L",
+     "--location"
+    ],
+    "description": "Follows redirects to other addresses.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--follow"
+    ],
+    "description": "Follows redirects, and changes the method only when the answer asks for it.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--location-trusted"
+    ],
+    "description": "Like `-L`, but sends the password to every server on the way.",
+    "risks": [
+     "privacy"
+    ],
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--max-redirs"
+    ],
+    "arg": "count",
+    "argType": "number",
+    "description": "Follows at most this many redirects. The default is 50, and `-1` means no limit."
+   },
+   {
+    "flags": [
+     "--post301"
+    ],
+    "description": "Keeps `POST` after an answer 301.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--post302"
+    ],
+    "description": "Keeps `POST` after an answer 302.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--post303"
+    ],
+    "description": "Keeps `POST` after an answer 303.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--proto-redir"
+    ],
+    "arg": "protocols",
+    "argType": "text",
+    "description": "Protocols that redirects may use, for example `=https`."
    },
    {
     "flags": [
      "-s",
      "--silent"
     ],
-    "description": "Hide progress and errors."
+    "description": "Hides the progress and error messages.",
+    "negatable": true
    },
    {
     "flags": [
      "-S",
      "--show-error"
     ],
-    "description": "Show errors even when silent."
+    "description": "Shows errors, even with `-s`.",
+    "negatable": true
    },
    {
     "flags": [
      "-f",
      "--fail"
     ],
-    "description": "Fail with an error on HTTP 4xx/5xx."
+    "description": "Ends with error 22 if the server answers with 400 or more. It shows no content then.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--fail-with-body"
+    ],
+    "description": "Like `-f`, but still shows the content.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--fail-early"
+    ],
+    "description": "With several URLs: stops at the first error.",
+    "negatable": true
    },
    {
     "flags": [
      "-v",
      "--verbose"
     ],
-    "description": "Show request and response details."
+    "description": "Shows the connection, the sent headers (`>`) and the received headers (`<`).",
+    "negatable": true
    },
    {
     "flags": [
-     "-k",
-     "--insecure"
+     "--trace"
     ],
-    "description": "Skip TLS certificate verification.",
+    "arg": "file",
+    "argType": "file",
+    "description": "Writes everything that is sent and received to this file. `-` shows it.",
     "risks": [
+     "file-modification",
      "privacy"
     ]
+   },
+   {
+    "flags": [
+     "--trace-ascii"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Like `--trace`, but without hex numbers.",
+    "risks": [
+     "file-modification",
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--trace-config"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Parts that `-v` and `--trace` show in detail, with commas between them."
+   },
+   {
+    "flags": [
+     "--trace-ids"
+    ],
+    "description": "Adds the numbers of the transfer and the connection to `-v` and `--trace`.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--trace-time"
+    ],
+    "description": "Adds the time to each line of `-v` and `--trace`.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "-w",
+     "--write-out"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "Shows this text after the transfer. Names such as `%{http_code}` are filled in."
+   },
+   {
+    "flags": [
+     "-#",
+     "--progress-bar"
+    ],
+    "description": "Shows the progress as a simple bar.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--no-progress-meter"
+    ],
+    "description": "Hides the progress, but not the messages."
+   },
+   {
+    "flags": [
+     "--stderr"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Writes error messages to this file. `-` means the normal output.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--styled-output"
+    ],
+    "description": "Shows header names in bold. This is the default on a terminal.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "-N",
+     "--no-buffer"
+    ],
+    "description": "Shows data at once and does not collect it first. Useful for streams."
    },
    {
     "flags": [
@@ -2770,10 +3128,192 @@
     ],
     "arg": "user:password",
     "argType": "text",
-    "description": "Server credentials.",
+    "description": "User and password for the server. Without a password, curl asks for it.",
     "risks": [
      "privacy"
     ]
+   },
+   {
+    "flags": [
+     "--basic"
+    ],
+    "description": "Sends the password with the Basic method. This is the default.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--digest"
+    ],
+    "description": "Uses the Digest method for the password.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--ntlm"
+    ],
+    "description": "Uses the NTLM method of Windows for the login.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--ntlm-wb"
+    ],
+    "description": "Uses NTLM with winbind. Removed in new versions."
+   },
+   {
+    "flags": [
+     "--negotiate"
+    ],
+    "description": "Uses Negotiate (SPNEGO, Kerberos) for the login.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--anyauth"
+    ],
+    "description": "Asks the server for its methods first and takes the safest one."
+   },
+   {
+    "flags": [
+     "--oauth2-bearer"
+    ],
+    "arg": "token",
+    "argType": "text",
+    "description": "Sends this token as `Authorization: Bearer`.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--aws-sigv4"
+    ],
+    "arg": "provider",
+    "argType": "text",
+    "description": "Signs the request for Amazon Web Services, for example `aws:amz:eu-west-1:s3`. The keys come from `-u`."
+   },
+   {
+    "flags": [
+     "-n",
+     "--netrc"
+    ],
+    "description": "Reads user and password from the file `~/.netrc`.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--netrc-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads user and password from this file."
+   },
+   {
+    "flags": [
+     "--netrc-optional"
+    ],
+    "description": "Uses `~/.netrc` if there is one, but the URL counts first.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--delegation"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "How far GSS-API may pass on the login: `none`, `policy` or `always`."
+   },
+   {
+    "flags": [
+     "--service-name"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Service name for SPNEGO."
+   },
+   {
+    "flags": [
+     "--sasl-authzid"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Act as this identity with SASL PLAIN."
+   },
+   {
+    "flags": [
+     "--sasl-ir"
+    ],
+    "description": "Sends the first SASL answer together with the login command.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--login-options"
+    ],
+    "arg": "options",
+    "argType": "text",
+    "description": "Options for the login at mail servers, for example `AUTH=PLAIN`."
+   },
+   {
+    "flags": [
+     "--httpsig-key"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Key for signed HTTP messages (RFC 9421)."
+   },
+   {
+    "flags": [
+     "--httpsig-keyid"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Name of the key for signed HTTP messages."
+   },
+   {
+    "flags": [
+     "--httpsig-algo"
+    ],
+    "arg": "algorithm",
+    "argType": "text",
+    "description": "Method for signed HTTP messages."
+   },
+   {
+    "flags": [
+     "--httpsig-headers"
+    ],
+    "arg": "parts",
+    "argType": "text",
+    "description": "Parts of the request that are signed."
+   },
+   {
+    "flags": [
+     "-b",
+     "--cookie"
+    ],
+    "arg": "data or file",
+    "argType": "text",
+    "description": "Sends cookies. With `=` in it, it is the cookie itself: `name=value; other=x`. Otherwise it is a file with cookies."
+   },
+   {
+    "flags": [
+     "-c",
+     "--cookie-jar"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Saves all cookies to this file at the end. `-` shows them.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-j",
+     "--junk-session-cookies"
+    ],
+    "description": "Skips cookies that last only for a session when it reads a file.",
+    "negatable": true
    },
    {
     "flags": [
@@ -2782,14 +3322,1572 @@
     ],
     "arg": "name",
     "argType": "text",
-    "description": "Set the User-Agent header."
+    "description": "Name of the program that the server sees. An empty text sends none."
+   },
+   {
+    "flags": [
+     "-e",
+     "--referer"
+    ],
+    "arg": "url",
+    "argType": "text",
+    "description": "Page that the request pretends to come from."
+   },
+   {
+    "flags": [
+     "--compressed"
+    ],
+    "description": "Asks for a compressed answer and unpacks it.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--tr-encoding"
+    ],
+    "description": "Asks for a compressed transfer and unpacks it.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--raw"
+    ],
+    "description": "Leaves the transfer encoding as it is.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "-r",
+     "--range"
+    ],
+    "arg": "range",
+    "argType": "text",
+    "description": "Fetches only these bytes, for example `0-499` or `-500`."
+   },
+   {
+    "flags": [
+     "-C",
+     "--continue-at"
+    ],
+    "arg": "offset",
+    "argType": "text",
+    "description": "Goes on with a broken transfer at this byte. `-C -` finds the place by itself."
+   },
+   {
+    "flags": [
+     "-z",
+     "--time-cond"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Fetches only if the content is newer than this date or this file. `-` in front means older."
+   },
+   {
+    "flags": [
+     "--etag-save"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Saves the ETag of the answer to this file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--etag-compare"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Fetches only if the content no longer has the ETag from this file."
+   },
+   {
+    "flags": [
+     "--request-target"
+    ],
+    "arg": "path",
+    "argType": "text",
+    "description": "Sends this path instead of the one in the URL."
+   },
+   {
+    "flags": [
+     "--path-as-is"
+    ],
+    "description": "Leaves `/../` and `/./` in the URL as they are.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "-g",
+     "--globoff"
+    ],
+    "description": "Gives `{}` and `[]` in the URL no special meaning.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--ignore-content-length"
+    ],
+    "description": "Ignores the length that the server announces.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--expect100-timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Waits this long for the answer 100 before it sends the content."
+   },
+   {
+    "flags": [
+     "--http0.9"
+    ],
+    "description": "Accepts answers without headers (HTTP/0.9).",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "-0",
+     "--http1.0"
+    ],
+    "description": "Uses HTTP/1.0."
+   },
+   {
+    "flags": [
+     "--http1.1"
+    ],
+    "description": "Uses HTTP/1.1."
+   },
+   {
+    "flags": [
+     "--http2"
+    ],
+    "description": "Tries HTTP/2."
+   },
+   {
+    "flags": [
+     "--http2-prior-knowledge"
+    ],
+    "description": "Uses HTTP/2 at once, without asking. For servers without TLS.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--http3"
+    ],
+    "description": "Tries HTTP/3 and goes back to older versions if needed."
+   },
+   {
+    "flags": [
+     "--http3-only"
+    ],
+    "description": "Uses only HTTP/3."
+   },
+   {
+    "flags": [
+     "--alt-svc"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Remembers other addresses of servers in this file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--hsts"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Remembers in this file which servers want only HTTPS.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-T",
+     "--upload-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Sends this file, with `PUT` for HTTP. `-` reads the standard input."
+   },
+   {
+    "flags": [
+     "-a",
+     "--append"
+    ],
+    "description": "Adds to the file on the server when it uploads.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--crlf"
+    ],
+    "description": "Changes line breaks to CRLF when it uploads.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--upload-flags"
+    ],
+    "arg": "flags",
+    "argType": "text",
+    "description": "Marks for uploaded mails (IMAP), for example `seen`."
+   },
+   {
+    "flags": [
+     "-m",
+     "--max-time"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Longest time for the whole transfer."
+   },
+   {
+    "flags": [
+     "--connect-timeout"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Longest time for the connection."
+   },
+   {
+    "flags": [
+     "--retry"
+    ],
+    "arg": "count",
+    "argType": "number",
+    "description": "Tries again after temporary errors, at most this many times."
+   },
+   {
+    "flags": [
+     "--retry-delay"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Waits this long between tries. Without it, the time doubles each time."
+   },
+   {
+    "flags": [
+     "--retry-max-time"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Starts no new try after this time."
+   },
+   {
+    "flags": [
+     "--retry-connrefused"
+    ],
+    "description": "With `--retry`: also tries again if the connection is refused.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--retry-all-errors"
+    ],
+    "description": "With `--retry`: tries again after every error.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--limit-rate"
+    ],
+    "arg": "speed",
+    "argType": "text",
+    "description": "Highest speed in bytes per second, with `K`, `M` or `G`."
+   },
+   {
+    "flags": [
+     "-Y",
+     "--speed-limit"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "Stops if the transfer is slower than this many bytes per second. See `-y`."
+   },
+   {
+    "flags": [
+     "-y",
+     "--speed-time"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "How long it may be slower than `-Y`. The default is 30."
+   },
+   {
+    "flags": [
+     "--rate"
+    ],
+    "arg": "requests",
+    "argType": "text",
+    "description": "Starts at most this many requests, for example `10/m`."
+   },
+   {
+    "flags": [
+     "--max-filesize"
+    ],
+    "arg": "bytes",
+    "argType": "text",
+    "description": "Refuses files that are larger than this."
+   },
+   {
+    "flags": [
+     "-Z",
+     "--parallel"
+    ],
+    "description": "Fetches several URLs at the same time.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--parallel-max"
+    ],
+    "arg": "count",
+    "argType": "number",
+    "description": "At most this many transfers at the same time. The default is 50."
+   },
+   {
+    "flags": [
+     "--parallel-max-host"
+    ],
+    "arg": "count",
+    "argType": "number",
+    "description": "At most this many connections to one server."
+   },
+   {
+    "flags": [
+     "--parallel-immediate"
+    ],
+    "description": "Opens new connections at once and does not wait to share one.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "-:",
+     "--next"
+    ],
+    "description": "Starts a new request with its own options."
+   },
+   {
+    "flags": [
+     "-K",
+     "--config"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Reads options from this file. `-` reads the standard input."
+   },
+   {
+    "flags": [
+     "-q",
+     "--disable"
+    ],
+    "description": "Does not read the file `.curlrc`. It must be the first option."
+   },
+   {
+    "flags": [
+     "--variable"
+    ],
+    "arg": "name=content",
+    "argType": "text",
+    "description": "Sets a variable for `--expand-…` options. `name@file` reads a file, `%NAME` takes a variable of the shell."
+   },
+   {
+    "flags": [
+     "--libcurl"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Also writes the C code for the same transfer to this file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-k",
+     "--insecure"
+    ],
+    "description": "Accepts every certificate. Then nobody checks who the server is.",
+    "risks": [
+     "privacy"
+    ],
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--cacert"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Trusts the certificates in this file."
+   },
+   {
+    "flags": [
+     "--capath"
+    ],
+    "arg": "folder",
+    "argType": "file",
+    "description": "Trusts the certificates in this folder."
+   },
+   {
+    "flags": [
+     "--ca-native"
+    ],
+    "description": "Also trusts the certificates of the operating system.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--dump-ca-embed"
+    ],
+    "description": "Shows the certificates that are built into curl.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "-E",
+     "--cert"
+    ],
+    "arg": "certificate[:password]",
+    "argType": "text",
+    "description": "Certificate of the client, for servers that ask for one."
+   },
+   {
+    "flags": [
+     "--cert-type"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "Form of the certificate: `PEM`, `DER`, `P12`, `ENG` or `PROV`."
+   },
+   {
+    "flags": [
+     "--key"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Private key for the certificate or for SSH."
+   },
+   {
+    "flags": [
+     "--key-type"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "Form of the private key: `PEM`, `DER` or `ENG`."
+   },
+   {
+    "flags": [
+     "--pass"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Password of the private key.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--pubkey"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Public key for SSH."
+   },
+   {
+    "flags": [
+     "--pinnedpubkey"
+    ],
+    "arg": "hash or file",
+    "argType": "text",
+    "description": "Accepts only a server with this public key."
+   },
+   {
+    "flags": [
+     "--cert-status"
+    ],
+    "description": "Asks for proof that the certificate was not revoked (OCSP).",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--crlfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "List of revoked certificates."
+   },
+   {
+    "flags": [
+     "-1",
+     "--tlsv1"
+    ],
+    "description": "Uses TLS 1.0 or newer."
+   },
+   {
+    "flags": [
+     "--tlsv1.0"
+    ],
+    "description": "Uses TLS 1.0 or newer."
+   },
+   {
+    "flags": [
+     "--tlsv1.1"
+    ],
+    "description": "Uses TLS 1.1 or newer."
+   },
+   {
+    "flags": [
+     "--tlsv1.2"
+    ],
+    "description": "Uses TLS 1.2 or newer."
+   },
+   {
+    "flags": [
+     "--tlsv1.3"
+    ],
+    "description": "Uses TLS 1.3 or newer."
+   },
+   {
+    "flags": [
+     "--tls-max"
+    ],
+    "arg": "version",
+    "argType": "text",
+    "description": "Newest version of TLS to use, for example `1.2`."
+   },
+   {
+    "flags": [
+     "-2",
+     "--sslv2"
+    ],
+    "description": "No effect any more. It asked for SSL 2."
+   },
+   {
+    "flags": [
+     "-3",
+     "--sslv3"
+    ],
+    "description": "No effect any more. It asked for SSL 3."
+   },
+   {
+    "flags": [
+     "--ciphers"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Encryption methods for TLS 1.2 and older."
+   },
+   {
+    "flags": [
+     "--tls13-ciphers"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Encryption methods for TLS 1.3."
+   },
+   {
+    "flags": [
+     "--curves"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Methods for the key exchange."
+   },
+   {
+    "flags": [
+     "--sigalgs"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Methods for signatures."
+   },
+   {
+    "flags": [
+     "--tls-earlydata"
+    ],
+    "description": "Allows data in the first message of TLS 1.3.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--ssl-sessions"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Keeps TLS sessions in this file for the next time.",
+    "risks": [
+     "file-modification",
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--no-sessionid"
+    ],
+    "description": "Does not use old TLS sessions again."
+   },
+   {
+    "flags": [
+     "--no-alpn"
+    ],
+    "description": "Does not tell the server the HTTP versions (ALPN)."
+   },
+   {
+    "flags": [
+     "--no-npn"
+    ],
+    "description": "No effect any more. It turned off NPN."
+   },
+   {
+    "flags": [
+     "--false-start"
+    ],
+    "description": "Tries to start TLS faster.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--ech"
+    ],
+    "arg": "setting",
+    "argType": "text",
+    "description": "Hides the server name with Encrypted Client Hello."
+   },
+   {
+    "flags": [
+     "--engine"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Engine for encryption. `list` shows them."
+   },
+   {
+    "flags": [
+     "--random-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "No effect any more. It was a source of random data."
+   },
+   {
+    "flags": [
+     "--egd-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "No effect any more. It was a source of random data."
+   },
+   {
+    "flags": [
+     "--tlsauthtype"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "Login inside of TLS. Only `SRP`."
+   },
+   {
+    "flags": [
+     "--tlsuser"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "User for the login inside of TLS."
+   },
+   {
+    "flags": [
+     "--tlspassword"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Password for the login inside of TLS.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--ssl"
+    ],
+    "description": "Tries to use TLS for FTP, mail and LDAP, but goes on without it.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--ssl-reqd"
+    ],
+    "description": "Uses TLS for FTP, mail and LDAP, or stops.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--ssl-allow-beast"
+    ],
+    "description": "Skips the protection against an old attack (BEAST).",
+    "risks": [
+     "privacy"
+    ],
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--ssl-auto-client-cert"
+    ],
+    "description": "Windows: finds and sends a client certificate by itself.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--ssl-no-revoke"
+    ],
+    "description": "Windows: does not check whether certificates were revoked.",
+    "risks": [
+     "privacy"
+    ],
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--ssl-revoke-best-effort"
+    ],
+    "description": "Windows: goes on if the list of revoked certificates is missing.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "-x",
+     "--proxy"
+    ],
+    "arg": "[protocol://]host[:port]",
+    "argType": "text",
+    "description": "Goes through this proxy. The default port is 1080."
+   },
+   {
+    "flags": [
+     "--preproxy"
+    ],
+    "arg": "[protocol://]host[:port]",
+    "argType": "text",
+    "description": "Goes through this SOCKS proxy before the one of `-x`."
+   },
+   {
+    "flags": [
+     "--noproxy"
+    ],
+    "arg": "hosts",
+    "argType": "text",
+    "description": "Hosts without a proxy, with commas between them. `*` means all."
+   },
+   {
+    "flags": [
+     "-p",
+     "--proxytunnel"
+    ],
+    "description": "Asks the proxy for a tunnel (`CONNECT`).",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "-U",
+     "--proxy-user"
+    ],
+    "arg": "user:password",
+    "argType": "text",
+    "description": "User and password for the proxy.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--proxy-header"
+    ],
+    "arg": "header",
+    "argType": "text",
+    "description": "Header only for the proxy."
+   },
+   {
+    "flags": [
+     "--proxy1.0"
+    ],
+    "arg": "host[:port]",
+    "argType": "text",
+    "description": "Goes through this proxy with HTTP/1.0."
+   },
+   {
+    "flags": [
+     "--socks4"
+    ],
+    "arg": "host[:port]",
+    "argType": "text",
+    "description": "Goes through this SOCKS4 proxy."
+   },
+   {
+    "flags": [
+     "--socks4a"
+    ],
+    "arg": "host[:port]",
+    "argType": "text",
+    "description": "Goes through this SOCKS4a proxy, which also looks up the name."
+   },
+   {
+    "flags": [
+     "--socks5"
+    ],
+    "arg": "host[:port]",
+    "argType": "text",
+    "description": "Goes through this SOCKS5 proxy. Your computer looks up the name."
+   },
+   {
+    "flags": [
+     "--socks5-hostname"
+    ],
+    "arg": "host[:port]",
+    "argType": "text",
+    "description": "Goes through this SOCKS5 proxy, which also looks up the name."
+   },
+   {
+    "flags": [
+     "--socks5-basic"
+    ],
+    "description": "Uses user and password for the SOCKS5 proxy."
+   },
+   {
+    "flags": [
+     "--socks5-gssapi"
+    ],
+    "description": "Uses GSS-API for the SOCKS5 proxy.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--socks5-gssapi-nec"
+    ],
+    "description": "Works with a special form of GSS-API in old proxies.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--socks5-gssapi-service"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Service name of the SOCKS5 proxy for GSS-API."
+   },
+   {
+    "flags": [
+     "--proxy-anyauth"
+    ],
+    "description": "Takes the safest login method of the proxy."
+   },
+   {
+    "flags": [
+     "--proxy-basic"
+    ],
+    "description": "Uses the Basic method for the proxy.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--proxy-digest"
+    ],
+    "description": "Uses the Digest method for the proxy.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--proxy-ntlm"
+    ],
+    "description": "Uses the NTLM method for the proxy.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--proxy-negotiate"
+    ],
+    "description": "Uses Negotiate for the proxy."
+   },
+   {
+    "flags": [
+     "--proxy-service-name"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Service name of the proxy for SPNEGO."
+   },
+   {
+    "flags": [
+     "--proxy-http2"
+    ],
+    "description": "Uses HTTP/2 with an HTTPS proxy.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--proxy-http3"
+    ],
+    "description": "Uses HTTP/3 with an HTTPS proxy.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--proxy-insecure"
+    ],
+    "description": "Accepts every certificate of the proxy.",
+    "risks": [
+     "privacy"
+    ],
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--proxy-cacert"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Trusts the certificates in this file for the proxy."
+   },
+   {
+    "flags": [
+     "--proxy-capath"
+    ],
+    "arg": "folder",
+    "argType": "file",
+    "description": "Trusts the certificates in this folder for the proxy."
+   },
+   {
+    "flags": [
+     "--proxy-ca-native"
+    ],
+    "description": "Also trusts the certificates of the operating system for the proxy.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--proxy-cert"
+    ],
+    "arg": "certificate[:password]",
+    "argType": "text",
+    "description": "Certificate of the client for the proxy."
+   },
+   {
+    "flags": [
+     "--proxy-cert-type"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "Form of the certificate for the proxy."
+   },
+   {
+    "flags": [
+     "--proxy-key"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Private key for the proxy."
+   },
+   {
+    "flags": [
+     "--proxy-key-type"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "Form of the private key for the proxy."
+   },
+   {
+    "flags": [
+     "--proxy-pass"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Password of the private key for the proxy.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--proxy-pinnedpubkey"
+    ],
+    "arg": "hash or file",
+    "argType": "text",
+    "description": "Accepts only a proxy with this public key."
+   },
+   {
+    "flags": [
+     "--proxy-crlfile"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "List of revoked certificates for the proxy."
+   },
+   {
+    "flags": [
+     "--proxy-ciphers"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Encryption methods up to TLS 1.2 for the proxy."
+   },
+   {
+    "flags": [
+     "--proxy-tls13-ciphers"
+    ],
+    "arg": "list",
+    "argType": "text",
+    "description": "Encryption methods of TLS 1.3 for the proxy."
+   },
+   {
+    "flags": [
+     "--proxy-tlsv1"
+    ],
+    "description": "Uses TLS 1 for the proxy."
+   },
+   {
+    "flags": [
+     "--proxy-tlsauthtype"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "Login inside of TLS for the proxy."
+   },
+   {
+    "flags": [
+     "--proxy-tlsuser"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "User for the login inside of TLS at the proxy."
+   },
+   {
+    "flags": [
+     "--proxy-tlspassword"
+    ],
+    "arg": "password",
+    "argType": "text",
+    "description": "Password for the login inside of TLS at the proxy.",
+    "risks": [
+     "privacy"
+    ]
+   },
+   {
+    "flags": [
+     "--proxy-ssl-allow-beast"
+    ],
+    "description": "Skips the protection against BEAST for the proxy.",
+    "risks": [
+     "privacy"
+    ],
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--proxy-ssl-auto-client-cert"
+    ],
+    "description": "Windows: finds a client certificate for the proxy by itself.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--haproxy-protocol"
+    ],
+    "description": "Sends the header of the HAProxy PROXY protocol first.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--haproxy-clientip"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Address of the client in the header of the PROXY protocol."
+   },
+   {
+    "flags": [
+     "--suppress-connect-headers"
+    ],
+    "description": "Hides the headers of the proxy's answer to `CONNECT`.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "-4",
+     "--ipv4"
+    ],
+    "description": "Uses only IPv4."
+   },
+   {
+    "flags": [
+     "-6",
+     "--ipv6"
+    ],
+    "description": "Uses only IPv6."
+   },
+   {
+    "flags": [
+     "--resolve"
+    ],
+    "arg": "host:port:address",
+    "argType": "text",
+    "description": "Uses this address for the host and port, without DNS. Good for tests."
+   },
+   {
+    "flags": [
+     "--connect-to"
+    ],
+    "arg": "host:port:host",
+    "argType": "port",
+    "description": "Connects to the second host and port when the URL names the first ones."
+   },
+   {
+    "flags": [
+     "--interface"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Uses this network interface, address or host name for the connection."
+   },
+   {
+    "flags": [
+     "--local-port"
+    ],
+    "arg": "range",
+    "argType": "text",
+    "description": "Local port or range of ports, for example `4000-4200`."
+   },
+   {
+    "flags": [
+     "--unix-socket"
+    ],
+    "arg": "path",
+    "argType": "file",
+    "description": "Connects through this Unix socket, for example the one of Docker."
+   },
+   {
+    "flags": [
+     "--abstract-unix-socket"
+    ],
+    "arg": "path",
+    "argType": "text",
+    "description": "Connects through this abstract Unix socket. Only on Linux."
+   },
+   {
+    "flags": [
+     "--doh-url"
+    ],
+    "arg": "url",
+    "argType": "text",
+    "description": "Looks up names with DNS over HTTPS at this address."
+   },
+   {
+    "flags": [
+     "--doh-insecure"
+    ],
+    "description": "Accepts every certificate of the DNS server from `--doh-url`.",
+    "risks": [
+     "privacy"
+    ],
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--doh-cert-status"
+    ],
+    "description": "Checks with OCSP whether the certificate of the DNS server was revoked.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--dns-servers"
+    ],
+    "arg": "addresses",
+    "argType": "text",
+    "description": "Uses these DNS servers."
+   },
+   {
+    "flags": [
+     "--dns-interface"
+    ],
+    "arg": "name",
+    "argType": "name",
+    "description": "Sends DNS questions through this network interface."
+   },
+   {
+    "flags": [
+     "--dns-ipv4-addr"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Own IPv4 address for DNS questions."
+   },
+   {
+    "flags": [
+     "--dns-ipv6-addr"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Own IPv6 address for DNS questions."
+   },
+   {
+    "flags": [
+     "--happy-eyeballs-timeout-ms"
+    ],
+    "arg": "milliseconds",
+    "argType": "number",
+    "description": "Head start for IPv6 before it also tries IPv4."
+   },
+   {
+    "flags": [
+     "--keepalive-time"
+    ],
+    "arg": "seconds",
+    "argType": "number",
+    "description": "Time between signals that keep the connection open."
+   },
+   {
+    "flags": [
+     "--keepalive-cnt"
+    ],
+    "arg": "count",
+    "argType": "number",
+    "description": "Closes the connection after this many signals without an answer."
+   },
+   {
+    "flags": [
+     "--no-keepalive"
+    ],
+    "description": "Sends no signals that keep the connection open."
+   },
+   {
+    "flags": [
+     "--tcp-nodelay"
+    ],
+    "description": "Sends small packets at once. This is the default.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--tcp-fastopen"
+    ],
+    "description": "Sends data already with the first packet.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--mptcp"
+    ],
+    "description": "Uses several network paths at once (Multipath TCP).",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--ip-tos"
+    ],
+    "arg": "value",
+    "argType": "text",
+    "description": "Type of service of the IP packets."
+   },
+   {
+    "flags": [
+     "--vlan-priority"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Priority in the VLAN, from 0 to 7."
+   },
+   {
+    "flags": [
+     "--proto"
+    ],
+    "arg": "protocols",
+    "argType": "text",
+    "description": "Allowed protocols, for example `=https`."
+   },
+   {
+    "flags": [
+     "--proto-default"
+    ],
+    "arg": "protocol",
+    "argType": "text",
+    "description": "Protocol for URLs without one."
+   },
+   {
+    "flags": [
+     "--disallow-username-in-url"
+    ],
+    "description": "Refuses URLs that contain a user name.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--ipfs-gateway"
+    ],
+    "arg": "url",
+    "argType": "text",
+    "description": "Gateway for `ipfs://` addresses."
+   },
+   {
+    "flags": [
+     "-l",
+     "--list-only"
+    ],
+    "description": "Shows only the names in an FTP folder or mailbox.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "-B",
+     "--use-ascii"
+    ],
+    "description": "Transfers as text (FTP, LDAP).",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "-Q",
+     "--quote"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "Sends this command to an FTP or SFTP server before the transfer. `-` in front: after it."
+   },
+   {
+    "flags": [
+     "-P",
+     "--ftp-port"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "FTP: the server connects back to this address (active mode). `-` takes the own address."
+   },
+   {
+    "flags": [
+     "--ftp-pasv"
+    ],
+    "description": "FTP: curl opens the data connection (passive mode). This is the default."
+   },
+   {
+    "flags": [
+     "--ftp-create-dirs"
+    ],
+    "description": "Creates missing folders on the server.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--ftp-method"
+    ],
+    "arg": "method",
+    "argType": "text",
+    "description": "FTP: how it reaches a folder: `multicwd`, `nocwd` or `singlecwd`."
+   },
+   {
+    "flags": [
+     "--ftp-account"
+    ],
+    "arg": "data",
+    "argType": "text",
+    "description": "FTP: sends this account when the server asks."
+   },
+   {
+    "flags": [
+     "--ftp-alternative-to-user"
+    ],
+    "arg": "command",
+    "argType": "text",
+    "description": "FTP: sends this command if user and password fail."
+   },
+   {
+    "flags": [
+     "--ftp-pret"
+    ],
+    "description": "FTP: sends `PRET` before passive mode.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--ftp-skip-pasv-ip"
+    ],
+    "description": "FTP: ignores the address in the answer to passive mode. This is the default.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--ftp-ssl-ccc"
+    ],
+    "description": "FTP: turns TLS off again after the login.",
+    "risks": [
+     "privacy"
+    ],
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--ftp-ssl-ccc-mode"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "FTP: who ends TLS after the login: `active` or `passive`.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--ftp-ssl-control"
+    ],
+    "description": "FTP: uses TLS for the login, but not for the data.",
+    "risks": [
+     "privacy"
+    ],
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--disable-eprt"
+    ],
+    "description": "FTP: does not use `EPRT` and `LPRT`."
+   },
+   {
+    "flags": [
+     "--disable-epsv"
+    ],
+    "description": "FTP: does not use `EPSV`."
+   },
+   {
+    "flags": [
+     "--krb"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "FTP with Kerberos: `clear`, `safe`, `confidential` or `private`. Removed in new versions."
+   },
+   {
+    "flags": [
+     "--compressed-ssh"
+    ],
+    "description": "Compresses SSH connections.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--hostpubmd5"
+    ],
+    "arg": "hash",
+    "argType": "text",
+    "description": "SSH: accepts only a server whose key has this MD5 value."
+   },
+   {
+    "flags": [
+     "--hostpubsha256"
+    ],
+    "arg": "hash",
+    "argType": "text",
+    "description": "SSH: accepts only a server whose key has this SHA-256 value."
+   },
+   {
+    "flags": [
+     "--knownhosts"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "SSH: file with the known servers."
+   },
+   {
+    "flags": [
+     "--mail-from"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Sender of the mail (SMTP)."
+   },
+   {
+    "flags": [
+     "--mail-rcpt"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "Receiver of the mail (SMTP). Can be used several times."
+   },
+   {
+    "flags": [
+     "--mail-auth"
+    ],
+    "arg": "address",
+    "argType": "text",
+    "description": "First sender of a mail that is passed on (SMTP)."
+   },
+   {
+    "flags": [
+     "--mail-rcpt-allowfails"
+    ],
+    "description": "Goes on if the server refuses some receivers (SMTP).",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "-t",
+     "--telnet-option"
+    ],
+    "arg": "name=value",
+    "argType": "text",
+    "description": "Option for Telnet, for example `TTYPE=vt100`."
+   },
+   {
+    "flags": [
+     "--tftp-blksize"
+    ],
+    "arg": "bytes",
+    "argType": "number",
+    "description": "Block size for TFTP."
+   },
+   {
+    "flags": [
+     "--tftp-no-options"
+    ],
+    "description": "Sends no options to a TFTP server.",
+    "negatable": true
+   },
+   {
+    "flags": [
+     "--metalink"
+    ],
+    "description": "No effect any more. It read Metalink files."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "arg": "subject",
+    "argType": "text",
+    "description": "Shows the help. `all` lists every option, `category` lists the subjects.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-M",
+     "--manual"
+    ],
+    "description": "Shows the whole manual."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Shows the version, the protocols and the features."
    }
   ],
   "args": [
    {
     "name": "url",
     "type": "url",
-    "description": "URL to request.",
+    "description": "Address to fetch or to send to.",
     "variadic": true
    }
   ],
@@ -2797,14 +4895,105 @@
    "network"
   ],
   "related": [
+   "wcurl",
    "wget",
-   "http"
+   "http",
+   "jq"
   ],
   "docs": "https://curl.se/docs/manpage.html",
   "verification": {
    "status": "curated",
-   "source": "curl man page",
-   "lastVerified": "2026-12-11"
+   "source": "curl 8.24.0 manual",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "wcurl",
+  "title": "Download files simply",
+  "description": "Downloads files with curl and good settings: it follows redirects, tries again after errors, picks a file name and overwrites nothing.",
+  "synopsis": [
+   "wcurl [options] url..."
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux",
+   "macos",
+   "bsd"
+  ],
+  "implementation": "wcurl",
+  "category": "http-apis",
+  "options": [
+   {
+    "flags": [
+     "--curl-options"
+    ],
+    "arg": "options",
+    "argType": "text",
+    "description": "Passes these options on to curl. It splits them at spaces and does not read quotes."
+   },
+   {
+    "flags": [
+     "-o",
+     "-O",
+     "--output"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Saves under this name. Several files get numbers at the end.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--no-decode-filename"
+    ],
+    "description": "Leaves codes such as `%20` in the file name."
+   },
+   {
+    "flags": [
+     "--dry-run"
+    ],
+    "description": "Shows the curl command and does not run it."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Shows the version."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   }
+  ],
+  "args": [
+   {
+    "name": "url",
+    "type": "url",
+    "description": "Address to fetch or to send to.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "network",
+   "file-modification"
+  ],
+  "related": [
+   "curl",
+   "wget"
+  ],
+  "docs": "https://curl.se/wcurl/manual.html",
+  "verification": {
+   "status": "curated",
+   "source": "wcurl manual",
+   "lastVerified": "2026-12-25"
   }
  },
  {

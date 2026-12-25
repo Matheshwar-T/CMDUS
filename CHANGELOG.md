@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.50.0 — 2026-12-25
+
+- Curl everywhere: all 278 options of curl 8.24, and `wcurl`. It is explained for Bash, Command Prompt and PowerShell.
+- Values are explained in detail: headers, JSON, forms and uploads, cookies, logins, proxies, `--resolve`, byte ranges, the names of `-w`, variables of `--expand-…`, and every part of a URL with lists such as `{a,b}` and `[1-9]`.
+- Hints about mistakes: a URL without quotes that ends at `&`, JSON sent as a web form, `-d` together with `-F`, `-X GET` with data, `-X HEAD`, a header without a colon, `-C` without a value, a missing `-O`, `-k`, logins over plain HTTP, curly quotes, single quotes in Command Prompt, and `curl` in Windows PowerShell.
+- Toolbox: translates a curl command into the HTTP request, JavaScript, Python, PowerShell or a file for `curl -K`, builds commands for three shells, and explains the error numbers.
+- Curl cheat sheet, and a tip about curl in scripts.
+
 ## 0.49.0 — 2026-12-24
 
 - Chmod everywhere: `chmod`, `chown`, `chgrp`, `umask`, `stat`, `install`, `getfacl`, `setfacl`, `chattr`, `lsattr`, `setcap`, `getcap` and `namei`.

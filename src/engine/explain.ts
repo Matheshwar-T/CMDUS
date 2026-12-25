@@ -11,6 +11,8 @@ import type { ArgSpec, ArgType, CommandSpec, OptionSpec, SubSpec } from '../know
 import { parseBash } from './bash';
 import { cmdVariable, parseCmd } from './cmd';
 import { detect } from './detect';
+import { hints as curlHints, readArgs, readValue } from './curl';
+import { json } from './json';
 import { READERS, hints as modeHints, parseMode, readAce, readStat, type Reading } from './mode';
 import { explainPath, explainSpecial } from './values';
 import { parsePowerShell } from './powershell';
@@ -1375,6 +1377,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   else if (spec.name === 'openssl') explainOpenssl(ctx, spec, words);
   else if (NETCATS.has(spec.name)) explainNetcat(ctx, spec.name, out, words);
   else if (/^(chmod|chown|chgrp|setfacl|chattr|find|umask)$/.test(spec.name)) explainModes(ctx, spec.name, out, words, risks);
+  else if (spec.name === 'curl') explainCurl(ctx, out, words, risks);
   else if (spec.name === 'socat') explainSocat(ctx, out, risks);
   else if (Object.hasOwn(SSH_TAKES, spec.name)) explainSsh(ctx, spec.name, out, words);
   else if (spec.name === 'git') explainGit(ctx, out, words, risks, dashes);
@@ -1386,6 +1389,55 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   if (name === 'sudo' || name === 'doas') risks.add('elevated');
   finishRisks(ctx, summary, risks);
   return out.sort((a, b) => a.start - b.start);
+}
+
+/** Explains the values of curl, such as headers, forms, JSON and URLs, and finds usual mistakes. */
+function explainCurl(ctx: Ctx, out: SyntaxNode[], words: Word[], risks: Set<RiskTag>) {
+  const report = (severity: Diagnostic['severity'], message: string, n: { start: number; end: number }) => { if (!ctx.diagnostics.some(d => d.start === n.start && d.end === n.end && d.message === message)) ctx.diagnostics.push({ severity, message, start: n.start, end: n.end }); };
+  const moving = (w: Word) => /\$[\w({]|`/.test(w.raw) && !/^'[^']*'$/.test(w.raw) || w.parts.some(p => p.kind === 'placeholder') || ctx.env === 'cmd' && /%[\w~]+%|![\w]+!/.test(w.raw);
+  const rest = words.slice(1), { args } = readArgs(rest.map(w => w.value)), nodes: SyntaxNode[] = [], collect = (ns: SyntaxNode[]) => { for (const n of ns) { nodes.push(n); collect(n.children); } };
+  collect(out);
+  for (const a of args) {
+    if (a.value === undefined || a.valueAt === undefined) continue;
+    const w = rest[a.valueAt], attached = a.valueAt === a.at && !a.plain;
+    const n = nodes.find(x => x.end === w.end && (attached ? x.start > w.start && x.kind !== 'option' : x.start === w.start && x.kind !== 'option'));
+    if (!n) continue;
+    if (a.expand) {
+      n.kind = 'string';
+      n.explanation = `Value for --expand-${a.name}. Names in double braces are variables from ${code('--variable')}.`;
+      n.children = [...n.raw.matchAll(/\{\{(\w+)((?::\w+)*)\}\}/g)].map(m => node(ctx, 'variable', n.start + m.index, n.start + m.index + m[0].length, m[0], `Content of the variable ${code(m[1])}${m[2] ? `, after ${m[2].slice(1).split(':').map(code).join(', ')}` : ''}.`, 'verified', { parent: n.id }));
+      continue;
+    }
+    if (n.kind === 'placeholder') continue;
+    const quote = /^(['"])[^]*\1$/.test(n.raw) && n.raw.length > 1 ? n.raw[0] : '', inner = n.raw.slice(quote.length, n.raw.length - quote.length);
+    const plain = !/[\\'"`]/.test(inner) || quote === "'" && !inner.includes("'") || quote === '"' && !/["`]/.test(inner) && !/\\[\\$"\n]/.test(inner) || attached;
+    const value = plain ? inner : ctx.env === 'bash' ? a.value : inner.replace(/\\"/g, '"');
+    if (ctx.env === 'cmd' && n.raw.startsWith("'")) continue;
+    if (a.name === 'write-out' && ctx.env === 'cmd' && value.includes('%%{')) { n.explanation += ' In a batch file, `%%` stands for one percent sign.'; continue; }
+    if (a.name === 'url' && moving(w) && !/^[a-z]+:\/\//i.test(value)) continue;
+    if (value.length > 5000 || /\$\(|`/.test(value) && moving(w)) continue;
+    const r = readValue(a.name, value), dynamic = moving(w);
+    if (r.error && !(dynamic && !/^(header|write-out)$/.test(a.name))) report(a.name === 'header' || a.name === 'write-out' ? 'warning' : 'error', r.error, n);
+    else if (r.text && !(dynamic && /^(output|user|resolve|connect-to|proxy)$/.test(a.name))) n.explanation += ` ${r.text}`;
+    if (/^(data|data-raw|data-binary|json)$/.test(a.name) && /^\s*[[{]/.test(value) && plain && !dynamic) { explainText(ctx, n, json); if (n.children.length) continue; }
+    if (plain && r.parts) {
+      const taken = n.children;
+      n.children = [...taken, ...r.parts.filter(p => !taken.some(c => c.start < n.start + quote.length + p.end && c.end > n.start + quote.length + p.start)).map(p => node(ctx, 'argument', n.start + quote.length + p.start, n.start + quote.length + p.end, inner.slice(p.start, p.end), p.text, 'verified', { parent: n.id }))].sort((x, y) => x.start - y.start);
+    }
+  }
+  for (const h of curlHints(rest.map(w => w.value), i => !!rest[i] && moving(rest[i]))) if (!(h.message.startsWith('JSON') && ctx.diagnostics.some(d => d.message.startsWith('JSON')))) report(h.severity, h.message, rest[h.word] ?? words[0]);
+  const has = (n: string) => args.some(a => a.name === n && !a.off);
+  if (args.length && args.every(a => /^(help|version|manual)$/.test(a.name) || a.plain && has('help'))) { risks.clear(); risks.add('read-only'); }
+  if (args.some(a => /^(output|dump-header|cookie-jar)$/.test(a.name)) && args.filter(a => /^(output|dump-header|cookie-jar)$/.test(a.name)).every(a => /^(-|\/dev\/null|nul)$/i.test(a.value ?? '')) && !args.some(a => /^(remote-name|remote-name-all|trace|trace-ascii|libcurl|stderr|etag-save|hsts|alt-svc|ssl-sessions)$/.test(a.name))) risks.delete('file-modification');
+  if (args.some(a => a.name === 'request' && a.value === 'DELETE')) risks.add('data-loss');
+  const last = words[words.length - 1], after = ctx.src.slice(last.end, last.end + 60), url = args.find(a => a.name === 'url' && a.valueAt === rest.length - 1);
+  if (ctx.env === 'bash' && url && !last.quoted && /\?/.test(last.raw) && /^&[\w.%[\]-]+=/.test(after)) report('error', `The shell ends the command at ${code('&')} and runs it in the background. Put the URL in quotes: ${code(`'${last.raw}${/^[^\s;|]+/.exec(after)![0]}'`)}.`, last);
+  if (ctx.env === 'cmd') { const q = rest.find(w => /^'/.test(w.raw)); if (q) report('error', `Command Prompt does not know single quotes. Write ${code('"')} around the text and ${code('\\"')} inside of it.`, q); }
+  if (ctx.env === 'powershell') {
+    if (/^curl$/i.test(words[0].value)) report('info', `In Windows PowerShell 5.1, ${code('curl')} is another name for ${code('Invoke-WebRequest')}, with other options. Write ${code('curl.exe')} to get the real curl. PowerShell 7 has no such name.`, words[0]);
+    const q = args.find(a => a.valueAt !== undefined && /^(data|data-raw|data-binary|json)$/.test(a.name) && /^'[^']*[^\\]"[^']*'$/.test(rest[a.valueAt].raw));
+    if (q) report('info', `PowerShell before 7.3 loses the double quotes on the way to curl. There, write ${code('\\"')} for each, or read the data from a file: ${code('--json "@data.json"')}.`, rest[q.valueAt!]);
+  }
 }
 
 /** Mistakes with permissions: modes that are too open, `-R` on folders of the system, entries without rights. */
@@ -1476,6 +1528,11 @@ function findOption(levels: Level[], flag: string, ci: boolean): OptionSpec | un
   }
   // OpenSSL reads --in like -in.
   if (levels[0].oneDash && flag.startsWith('--') && flag.length > 2) return findOption(levels, flag.slice(1), ci);
+  // curl --expand-url 'https://example.com/{{name}}'
+  if (flag.startsWith('--expand-') && levels[0].options.some(o => o.flags.includes('--variable'))) {
+    const o = findOption(levels, `--${flag.slice(9)}`, false);
+    if (o?.arg) return { ...o, flags: [flag], description: `Like ${code(`--${flag.slice(9)}`)}, but fills in variables. ${o.description}` };
+  }
   // git merge --no-stat
   const off = /^--no-(.+)$/.exec(flag);
   if (off) for (let k = levels.length - 1; k >= 0; k--) {

@@ -24,6 +24,7 @@ import { TASKS, netcat, type Task } from '../toolbox/netcat';
 import { type Side } from '../engine/ssh';
 import { TUNNELS, fingerprint as keyPrint, readConfig, readKeys, tunnel, type Tunnel } from '../toolbox/ssh';
 import { anyMode, describe, letters, modeCommands, modeNotes, octal, readList, simulate, umaskResult } from '../toolbox/chmod';
+import { TARGETS, build as buildCurl, convert as convertCurl, findExit, type Shell as CurlShell, type Target, type Wish } from '../toolbox/curl';
 import { LAYOUT_NAMES, checkConfig, keyName, keysOf, sessionScript } from '../toolbox/tmux';
 import { REACH, portName, readNetstat, type Socket } from '../toolbox/netstat';
 import { FIELDS, TASKS as SED_TASKS, sedCommands, type Edit } from '../toolbox/sed';
@@ -46,7 +47,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'RegEx tester & explainer'],
-  ['cron', 'Cron explainer'], ['chmod', 'Chmod & permissions'], ['subnet', 'Subnet calculator'], ['url', 'URL encode / decode'],
+  ['cron', 'Cron explainer'], ['chmod', 'Chmod & permissions'], ['subnet', 'Subnet calculator'], ['curl', 'Curl: translate, build, errors'], ['url', 'URL encode / decode'],
   ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['netstat', 'Netstat reader'], ['ssh', 'SSH tunnels, config, keys'], ['tmux', 'Tmux keys, config, sessions'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
@@ -273,6 +274,67 @@ function ChmodList() {
         {r.slice(0, 500).map(x => <tr key={x.line}><td>{x.item.name ?? `Line ${x.line}`}<div className="muted">{x.item.type}{x.item.owner && `, ${x.item.owner}:${x.item.group}`}</div></td><td><code>{octal(x.item.mode)}</code></td><td><InlineMarkdown source={x.text} />{x.notes.map(n => <div key={n} className="muted"><InlineMarkdown source={n} /></div>)}</td></tr>)}
       </tbody></table></div>}
       {r && r.length > 500 && <p className="muted">Only the first 500 entries are shown.</p>}
+    </>
+  );
+}
+
+const CURL = `curl -X POST https://api.example.com/users \\
+  -H 'Authorization: Bearer abc' \\
+  --json '{"name":"Anna"}'`;
+function Curl() {
+  const [part, setPart] = useState('translate');
+  return (
+    <div className="stack">
+      <label className="field">What do you need?<select value={part} onChange={e => setPart(e.target.value)}><option value="translate">Translate a curl command</option><option value="build">Build a curl command</option><option value="exit">Look up an error number</option></select></label>
+      {part === 'translate' ? <CurlTranslate /> : part === 'build' ? <CurlBuild /> : <CurlExit />}
+      <p className="muted">CMDUS sends no request and stores nothing you type here. <Link to="/cheatsheets/curl">Curl cheat sheet</Link></p>
+    </div>
+  );
+}
+function CurlTranslate() {
+  const [t, setT] = useState(CURL);
+  const [to, setTo] = useState<Target>('http');
+  const [r, bad] = useMemo(() => attempt(() => convertCurl(t, to)), [t, to]);
+  return (
+    <>
+      <label className="field">Curl command<textarea className="mono" rows={5} value={t} spellCheck={false} onChange={e => setT(e.target.value)} /></label>
+      <p className="muted">Browsers can copy a request in this form: in the developer tools, right-click it under Network and choose Copy as cURL.</p>
+      <label className="field">Translate to<select value={to} onChange={e => setTo(e.target.value as Target)}>{Object.entries(TARGETS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+      <Err msg={bad} />
+      {r && <><pre className="code" role="status">{r.code}</pre><div className="row"><button onClick={() => navigator.clipboard?.writeText(r.code)}>Copy</button><Link className="btn" to={`/explain?c=${encodeURIComponent(t)}&env=bash`}>Explain the command</Link></div>{r.notes.map(n => <p key={n}><InlineMarkdown source={n} /></p>)}</>}
+    </>
+  );
+}
+function CurlBuild() {
+  const [w, setW] = useState<Wish>({ method: '', url: 'https://api.example.com/users', headers: '', kind: 'json', body: '{"name":"Anna"}', follow: true, fail: true, save: '', timeout: '' });
+  const [shell, setShell] = useState<CurlShell>('bash');
+  const [r, bad] = attempt(() => buildCurl(w, shell));
+  const set = (x: Partial<Wish>) => setW({ ...w, ...x });
+  return (
+    <>
+      <label className="field">URL<input className="mono" value={w.url} spellCheck={false} onChange={e => set({ url: e.target.value })} /></label>
+      <label className="field">Method<select value={w.method} onChange={e => set({ method: e.target.value })}><option value="">Automatic</option>{['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'].map(m => <option key={m}>{m}</option>)}</select></label>
+      <label className="field">Data<select value={w.kind} onChange={e => set({ kind: e.target.value as Wish['kind'], body: { none: '', json: '{"name":"Anna"}', form: 'name=Anna\ncity=New York', upload: 'title=My photo\nfile=@photo.jpg', text: 'Hello' }[e.target.value as Wish['kind']] })}><option value="none">None</option><option value="json">JSON</option><option value="form">Form, one name=value per line</option><option value="upload">Upload, one name=value or name=@file per line</option><option value="text">Text</option></select></label>
+      {w.kind !== 'none' && <label className="field">Content<textarea className="mono" rows={4} value={w.body} spellCheck={false} onChange={e => set({ body: e.target.value })} /></label>}
+      <label className="field">Headers, one per line<textarea className="mono" rows={2} placeholder="Accept-Language: en" value={w.headers} spellCheck={false} onChange={e => set({ headers: e.target.value })} /></label>
+      <label className="field">Save as (can stay empty)<input value={w.save} spellCheck={false} onChange={e => set({ save: e.target.value })} /></label>
+      <label className="field">Longest time in seconds (can stay empty)<input value={w.timeout} inputMode="decimal" onChange={e => set({ timeout: e.target.value })} /></label>
+      <div className="row"><label><input type="checkbox" checked={w.follow} onChange={e => set({ follow: e.target.checked })} /> Follow redirects</label><label><input type="checkbox" checked={w.fail} onChange={e => set({ fail: e.target.checked })} /> Treat 404 and similar as errors</label></div>
+      <label className="field">Shell<select value={shell} onChange={e => setShell(e.target.value as CurlShell)}><option value="bash">Bash, Zsh</option><option value="cmd">Command Prompt</option><option value="powershell">PowerShell</option></select></label>
+      <Err msg={bad} />
+      {r && <><pre className="code" role="status">{r.command}</pre><div className="row"><button onClick={() => navigator.clipboard?.writeText(r.command)}>Copy</button><Link className="btn" to={`/explain?c=${encodeURIComponent(r.command)}&env=${shell}`}>Explain</Link></div>{r.notes.map(n => <p key={n}><InlineMarkdown source={n} /></p>)}</>}
+    </>
+  );
+}
+function CurlExit() {
+  const [q, setQ] = useState('60');
+  const rows = findExit(q);
+  return (
+    <>
+      <label className="field">Number, message or word<input value={q} placeholder="curl: (60) …" onChange={e => setQ(e.target.value)} /></label>
+      <p role="status">{rows.length} {rows.length === 1 ? 'error' : 'errors'} found.</p>
+      {rows.length > 0 && <div className="table-wrap"><table><thead><tr><th>Number</th><th>Meaning</th></tr></thead><tbody>{rows.map(r => <tr key={r.code}><td>{r.code}</td><td><InlineMarkdown source={r.text} />{r.help && <div className="muted"><InlineMarkdown source={r.help} /></div>}</td></tr>)}</tbody></table></div>}
+      <p className="muted">In Bash, <code>echo $?</code> shows the number after a command. In Command Prompt, <code>echo %errorlevel%</code> does.</p>
     </>
   );
 }
@@ -1084,7 +1146,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, subnet: Subnet, netcat: Netcat, sed: Sed, netstat: Netstat, ssh: Ssh, tmux: Tmux, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, curl: Curl, subnet: Subnet, netcat: Netcat, sed: Sed, netstat: Netstat, ssh: Ssh, tmux: Tmux, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

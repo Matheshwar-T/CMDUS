@@ -6,6 +6,9 @@
 import { explainDockerfile } from './dockerfile';
 import { explainLang, isKeySequence, isLang } from './langs';
 import { findCommand, tmuxWords, COMMANDS as TMUX } from './tmux';
+import { unitText, valueText as unitValue } from './systemd';
+import { SECTIONS } from './systemddata';
+import { calendarText, calendarWords, readCalendar, readSpan, readWhen, spanText } from './systemdtime';
 import { lookup } from '../knowledge/core';
 import type { ArgSpec, ArgType, CommandSpec, OptionSpec, SubSpec } from '../knowledge/schema';
 import { parseBash } from './bash';
@@ -1378,6 +1381,7 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   else if (NETCATS.has(spec.name)) explainNetcat(ctx, spec.name, out, words);
   else if (/^(chmod|chown|chgrp|setfacl|chattr|find|umask)$/.test(spec.name)) explainModes(ctx, spec.name, out, words, risks);
   else if (spec.name === 'curl') explainCurl(ctx, out, words, risks);
+  else if (/^(systemctl|journalctl|systemd-run|systemd-analyze|run0)$/.test(spec.name)) explainSystemd(ctx, spec, out, words);
   else if (spec.name === 'socat') explainSocat(ctx, out, risks);
   else if (Object.hasOwn(SSH_TAKES, spec.name)) explainSsh(ctx, spec.name, out, words);
   else if (spec.name === 'git') explainGit(ctx, out, words, risks, dashes);
@@ -1389,6 +1393,79 @@ function explainWords(ctx: Ctx, words: Word[], parent: string | undefined): Synt
   if (name === 'sudo' || name === 'doas') risks.add('elevated');
   finishRisks(ctx, summary, risks);
   return out.sort((a, b) => a.start - b.start);
+}
+
+const LOG_FIELDS: Record<string, string> = { _PID: 'process number', _UID: 'number of the user', _GID: 'number of the group', _COMM: 'name of the program', _EXE: 'path of the program', _CMDLINE: 'command line', _SYSTEMD_UNIT: 'unit', _SYSTEMD_USER_UNIT: 'unit of the user', _HOSTNAME: 'computer', _BOOT_ID: 'boot', _MACHINE_ID: 'machine ID', _TRANSPORT: 'way into the log, for example `stdout` or `kernel`', SYSLOG_IDENTIFIER: 'name in the log', PRIORITY: 'level from 0 to 7', MESSAGE: 'text', MESSAGE_ID: 'kind of message', UNIT: 'unit that systemd writes about' };
+const LOG_LEVELS = ['emerg', 'alert', 'crit', 'err', 'warning', 'notice', 'info', 'debug'];
+const LOG_FORMATS: Record<string, string> = { short: 'The normal form.', 'short-full': 'With the complete date.', 'short-iso': 'With ISO times.', 'short-iso-precise': 'With ISO times and microseconds.', 'short-precise': 'With microseconds.', 'short-monotonic': 'With seconds since the boot.', 'short-delta': 'With the time since the entry before.', 'short-unix': 'With seconds since 1970.', verbose: 'All fields of each entry.', export: 'Binary form for a transfer.', json: 'One JSON object for each line.', 'json-pretty': 'JSON over several lines.', 'json-sse': 'JSON for events in a browser.', 'json-seq': 'JSON with separators.', cat: 'Only the messages, without times.', 'with-unit': 'With the names of the units.' };
+
+/** Names of units, times, settings and log fields in commands of systemd. */
+function explainSystemd(ctx: Ctx, spec: CommandSpec, out: SyntaxNode[], words: Word[]) {
+  const report = (severity: Diagnostic['severity'], message: string, n: { start: number; end: number }) => { ctx.diagnostics.push({ severity, message, start: n.start, end: n.end }); };
+  const all: SyntaxNode[] = [], collect = (ns: SyntaxNode[]) => { for (const n of ns) { all.push(n); collect(n.children); } };
+  collect(out);
+  const plain = (n: SyntaxNode): string | undefined => { const w = words.find(x => x.start === n.start && x.end === n.end), v = w ? w.value : n.raw.replace(/^(['"])([^'"]*)\1$/, '$2'); return n.kind === 'placeholder' || /[${}`]/.test(n.raw) || w?.parts.some(p => /^(variable|subst|backtick|placeholder)$/.test(p.kind)) ? undefined : v; };
+  const short = (flags: string[]) => (spec.options ?? []).filter(o => o.flags.some(x => flags.includes(x))).flatMap(o => o.flags);
+  // In `-fu nginx`, the value belongs to the last letter.
+  const each = (flags: string[], f: (v: string, n: SyntaxNode) => void) => { const own = short(flags); for (const o of all) if (o.kind === 'option' && (o.role?.split(', ').some(x => flags.includes(x)) || /^-\w\w+$/.test(o.raw) && own.includes(`-${o.raw.slice(-1)}`) && o.children.some(c => c.kind === 'option'))) for (const n of all) if (n.parent === o.id && n.kind !== 'option' && n.kind !== 'path-part') { const v = plain(n); if (v) f(v, n); } };
+  const roles = (...names: string[]) => all.filter(n => names.includes(n.role ?? '') && n.kind !== 'option').flatMap(n => { const v = plain(n); return v ? [{ n, v }] : []; });
+  const sub = all.find(n => n.kind === 'subcommand')?.raw ?? '';
+  const unit = (v: string, n: SyntaxNode) => {
+    if (/[*?[]/.test(v)) { n.explanation += ' Every unit that fits this pattern.'; return; }
+    n.explanation = unitText(v).text;
+    if (/^[^@]+@(\.\w+)?$/.test(v) && /^(start|restart|stop|reload|status)$/.test(sub)) report('error', `${code(v)} is a template. It needs a name after ${code('@')}, for example ${code(v.replace('@', '@name'))}.`, n);
+    if (/\.service\.service$/.test(v)) report('error', 'The ending is there twice.', n);
+  };
+  const setting = (v: string, n: SyntaxNode) => {
+    const eq = v.indexOf('='), name = v.slice(0, eq < 0 ? undefined : eq), s = ['Service', 'Timer', 'Unit', 'Socket', 'Slice', 'Scope', 'Mount'].map(k => SECTIONS[k].settings.get(name)).find(Boolean);
+    if (eq < 0) { report('error', `Write a setting as ${code('Name=value')}.`, n); return; }
+    if (!s) { n.explanation += ` CMDUS does not know the setting ${code(name)}.`; return; }
+    const r = unitValue(s, v.slice(eq + 1));
+    n.explanation = `${s.text}${r.text ? ` Here: ${r.text}` : ''}`;
+    if (r.error && v.length > eq + 1) report('error', r.error, n);
+  };
+  const calendar = (v: string, n: SyntaxNode) => { try { const c = readCalendar(v), full = calendarText(c); n.explanation = `${calendarWords(c)}${full === v ? '' : ` Complete form: ${code(full)}.`}`; } catch (e) { report('error', (e as Error).message, n); } };
+  const span = (v: string, n: SyntaxNode) => { const t = readSpan(v); if (t === undefined) report('error', `${code(v)} is no length of time. Examples: ${code('30s')}, ${code('2h')}, ${code('"1h 30min"')}.`, n); else n.explanation += ` ${spanText(t)}.${/^\d+$/.test(v) && v !== '0' ? ' Without a unit, seconds are meant.' : ''}`; };
+  if (spec.name === 'journalctl') {
+    each(['--unit', '--user-unit'], unit);
+    each(['--since', '--until'], (v, n) => { const r = readWhen(v); if (r.error) report('error', r.error, n); else if (r.text) n.explanation += ` ${r.text}`; });
+    each(['--priority'], (v, n) => {
+      const at = v.split('..').map(x => (/^[0-7]$/.test(x) ? +x : LOG_LEVELS.indexOf(x)));
+      if (at.includes(-1) || at.length > 2) report('error', `${code(v)} is no level. Levels: ${LOG_LEVELS.map(code).join(', ')}.`, n);
+      else n.explanation = at.length === 2 ? `Levels from ${code(LOG_LEVELS[Math.min(...at)])} to ${code(LOG_LEVELS[Math.max(...at)])}.` : `Level ${code(LOG_LEVELS[at[0]])}${at[0] ? ' and everything worse' : ''}.`;
+    });
+    each(['--output'], (v, n) => { if (Object.hasOwn(LOG_FORMATS, v)) n.explanation = LOG_FORMATS[v]; else if (v !== 'help') report('error', `${code(v)} is no format. Known formats are ${Object.keys(LOG_FORMATS).map(code).join(', ')}.`, n); });
+    each(['--vacuum-time'], span);
+    for (const { n, v } of roles('field=value')) {
+      const m = /^([A-Z_][A-Z0-9_]*)=(.*)$/.exec(v);
+      if (m) n.explanation = `Only entries with the field ${code(m[1])}${Object.hasOwn(LOG_FIELDS, m[1]) ? ` (${LOG_FIELDS[m[1]]})` : ''} equal to ${code(m[2])}.`;
+      else if (v === '+') n.explanation = 'Or: entries that fit the fields before or after it.';
+      else if (v.startsWith('/')) n.explanation = `Only entries of the program ${code(v)}.`;
+      else report('error', `${code('journalctl')} does not take a name here. Write ${code(`journalctl -u ${v}`)}.`, n);
+    }
+    return;
+  }
+  if (spec.name === 'systemd-analyze') {
+    const args = words.slice(1).filter(w => !w.value.startsWith('-') && w.value !== sub);
+    for (const { n, v } of all.filter(n => /^(argument|string|number|glob)$/.test(n.kind) && args.some(w => w.start === n.start && w.end === n.end)).flatMap(n => { const v = plain(n); return v ? [{ n, v }] : []; })) {
+      if (sub === 'calendar') { calendar(v, n); if (n.kind === 'glob') report('warning', 'Put the expression in quotes. Without them, the shell can replace `*` with names of files.', n); }
+      else if (sub === 'timespan') span(v, n);
+      else if (sub === 'timestamp') { const r = readWhen(v); if (r.error) report('error', r.error, n); else if (r.text) n.explanation += ` ${r.text}`; }
+    }
+    return;
+  }
+  each(['--property', '-p'], (v, n) => { if (spec.name !== 'systemctl') setting(v, n); });
+  if (spec.name !== 'systemctl') {
+    each(['--on-calendar'], calendar);
+    each(['--on-active', '--on-boot', '--on-startup', '--on-unit-active', '--on-unit-inactive'], span);
+    return;
+  }
+  for (const { n, v } of roles('unit', 'unit-or-pid', 'target', 'service')) if (!/^\d+$/.test(v)) unit(v, n);
+  for (const { n, v } of roles('property=value')) setting(v, n);
+  const user = all.find(n => n.kind === 'option' && n.raw === '--user');
+  if (user && /(^|[;&|\n]\s*)(sudo|doas)\s+$/.test(ctx.src.slice(Math.max(0, words[0].start - 60), words[0].start))) report('error', `With ${code('sudo')}, ${code('--user')} means the services of ${code('root')}, and not yours. Leave out ${code('sudo')}.`, user);
+  const first = words.slice(1).find(w => !w.value.startsWith('-')), at = first ? words.indexOf(first) : -1, second = words[at + 1];
+  if (first && second && !Object.hasOwn(spec.subcommands ?? {}, first.value) && Object.hasOwn(spec.subcommands ?? {}, second.value) && /^[\w@.-]+$/.test(first.value) && !words[at - 1].value.startsWith('-')) report('error', `The command stands before the unit: ${code(`systemctl ${second.value} ${first.value}`)}.`, first);
 }
 
 /** Explains the values of curl, such as headers, forms, JSON and URLs, and finds usual mistakes. */
@@ -1605,7 +1682,9 @@ function explainOption(ctx: Ctx, words: Word[], i: number, levels: Level[], prog
     if (o.arg) {
       const vw = words[i + 1];
       if (o.optionalNumber && !/^\d+(\.\d+)?$/.test(vw?.value ?? '') && !vw?.parts.some(p => p.kind !== 'literal')) return 1;
-      if (o.optionalValue && (!vw || vw.raw.startsWith('-') || ctx.env !== 'bash' && ci && vw.raw.startsWith('/'))) return 1;
+      // `journalctl -b -1` takes the number, `journalctl -b -p err` does not.
+      if (o.optionalValue && program === 'journalctl') { if (!vw || !/^([-+]?\d+|all|[\da-f]{32}([-+]\d+)?)$/.test(vw.value)) return 1; }
+      else if (o.optionalValue && (!vw || vw.raw.startsWith('-') || ctx.env !== 'bash' && ci && vw.raw.startsWith('/'))) return 1;
       if (!vw) { ctx.diagnostics.push({ severity: 'warning', message: `${raw} expects a value (${o.arg}) but none follows.`, start: w.start, end: w.end }); return 1; }
       if (o.argType === 'command' && vw.quoted && RUNS_CMD.has(program.toLowerCase())) out.push(...explainCmdLine(ctx, [vw], n.id));
       else if (program === 'find' && /^-(exec|ok)(dir)?$/.test(raw)) {

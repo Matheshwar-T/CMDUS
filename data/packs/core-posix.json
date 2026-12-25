@@ -6740,7 +6740,8 @@
    {
     "flags": [
      "-9",
-     "-KILL"
+     "-KILL",
+     "-SIGKILL"
     ],
     "description": "Send SIGKILL: the process cannot catch or ignore it.",
     "risks": [
@@ -6750,9 +6751,54 @@
    {
     "flags": [
      "-15",
-     "-TERM"
+     "-TERM",
+     "-SIGTERM"
     ],
     "description": "Send SIGTERM (default): ask the process to exit."
+   },
+   {
+    "flags": [
+     "-1",
+     "-HUP",
+     "-SIGHUP"
+    ],
+    "description": "Send `HUP`: many services read their settings again."
+   },
+   {
+    "flags": [
+     "-2",
+     "-INT",
+     "-SIGINT"
+    ],
+    "description": "Send `INT`, like Ctrl+C."
+   },
+   {
+    "flags": [
+     "-USR1",
+     "-SIGUSR1"
+    ],
+    "description": "Send `USR1`. The program decides what it means."
+   },
+   {
+    "flags": [
+     "-USR2",
+     "-SIGUSR2"
+    ],
+    "description": "Send `USR2`. The program decides what it means."
+   },
+   {
+    "flags": [
+     "-STOP",
+     "-SIGSTOP"
+    ],
+    "description": "Send `STOP`: pause the process."
+   },
+   {
+    "flags": [
+     "-CONT",
+     "-SIGCONT"
+    ],
+    "description": "Send `CONT`: let a paused process go on."
    },
    {
     "flags": [
@@ -245562,6 +245608,7080 @@
    "status": "curated",
    "source": "man-pages: namei(1)",
    "lastVerified": "2026-12-24"
+  }
+ },
+ {
+  "name": "systemctl",
+  "title": "Control systemd and its services",
+  "description": "Starts, stops and checks services and other units of systemd, and shuts down the computer. Without a command, it lists the loaded units.",
+  "synopsis": [
+   "systemctl [options] command [unit...]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "system-control",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "--user"
+    ],
+    "description": "Works with the services of your own user, not with those of the system."
+   },
+   {
+    "flags": [
+     "--system"
+    ],
+    "description": "Works with the services of the system. This is the default."
+   },
+   {
+    "flags": [
+     "-H",
+     "--host"
+    ],
+    "arg": "user@host",
+    "argType": "user-host",
+    "description": "Does this on another computer, over SSH.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-M",
+     "--machine"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Does this in this local container. `user@.host` with `--user` means the services of another user."
+   },
+   {
+    "flags": [
+     "-C",
+     "--capsule"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Works with this capsule."
+   },
+   {
+    "flags": [
+     "-t",
+     "--type"
+    ],
+    "arg": "types",
+    "argType": "text",
+    "description": "Only these types, for example `service,timer`. `help` lists them."
+   },
+   {
+    "flags": [
+     "--state"
+    ],
+    "arg": "states",
+    "argType": "text",
+    "description": "Only units in these states, for example `failed` or `running`. `help` lists them."
+   },
+   {
+    "flags": [
+     "-p",
+     "--property"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Shows only these properties, for example `MainPID,ActiveState`."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Shows only the value of this property."
+   },
+   {
+    "flags": [
+     "-a",
+     "--all"
+    ],
+    "description": "Shows everything, also inactive units and empty properties."
+   },
+   {
+    "flags": [
+     "-r",
+     "--recursive"
+    ],
+    "description": "Shows the units of local containers too."
+   },
+   {
+    "flags": [
+     "--reverse"
+    ],
+    "description": "Shows the other direction: what needs this unit."
+   },
+   {
+    "flags": [
+     "--after"
+    ],
+    "description": "Shows units that start before this one."
+   },
+   {
+    "flags": [
+     "--before"
+    ],
+    "description": "Shows units that start after this one."
+   },
+   {
+    "flags": [
+     "--with-dependencies"
+    ],
+    "description": "Adds the units that these ones need."
+   },
+   {
+    "flags": [
+     "-l",
+     "--full"
+    ],
+    "description": "Shows everything in full length. With `edit`, it edits the whole file."
+   },
+   {
+    "flags": [
+     "--value"
+    ],
+    "description": "Shows only the values of properties."
+   },
+   {
+    "flags": [
+     "--show-types"
+    ],
+    "description": "Shows the type of each socket."
+   },
+   {
+    "flags": [
+     "--job-mode"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "What happens to jobs that wait already: `replace` (default), `fail`, `isolate`, `ignore-dependencies` and others."
+   },
+   {
+    "flags": [
+     "-T",
+     "--show-transaction"
+    ],
+    "description": "Shows the jobs that this one causes."
+   },
+   {
+    "flags": [
+     "--fail"
+    ],
+    "description": "Fails if the job does not fit to those that wait. The same as `--job-mode=fail`."
+   },
+   {
+    "flags": [
+     "--check-inhibitors"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "Whether programs may stop the shutdown: `auto`, `yes` or `no`."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Shuts down even if programs block it."
+   },
+   {
+    "flags": [
+     "--dry-run"
+    ],
+    "description": "Shows what would happen and does nothing."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Shows less. The exit code tells the result."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Shows the log of the unit during the job."
+   },
+   {
+    "flags": [
+     "--no-warn"
+    ],
+    "description": "Shows no warnings."
+   },
+   {
+    "flags": [
+     "--no-block"
+    ],
+    "description": "Does not wait for the job to end."
+   },
+   {
+    "flags": [
+     "--wait"
+    ],
+    "description": "Waits until the started units have ended."
+   },
+   {
+    "flags": [
+     "--wait-timeout"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Waits at most this long."
+   },
+   {
+    "flags": [
+     "--failed"
+    ],
+    "description": "Shows only failed units."
+   },
+   {
+    "flags": [
+     "--no-wall"
+    ],
+    "description": "Sends no message to the users before the shutdown."
+   },
+   {
+    "flags": [
+     "--global"
+    ],
+    "description": "Changes the services of all users."
+   },
+   {
+    "flags": [
+     "--no-reload"
+    ],
+    "description": "Does not reload the unit files after the change."
+   },
+   {
+    "flags": [
+     "--kill-whom"
+    ],
+    "arg": "which",
+    "argType": "text",
+    "description": "Which processes get the signal: `all` (default), `main`, `control` or `cgroup`."
+   },
+   {
+    "flags": [
+     "--kill-value"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Sends this number together with the signal."
+   },
+   {
+    "flags": [
+     "--kill-subgroup"
+    ],
+    "arg": "path",
+    "argType": "text",
+    "description": "Only processes in this part of the control group."
+   },
+   {
+    "flags": [
+     "-s",
+     "--signal"
+    ],
+    "arg": "signal",
+    "argType": "text",
+    "description": "Signal to send, for example `HUP` or `SIGKILL`."
+   },
+   {
+    "flags": [
+     "--what"
+    ],
+    "arg": "what",
+    "argType": "text",
+    "description": "What `clean` deletes: `configuration`, `state`, `cache`, `logs`, `runtime`, `fdstore` or `all`."
+   },
+   {
+    "flags": [
+     "-f",
+     "--force"
+    ],
+    "description": "Replaces links that are in the way. With `reboot` and `poweroff`, it skips stopping the services. Twice, it can lose data."
+   },
+   {
+    "flags": [
+     "--message"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Reason for the shutdown, for the log."
+   },
+   {
+    "flags": [
+     "--now"
+    ],
+    "description": "Starts the units too, or stops them with `disable` and `mask`."
+   },
+   {
+    "flags": [
+     "--root"
+    ],
+    "arg": "folder",
+    "argType": "directory",
+    "description": "Works with the system in this folder."
+   },
+   {
+    "flags": [
+     "--image"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Works with the system in this disk image."
+   },
+   {
+    "flags": [
+     "--image-policy"
+    ],
+    "arg": "policy",
+    "argType": "text",
+    "description": "Rules for the partitions of the disk image."
+   },
+   {
+    "flags": [
+     "--runtime"
+    ],
+    "description": "The change lasts only until the next reboot."
+   },
+   {
+    "flags": [
+     "--vendor"
+    ],
+    "description": "Works in the folder of the distribution, `/usr/lib/systemd/system`."
+   },
+   {
+    "flags": [
+     "--preset-mode"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "`full` (default), `enable-only` or `disable-only`."
+   },
+   {
+    "flags": [
+     "-n",
+     "--lines"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Number of log lines to show."
+   },
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "Format of the log lines, for example `short-iso`, `cat` or `json-pretty`."
+   },
+   {
+    "flags": [
+     "--firmware-setup"
+    ],
+    "description": "Restarts into the settings of the firmware (UEFI)."
+   },
+   {
+    "flags": [
+     "--boot-loader-menu"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Shows the menu of the boot loader for this long at the next start."
+   },
+   {
+    "flags": [
+     "--boot-loader-entry"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Starts this entry of the boot loader. `help` lists them."
+   },
+   {
+    "flags": [
+     "--reboot-argument"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Extra text for the firmware, for example `recovery`."
+   },
+   {
+    "flags": [
+     "--kernel-cmdline"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Adds this to the options of the kernel for `kexec`."
+   },
+   {
+    "flags": [
+     "--kernel-cmdline-reuse"
+    ],
+    "description": "Uses the options of the running kernel for `kexec`."
+   },
+   {
+    "flags": [
+     "--plain"
+    ],
+    "description": "Shows a list instead of a tree."
+   },
+   {
+    "flags": [
+     "--timestamp"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "Format of times: `pretty`, `unix`, `us`, `utc` or `us+utc`."
+   },
+   {
+    "flags": [
+     "--mkdir"
+    ],
+    "description": "Creates the missing folder in the unit."
+   },
+   {
+    "flags": [
+     "--read-only"
+    ],
+    "description": "Mounts without the right to write."
+   },
+   {
+    "flags": [
+     "--drop-in"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "File name for the additions, instead of `override.conf`."
+   },
+   {
+    "flags": [
+     "--when"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Shuts down at this time. `show` shows the plan, `cancel` drops it."
+   },
+   {
+    "flags": [
+     "--stdin"
+    ],
+    "description": "Reads the text for `edit` from another command or a file."
+   },
+   {
+    "flags": [
+     "--legend"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "`no` leaves out the headings and the hints."
+   },
+   {
+    "flags": [
+     "--no-pager"
+    ],
+    "description": "Shows the output directly, without a pager."
+   },
+   {
+    "flags": [
+     "--no-legend"
+    ],
+    "description": "Leaves out the headings and the hints at the end."
+   },
+   {
+    "flags": [
+     "--no-ask-password"
+    ],
+    "description": "Never asks for a password."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "subcommands": {
+   "list-units": {
+    "description": "Lists units that are loaded. This is the default. `--all` adds inactive ones.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "list-automounts": {
+    "description": "Lists automounts and their paths.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "list-paths": {
+    "description": "Lists path units and what they watch.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "list-sockets": {
+    "description": "Lists sockets, their addresses and the services they start.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "list-timers": {
+    "description": "Lists timers: when they ran and when they run next.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "is-active": {
+    "description": "Shows whether the units run. The exit code is 0 if at least one does.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "is-failed": {
+    "description": "Shows whether units have failed. The exit code is 0 if at least one has.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "status": {
+    "description": "Shows the state of units, their processes and their last log lines.",
+    "args": [
+     {
+      "name": "unit-or-pid",
+      "type": "text",
+      "description": "Unit, or the number of a process that belongs to it.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "show": {
+    "description": "Shows the properties of units in the form `Name=value`, for scripts.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "cat": {
+    "description": "Shows the files of units, with all additions.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "help": {
+    "description": "Opens the manual pages of units.",
+    "args": [
+     {
+      "name": "unit-or-pid",
+      "type": "text",
+      "description": "Unit, or the number of a process that belongs to it.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "list-dependencies": {
+    "description": "Shows what the units need, as a tree.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "start": {
+    "description": "Starts units now. After a reboot, only enabled units start.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "stop": {
+    "description": "Stops units now. Enabled units start again at the next boot.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "reload": {
+    "description": "Asks services to read their own configuration again, without a stop. For changed unit files, use `daemon-reload`.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "restart": {
+    "description": "Stops units and starts them again. Units that do not run are started.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "try-restart": {
+    "description": "Restarts units, but only if they run.",
+    "aliases": [
+     "condrestart"
+    ],
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "enqueue-marked": {
+    "description": "Runs the jobs for units that have a mark, for example after an update.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "reload-or-restart": {
+    "description": "Reloads units, or restarts them if they cannot reload.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "try-reload-or-restart": {
+    "description": "Reloads units or restarts them, but only if they run.",
+    "aliases": [
+     "force-reload"
+    ],
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "isolate": {
+    "description": "Starts this unit and what it needs, and stops all others.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "wait": {
+    "description": "Waits until the units have ended.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "kill": {
+    "description": "Sends a signal to the processes of units. The default is `SIGTERM`.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "clean": {
+    "description": "Deletes the cache and the runtime files of stopped units. `--what=` can add saved data and logs.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "data-loss"
+    ]
+   },
+   "freeze": {
+    "description": "Pauses all processes of units.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "thaw": {
+    "description": "Lets paused units go on.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "set-property": {
+    "description": "Changes settings of a unit, such as limits, at once and permanently. `--runtime` keeps them only until the reboot.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text."
+     },
+     {
+      "name": "property=value",
+      "type": "text",
+      "description": "Setting and its value, for example `MemoryMax=1G`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "bind": {
+    "description": "Makes a file or folder of the computer visible in a running unit.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text."
+     },
+     {
+      "name": "path",
+      "type": "path",
+      "description": "Path in the unit."
+     },
+     {
+      "name": "path",
+      "type": "path",
+      "description": "Path in the unit.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "mount-image": {
+    "description": "Mounts a disk image in a running unit.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text."
+     },
+     {
+      "name": "image",
+      "type": "file",
+      "description": "Disk image."
+     },
+     {
+      "name": "path",
+      "type": "path",
+      "description": "Path in the unit.",
+      "optional": true
+     },
+     {
+      "name": "option",
+      "type": "text",
+      "description": "Partition and mount options.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "service-log-level": {
+    "description": "Shows or sets how much the service logs.",
+    "args": [
+     {
+      "name": "service",
+      "type": "text",
+      "description": "Service."
+     },
+     {
+      "name": "level",
+      "type": "text",
+      "description": "Level, for example `info` or `debug`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "service-log-target": {
+    "description": "Shows or sets where the service logs to.",
+    "args": [
+     {
+      "name": "service",
+      "type": "text",
+      "description": "Service."
+     },
+     {
+      "name": "log-target",
+      "type": "text",
+      "description": "Where the log goes, for example `journal` or `console`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "reset-failed": {
+    "description": "Forgets that units have failed, and resets the counter of starts.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "whoami": {
+    "description": "Shows the units that processes belong to.",
+    "args": [
+     {
+      "name": "pid",
+      "type": "number",
+      "description": "Number of a process.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "list-unit-files": {
+    "description": "Lists the installed unit files and whether they are enabled.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "enable": {
+    "description": "Starts units at boot from now on. It does not start them now, unless `--now` is there.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "disable": {
+    "description": "Units no longer start at boot. Running ones go on, unless `--now` is there.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "reenable": {
+    "description": "Disables units and enables them again, for example after a change of `[Install]`.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "preset": {
+    "description": "Enables or disables units, as the distribution suggests.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "preset-all": {
+    "description": "Resets all units to what the distribution suggests.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "is-enabled": {
+    "description": "Shows whether units start at boot. The exit code is 0 if at least one does.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "mask": {
+    "description": "Blocks units: nobody can start them, by hand or as a dependency.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "unmask": {
+    "description": "Undoes `mask`.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "link": {
+    "description": "Makes unit files from another folder known.",
+    "args": [
+     {
+      "name": "file",
+      "type": "file",
+      "description": "File.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "revert": {
+    "description": "Deletes own changes of units, so that the files of the distribution count again.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "data-loss"
+    ]
+   },
+   "add-wants": {
+    "description": "This target starts the units from now on, but does not depend on them.",
+    "args": [
+     {
+      "name": "target",
+      "type": "text",
+      "description": "Target, for example `multi-user.target`."
+     },
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "add-requires": {
+    "description": "This target needs the units from now on.",
+    "args": [
+     {
+      "name": "target",
+      "type": "text",
+      "description": "Target, for example `multi-user.target`."
+     },
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "edit": {
+    "description": "Opens an editor for additions to a unit, and reloads them afterwards. `--full` edits the whole file.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "get-default": {
+    "description": "Shows the target that the computer starts into.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "set-default": {
+    "description": "Sets the target that the computer starts into, for example `multi-user.target` without a desktop.",
+    "args": [
+     {
+      "name": "target",
+      "type": "text",
+      "description": "Target, for example `multi-user.target`."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "list-machines": {
+    "description": "Lists the computer and its local containers.",
+    "args": [
+     {
+      "name": "container",
+      "type": "text",
+      "description": "Container.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "list-jobs": {
+    "description": "Lists the jobs that wait or run.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "cancel": {
+    "description": "Cancels jobs. Without a number, it cancels all.",
+    "args": [
+     {
+      "name": "job",
+      "type": "text",
+      "description": "Number of a job.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "show-environment": {
+    "description": "Shows the variables that systemd gives to all services.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "set-environment": {
+    "description": "Sets variables for all services that start from now on.",
+    "args": [
+     {
+      "name": "name=value",
+      "type": "text",
+      "description": "Variable and its value.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "unset-environment": {
+    "description": "Removes such variables.",
+    "args": [
+     {
+      "name": "variable",
+      "type": "text",
+      "description": "Name of the variable.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "import-environment": {
+    "description": "Copies variables of this shell to systemd.",
+    "args": [
+     {
+      "name": "variable",
+      "type": "text",
+      "description": "Name of the variable.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "daemon-reload": {
+    "description": "Reads all unit files again. It is needed after a change of a unit file. It restarts nothing.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "daemon-reexec": {
+    "description": "Starts systemd itself again. The services go on.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "log-level": {
+    "description": "Shows or sets how much systemd itself logs.",
+    "args": [
+     {
+      "name": "level",
+      "type": "text",
+      "description": "Level, for example `info` or `debug`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "log-target": {
+    "description": "Shows or sets where systemd itself logs to.",
+    "args": [
+     {
+      "name": "log-target",
+      "type": "text",
+      "description": "Where the log goes, for example `journal` or `console`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "service-watchdogs": {
+    "description": "Shows or sets whether systemd checks that services are alive.",
+    "args": [
+     {
+      "name": "switch",
+      "type": "text",
+      "description": "`yes` or `no`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "is-system-running": {
+    "description": "Shows the state of the whole system, for example `running` or `degraded`.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "default": {
+    "description": "Goes back to the default target.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "rescue": {
+    "description": "Goes into rescue mode: one user and few services.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "emergency": {
+    "description": "Goes into emergency mode: only a shell.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "halt": {
+    "description": "Shuts down, but leaves the power on.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "poweroff": {
+    "description": "Shuts down and turns the computer off.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "reboot": {
+    "description": "Restarts the computer.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "kexec": {
+    "description": "Restarts into a new kernel, without the firmware.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "soft-reboot": {
+    "description": "Restarts all programs, but not the kernel.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "exit": {
+    "description": "Ends systemd, for example in a container or with `--user`.",
+    "args": [
+     {
+      "name": "code",
+      "type": "number",
+      "description": "Exit code.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "switch-root": {
+    "description": "Changes to another system. It is for the start of the computer.",
+    "args": [
+     {
+      "name": "root",
+      "type": "directory",
+      "description": "Folder of the new system.",
+      "optional": true
+     },
+     {
+      "name": "init",
+      "type": "file",
+      "description": "Program that starts the new system.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "sleep": {
+    "description": "Puts the computer to sleep, in the way that fits it.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "suspend": {
+    "description": "Puts the computer to sleep. The memory stays on.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "hibernate": {
+    "description": "Saves the memory to the disk and turns the computer off.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "hybrid-sleep": {
+    "description": "Saves the memory to the disk and puts the computer to sleep.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "suspend-then-hibernate": {
+    "description": "Sleeps first, and hibernates after some time.",
+    "risks": [
+     "system-modification"
+    ]
+   }
+  },
+  "examples": [
+   {
+    "command": "systemctl status nginx",
+    "description": "Show the state of a service and its last log lines."
+   },
+   {
+    "command": "sudo systemctl enable --now nginx",
+    "description": "Start a service now and at each boot."
+   },
+   {
+    "command": "systemctl --failed",
+    "description": "List failed units."
+   }
+  ],
+  "mistakes": [
+   "`enable` does not start a service now. Add `--now`.",
+   "After a change of a unit file, run `systemctl daemon-reload` and then restart the service."
+  ],
+  "related": [
+   "journalctl",
+   "systemd-analyze",
+   "systemd-run",
+   "service"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/systemctl.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "journalctl",
+  "title": "Read the log of systemd",
+  "description": "Shows the log of the system and its services. A field such as `_PID=1` narrows it down. Without `sudo` or the group `systemd-journal`, you see only your own entries.",
+  "synopsis": [
+   "journalctl [options] [field=value...]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "logs-scheduling",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "--system"
+    ],
+    "description": "Shows the log of the system and the kernel."
+   },
+   {
+    "flags": [
+     "--user"
+    ],
+    "description": "Shows the log of your own services."
+   },
+   {
+    "flags": [
+     "-M",
+     "--machine"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Shows the log of this local container."
+   },
+   {
+    "flags": [
+     "-m",
+     "--merge"
+    ],
+    "description": "Mixes the logs of all journals, also from other computers."
+   },
+   {
+    "flags": [
+     "-D",
+     "--directory"
+    ],
+    "arg": "folder",
+    "argType": "directory",
+    "description": "Reads the journal in this folder."
+   },
+   {
+    "flags": [
+     "-i",
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "pattern",
+    "description": "Reads this journal file. `*` stands for any text."
+   },
+   {
+    "flags": [
+     "--root"
+    ],
+    "arg": "folder",
+    "argType": "directory",
+    "description": "Works with the system in this folder."
+   },
+   {
+    "flags": [
+     "--image"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Works with the system in this disk image."
+   },
+   {
+    "flags": [
+     "--image-policy"
+    ],
+    "arg": "policy",
+    "argType": "text",
+    "description": "Rules for the partitions of the disk image."
+   },
+   {
+    "flags": [
+     "--namespace"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Reads this journal namespace. `*` means all."
+   },
+   {
+    "flags": [
+     "-S",
+     "--since"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Shows entries from this time on, for example `yesterday`, `09:00` or `-1h`."
+   },
+   {
+    "flags": [
+     "-U",
+     "--until"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Shows entries up to this time."
+   },
+   {
+    "flags": [
+     "-c",
+     "--cursor"
+    ],
+    "arg": "cursor",
+    "argType": "text",
+    "description": "Starts at this entry."
+   },
+   {
+    "flags": [
+     "--after-cursor"
+    ],
+    "arg": "cursor",
+    "argType": "text",
+    "description": "Starts after this entry."
+   },
+   {
+    "flags": [
+     "--cursor-file"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Goes on where the last call stopped, and saves the place in this file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "-u",
+     "--unit"
+    ],
+    "arg": "unit",
+    "argType": "text",
+    "description": "Shows the log of this unit. Several `-u` add up."
+   },
+   {
+    "flags": [
+     "--user-unit"
+    ],
+    "arg": "unit",
+    "argType": "text",
+    "description": "Shows the log of this unit of your own user."
+   },
+   {
+    "flags": [
+     "-I"
+    ],
+    "description": "Shows only the last run of the unit."
+   },
+   {
+    "flags": [
+     "--invocation"
+    ],
+    "arg": "number",
+    "argType": "text",
+    "description": "Shows one run of the unit: `0` is the last, `-1` the one before."
+   },
+   {
+    "flags": [
+     "-t",
+     "--identifier"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Shows entries with this program name."
+   },
+   {
+    "flags": [
+     "-T",
+     "--exclude-identifier"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Hides entries with this program name."
+   },
+   {
+    "flags": [
+     "-p",
+     "--priority"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Shows this level and worse ones: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info` or `debug`. `a..b` is a range."
+   },
+   {
+    "flags": [
+     "--facility"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Shows these syslog groups, for example `auth`. `help` lists them."
+   },
+   {
+    "flags": [
+     "-g",
+     "--grep"
+    ],
+    "arg": "pattern",
+    "argType": "regex",
+    "description": "Shows entries whose message fits this pattern. Without capital letters, the case does not matter."
+   },
+   {
+    "flags": [
+     "--case-sensitive"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether `--grep` looks at the case."
+   },
+   {
+    "flags": [
+     "-k",
+     "--dmesg"
+    ],
+    "description": "Shows only the messages of the kernel, since the last boot."
+   },
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "Format of the log lines, for example `short-iso`, `cat` or `json-pretty`."
+   },
+   {
+    "flags": [
+     "--truncate-newline"
+    ],
+    "description": "Shows only the first line of each message."
+   },
+   {
+    "flags": [
+     "--output-fields"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Shows only these fields, with the formats `verbose`, `json` and `cat`."
+   },
+   {
+    "flags": [
+     "-r",
+     "--reverse"
+    ],
+    "description": "Shows the newest entries first."
+   },
+   {
+    "flags": [
+     "--show-cursor"
+    ],
+    "description": "Shows the place of the last entry at the end."
+   },
+   {
+    "flags": [
+     "--utc"
+    ],
+    "description": "Shows times in UTC."
+   },
+   {
+    "flags": [
+     "-x",
+     "--catalog"
+    ],
+    "description": "Adds explanations and hints, where systemd has some."
+   },
+   {
+    "flags": [
+     "-W",
+     "--no-hostname"
+    ],
+    "description": "Leaves out the name of the computer."
+   },
+   {
+    "flags": [
+     "--no-full"
+    ],
+    "description": "Cuts long lines."
+   },
+   {
+    "flags": [
+     "-l",
+     "--full"
+    ],
+    "description": "Shows lines in full length. This is the default."
+   },
+   {
+    "flags": [
+     "-a",
+     "--all"
+    ],
+    "description": "Shows long fields and fields with odd characters in full."
+   },
+   {
+    "flags": [
+     "-f",
+     "--follow"
+    ],
+    "description": "Shows new entries as they arrive, until Ctrl+C."
+   },
+   {
+    "flags": [
+     "--no-tail"
+    ],
+    "description": "With `--follow`: shows all old lines too."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Shows no hints and no warnings."
+   },
+   {
+    "flags": [
+     "--synchronize-on-exit"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "With `--follow`: waits at the end until all entries are written."
+   },
+   {
+    "flags": [
+     "-e",
+     "--pager-end"
+    ],
+    "description": "Jumps to the end of the log."
+   },
+   {
+    "flags": [
+     "--interval"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "How often the key for sealed logs changes."
+   },
+   {
+    "flags": [
+     "--verify-key"
+    ],
+    "arg": "key",
+    "argType": "text",
+    "description": "Key for `--verify`."
+   },
+   {
+    "flags": [
+     "--force"
+    ],
+    "description": "Replaces existing keys with `--setup-keys`."
+   },
+   {
+    "flags": [
+     "-N",
+     "--fields"
+    ],
+    "description": "Lists the names of all fields."
+   },
+   {
+    "flags": [
+     "-F",
+     "--field"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Lists all values of this field, for example `_SYSTEMD_UNIT`."
+   },
+   {
+    "flags": [
+     "--list-boots"
+    ],
+    "description": "Lists the boots with their numbers and times."
+   },
+   {
+    "flags": [
+     "--list-invocations"
+    ],
+    "description": "Lists the runs of the unit from `-u`."
+   },
+   {
+    "flags": [
+     "--disk-usage"
+    ],
+    "description": "Shows how much space the logs take."
+   },
+   {
+    "flags": [
+     "--vacuum-size"
+    ],
+    "arg": "size",
+    "argType": "text",
+    "description": "Deletes the oldest logs until they take at most this much space.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "--vacuum-time"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Deletes logs older than this.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "--vacuum-files"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Deletes the oldest logs until this many files are left.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "--verify"
+    ],
+    "description": "Checks the journal files for damage."
+   },
+   {
+    "flags": [
+     "--sync"
+    ],
+    "description": "Writes all entries to the disk now."
+   },
+   {
+    "flags": [
+     "--flush"
+    ],
+    "description": "Moves the log from the memory to the disk.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--relinquish-var"
+    ],
+    "description": "Writes the log to the memory instead of the disk.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--smart-relinquish-var"
+    ],
+    "description": "Like `--relinquish-var`, but only if the log is on a disk of its own.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--rotate"
+    ],
+    "description": "Starts new journal files.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--header"
+    ],
+    "description": "Shows data about the journal files."
+   },
+   {
+    "flags": [
+     "--list-catalog"
+    ],
+    "description": "Lists the explanations that `-x` can add."
+   },
+   {
+    "flags": [
+     "--dump-catalog"
+    ],
+    "description": "Shows these explanations."
+   },
+   {
+    "flags": [
+     "--update-catalog"
+    ],
+    "description": "Builds the index of the explanations again.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--setup-keys"
+    ],
+    "description": "Makes keys for sealed logs.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--no-pager"
+    ],
+    "description": "Shows the output directly, without a pager."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   },
+   {
+    "flags": [
+     "-b",
+     "--boot"
+    ],
+    "arg": "number",
+    "argType": "text",
+    "description": "Shows one boot: `0` or nothing is the current one, `-1` the one before, `all` means all.",
+    "optionalValue": true
+   },
+   {
+    "flags": [
+     "-n",
+     "--lines"
+    ],
+    "arg": "number",
+    "argType": "text",
+    "description": "Shows this many of the last lines. Without a number, 10. `+5` means the first 5.",
+    "optionalValue": true
+   }
+  ],
+  "args": [
+   {
+    "name": "field=value",
+    "type": "text",
+    "description": "Field and value that entries must have, or the path of a program. `+` between two means or.",
+    "optional": true,
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "examples": [
+   {
+    "command": "journalctl -u nginx -f",
+    "description": "Follow the log of a service."
+   },
+   {
+    "command": "journalctl -b -p err",
+    "description": "Show errors since the last boot."
+   },
+   {
+    "command": "journalctl --since \"1 hour ago\"",
+    "description": "Show the last hour."
+   }
+  ],
+  "mistakes": [
+   "`journalctl nginx` does not work. Write `journalctl -u nginx`."
+  ],
+  "related": [
+   "systemctl",
+   "dmesg",
+   "systemd-cat"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "systemd-analyze",
+  "title": "Check units and the start of the computer",
+  "description": "Shows how long the start of the computer took, and checks unit files, times and security.",
+  "synopsis": [
+   "systemd-analyze [options] [command]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "system-control",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "--system"
+    ],
+    "description": "Works with the systemd of the system. This is the default."
+   },
+   {
+    "flags": [
+     "--user"
+    ],
+    "description": "Works with the systemd of your own user."
+   },
+   {
+    "flags": [
+     "--global"
+    ],
+    "description": "Works with the settings for all users."
+   },
+   {
+    "flags": [
+     "-H",
+     "--host"
+    ],
+    "arg": "user@host",
+    "argType": "user-host",
+    "description": "Does this on another computer, over SSH.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-M",
+     "--machine"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Does this in this local container. `user@.host` with `--user` means the services of another user."
+   },
+   {
+    "flags": [
+     "--order"
+    ],
+    "description": "With `dot`: shows only the order."
+   },
+   {
+    "flags": [
+     "--require"
+    ],
+    "description": "With `dot`: shows only what needs what."
+   },
+   {
+    "flags": [
+     "--from-pattern"
+    ],
+    "arg": "pattern",
+    "argType": "text",
+    "description": "With `dot`: only arrows from these units."
+   },
+   {
+    "flags": [
+     "--to-pattern"
+    ],
+    "arg": "pattern",
+    "argType": "text",
+    "description": "With `dot`: only arrows to these units."
+   },
+   {
+    "flags": [
+     "--fuzz"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "With `critical-chain`: also shows units that ended this much earlier."
+   },
+   {
+    "flags": [
+     "--man"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "`no` does not check whether the manual pages exist."
+   },
+   {
+    "flags": [
+     "--generators"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Runs the programs that make unit files too."
+   },
+   {
+    "flags": [
+     "--instance"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Instance name for templates such as `name@.service`."
+   },
+   {
+    "flags": [
+     "--recursive-errors"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "Which mistakes count for `verify`: `yes`, `no` or `one`."
+   },
+   {
+    "flags": [
+     "--root"
+    ],
+    "arg": "folder",
+    "argType": "directory",
+    "description": "Works with the system in this folder."
+   },
+   {
+    "flags": [
+     "--image"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Works with the system in this disk image."
+   },
+   {
+    "flags": [
+     "--image-policy"
+    ],
+    "arg": "policy",
+    "argType": "text",
+    "description": "Rules for the partitions of the disk image."
+   },
+   {
+    "flags": [
+     "--offline"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "With `security`: checks files instead of running services."
+   },
+   {
+    "flags": [
+     "--profile"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "With `security --offline`: this profile counts too."
+   },
+   {
+    "flags": [
+     "--threshold"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "With `security`: fails above this value."
+   },
+   {
+    "flags": [
+     "--security-policy"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "With `security`: rules of your own, as JSON."
+   },
+   {
+    "flags": [
+     "--drm-device"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "With `chid`: reads the screen data of this graphics device."
+   },
+   {
+    "flags": [
+     "--json"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "Shows JSON: `short`, `pretty` or `off`."
+   },
+   {
+    "flags": [
+     "--iterations"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "With `calendar`: shows this many times."
+   },
+   {
+    "flags": [
+     "--base-time"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "With `calendar`: counts from this time on."
+   },
+   {
+    "flags": [
+     "--unit"
+    ],
+    "arg": "unit",
+    "argType": "text",
+    "description": "With `condition`: checks the conditions of this unit."
+   },
+   {
+    "flags": [
+     "--table"
+    ],
+    "description": "With `plot`: shows a table instead of a picture."
+   },
+   {
+    "flags": [
+     "--no-legend"
+    ],
+    "description": "Leaves out the headings and the hints."
+   },
+   {
+    "flags": [
+     "--detailed"
+    ],
+    "description": "With `plot`: adds details about each unit."
+   },
+   {
+    "flags": [
+     "--scale-svg"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "With `plot`: makes the picture wider."
+   },
+   {
+    "flags": [
+     "--tldr"
+    ],
+    "description": "With `cat-config`: leaves out comments and empty lines."
+   },
+   {
+    "flags": [
+     "-m",
+     "--mask"
+    ],
+    "description": "With `capability`: reads a number that stands for several."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Shows less."
+   },
+   {
+    "flags": [
+     "--debugger"
+    ],
+    "arg": "program",
+    "argType": "text",
+    "description": "With `unit-gdb`: uses this debugger."
+   },
+   {
+    "flags": [
+     "-A",
+     "--debugger-arguments"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "With `unit-gdb`: extra options for the debugger."
+   },
+   {
+    "flags": [
+     "--no-pager"
+    ],
+    "description": "Shows the output directly, without a pager."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "subcommands": {
+   "time": {
+    "description": "Shows how long the start of the computer took. This is the default.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "blame": {
+    "description": "Lists units by the time they took to start. Units can wait for others, so the first one is not always the problem.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "critical-chain": {
+    "description": "Shows the chain of units that made the start take this long.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "dump": {
+    "description": "Shows the whole state of systemd.",
+    "args": [
+     {
+      "name": "pattern",
+      "type": "text",
+      "description": "Name. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "malloc": {
+    "description": "Shows how a service uses its memory.",
+    "args": [
+     {
+      "name": "service",
+      "type": "text",
+      "description": "Service.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "plot": {
+    "description": "Draws the start of the computer as an SVG picture.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "dot": {
+    "description": "Writes the dependencies as a graph for the program `dot`.",
+    "args": [
+     {
+      "name": "pattern",
+      "type": "text",
+      "description": "Name. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "unit-paths": {
+    "description": "Lists the folders with unit files.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "exit-status": {
+    "description": "Explains exit codes.",
+    "args": [
+     {
+      "name": "status",
+      "type": "text",
+      "description": "Exit code or its name.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "capability": {
+    "description": "Lists the capabilities of Linux and their numbers.",
+    "args": [
+     {
+      "name": "capability",
+      "type": "text",
+      "description": "Capability, for example `CAP_NET_ADMIN`.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "condition": {
+    "description": "Checks conditions, as in `[Unit]`, on this computer.",
+    "args": [
+     {
+      "name": "condition",
+      "type": "text",
+      "description": "Condition, for example `ConditionPathExists=/etc/hosts`.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "syscall-filter": {
+    "description": "Shows the system calls in a set such as `@system-service`.",
+    "args": [
+     {
+      "name": "set",
+      "type": "text",
+      "description": "Set, with `@` at the start.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "io-uring-filter": {
+    "description": "Lists the operations of `io_uring`.",
+    "args": [
+     {
+      "name": "name",
+      "type": "text",
+      "description": "Name.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "filesystems": {
+    "description": "Shows the file systems in a set.",
+    "args": [
+     {
+      "name": "set",
+      "type": "text",
+      "description": "Set, with `@` at the start.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "calendar": {
+    "description": "Checks times for `OnCalendar=` and shows when they come next.",
+    "args": [
+     {
+      "name": "calendar",
+      "type": "text",
+      "description": "Calendar expression, for example `Mon *-*-* 09:00`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "timestamp": {
+    "description": "Checks points in time and shows them in full.",
+    "args": [
+     {
+      "name": "time",
+      "type": "text",
+      "description": "Point in time, for example `2026-12-25 09:00` or `yesterday`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "timespan": {
+    "description": "Checks time spans and shows them in full.",
+    "args": [
+     {
+      "name": "timespan",
+      "type": "text",
+      "description": "Time span, for example `1h 30min`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "cat-config": {
+    "description": "Shows a configuration file with all its additions.",
+    "args": [
+     {
+      "name": "config",
+      "type": "text",
+      "description": "Name, for example `systemd/journald.conf`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "compare-versions": {
+    "description": "Compares two version numbers.",
+    "args": [
+     {
+      "name": "version1",
+      "type": "text",
+      "description": "First version."
+     },
+     {
+      "name": "operator",
+      "type": "text",
+      "description": "`lt`, `le`, `eq`, `ne`, `ge` or `gt`."
+     },
+     {
+      "name": "version2",
+      "type": "text",
+      "description": "Second version.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "verify": {
+    "description": "Checks unit files for mistakes. It starts nothing.",
+    "args": [
+     {
+      "name": "file",
+      "type": "file",
+      "description": "File.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "security": {
+    "description": "Rates how well services are locked in, and shows what could be better.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "inspect-elf": {
+    "description": "Shows which package a program comes from.",
+    "args": [
+     {
+      "name": "file",
+      "type": "file",
+      "description": "File.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "dlopen-metadata": {
+    "description": "Shows which libraries a program can load later.",
+    "args": [
+     {
+      "name": "file",
+      "type": "file",
+      "description": "File."
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "fdstore": {
+    "description": "Lists open files that systemd keeps for a service.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "restart-delays": {
+    "description": "Shows how long systemd waits before each restart of a service.",
+    "args": [
+     {
+      "name": "unit",
+      "type": "text",
+      "description": "Unit, for example `nginx.service`. Without an ending, `.service` is meant. `*` stands for any text.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "image-policy": {
+    "description": "Explains a policy for disk images.",
+    "args": [
+     {
+      "name": "policy",
+      "type": "text",
+      "description": "Policy for disk images.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "has-tpm2": {
+    "description": "Shows whether the computer has a TPM 2.0 chip.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "identify-tpm2": {
+    "description": "Shows the maker of the TPM chip.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "pcrs": {
+    "description": "Shows the registers of the TPM chip.",
+    "args": [
+     {
+      "name": "pcr",
+      "type": "text",
+      "description": "Register of the TPM chip.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "nvpcrs": {
+    "description": "Shows further registers of the TPM chip.",
+    "args": [
+     {
+      "name": "pcr",
+      "type": "text",
+      "description": "Register of the TPM chip.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "srk": {
+    "description": "Shows the root key of the TPM chip, as binary data.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "architectures": {
+    "description": "Lists the types of processors and which one this is.",
+    "args": [
+     {
+      "name": "name",
+      "type": "text",
+      "description": "Name.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "cpu-features": {
+    "description": "Lists the features of the processor.",
+    "args": [
+     {
+      "name": "name",
+      "type": "text",
+      "description": "Name.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "smbios11": {
+    "description": "Shows texts that the firmware or a virtual machine passes on.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "chid": {
+    "description": "Shows the identifiers of the hardware.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "transient-settings": {
+    "description": "Lists the properties that `systemd-run -p` and `set-property` know.",
+    "args": [
+     {
+      "name": "type",
+      "type": "text",
+      "description": "Type of unit.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "unit-shell": {
+    "description": "Opens a shell that sees the same files as a running service.",
+    "args": [
+     {
+      "name": "service",
+      "type": "text",
+      "description": "Service."
+     },
+     {
+      "name": "command",
+      "type": "text",
+      "description": "Command.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "elevated"
+    ]
+   },
+   "unit-gdb": {
+    "description": "Opens a debugger for a service.",
+    "args": [
+     {
+      "name": "service",
+      "type": "text",
+      "description": "Service."
+     }
+    ],
+    "risks": [
+     "elevated"
+    ]
+   }
+  },
+  "risks": [
+   "read-only"
+  ],
+  "examples": [
+   {
+    "command": "systemd-analyze verify app.service",
+    "description": "Check a unit file for mistakes."
+   },
+   {
+    "command": "systemd-analyze calendar \"Mon *-*-* 09:00\"",
+    "description": "Show when a timer runs next."
+   }
+  ],
+  "related": [
+   "systemctl"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/systemd-analyze.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "systemd-run",
+  "title": "Run a command as a service",
+  "description": "Runs a command as a unit of systemd, once or by time, with limits if you like.",
+  "synopsis": [
+   "systemd-run [options] command [argument...]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "logs-scheduling",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "--user"
+    ],
+    "description": "Starts it as a service of your own user."
+   },
+   {
+    "flags": [
+     "--system"
+    ],
+    "description": "Starts it as a service of the system. This is the default."
+   },
+   {
+    "flags": [
+     "-H",
+     "--host"
+    ],
+    "arg": "user@host",
+    "argType": "user-host",
+    "description": "Does this on another computer, over SSH.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-M",
+     "--machine"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Does this in this local container. `user@.host` with `--user` means the services of another user."
+   },
+   {
+    "flags": [
+     "-C",
+     "--capsule"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Starts it in this capsule."
+   },
+   {
+    "flags": [
+     "--scope"
+    ],
+    "description": "Starts it from this terminal, but in a control group of its own, so that limits work."
+   },
+   {
+    "flags": [
+     "-u",
+     "--unit"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name of the unit. Without it, systemd makes one up."
+   },
+   {
+    "flags": [
+     "-p",
+     "--property"
+    ],
+    "arg": "name=value",
+    "argType": "text",
+    "description": "Sets a setting of the unit, for example `MemoryMax=1G`."
+   },
+   {
+    "flags": [
+     "--description"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Description of the unit."
+   },
+   {
+    "flags": [
+     "--slice"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Puts the unit into this slice."
+   },
+   {
+    "flags": [
+     "--slice-inherit"
+    ],
+    "description": "Puts the unit into the slice of the caller."
+   },
+   {
+    "flags": [
+     "--expand-environment"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether systemd replaces `$VARIABLE` in the command."
+   },
+   {
+    "flags": [
+     "-r",
+     "--remain-after-exit"
+    ],
+    "description": "Keeps the unit after the command has ended."
+   },
+   {
+    "flags": [
+     "--send-sighup"
+    ],
+    "description": "Sends SIGHUP too when the unit stops, for shells."
+   },
+   {
+    "flags": [
+     "--service-type"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "Type of the service, for example `oneshot`."
+   },
+   {
+    "flags": [
+     "--uid"
+    ],
+    "arg": "user",
+    "argType": "text",
+    "description": "Runs the command as this user."
+   },
+   {
+    "flags": [
+     "--gid"
+    ],
+    "arg": "group",
+    "argType": "text",
+    "description": "Runs the command as this group."
+   },
+   {
+    "flags": [
+     "--nice"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Priority from `-20` (high) to `19` (low)."
+   },
+   {
+    "flags": [
+     "--working-directory"
+    ],
+    "arg": "folder",
+    "argType": "directory",
+    "description": "Runs the command in this folder."
+   },
+   {
+    "flags": [
+     "-d",
+     "--same-dir"
+    ],
+    "description": "Runs the command in the current folder."
+   },
+   {
+    "flags": [
+     "--root-directory"
+    ],
+    "arg": "folder",
+    "argType": "directory",
+    "description": "This folder is `/` for the command."
+   },
+   {
+    "flags": [
+     "-R",
+     "--same-root-dir"
+    ],
+    "description": "Uses the `/` of the caller."
+   },
+   {
+    "flags": [
+     "-E",
+     "--setenv"
+    ],
+    "arg": "name=value",
+    "argType": "text",
+    "description": "Sets a variable. Without a value, it copies the one of this shell."
+   },
+   {
+    "flags": [
+     "-t",
+     "--pty"
+    ],
+    "description": "Connects the command to this terminal."
+   },
+   {
+    "flags": [
+     "-T",
+     "--pty-late"
+    ],
+    "description": "Like `--pty`, but only after the start."
+   },
+   {
+    "flags": [
+     "-P",
+     "--pipe"
+    ],
+    "description": "Connects input and output, for use in a pipe."
+   },
+   {
+    "flags": [
+     "-S",
+     "--shell"
+    ],
+    "description": "Opens a shell in the unit."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Shows only the output of the command."
+   },
+   {
+    "flags": [
+     "-v",
+     "--verbose"
+    ],
+    "description": "Shows the log of the unit."
+   },
+   {
+    "flags": [
+     "--output"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "Format of the log lines with `--verbose`."
+   },
+   {
+    "flags": [
+     "--on-active"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Starts the command this long from now."
+   },
+   {
+    "flags": [
+     "--on-boot"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Starts the command this long after the boot."
+   },
+   {
+    "flags": [
+     "--on-startup"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Starts the command this long after the start of systemd."
+   },
+   {
+    "flags": [
+     "--on-unit-active"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Repeats the command this long after its last start."
+   },
+   {
+    "flags": [
+     "--on-unit-inactive"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Repeats the command this long after its last end."
+   },
+   {
+    "flags": [
+     "--on-calendar"
+    ],
+    "arg": "calendar",
+    "argType": "text",
+    "description": "Starts the command at these times, for example `daily`."
+   },
+   {
+    "flags": [
+     "--on-clock-change"
+    ],
+    "description": "Starts the command when the clock is set."
+   },
+   {
+    "flags": [
+     "--on-timezone-change"
+    ],
+    "description": "Starts the command when the time zone changes."
+   },
+   {
+    "flags": [
+     "--path-property"
+    ],
+    "arg": "name=value",
+    "argType": "text",
+    "description": "Sets a setting of the path unit."
+   },
+   {
+    "flags": [
+     "--socket-property"
+    ],
+    "arg": "name=value",
+    "argType": "text",
+    "description": "Sets a setting of the socket unit."
+   },
+   {
+    "flags": [
+     "--timer-property"
+    ],
+    "arg": "name=value",
+    "argType": "text",
+    "description": "Sets a setting of the timer, for example `Persistent=yes`."
+   },
+   {
+    "flags": [
+     "--no-block"
+    ],
+    "description": "Does not wait for the start."
+   },
+   {
+    "flags": [
+     "--wait"
+    ],
+    "description": "Waits until the command has ended, and takes over its exit code."
+   },
+   {
+    "flags": [
+     "-G",
+     "--collect"
+    ],
+    "description": "Removes the unit at the end, even if it failed."
+   },
+   {
+    "flags": [
+     "--job-mode"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "What happens to jobs that wait already."
+   },
+   {
+    "flags": [
+     "--ignore-failure"
+    ],
+    "description": "Does not count a failed command as failed."
+   },
+   {
+    "flags": [
+     "--background"
+    ],
+    "arg": "color",
+    "argType": "text",
+    "description": "Color behind the text, as an ANSI number."
+   },
+   {
+    "flags": [
+     "--json"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "Shows JSON: `short`, `pretty` or `off`."
+   },
+   {
+    "flags": [
+     "--no-pager"
+    ],
+    "description": "Shows the output directly, without a pager."
+   },
+   {
+    "flags": [
+     "--no-ask-password"
+    ],
+    "description": "Never asks for a password."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "command",
+    "type": "command",
+    "description": "Command to run.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "system-modification"
+  ],
+  "examples": [
+   {
+    "command": "systemd-run --on-active=30m --unit=reminder touch /tmp/x",
+    "description": "Run a command in 30 minutes."
+   },
+   {
+    "command": "systemd-run --scope -p MemoryMax=1G ./build.sh",
+    "description": "Run a program with at most 1 GB of memory."
+   }
+  ],
+  "related": [
+   "systemctl",
+   "run0",
+   "at"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/systemd-run.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "run0",
+  "title": "Run a command as another user",
+  "description": "Runs a command as `root` or as another user, like `sudo`, but as a service of its own.",
+  "synopsis": [
+   "run0 [options] [command...]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "users-groups",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-u",
+     "--user"
+    ],
+    "arg": "user",
+    "argType": "text",
+    "description": "Runs the command as this user instead of `root`."
+   },
+   {
+    "flags": [
+     "-g",
+     "--group"
+    ],
+    "arg": "group",
+    "argType": "text",
+    "description": "Runs the command as this group."
+   },
+   {
+    "flags": [
+     "--unit"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name of the unit."
+   },
+   {
+    "flags": [
+     "--property"
+    ],
+    "arg": "name=value",
+    "argType": "text",
+    "description": "Sets a setting of the unit."
+   },
+   {
+    "flags": [
+     "--description"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Description of the unit."
+   },
+   {
+    "flags": [
+     "--slice"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Puts the unit into this slice."
+   },
+   {
+    "flags": [
+     "--slice-inherit"
+    ],
+    "description": "Puts the unit into the slice of the caller."
+   },
+   {
+    "flags": [
+     "--nice"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Priority from `-20` (high) to `19` (low)."
+   },
+   {
+    "flags": [
+     "-D",
+     "--chdir"
+    ],
+    "arg": "folder",
+    "argType": "directory",
+    "description": "Runs the command in this folder."
+   },
+   {
+    "flags": [
+     "-k",
+     "--reset-timestamp"
+    ],
+    "description": "Forgets the permission for this terminal."
+   },
+   {
+    "flags": [
+     "-K",
+     "--remove-timestamp"
+    ],
+    "description": "Forgets all permissions of this session."
+   },
+   {
+    "flags": [
+     "-v",
+     "--validate"
+    ],
+    "description": "Only asks for the permission."
+   },
+   {
+    "flags": [
+     "--via-shell"
+    ],
+    "description": "Runs the command with the shell of the other user."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Opens a login shell in the home folder of the user."
+   },
+   {
+    "flags": [
+     "--setenv"
+    ],
+    "arg": "name=value",
+    "argType": "text",
+    "description": "Sets a variable."
+   },
+   {
+    "flags": [
+     "--background"
+    ],
+    "arg": "color",
+    "argType": "text",
+    "description": "Color behind the text, as an ANSI number."
+   },
+   {
+    "flags": [
+     "--pty"
+    ],
+    "description": "Uses a terminal of its own."
+   },
+   {
+    "flags": [
+     "--pty-late"
+    ],
+    "description": "Like `--pty`, but only after the start."
+   },
+   {
+    "flags": [
+     "--pipe"
+    ],
+    "description": "Connects input and output directly."
+   },
+   {
+    "flags": [
+     "--shell-prompt-prefix"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text in front of the prompt."
+   },
+   {
+    "flags": [
+     "--lightweight"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether to do without the services of the user."
+   },
+   {
+    "flags": [
+     "--area"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Uses this second home folder of the user."
+   },
+   {
+    "flags": [
+     "--empower"
+    ],
+    "description": "Gives your own user more rights, instead of changing the user."
+   },
+   {
+    "flags": [
+     "--same-root-dir"
+    ],
+    "description": "Uses the `/` of the caller."
+   },
+   {
+    "flags": [
+     "--machine"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Runs the command in this container."
+   },
+   {
+    "flags": [
+     "-n",
+     "--non-interactive"
+    ],
+    "description": "Never asks for a password."
+   },
+   {
+    "flags": [
+     "--no-ask-password"
+    ],
+    "description": "Never asks for a password."
+   },
+   {
+    "flags": [
+     "--no-pager"
+    ],
+    "description": "Shows the output directly, without a pager."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "-V",
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "command",
+    "type": "command",
+    "description": "Command to run.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "elevated"
+  ],
+  "related": [
+   "sudo",
+   "systemd-run"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/run0.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "loginctl",
+  "title": "Manage logins",
+  "description": "Shows and controls sessions, users and seats.",
+  "synopsis": [
+   "loginctl [options] [command]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "system-control",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-H",
+     "--host"
+    ],
+    "arg": "user@host",
+    "argType": "user-host",
+    "description": "Does this on another computer, over SSH.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-M",
+     "--machine"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Does this in this local container. `user@.host` with `--user` means the services of another user."
+   },
+   {
+    "flags": [
+     "-p",
+     "--property"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Shows only these properties."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Shows only the value of this property."
+   },
+   {
+    "flags": [
+     "-a",
+     "--all"
+    ],
+    "description": "Shows empty properties too."
+   },
+   {
+    "flags": [
+     "--value"
+    ],
+    "description": "Shows only the values."
+   },
+   {
+    "flags": [
+     "-l",
+     "--full"
+    ],
+    "description": "Shows everything in full length."
+   },
+   {
+    "flags": [
+     "--kill-whom"
+    ],
+    "arg": "which",
+    "argType": "text",
+    "description": "Which processes get the signal: `leader` or `all`."
+   },
+   {
+    "flags": [
+     "-s",
+     "--signal"
+    ],
+    "arg": "signal",
+    "argType": "text",
+    "description": "Signal to send, for example `TERM`."
+   },
+   {
+    "flags": [
+     "-n",
+     "--lines"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Number of log lines to show."
+   },
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "arg": "format",
+    "argType": "text",
+    "description": "Format of the log lines, for example `short-iso`, `cat` or `json-pretty`."
+   },
+   {
+    "flags": [
+     "--json"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "Shows JSON: `short`, `pretty` or `off`."
+   },
+   {
+    "flags": [
+     "-j"
+    ],
+    "description": "Shows JSON, easy to read in a terminal."
+   },
+   {
+    "flags": [
+     "--no-pager"
+    ],
+    "description": "Shows the output directly, without a pager."
+   },
+   {
+    "flags": [
+     "--no-legend"
+    ],
+    "description": "Leaves out the headings and the hints at the end."
+   },
+   {
+    "flags": [
+     "--no-ask-password"
+    ],
+    "description": "Never asks for a password."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "subcommands": {
+   "list-sessions": {
+    "description": "Lists the sessions. This is the default.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "session-status": {
+    "description": "Shows a session, its processes and its last log lines.",
+    "args": [
+     {
+      "name": "session",
+      "type": "text",
+      "description": "Session number, as `loginctl` shows it.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "show-session": {
+    "description": "Shows the properties of sessions, for scripts.",
+    "args": [
+     {
+      "name": "session",
+      "type": "text",
+      "description": "Session number, as `loginctl` shows it.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "activate": {
+    "description": "Brings a session to the front.",
+    "args": [
+     {
+      "name": "session",
+      "type": "text",
+      "description": "Session number, as `loginctl` shows it.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "lock-session": {
+    "description": "Locks the screen of sessions.",
+    "args": [
+     {
+      "name": "session",
+      "type": "text",
+      "description": "Session number, as `loginctl` shows it.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "unlock-session": {
+    "description": "Unlocks the screen of sessions.",
+    "args": [
+     {
+      "name": "session",
+      "type": "text",
+      "description": "Session number, as `loginctl` shows it.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "lock-sessions": {
+    "description": "Locks all screens.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "unlock-sessions": {
+    "description": "Unlocks all screens.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "terminate-session": {
+    "description": "Ends sessions and all their programs.",
+    "args": [
+     {
+      "name": "session",
+      "type": "text",
+      "description": "Session number, as `loginctl` shows it.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "kill-session": {
+    "description": "Sends a signal to the programs of sessions.",
+    "args": [
+     {
+      "name": "session",
+      "type": "text",
+      "description": "Session number, as `loginctl` shows it.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "list-users": {
+    "description": "Lists the users that are logged in.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "user-status": {
+    "description": "Shows a user, the programs and the last log lines.",
+    "args": [
+     {
+      "name": "user",
+      "type": "text",
+      "description": "User name or number.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "show-user": {
+    "description": "Shows the properties of users, for scripts.",
+    "args": [
+     {
+      "name": "user",
+      "type": "text",
+      "description": "User name or number.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "enable-linger": {
+    "description": "Lets the services of a user run without a login, from the boot on.",
+    "args": [
+     {
+      "name": "user",
+      "type": "text",
+      "description": "User name or number.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "disable-linger": {
+    "description": "Services of a user run only during a login.",
+    "args": [
+     {
+      "name": "user",
+      "type": "text",
+      "description": "User name or number.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "terminate-user": {
+    "description": "Ends all sessions and programs of users.",
+    "args": [
+     {
+      "name": "user",
+      "type": "text",
+      "description": "User name or number.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "kill-user": {
+    "description": "Sends a signal to all programs of users.",
+    "args": [
+     {
+      "name": "user",
+      "type": "text",
+      "description": "User name or number.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "list-seats": {
+    "description": "Lists the seats: sets of screen, keyboard and mouse.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "seat-status": {
+    "description": "Shows a seat and its devices.",
+    "args": [
+     {
+      "name": "seat",
+      "type": "text",
+      "description": "Seat, for example `seat0`.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "show-seat": {
+    "description": "Shows the properties of seats, for scripts.",
+    "args": [
+     {
+      "name": "seat",
+      "type": "text",
+      "description": "Seat, for example `seat0`.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "attach": {
+    "description": "Gives devices to a seat permanently.",
+    "args": [
+     {
+      "name": "seat",
+      "type": "text",
+      "description": "Seat, for example `seat0`."
+     },
+     {
+      "name": "device",
+      "type": "path",
+      "description": "Device.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "flush-devices": {
+    "description": "Undoes all `attach`.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "terminate-seat": {
+    "description": "Ends all sessions on a seat.",
+    "args": [
+     {
+      "name": "seat",
+      "type": "text",
+      "description": "Seat, for example `seat0`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   }
+  },
+  "related": [
+   "systemctl"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/loginctl.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "timedatectl",
+  "title": "Set the clock and the time zone",
+  "description": "Shows and sets the clock, the time zone and the time from the network.",
+  "synopsis": [
+   "timedatectl [options] [command]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "system-control",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-H",
+     "--host"
+    ],
+    "arg": "user@host",
+    "argType": "user-host",
+    "description": "Does this on another computer, over SSH.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-M",
+     "--machine"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Does this in this local container. `user@.host` with `--user` means the services of another user."
+   },
+   {
+    "flags": [
+     "--adjust-system-clock"
+    ],
+    "description": "With `set-local-rtc`: sets the clock of the system from that of the hardware."
+   },
+   {
+    "flags": [
+     "--monitor"
+    ],
+    "description": "With `timesync-status`: goes on showing changes."
+   },
+   {
+    "flags": [
+     "-a",
+     "--all"
+    ],
+    "description": "Shows empty properties too."
+   },
+   {
+    "flags": [
+     "-p",
+     "--property"
+    ],
+    "arg": "names",
+    "argType": "text",
+    "description": "Shows only these properties."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Shows only the value of this property."
+   },
+   {
+    "flags": [
+     "--value"
+    ],
+    "description": "Shows only the values."
+   },
+   {
+    "flags": [
+     "--no-ask-password"
+    ],
+    "description": "Never asks for a password."
+   },
+   {
+    "flags": [
+     "--no-pager"
+    ],
+    "description": "Shows the output directly, without a pager."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "subcommands": {
+   "status": {
+    "description": "Shows the time, the time zone and whether the clock is right. This is the default.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "show": {
+    "description": "Shows the same for scripts.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "set-time": {
+    "description": "Sets the clock. It fails while the time comes from the network.",
+    "args": [
+     {
+      "name": "time",
+      "type": "text",
+      "description": "Point in time, for example `2026-12-25 09:00` or `yesterday`."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "set-timezone": {
+    "description": "Sets the time zone.",
+    "args": [
+     {
+      "name": "timezone",
+      "type": "text",
+      "description": "Time zone, for example `Europe/Berlin`."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "list-timezones": {
+    "description": "Lists the time zones.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "set-local-rtc": {
+    "description": "Whether the hardware clock has the local time (`yes`, as Windows does) or UTC (`no`).",
+    "args": [
+     {
+      "name": "switch",
+      "type": "text",
+      "description": "`yes` or `no`."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "set-ntp": {
+    "description": "Whether the time comes from the network.",
+    "args": [
+     {
+      "name": "switch",
+      "type": "text",
+      "description": "`yes` or `no`."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "timesync-status": {
+    "description": "Shows the time server and how exact the clock is.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "show-timesync": {
+    "description": "Shows the same for scripts.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "ntp-servers": {
+    "description": "Sets the time servers of a network interface.",
+    "args": [
+     {
+      "name": "interface",
+      "type": "text",
+      "description": "Network interface, for example `eth0`."
+     },
+     {
+      "name": "server",
+      "type": "text",
+      "description": "Address of a server.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "revert": {
+    "description": "Undoes `ntp-servers`.",
+    "args": [
+     {
+      "name": "interface",
+      "type": "text",
+      "description": "Network interface, for example `eth0`."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   }
+  },
+  "related": [
+   "systemctl"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "hostnamectl",
+  "title": "Set the name of the computer",
+  "description": "Shows and sets the name of the computer and data about it.",
+  "synopsis": [
+   "hostnamectl [options] [command]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "system-control",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-H",
+     "--host"
+    ],
+    "arg": "user@host",
+    "argType": "user-host",
+    "description": "Does this on another computer, over SSH.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-M",
+     "--machine"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Does this in this local container. `user@.host` with `--user` means the services of another user."
+   },
+   {
+    "flags": [
+     "--static"
+    ],
+    "description": "Only the lasting name, as in `/etc/hostname`."
+   },
+   {
+    "flags": [
+     "--transient"
+    ],
+    "description": "Only the name until the next reboot."
+   },
+   {
+    "flags": [
+     "--pretty"
+    ],
+    "description": "Only the free text name, for example `Anna's laptop`."
+   },
+   {
+    "flags": [
+     "--apply"
+    ],
+    "description": "With `tags`: applies the tags from the configuration."
+   },
+   {
+    "flags": [
+     "--json"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "Shows JSON: `short`, `pretty` or `off`."
+   },
+   {
+    "flags": [
+     "-j"
+    ],
+    "description": "Shows JSON, easy to read in a terminal."
+   },
+   {
+    "flags": [
+     "--no-ask-password"
+    ],
+    "description": "Never asks for a password."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "subcommands": {
+   "status": {
+    "description": "Shows the name, the system, the kernel and the hardware. This is the default.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "hostname": {
+    "description": "Shows or sets the name of the computer.",
+    "aliases": [
+     "set-hostname"
+    ],
+    "args": [
+     {
+      "name": "hostname",
+      "type": "text",
+      "description": "New name of the computer.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "icon-name": {
+    "description": "Shows or sets the icon of the computer.",
+    "aliases": [
+     "set-icon-name"
+    ],
+    "args": [
+     {
+      "name": "icon",
+      "type": "text",
+      "description": "Name of an icon.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "chassis": {
+    "description": "Shows or sets the kind of computer.",
+    "aliases": [
+     "set-chassis"
+    ],
+    "args": [
+     {
+      "name": "chassis",
+      "type": "text",
+      "description": "`desktop`, `laptop`, `server`, `tablet`, `handset`, `vm`, `container` and so on.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "deployment": {
+    "description": "Shows or sets what the computer is for.",
+    "aliases": [
+     "set-deployment"
+    ],
+    "args": [
+     {
+      "name": "deployment",
+      "type": "text",
+      "description": "For example `production` or `staging`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "location": {
+    "description": "Shows or sets where the computer is.",
+    "aliases": [
+     "set-location"
+    ],
+    "args": [
+     {
+      "name": "location",
+      "type": "text",
+      "description": "Place, for example `Room 12`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "tags": {
+    "description": "Shows or sets tags of the computer.",
+    "args": [
+     {
+      "name": "tag",
+      "type": "text",
+      "description": "Tag.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   }
+  },
+  "related": [
+   "systemctl"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/hostnamectl.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "localectl",
+  "title": "Set the language and the keyboard",
+  "description": "Shows and sets the language of the system and the keyboard layout.",
+  "synopsis": [
+   "localectl [options] [command]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "system-control",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-H",
+     "--host"
+    ],
+    "arg": "user@host",
+    "argType": "user-host",
+    "description": "Does this on another computer, over SSH.",
+    "risks": [
+     "network"
+    ]
+   },
+   {
+    "flags": [
+     "-M",
+     "--machine"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Does this in this local container. `user@.host` with `--user` means the services of another user."
+   },
+   {
+    "flags": [
+     "-l",
+     "--full"
+    ],
+    "description": "Shows everything in full length."
+   },
+   {
+    "flags": [
+     "--no-convert"
+    ],
+    "description": "Does not change the layout of the console and of the desktop together."
+   },
+   {
+    "flags": [
+     "--no-ask-password"
+    ],
+    "description": "Never asks for a password."
+   },
+   {
+    "flags": [
+     "--no-pager"
+    ],
+    "description": "Shows the output directly, without a pager."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "subcommands": {
+   "status": {
+    "description": "Shows the language and the keyboard. This is the default.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "set-locale": {
+    "description": "Sets the language of the system.",
+    "args": [
+     {
+      "name": "locale",
+      "type": "text",
+      "description": "Locale, for example `LANG=de_DE.UTF-8`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "list-locales": {
+    "description": "Lists the languages that are installed.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "set-keymap": {
+    "description": "Sets the keyboard of the console and of the desktop.",
+    "args": [
+     {
+      "name": "keymap",
+      "type": "text",
+      "description": "Keyboard layout, for example `de`."
+     },
+     {
+      "name": "toggle",
+      "type": "text",
+      "description": "Second layout to switch to.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "list-keymaps": {
+    "description": "Lists the keyboard layouts.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "set-x11-keymap": {
+    "description": "Sets the keyboard of the desktop.",
+    "args": [
+     {
+      "name": "layout",
+      "type": "text",
+      "description": "Keyboard layout."
+     },
+     {
+      "name": "model",
+      "type": "text",
+      "description": "Keyboard model.",
+      "optional": true
+     },
+     {
+      "name": "variant",
+      "type": "text",
+      "description": "Variant of the layout.",
+      "optional": true
+     },
+     {
+      "name": "x-options",
+      "type": "text",
+      "description": "Further options of the keyboard.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "list-x11-keymap-models": {
+    "description": "Lists the keyboard models.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "list-x11-keymap-layouts": {
+    "description": "Lists the keyboard layouts of the desktop.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "list-x11-keymap-variants": {
+    "description": "Lists the variants of a layout.",
+    "args": [
+     {
+      "name": "layout",
+      "type": "text",
+      "description": "Keyboard layout.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "list-x11-keymap-options": {
+    "description": "Lists further options of the keyboard.",
+    "risks": [
+     "read-only"
+    ]
+   }
+  },
+  "related": [
+   "systemctl"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/localectl.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "resolvectl",
+  "title": "Look up names and DNS settings",
+  "description": "Asks systemd-resolved for names and addresses, and shows or sets its DNS servers.",
+  "synopsis": [
+   "resolvectl [options] [command]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "network",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-4"
+    ],
+    "description": "Only IPv4 addresses."
+   },
+   {
+    "flags": [
+     "-6"
+    ],
+    "description": "Only IPv6 addresses."
+   },
+   {
+    "flags": [
+     "-i",
+     "--interface"
+    ],
+    "arg": "interface",
+    "argType": "text",
+    "description": "Asks over this network interface."
+   },
+   {
+    "flags": [
+     "-p",
+     "--protocol"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Uses this protocol: `dns`, `llmnr`, `mdns` and so on."
+   },
+   {
+    "flags": [
+     "-t",
+     "--type"
+    ],
+    "arg": "type",
+    "argType": "text",
+    "description": "Type of the record, for example `MX` or `TXT`."
+   },
+   {
+    "flags": [
+     "-c",
+     "--class"
+    ],
+    "arg": "class",
+    "argType": "text",
+    "description": "Class of the record, mostly `IN`."
+   },
+   {
+    "flags": [
+     "--service-address"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether to look up the addresses of a service too."
+   },
+   {
+    "flags": [
+     "--service-txt"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether to show the text records of a service."
+   },
+   {
+    "flags": [
+     "--cname"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether to follow other names (CNAME)."
+   },
+   {
+    "flags": [
+     "--validate"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether to check the answer with DNSSEC."
+   },
+   {
+    "flags": [
+     "--synthesize"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether to answer names such as `localhost` itself."
+   },
+   {
+    "flags": [
+     "--cache"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether to use the cache."
+   },
+   {
+    "flags": [
+     "--zone"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether to answer from local data."
+   },
+   {
+    "flags": [
+     "--trust-anchor"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether to answer from local keys."
+   },
+   {
+    "flags": [
+     "--network"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether to ask over the network."
+   },
+   {
+    "flags": [
+     "--search"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether to add the search domains to short names."
+   },
+   {
+    "flags": [
+     "--raw"
+    ],
+    "description": "Shows the answer as binary data."
+   },
+   {
+    "flags": [
+     "--legend"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "`no` leaves out the headings and the hints."
+   },
+   {
+    "flags": [
+     "--stale-data"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether old data from the cache may answer."
+   },
+   {
+    "flags": [
+     "--relax-single-label"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether to send names without a dot to the DNS servers."
+   },
+   {
+    "flags": [
+     "--json"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "Shows JSON: `short`, `pretty` or `off`."
+   },
+   {
+    "flags": [
+     "-j"
+    ],
+    "description": "Shows JSON, easy to read in a terminal."
+   },
+   {
+    "flags": [
+     "--no-ask-password"
+    ],
+    "description": "Never asks for a password."
+   },
+   {
+    "flags": [
+     "--no-pager"
+    ],
+    "description": "Shows the output directly, without a pager."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "subcommands": {
+   "query": {
+    "description": "Looks up names or addresses.",
+    "args": [
+     {
+      "name": "host",
+      "type": "text",
+      "description": "Name or address to look up.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "service": {
+    "description": "Looks up a service of a domain.",
+    "args": [
+     {
+      "name": "name",
+      "type": "text",
+      "description": "Name.",
+      "optional": true
+     },
+     {
+      "name": "type",
+      "type": "text",
+      "description": "Type of unit.",
+      "optional": true
+     },
+     {
+      "name": "domain",
+      "type": "text",
+      "description": "Domain."
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "openpgp": {
+    "description": "Looks up PGP keys of mail addresses.",
+    "args": [
+     {
+      "name": "email",
+      "type": "text",
+      "description": "Mail address.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "tlsa": {
+    "description": "Looks up TLS keys of a domain.",
+    "args": [
+     {
+      "name": "domain",
+      "type": "text",
+      "description": "Domain.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "network"
+    ]
+   },
+   "status": {
+    "description": "Shows the DNS servers and settings. This is the default.",
+    "args": [
+     {
+      "name": "link",
+      "type": "text",
+      "description": "Network interface.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "statistics": {
+    "description": "Shows how often the cache helped.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "reset-statistics": {
+    "description": "Sets these numbers to zero.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "flush-caches": {
+    "description": "Empties the DNS cache.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "reset-server-features": {
+    "description": "Forgets what the DNS servers can do, and finds it out again.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "dns": {
+    "description": "Shows or sets the DNS servers of a network interface.",
+    "args": [
+     {
+      "name": "link",
+      "type": "text",
+      "description": "Network interface.",
+      "optional": true
+     },
+     {
+      "name": "server",
+      "type": "text",
+      "description": "Address of a server.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "domain": {
+    "description": "Shows or sets the search domains.",
+    "args": [
+     {
+      "name": "link",
+      "type": "text",
+      "description": "Network interface.",
+      "optional": true
+     },
+     {
+      "name": "domain",
+      "type": "text",
+      "description": "Domain.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "default-route": {
+    "description": "Shows or sets whether this interface answers all other names.",
+    "args": [
+     {
+      "name": "link",
+      "type": "text",
+      "description": "Network interface.",
+      "optional": true
+     },
+     {
+      "name": "switch",
+      "type": "text",
+      "description": "`yes` or `no`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "llmnr": {
+    "description": "Shows or sets LLMNR, for names in the local network.",
+    "args": [
+     {
+      "name": "link",
+      "type": "text",
+      "description": "Network interface.",
+      "optional": true
+     },
+     {
+      "name": "mode",
+      "type": "text",
+      "description": "Mode, for example `yes` or `no`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "mdns": {
+    "description": "Shows or sets multicast DNS, for names with `.local`.",
+    "args": [
+     {
+      "name": "link",
+      "type": "text",
+      "description": "Network interface.",
+      "optional": true
+     },
+     {
+      "name": "mode",
+      "type": "text",
+      "description": "Mode, for example `yes` or `no`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "dnssec": {
+    "description": "Shows or sets whether answers are checked.",
+    "args": [
+     {
+      "name": "link",
+      "type": "text",
+      "description": "Network interface.",
+      "optional": true
+     },
+     {
+      "name": "mode",
+      "type": "text",
+      "description": "Mode, for example `yes` or `no`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "dnsovertls": {
+    "description": "Shows or sets whether questions are encrypted.",
+    "args": [
+     {
+      "name": "link",
+      "type": "text",
+      "description": "Network interface.",
+      "optional": true
+     },
+     {
+      "name": "mode",
+      "type": "text",
+      "description": "Mode, for example `yes` or `no`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "nta": {
+    "description": "Shows or sets domains that DNSSEC does not check.",
+    "args": [
+     {
+      "name": "link",
+      "type": "text",
+      "description": "Network interface.",
+      "optional": true
+     },
+     {
+      "name": "domain",
+      "type": "text",
+      "description": "Domain.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "revert": {
+    "description": "Undoes the DNS settings of an interface.",
+    "args": [
+     {
+      "name": "link",
+      "type": "text",
+      "description": "Network interface."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "monitor": {
+    "description": "Shows questions and answers as they come in.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "show-cache": {
+    "description": "Shows the cache.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "show-server-state": {
+    "description": "Shows the state of each DNS server.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "log-level": {
+    "description": "Shows or sets how much systemd-resolved logs.",
+    "args": [
+     {
+      "name": "level",
+      "type": "text",
+      "description": "Level, for example `info` or `debug`.",
+      "optional": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   }
+  },
+  "related": [
+   "dig",
+   "nslookup",
+   "networkctl"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/resolvectl.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "networkctl",
+  "title": "Show and control network interfaces",
+  "description": "Shows the interfaces that systemd-networkd manages, and changes them.",
+  "synopsis": [
+   "networkctl [options] [command]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "network",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-a",
+     "--all"
+    ],
+    "description": "Shows all interfaces with `status`."
+   },
+   {
+    "flags": [
+     "-s",
+     "--stats"
+    ],
+    "description": "Shows numbers about the traffic with `status`."
+   },
+   {
+    "flags": [
+     "-l",
+     "--full"
+    ],
+    "description": "Shows everything in full length."
+   },
+   {
+    "flags": [
+     "-n",
+     "--lines"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Number of log lines to show."
+   },
+   {
+    "flags": [
+     "--drop-in"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Edits this addition instead of the file."
+   },
+   {
+    "flags": [
+     "--no-reload"
+    ],
+    "description": "Does not reload after the change."
+   },
+   {
+    "flags": [
+     "--no-reconfigure"
+    ],
+    "description": "With `reload`: reads the files, but leaves the interfaces as they are."
+   },
+   {
+    "flags": [
+     "--runtime"
+    ],
+    "description": "The change lasts only until the next reboot."
+   },
+   {
+    "flags": [
+     "--stdin"
+    ],
+    "description": "Reads the text for `edit` from another command or a file."
+   },
+   {
+    "flags": [
+     "--json"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "Shows JSON: `short`, `pretty` or `off`."
+   },
+   {
+    "flags": [
+     "--no-legend"
+    ],
+    "description": "Leaves out the headings and the hints at the end."
+   },
+   {
+    "flags": [
+     "--no-ask-password"
+    ],
+    "description": "Never asks for a password."
+   },
+   {
+    "flags": [
+     "--no-pager"
+    ],
+    "description": "Shows the output directly, without a pager."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "subcommands": {
+   "list": {
+    "description": "Lists the network interfaces. This is the default.",
+    "args": [
+     {
+      "name": "pattern",
+      "type": "text",
+      "description": "Name. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "status": {
+    "description": "Shows addresses, gateway and DNS servers.",
+    "args": [
+     {
+      "name": "pattern",
+      "type": "text",
+      "description": "Name. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "dhcp-lease": {
+    "description": "Shows what the DHCP server sent.",
+    "args": [
+     {
+      "name": "interface",
+      "type": "text",
+      "description": "Network interface, for example `eth0`."
+     },
+     {
+      "name": "name",
+      "type": "text",
+      "description": "Name.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "lldp": {
+    "description": "Shows neighbors that announce themselves, such as switches.",
+    "args": [
+     {
+      "name": "pattern",
+      "type": "text",
+      "description": "Name. `*` stands for any text.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "label": {
+    "description": "Shows the labels for choosing an address.",
+    "risks": [
+     "read-only"
+    ]
+   },
+   "delete": {
+    "description": "Deletes virtual interfaces.",
+    "args": [
+     {
+      "name": "interface",
+      "type": "text",
+      "description": "Network interface, for example `eth0`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "up": {
+    "description": "Turns interfaces on.",
+    "args": [
+     {
+      "name": "interface",
+      "type": "text",
+      "description": "Network interface, for example `eth0`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "down": {
+    "description": "Turns interfaces off. Over SSH, this can cut your own connection.",
+    "args": [
+     {
+      "name": "interface",
+      "type": "text",
+      "description": "Network interface, for example `eth0`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "renew": {
+    "description": "Asks the DHCP server again.",
+    "args": [
+     {
+      "name": "interface",
+      "type": "text",
+      "description": "Network interface, for example `eth0`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "forcerenew": {
+    "description": "Tells the clients of the own DHCP server to ask again.",
+    "args": [
+     {
+      "name": "interface",
+      "type": "text",
+      "description": "Network interface, for example `eth0`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "reconfigure": {
+    "description": "Sets up interfaces again.",
+    "args": [
+     {
+      "name": "interface",
+      "type": "text",
+      "description": "Network interface, for example `eth0`.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "reload": {
+    "description": "Reads the files `.network` and `.netdev` again.",
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "edit": {
+    "description": "Opens an editor for network files.",
+    "args": [
+     {
+      "name": "link-file",
+      "type": "text",
+      "description": "Network file, or `@` and an interface.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "cat": {
+    "description": "Shows network files.",
+    "args": [
+     {
+      "name": "link-file",
+      "type": "text",
+      "description": "Network file, or `@` and an interface.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "mask": {
+    "description": "Blocks network files.",
+    "args": [
+     {
+      "name": "link-file",
+      "type": "text",
+      "description": "Network file, or `@` and an interface.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "unmask": {
+    "description": "Undoes `mask`.",
+    "args": [
+     {
+      "name": "link-file",
+      "type": "text",
+      "description": "Network file, or `@` and an interface.",
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   },
+   "persistent-storage": {
+    "description": "Tells systemd-networkd whether it can save data.",
+    "args": [
+     {
+      "name": "switch",
+      "type": "text",
+      "description": "`yes` or `no`."
+     }
+    ],
+    "risks": [
+     "system-modification"
+    ]
+   }
+  },
+  "related": [
+   "ip",
+   "resolvectl",
+   "nmcli"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/networkctl.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "systemd-cat",
+  "title": "Send output to the log",
+  "description": "Runs a command and sends its output to the journal, or sends the input of a pipe there.",
+  "synopsis": [
+   "systemd-cat [options] [command] [argument...]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "logs-scheduling",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-t",
+     "--identifier"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name in the log. `journalctl -t name` finds it."
+   },
+   {
+    "flags": [
+     "-p",
+     "--priority"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Level of the lines, for example `info` or `err`."
+   },
+   {
+    "flags": [
+     "--stderr-priority"
+    ],
+    "arg": "level",
+    "argType": "text",
+    "description": "Level of the error output."
+   },
+   {
+    "flags": [
+     "--level-prefix"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether `<3>` at the start of a line sets the level."
+   },
+   {
+    "flags": [
+     "--namespace"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Writes to this journal namespace."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "command",
+    "type": "command",
+    "description": "Command to run.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "file-modification"
+  ],
+  "related": [
+   "journalctl",
+   "logger"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/systemd-cat.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "systemd-cgls",
+  "title": "Show processes by service",
+  "description": "Shows all processes as a tree of services and sessions.",
+  "synopsis": [
+   "systemd-cgls [options] [group...]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "system-control",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "--all"
+    ],
+    "description": "Shows empty groups too."
+   },
+   {
+    "flags": [
+     "-l",
+     "--full"
+    ],
+    "description": "Shows everything in full length."
+   },
+   {
+    "flags": [
+     "-u",
+     "--unit"
+    ],
+    "arg": "unit",
+    "argType": "text",
+    "description": "Shows only this unit."
+   },
+   {
+    "flags": [
+     "--user-unit"
+    ],
+    "arg": "unit",
+    "argType": "text",
+    "description": "Shows only this unit of your user."
+   },
+   {
+    "flags": [
+     "-k"
+    ],
+    "description": "Shows threads of the kernel too."
+   },
+   {
+    "flags": [
+     "-M",
+     "--machine"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Shows only this container."
+   },
+   {
+    "flags": [
+     "-x"
+    ],
+    "description": "Shows extra attributes of the groups."
+   },
+   {
+    "flags": [
+     "--xattr"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether to show extra attributes of the groups."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "description": "Shows the numbers of the groups."
+   },
+   {
+    "flags": [
+     "--cgroup-id"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether to show the numbers of the groups."
+   },
+   {
+    "flags": [
+     "--no-pager"
+    ],
+    "description": "Shows the output directly, without a pager."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "group",
+    "type": "text",
+    "description": "Control group, for example `/system.slice`.",
+    "optional": true,
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "systemd-cgtop",
+   "systemctl"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/systemd-cgls.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "systemd-cgtop",
+  "title": "Show what services use",
+  "description": "Shows services by their use of processor, memory and disk, like `top`.",
+  "synopsis": [
+   "systemd-cgtop [options] [group]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "system-control",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-p"
+    ],
+    "description": "Sorts by name."
+   },
+   {
+    "flags": [
+     "-t"
+    ],
+    "description": "Sorts by number of processes."
+   },
+   {
+    "flags": [
+     "-c"
+    ],
+    "description": "Sorts by processor."
+   },
+   {
+    "flags": [
+     "-m"
+    ],
+    "description": "Sorts by memory."
+   },
+   {
+    "flags": [
+     "-i"
+    ],
+    "description": "Sorts by disk use."
+   },
+   {
+    "flags": [
+     "--order"
+    ],
+    "arg": "column",
+    "argType": "text",
+    "description": "Sorts by `path`, `tasks`, `cpu`, `memory` or `io`."
+   },
+   {
+    "flags": [
+     "-b",
+     "--batch"
+    ],
+    "description": "Shows plain lines, for scripts."
+   },
+   {
+    "flags": [
+     "-r",
+     "--raw"
+    ],
+    "description": "Shows exact numbers."
+   },
+   {
+    "flags": [
+     "--cpu"
+    ],
+    "arg": "kind",
+    "argType": "text",
+    "description": "Shows the processor as `percentage` or `time`."
+   },
+   {
+    "flags": [
+     "-P"
+    ],
+    "description": "Counts processes instead of threads."
+   },
+   {
+    "flags": [
+     "-k"
+    ],
+    "description": "Counts processes and threads of the kernel."
+   },
+   {
+    "flags": [
+     "--recursive"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether groups inside count too."
+   },
+   {
+    "flags": [
+     "-n",
+     "--iterations"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Ends after this many updates."
+   },
+   {
+    "flags": [
+     "-1"
+    ],
+    "description": "Shows the values once."
+   },
+   {
+    "flags": [
+     "-d",
+     "--delay"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Time between two updates."
+   },
+   {
+    "flags": [
+     "--depth"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "How deep the groups are shown."
+   },
+   {
+    "flags": [
+     "--root-memory"
+    ],
+    "arg": "kind",
+    "argType": "text",
+    "description": "Memory of the top row: `cgroup` or `system`."
+   },
+   {
+    "flags": [
+     "-M",
+     "--machine"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Shows only this container."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "group",
+    "type": "text",
+    "description": "Control group, for example `/system.slice`.",
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "systemd-cgls",
+   "top"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/systemd-cgtop.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "systemd-delta",
+  "title": "Show changed configuration",
+  "description": "Shows which files in `/etc` change or replace files of the distribution.",
+  "synopsis": [
+   "systemd-delta [options] [folder...]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "system-control",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-t",
+     "--type"
+    ],
+    "arg": "kinds",
+    "argType": "text",
+    "description": "Only these kinds: `masked`, `equivalent`, `redirected`, `overridden`, `extended` or `unchanged`."
+   },
+   {
+    "flags": [
+     "--diff"
+    ],
+    "arg": "switch",
+    "argType": "text",
+    "description": "Whether to show the differences."
+   },
+   {
+    "flags": [
+     "--no-pager"
+    ],
+    "description": "Shows the output directly, without a pager."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "folder",
+    "type": "text",
+    "description": "Folder, for example `systemd/system`.",
+    "optional": true,
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "systemctl"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/systemd-delta.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "systemd-escape",
+  "title": "Write names for units",
+  "description": "Turns text or a path into a name that a unit can have, and back.",
+  "synopsis": [
+   "systemd-escape [options] text..."
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "system-control",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "--suffix"
+    ],
+    "arg": "ending",
+    "argType": "text",
+    "description": "Adds this ending, for example `mount`."
+   },
+   {
+    "flags": [
+     "--template"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Puts the text into this template, for example `backup@.service`."
+   },
+   {
+    "flags": [
+     "--stdin"
+    ],
+    "description": "Reads the texts from a pipe, one per line."
+   },
+   {
+    "flags": [
+     "-p",
+     "--path"
+    ],
+    "description": "The text is a path."
+   },
+   {
+    "flags": [
+     "-u",
+     "--unescape"
+    ],
+    "description": "Turns names back into text."
+   },
+   {
+    "flags": [
+     "-m",
+     "--mangle"
+    ],
+    "description": "Changes only what is needed, and adds an ending."
+   },
+   {
+    "flags": [
+     "--instance"
+    ],
+    "description": "With `--unescape`: shows only the part after `@`."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "text",
+    "type": "text",
+    "description": "Text or path.",
+    "variadic": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "systemctl"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/systemd-escape.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "systemd-inhibit",
+  "title": "Keep the computer awake",
+  "description": "Runs a command and blocks sleep or shutdown until it has ended.",
+  "synopsis": [
+   "systemd-inhibit [options] command [argument...]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "system-control",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "--what"
+    ],
+    "arg": "kinds",
+    "argType": "text",
+    "description": "What to block, with `:` between: `shutdown`, `sleep`, `idle`, `handle-lid-switch` and others."
+   },
+   {
+    "flags": [
+     "--who"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Name of the program, for the list."
+   },
+   {
+    "flags": [
+     "--why"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Reason, for the list."
+   },
+   {
+    "flags": [
+     "--mode"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "`block` (default), `delay` for a short time, or `block-weak`."
+   },
+   {
+    "flags": [
+     "--signal"
+    ],
+    "arg": "signal",
+    "argType": "text",
+    "description": "Sends this signal to the command when the computer is about to do it."
+   },
+   {
+    "flags": [
+     "--list"
+    ],
+    "description": "Lists what blocks at the moment."
+   },
+   {
+    "flags": [
+     "--json"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "Shows JSON: `short`, `pretty` or `off`."
+   },
+   {
+    "flags": [
+     "--no-legend"
+    ],
+    "description": "Leaves out the headings and the hints at the end."
+   },
+   {
+    "flags": [
+     "--no-ask-password"
+    ],
+    "description": "Never asks for a password."
+   },
+   {
+    "flags": [
+     "--no-pager"
+    ],
+    "description": "Shows the output directly, without a pager."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "command",
+    "type": "command",
+    "description": "Command to run.",
+    "variadic": true,
+    "optional": true
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "systemctl"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/systemd-inhibit.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "coredumpctl",
+  "title": "Look at crashed programs",
+  "description": "Lists programs that crashed, and opens or saves their memory images.",
+  "synopsis": [
+   "coredumpctl [options] [command] [match...]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "logs-scheduling",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-l",
+     "--full"
+    ],
+    "description": "Shows everything in full length."
+   },
+   {
+    "flags": [
+     "-1"
+    ],
+    "description": "Only the newest crash."
+   },
+   {
+    "flags": [
+     "-n"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "At most this many."
+   },
+   {
+    "flags": [
+     "-S",
+     "--since"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Only crashes from this time on."
+   },
+   {
+    "flags": [
+     "-U",
+     "--until"
+    ],
+    "arg": "time",
+    "argType": "text",
+    "description": "Only crashes up to this time."
+   },
+   {
+    "flags": [
+     "-r",
+     "--reverse"
+    ],
+    "description": "Newest first."
+   },
+   {
+    "flags": [
+     "-F",
+     "--field"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Lists all values of this field."
+   },
+   {
+    "flags": [
+     "-o",
+     "--output"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Writes the memory image to this file.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--debugger"
+    ],
+    "arg": "program",
+    "argType": "text",
+    "description": "Uses this debugger instead of `gdb`."
+   },
+   {
+    "flags": [
+     "-A",
+     "--debugger-arguments"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Extra options for the debugger."
+   },
+   {
+    "flags": [
+     "--file"
+    ],
+    "arg": "file",
+    "argType": "pattern",
+    "description": "Reads this journal file."
+   },
+   {
+    "flags": [
+     "-D",
+     "--directory"
+    ],
+    "arg": "folder",
+    "argType": "directory",
+    "description": "Reads the journal in this folder."
+   },
+   {
+    "flags": [
+     "--root"
+    ],
+    "arg": "folder",
+    "argType": "directory",
+    "description": "Works with the system in this folder."
+   },
+   {
+    "flags": [
+     "--image"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Works with the system in this disk image."
+   },
+   {
+    "flags": [
+     "--image-policy"
+    ],
+    "arg": "policy",
+    "argType": "text",
+    "description": "Rules for the partitions of the disk image."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Shows no hints."
+   },
+   {
+    "flags": [
+     "--all"
+    ],
+    "description": "Looks at all journals, also from other computers."
+   },
+   {
+    "flags": [
+     "--json"
+    ],
+    "arg": "mode",
+    "argType": "text",
+    "description": "Shows JSON: `short`, `pretty` or `off`."
+   },
+   {
+    "flags": [
+     "--no-legend"
+    ],
+    "description": "Leaves out the headings and the hints at the end."
+   },
+   {
+    "flags": [
+     "--no-pager"
+    ],
+    "description": "Shows the output directly, without a pager."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "subcommands": {
+   "list": {
+    "description": "Lists crashes. This is the default.",
+    "args": [
+     {
+      "name": "dump",
+      "type": "text",
+      "description": "Number of the process, name or path of the program.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "info": {
+    "description": "Shows details of the last crash.",
+    "args": [
+     {
+      "name": "dump",
+      "type": "text",
+      "description": "Number of the process, name or path of the program.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   },
+   "dump": {
+    "description": "Writes the memory image. Use it with `-o`.",
+    "args": [
+     {
+      "name": "dump",
+      "type": "text",
+      "description": "Number of the process, name or path of the program.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "privacy"
+    ]
+   },
+   "debug": {
+    "description": "Opens the last crash in a debugger.",
+    "aliases": [
+     "gdb"
+    ],
+    "args": [
+     {
+      "name": "dump",
+      "type": "text",
+      "description": "Number of the process, name or path of the program.",
+      "optional": true,
+      "variadic": true
+     }
+    ],
+    "risks": [
+     "read-only"
+    ]
+   }
+  },
+  "related": [
+   "gdb",
+   "journalctl"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/coredumpctl.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "systemd-tmpfiles",
+  "title": "Create and clean up temporary files",
+  "description": "Creates, cleans and deletes files and folders, as the files in `tmpfiles.d` say.",
+  "synopsis": [
+   "systemd-tmpfiles [options] [file...]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "system-control",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "--create"
+    ],
+    "description": "Creates files and folders.",
+    "risks": [
+     "file-modification"
+    ]
+   },
+   {
+    "flags": [
+     "--clean"
+    ],
+    "description": "Deletes files that are older than allowed.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "--remove"
+    ],
+    "description": "Deletes what is marked for deletion.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "--purge"
+    ],
+    "description": "Deletes everything that the files have created and marked.",
+    "risks": [
+     "data-loss"
+    ]
+   },
+   {
+    "flags": [
+     "--user"
+    ],
+    "description": "Uses the configuration of your own user."
+   },
+   {
+    "flags": [
+     "--boot"
+    ],
+    "description": "Also runs lines that are only for the boot."
+   },
+   {
+    "flags": [
+     "--graceful"
+    ],
+    "description": "Skips lines with unknown users or groups."
+   },
+   {
+    "flags": [
+     "-n",
+     "--dry-run"
+    ],
+    "description": "Shows what would happen and changes nothing."
+   },
+   {
+    "flags": [
+     "--inline"
+    ],
+    "description": "The arguments are lines, not files."
+   },
+   {
+    "flags": [
+     "--prefix"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Only paths that start like this."
+   },
+   {
+    "flags": [
+     "--exclude-prefix"
+    ],
+    "arg": "path",
+    "argType": "path",
+    "description": "Not paths that start like this."
+   },
+   {
+    "flags": [
+     "-E"
+    ],
+    "description": "Leaves out `/dev`, `/proc`, `/run` and `/sys`."
+   },
+   {
+    "flags": [
+     "--root"
+    ],
+    "arg": "folder",
+    "argType": "directory",
+    "description": "Works with the system in this folder."
+   },
+   {
+    "flags": [
+     "--image"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Works with the system in this disk image."
+   },
+   {
+    "flags": [
+     "--image-policy"
+    ],
+    "arg": "policy",
+    "argType": "text",
+    "description": "Rules for the partitions of the disk image."
+   },
+   {
+    "flags": [
+     "--replace"
+    ],
+    "arg": "file",
+    "argType": "file",
+    "description": "Uses the given lines instead of this file."
+   },
+   {
+    "flags": [
+     "--cat-config"
+    ],
+    "description": "Shows the configuration."
+   },
+   {
+    "flags": [
+     "--tldr"
+    ],
+    "description": "Shows the configuration without comments."
+   },
+   {
+    "flags": [
+     "--no-pager"
+    ],
+    "description": "Shows the output directly, without a pager."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "file",
+    "type": "file",
+    "description": "Configuration file.",
+    "optional": true,
+    "variadic": true
+   }
+  ],
+  "related": [
+   "systemctl"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/systemd-tmpfiles.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "systemd-notify",
+  "title": "Tell systemd the state of a service",
+  "description": "Sends messages from a script to systemd, for example that the service is ready. It needs `Type=notify`.",
+  "synopsis": [
+   "systemd-notify [options] [name=value...]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "system-control",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "--ready"
+    ],
+    "description": "The service is ready."
+   },
+   {
+    "flags": [
+     "--reloading"
+    ],
+    "description": "The service reads its configuration again."
+   },
+   {
+    "flags": [
+     "--stopping"
+    ],
+    "description": "The service is about to end."
+   },
+   {
+    "flags": [
+     "--pid"
+    ],
+    "arg": "number",
+    "argType": "text",
+    "description": "Number of the main process."
+   },
+   {
+    "flags": [
+     "--uid"
+    ],
+    "arg": "user",
+    "argType": "text",
+    "description": "Sends the message as this user."
+   },
+   {
+    "flags": [
+     "--status"
+    ],
+    "arg": "text",
+    "argType": "text",
+    "description": "Text for `systemctl status`."
+   },
+   {
+    "flags": [
+     "--booted"
+    ],
+    "description": "Checks whether systemd runs this computer. It sends nothing."
+   },
+   {
+    "flags": [
+     "--no-block"
+    ],
+    "description": "Does not wait until systemd has read the message."
+   },
+   {
+    "flags": [
+     "--exec"
+    ],
+    "description": "Runs another command afterwards. A `;` comes before it."
+   },
+   {
+    "flags": [
+     "--fd"
+    ],
+    "arg": "number",
+    "argType": "number",
+    "description": "Sends this open file along."
+   },
+   {
+    "flags": [
+     "--fdname"
+    ],
+    "arg": "name",
+    "argType": "text",
+    "description": "Name for these files."
+   },
+   {
+    "flags": [
+     "--fdstore-wipe"
+    ],
+    "arg": "pattern",
+    "argType": "text",
+    "description": "Removes files with these names from the store."
+   },
+   {
+    "flags": [
+     "--fork"
+    ],
+    "description": "Starts a command and waits until it is ready."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Does not show the process number with `--fork`."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "args": [
+   {
+    "name": "name=value",
+    "type": "text",
+    "description": "Message, for example `WATCHDOG=1`.",
+    "optional": true,
+    "variadic": true
+   }
+  ],
+  "related": [
+   "systemctl"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/systemd-notify.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
+  }
+ },
+ {
+  "name": "systemd-detect-virt",
+  "title": "Detect virtual machines and containers",
+  "description": "Shows the kind of virtual machine or container, or `none`.",
+  "synopsis": [
+   "systemd-detect-virt [options]"
+  ],
+  "envs": [
+   "bash"
+  ],
+  "platforms": [
+   "linux"
+  ],
+  "implementation": "systemd",
+  "category": "system-control",
+  "combinable": true,
+  "options": [
+   {
+    "flags": [
+     "-c",
+     "--container"
+    ],
+    "description": "Looks only for containers."
+   },
+   {
+    "flags": [
+     "-v",
+     "--vm"
+    ],
+    "description": "Looks only for virtual machines."
+   },
+   {
+    "flags": [
+     "-r",
+     "--chroot"
+    ],
+    "description": "Checks for a `chroot`. Only the exit code tells."
+   },
+   {
+    "flags": [
+     "--private-users"
+    ],
+    "description": "Checks for a user namespace. Only the exit code tells."
+   },
+   {
+    "flags": [
+     "--cvm"
+    ],
+    "description": "Checks for a confidential virtual machine."
+   },
+   {
+    "flags": [
+     "-q",
+     "--quiet"
+    ],
+    "description": "Shows nothing. Only the exit code tells."
+   },
+   {
+    "flags": [
+     "--list"
+    ],
+    "description": "Lists all kinds that it knows."
+   },
+   {
+    "flags": [
+     "--list-cvm"
+    ],
+    "description": "Lists all kinds of confidential virtual machines."
+   },
+   {
+    "flags": [
+     "-h",
+     "--help"
+    ],
+    "description": "Shows the help."
+   },
+   {
+    "flags": [
+     "--version"
+    ],
+    "description": "Shows the version."
+   }
+  ],
+  "risks": [
+   "read-only"
+  ],
+  "related": [
+   "hostnamectl"
+  ],
+  "docs": "https://www.freedesktop.org/software/systemd/man/latest/systemd-detect-virt.html",
+  "verification": {
+   "status": "curated",
+   "source": "Manual of systemd 263",
+   "lastVerified": "2026-12-25"
   }
  }
 ]

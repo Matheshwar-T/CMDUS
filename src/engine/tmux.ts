@@ -54,7 +54,7 @@ function distance(a: string, b: string): number {
   }
   return row[b.length];
 }
-function near(name: string, list: Iterable<string>): string {
+export function near(name: string, list: Iterable<string>): string {
   let best = '', d = name.length < 5 ? 2 : 3;
   if (name.length < 40) for (const x of list) { const n = distance(name, x); if (n < d) { d = n; best = x; } }
   return best ? ` Did you mean ${code(best)}?` : '';

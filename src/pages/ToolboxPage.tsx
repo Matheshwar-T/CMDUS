@@ -26,6 +26,7 @@ import { TUNNELS, fingerprint as keyPrint, readConfig, readKeys, tunnel, type Tu
 import { anyMode, describe, letters, modeCommands, modeNotes, octal, readList, simulate, umaskResult } from '../toolbox/chmod';
 import { TARGETS, build as buildCurl, convert as convertCurl, findExit, type Shell as CurlShell, type Target, type Wish } from '../toolbox/curl';
 import { LAYOUT_NAMES, checkConfig, keyName, keysOf, sessionScript } from '../toolbox/tmux';
+import { checkUnit, clockText, cronToTimer, localClock, runs, writeUnits, type Plan, type Problem } from '../toolbox/systemd';
 import { REACH, portName, readNetstat, type Socket } from '../toolbox/netstat';
 import { FIELDS, TASKS as SED_TASKS, sedCommands, type Edit } from '../toolbox/sed';
 import { fingerprint, readPem, type PemItem } from '../toolbox/pem';
@@ -48,7 +49,7 @@ import { b64decode, b64encode, convertToml, convertYaml, explainCron, formatCss,
 const TOOLS = [
   ['builder', 'Command builder'], ['compare', 'Compare commands'], ['validate', 'Syntax validator'], ['regex', 'RegEx tester & explainer'],
   ['cron', 'Cron explainer'], ['chmod', 'Chmod & permissions'], ['subnet', 'Subnet calculator'], ['curl', 'Curl: translate, build, errors'], ['url', 'URL encode / decode'],
-  ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['netstat', 'Netstat reader'], ['ssh', 'SSH tunnels, config, keys'], ['tmux', 'Tmux keys, config, sessions'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
+  ['base64', 'Base64 encode / decode'], ['netcat', 'Netcat commands'], ['sed', 'Sed commands'], ['netstat', 'Netstat reader'], ['ssh', 'SSH tunnels, config, keys'], ['tmux', 'Tmux keys, config, sessions'], ['systemd', 'Systemd services, timers'], ['pem', 'Certificate reader'], ['json', 'JSON formatter'], ['csv', 'JSON ⇄ CSV'], ['html', 'HTML escape / unescape'], ['jsx', 'HTML → JSX'], ['selenium', 'Selenium locators'], ['css', 'CSS formatter'], ['yaml', 'YAML ⇄ JSON'], ['toml', 'TOML ⇄ JSON'], ['typescript', 'JSON → TypeScript'], ['arduino', 'Arduino calculator'], ['compose', 'docker run → Compose'], ['php', 'PHP serialize ⇄ JSON'], ['properties', 'Java properties ⇄ JSON'], ['cpp', 'C++ string literal'], ['batch', 'Text → batch file'], ['dart', 'JSON → Dart class'], ['csharp', 'JSON → C# class'], ['rust', 'JSON → Rust struct'], ['kotlin', 'JSON → Kotlin class'], ['swift', 'JSON → Swift struct'], ['ruby', 'JSON → Ruby class'], ['perl', 'JSON → Perl class'], ['django', 'JSON → Django model'], ['flask', 'JSON → Flask model'], ['vue', 'JSON → Vue component'], ['nix', 'JSON → Nix'], ['lua', 'JSON → Lua'], ['vimrc', 'vimrc → init.lua'], ['github', 'GitHub URL → gh'], ['actions', 'Commands → GitHub workflow'], ['gitignore', '.gitignore tester'], ['grep', 'grep translator'], ['c', 'JSON → C struct'], ['time', 'Unix timestamp'],
 ] as const;
 
 function attempt<T>(fn: () => T): [T | null, string] { try { return [fn(), '']; } catch (e) { return [null, (e as Error).message]; } }
@@ -986,6 +987,110 @@ function TmuxSession() {
   );
 }
 
+const UNIT_FILE = `# Example. Paste your own unit file here.
+[Unit]
+Description=My web app
+After=network-online.target
+
+[Service]
+User=app
+WorkingDirectory=/srv/app
+ExecStart=/usr/bin/node server.js > /var/log/app.log
+Restart=always
+MemoryMax=512MB
+
+[Install]
+WantedBy=multi-user.target
+`;
+function Systemd() {
+  const [part, setPart] = useState('write');
+  return (
+    <div className="stack">
+      <label className="field">What do you need?<select value={part} onChange={e => setPart(e.target.value)}><option value="write">Write a service or a timer</option><option value="check">Check a unit file</option><option value="times">Times of a timer, also from cron</option></select></label>
+      {part === 'write' ? <UnitWriter /> : part === 'check' ? <UnitCheck /> : <TimerTimes />}
+      <p className="muted">Everything stays in this browser. CMDUS does not start or change a service. The settings are those of systemd 263, older versions know fewer. <Link to="/cheatsheets/systemd">Systemd cheat sheet</Link></p>
+    </div>
+  );
+}
+const COPY_UNIT = (text: string, env: string) => <div className="ex-line"><pre className="code">{text}</pre><Link className="btn small" to={`/explain?c=${encodeURIComponent(text)}&env=${env}`}>Explain</Link><button onClick={() => navigator.clipboard?.writeText(text)}>Copy</button></div>;
+function UnitProblems({ list }: { list: Problem[] }) {
+  return <div className="table-wrap"><table><thead><tr><th>Line</th><th>Text</th><th>Hint</th></tr></thead><tbody>
+    {list.slice(0, 200).map((p, i) => <tr key={i}><td>{p.line}</td><td><code style={{ overflowWrap: 'anywhere' }}>{p.text}</code></td><td><b>{SSH_MARK[p.severity]}:</b> <InlineMarkdown source={p.message} /></td></tr>)}
+  </tbody></table></div>;
+}
+function UnitWriter() {
+  const [v, setV] = useState<Plan>({ name: 'my-app', description: 'My web app', command: '/usr/bin/node server.js', user: 'app', folder: '/srv/app', env: 'NODE_ENV=production', when: 'boot', calendar: 'Mon..Fri 09:00', every: '15min', restart: true, online: true, own: false, safe: false, memory: '' });
+  const [r, bad] = useMemo(() => attempt(() => { const w = writeUnits(v); return { ...w, problems: w.files.map(f => checkUnit(f.text, (s, env) => explain(s, env)).filter(p => p.severity !== 'info')) }; }), [v]);
+  const text = (k: 'name' | 'description' | 'command' | 'user' | 'folder' | 'memory' | 'calendar' | 'every', label: string, hint?: string) => <label className="field">{label}<input value={v[k]} placeholder={hint} spellCheck={false} onChange={e => setV({ ...v, [k]: e.target.value })} /></label>;
+  const box = (k: 'restart' | 'online' | 'own' | 'safe', label: string) => <label><input type="checkbox" checked={v[k]} onChange={e => setV({ ...v, [k]: e.target.checked })} /> {label}</label>;
+  const timed = v.when === 'calendar' || v.when === 'repeat';
+  return (
+    <>
+      {text('name', 'Name')}
+      {text('description', 'Description')}
+      {text('command', 'Command')}
+      <label className="field">When should it run?<select value={v.when} onChange={e => setV({ ...v, when: e.target.value as Plan['when'] })}><option value="boot">All the time, from the start of the computer</option><option value="calendar">At fixed times</option><option value="repeat">Again and again, with a pause</option><option value="manual">Only when I start it</option></select></label>
+      {v.when === 'calendar' && text('calendar', 'Times', 'daily')}
+      {v.when === 'repeat' && text('every', 'Time between two runs', '15min')}
+      {box('own', 'Service of my own user, without root')}
+      {!v.own && text('user', 'User (empty: root)')}
+      {text('folder', 'Folder (can stay empty)')}
+      {text('memory', 'Largest memory (can stay empty)', '512M')}
+      <label className="field">Variables, one per line<textarea rows={3} value={v.env} spellCheck={false} onChange={e => setV({ ...v, env: e.target.value })} /></label>
+      {!timed && box('restart', 'Start again after a crash')}
+      {!v.own && box('online', 'Needs the network')}
+      {box('safe', 'Add protection')}
+      <Err msg={bad} />
+      {r && <>
+        {r.files.map((f, i) => <div key={f.path} className="card stack"><b style={{ overflowWrap: 'anywhere' }}>{f.path}</b>{COPY_UNIT(f.text, 'systemd')}{r.problems[i].length > 0 && <UnitProblems list={r.problems[i]} />}</div>)}
+        <div className="card stack"><b>Check it and start it</b>{COPY_UNIT(r.commands.join('\n'), 'bash')}</div>
+        {r.notes.map(n => <p key={n} className="muted"><InlineMarkdown source={n} /></p>)}
+      </>}
+    </>
+  );
+}
+function UnitCheck() {
+  const [t, setT] = useState(UNIT_FILE);
+  const [r, bad] = useMemo(() => attempt(() => checkUnit(t, (s, env) => explain(s, env))), [t]);
+  const wrong = r?.filter(p => p.severity === 'error').length ?? 0;
+  return (
+    <>
+      <label className="field">Text of the unit file<textarea rows={14} value={t} spellCheck={false} onChange={e => setT(e.target.value)} /></label>
+      <Err msg={bad} />
+      {r && t.trim() && <>
+        <p role="status">{wrong ? `${wrong} ${wrong === 1 ? 'error' : 'errors'} found.` : 'No errors found.'}</p>
+        {r.length > 0 && <UnitProblems list={r} />}
+        {r.length > 200 && <p className="muted">Only the first 200 hints are shown.</p>}
+        <p className="muted">CMDUS cannot see whether programs, users and folders exist. On the computer itself, <code>systemd-analyze verify name.service</code> checks more.</p>
+        {t.length <= 20000 && <div className="row"><Link className="btn" to={`/explain?c=${encodeURIComponent(t)}&env=systemd`}>Explain each line</Link></div>}
+      </>}
+    </>
+  );
+}
+function TimerTimes() {
+  const [cal, setCal] = useState('Mon..Fri *-*-* 09:00'), [cron, setCron] = useState('*/15 9-17 * * 1-5');
+  const [r, bad] = attempt(() => runs(cal, localClock(new Date())));
+  const [lines, badCron] = attempt(() => cronToTimer(cron));
+  return (
+    <>
+      <label className="field">Times as after <code>OnCalendar=</code><input className="mono" value={cal} spellCheck={false} onChange={e => setCal(e.target.value)} /></label>
+      <Err msg={bad} />
+      {r && <div className="card stack">
+        <b>{r.words}</b>
+        <p>Complete form: <code>{r.full}</code></p>
+        {r.times.length ? <><p>Next times{r.zone ? ` in the time zone ${r.zone}, as if its clock were the same as yours` : ', by your clock'}:</p><ol>{r.times.map((d, i) => <li key={i}><code>{clockText(d)}</code></li>)}</ol></> : <p>This time never comes again.</p>}
+      </div>}
+      <label className="field">Or change a time of cron<input className="mono" value={cron} spellCheck={false} onChange={e => setCron(e.target.value)} /></label>
+      <Err msg={badCron} />
+      {lines && <>
+        {COPY_UNIT(`[Timer]\n${lines.join('\n')}`, 'systemd')}
+        {lines.length > 1 && <p className="muted">Cron runs on the day of the month and also on the weekday. That is why there are two lines.</p>}
+        {lines[0].startsWith('OnCalendar=') && <div className="row"><button onClick={() => setCal(lines[0].slice(11))}>Show its times</button></div>}
+      </>}
+    </>
+  );
+}
+
 function Netcat() {
   const [v, setV] = useState({ task: 'check' as Task, host: 'example.org', port: '443', file: 'photo.jpg', udp: false });
   const [r, bad] = attempt(() => netcat(v));
@@ -1146,7 +1251,7 @@ function Time() {
 }
 
 const VIEWS: Record<string, () => ReactNode> = {
-  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, curl: Curl, subnet: Subnet, netcat: Netcat, sed: Sed, netstat: Netstat, ssh: Ssh, tmux: Tmux, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
+  builder: Builder, compare: Compare, validate: Validate, regex: Regex, cron: Cron, chmod: Chmod, curl: Curl, subnet: Subnet, netcat: Netcat, sed: Sed, netstat: Netstat, ssh: Ssh, tmux: Tmux, systemd: Systemd, pem: Certificates, json: Json, csv: Csv, html: Html, jsx: Jsx, selenium: Locators, css: Css, yaml: Yaml, toml: Toml, typescript: TypeScript, arduino: Arduino, compose: Compose, php: Php, properties: Properties, cpp: Cpp, batch: Batch, dart: Dart, csharp: Csharp, rust: Rust, kotlin: Kotlin, swift: Swift, ruby: Ruby, perl: Perl, django: Django, flask: Flask, vue: Vue, nix: Nix, lua: Lua, vimrc: Vimrc, github: Github, actions: Workflow, gitignore: Gitignore, grep: GrepTranslator, c: C, time: Time,
   url: () => <TwoWay label="URL" enc={encodeURIComponent} dec={decodeURIComponent} />,
   base64: () => <TwoWay label="Base64" enc={b64encode} dec={b64decode} />,
 };

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.51.0 — 2026-12-25
+
+- Systemd everywhere: 21 programs such as `systemctl`, `journalctl`, `systemd-analyze`, `systemd-run`, `loginctl` and `resolvectl`, with their options and subcommands.
+- Unit files are recognized and explained line by line: services, timers, sockets, paths, mounts, slices and others, with all 507 settings of systemd 263. Programs in `ExecStart=` are explained like commands. Times, time spans, sizes, units, signals, conditions and placeholders such as `%i` are explained too.
+- Hints about mistakes in unit files: shell signs in `ExecStart=`, a `%` that is not doubled, paths that are not complete, several `ExecStart=` lines, `Restart=always` with `Type=oneshot`, settings in the wrong section or with typing errors, comments after a value, `512MB`, units without an ending, `network-online.target` without `Wants=`, secrets in `Environment=`, old settings and timers that never run.
+- Hints about commands: `journalctl nginx`, `systemctl nginx restart`, a template without a name, `sudo systemctl --user`, `--since 1h`, and times of cron.
+- Toolbox: writes services and timers with the commands to start them, checks unit files, shows when a timer runs, and changes times of cron.
+- Systemd cheat sheet, and a tip about `start` and `enable`.
+- `kill` knows signals by name, such as `-HUP` and `-INT`.
+
 ## 0.50.0 — 2026-12-25
 
 - Curl everywhere: all 278 options of curl 8.24, and `wcurl`. It is explained for Bash, Command Prompt and PowerShell.
